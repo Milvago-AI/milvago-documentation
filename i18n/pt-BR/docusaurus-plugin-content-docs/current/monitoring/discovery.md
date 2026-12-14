@@ -3,61 +3,32 @@ sidebar_position: 5
 title: Discovery
 ---
 
-# Discovery
+# Descoberta web
 
-## Acessar esta tela
+Abra **Monitoramento > Inventário de IA**. Em **Adicionar filtro > Tipo**, digite `web` ou aplique `type:web` na barra de pesquisa. Observações web exigem `policy.manage`. [Inventário de IA](./ai-applications.md) explica a mesma sintaxe para software e serviços.
 
-Na barra lateral, clique em **Monitoramento > Descoberta**; requer `policy.manage`.
+A descoberta web mostra plataformas conhecidas acessadas e domínios candidatos além dos fornecedores já cobertos pela edição. Plataformas silenciadas e domínios cobertos continuam excluídos. Uma presença web estabelece que um host foi acessado; não significa que o Milvago coletou seus prompts, respostas ou conversas.
 
-1. Para ativar domínios candidatos, vá para **Administração > Shadow AI > Plataformas de IA**, ative **Descobrir domínios candidatos**, informe um motivo de pelo menos oito caracteres e salve após a MFA recente. Também requer `settings.manage`; apenas observações futuras podem aparecer.
-2. Use **Promover** quando o catálogo publicado oferecer a ação, ou **Ignorar** / **Reconsiderar**; a lista recarrega.
-3. No Enterprise, clique em um serviço ou domínio para pesquisar e abrir dispositivos. Community não mostra esse diálogo nem contas do SO; uma demonstração somente leitura não mostra ações.
+## Pesquisar na lista
 
-A Discovery responde à pergunta que um CISO coloca desde o primeiro dia: **quais IA as minhas pessoas usam, e que eu não estou olhando?** A tela lista o que a frota alcançou **além do que o catálogo cobre**: as plataformas de IA conhecidas visitadas, e os domínios candidatos observados pelos detectores.
+Use `service:gemini` para correspondências parciais, `service:gemini|gpt` para alternativas ou `source:presence` / `source:candidate` para escolher a fonte. Com `devices.read`, `device:^LT-COM` pesquisa nomes reais de dispositivos. Sem prefixo, pesquisa em todos os metadados disponíveis do inventário. **Enter** aplica; limpar aplica imediatamente.
 
-Ela exige a gestão da política (`policy.manage`) — é uma tela de decisão, não uma consulta passiva.
+O filtro e o total exato são calculados antes da paginação no servidor. **Próximo** mantém a consulta. Esta lista não é mais truncada em 500 domínios ou 256 plataformas. Os limites das janelas de detalhes são independentes.
 
-![Milvago - Acessar esta tela](/img/docs/en/monitoring-discovery-01.png)
+A coluna **Evidências** distingue presença web e classificação do candidato. Expanda a contagem de observações para consultar detalhes. Plataformas conhecidas mantêm o número de contas do sistema operacional e, na Enterprise, tentativas bloqueadas. São contagens agregadas, não identidades das contas.
 
-## Plataformas conhecidas acessadas
+## Revisar um candidato
 
-O primeiro cartão porta as **plataformas de IA conhecidas** que os dispositivos alcançaram. O aviso de cabeçalho fixa a fronteira, em letras claras: **apenas presença** — o host foi alcançado; nenhum prompt, nenhuma resposta, nenhum endereço nem conversa é coletado nessas plataformas.
+Em uma instância editável, **Marcar candidato publicado como promovido** só aparece para domínios presentes no catálogo publicado. A publicação continua necessária antes da promoção. **Ignorar** e **Reconsiderar** atualizam a classificação e a lista. `state:ignored` encontra candidatos ignorados. A demo somente leitura não mostra botões de alteração.
 
-| Coluna | Conteúdo |
-| --- | --- |
-| **Serviço** | a plataforma (botão na Enterprise, dica "Mostrar as máquinas que o alcançaram") |
-| **Visitas** | o número de visitas registradas |
-| **Dispositivos** | o número de dispositivos distintos |
-| **Contas do sistema** | apenas Enterprise: as contas do sistema conectadas no momento das visitas |
-| **Última conexão** | a data mais recente |
+A classificação do candidato é uma decisão de revisão. Não ativa coleta de conversas nem regra de bloqueio.
 
-![Milvago - Plataformas conhecidas acessadas](/img/docs/en/monitoring-discovery-02.png)
+Para coletar futuros candidatos, abra **Administração > Shadow AI > Plataformas de IA**, ative **Descobrir domínios candidatos**, informe um motivo com pelo menos oito caracteres e salve com MFA recente. Também exige `settings.manage`. Um resultado vazio não comprova que a descoberta esteja desativada: o link informa a configuração salva e abre seus ajustes sem alterá-los.
 
-As duas tabelas são delimitadas no lado do servidor (500 domínios candidatos no máximo, plataformas do catálogo assinado): a paginação é uma ajuda de leitura, não um meio de ir buscar menos. Uma lista reduzida sob a página exibida volta à última página em vez de apresentar uma tabela vazia.
+## Dispositivos por trás de um serviço
 
-## Domínios candidatos
+Selecione uma plataforma conhecida para abrir seus dispositivos em ambas as edições. Selecione um domínio candidato na Enterprise para abrir seus dispositivos atribuídos. Contadores candidatos da Community não têm atribuição: suas linhas são texto e não correspondem a filtros de nomes de dispositivos.
 
-O segundo cartão lista os **domínios de IA** que os dispositivos sinalizam e que o catálogo não cobre, com seu número de observações e duas ações por linha:
+A janela mostra nomes, contagens e datas, com pesquisa e paginação. Plataformas conhecidas usam a retenção de eventos da organização. A atribuição de candidatos usa relatórios do detector retidos por até 30 dias. Contagens anteriores da Enterprise podem continuar visíveis sem dispositivo atribuído; a pesquisa não atribui um.
 
-- **Marcar o candidato publicado como promovido** — oferecida apenas para um domínio que o catálogo publicado porta realmente; o servidor permanece a autoridade e responde 409 se a publicação falta.
-- **Ignorar / Reconsiderar** — retirar um domínio do sinal, ou repô-lo.
-
-![Milvago - Domínios candidatos](/img/docs/en/monitoring-discovery-03.png)
-
-Em uma instância em somente leitura, as ações não aparecem, em vez de prometer botões recusados.
-
-A **zero candidato, a tela é um estado normal, não uma falha**: a tela exibe "Nenhum domínio candidato observado", com um link que reativa a descoberta — "A descoberta de domínios candidatos vem desativada. Ative-a em Shadow AI, Plataformas de IA, para que os dispositivos informem os domínios de IA que acessam e que este catálogo não cobre." O interruptor atravessa a rota de privacidade, com seu motivo escrito e sua MFA recente.
-
-## Quem alcançou este domínio?
-
-Cada linha abre um diálogo intitulado com o nome da plataforma ou do domínio em si; um aviso dentro dele traz **"Máquinas que alcançaram este domínio nos últimos N dias. Os relatórios do detector são expurgados depois disso, então uma visita mais antiga não é mais contada aqui."**, com uma busca (nome da máquina ou identificador do dispositivo, o que um leitor vindo de uma ficha de dispositivo porta), o número de observações por dispositivo e a última data.
-
-Um único diálogo responde à mesma pergunta a partir das duas tabelas, porque um leitor perguntando "quem foi lá" não se importa em saber qual tabela porta a resposta.
-
-![Milvago - Quem alcançou este domínio?](/img/docs/en/monitoring-discovery-05.png)
-
-:::enterprise
-
-O diálogo das máquinas que alcançaram uma plataforma e a coluna Contas do sistema só existem na Enterprise: na Community, as linhas permanecem em texto simples em vez de portar um controle que responderia 404. O catálogo porta também a regra de higiene da descoberta: os domínios dos provedores cobertos — após redução à edição servida — nunca aparecem na Discovery, e uma plataforma mascarada pela organização sai dela, mantendo suas visitas registradas.
-
-:::
+Abra um nome para consultar o dispositivo. Uma presença, observação antiga ou atribuição ausente não comprova execução atual, coleta de conversas nem proteção efetiva.

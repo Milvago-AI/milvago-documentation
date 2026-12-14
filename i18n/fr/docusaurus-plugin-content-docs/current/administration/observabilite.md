@@ -12,9 +12,13 @@ Administration → Observabilité configure, pour chaque organisation, l'envoi d
 
 Dans la barre latérale, cliquez sur **Administration**, puis sur **Observabilité**. Cette page est réservée à Milvago Enterprise et exige `observability.manage`.
 
+La page reprend l’éditeur Shadow AI : choisissez une rubrique dans la navigation à gauche ou dans **Choisir une rubrique** sur écran étroit. **Grafana** et **Destination personnalisée (SIEM)** ouvrent chacun leur formulaire. **Organisation** regroupe l’héritage et les réglages des organisations filles ; **Données exportées** décrit les métadonnées transmises ; **État des livraisons** présente les acceptations du collecteur et la file des audits sensibles.
+
+Changer de rubrique conserve le brouillon. **Enregistrer l’observabilité** enregistre toutes les destinations ensemble ; **Abandonner le brouillon** rétablit la dernière configuration enregistrée.
+
 Pour configurer une destination :
 
-1. Activez-la, renseignez l’URL et, si nécessaire, l’en-tête **Authorization**.
+1. Ouvrez une destination, activez-la, renseignez l’URL et, si nécessaire, l’en-tête **Authorization**.
 2. Choisissez les flux à envoyer puis cliquez sur **Enregistrer l’observabilité**.
 3. Cliquez sur **Tester la configuration enregistrée** pour envoyer des données synthétiques et contrôlez le tableau **État des livraisons**.
 
@@ -38,11 +42,11 @@ Le **tableau de bord téléchargeable** utilise, lui, une source de données de 
 
 ## Destination personnalisée pour le SIEM
 
-Le second encart, intitulé **Destination personnalisée (SIEM)**, est un emplacement OTLP personnalisé. Il n'implémente aucune API propre à un éditeur de SIEM, ni syslog. Il faut un récepteur OTLP/HTTP JSON compatible, par exemple un collecteur configuré pour transformer et transmettre les données au SIEM choisi. Le flux final, ses identifiants et son schéma dépendent de cette configuration externe.
+La rubrique **Destination personnalisée (SIEM)** est un emplacement OTLP personnalisé. Il n'implémente aucune API propre à un éditeur de SIEM, ni syslog. Il faut un récepteur OTLP/HTTP JSON compatible, par exemple un collecteur configuré pour transformer et transmettre les données au SIEM choisi. Le flux final, ses identifiants et son schéma dépendent de cette configuration externe.
 
 Si votre SIEM exige Syslog/TLS ou une API spécifique, configurez cette conversion et l'authentification correspondante dans le collecteur. Le champ **Authorization** de Milvago authentifie uniquement son envoi au récepteur OTLP indiqué.
 
-Quand cette destination est activée, les **audits sensibles de confidentialité** y sont aussi envoyés par une file dédiée, même si la case **Journal d'audit** est désactivée. L'état de cette file apparaît en bas de page.
+Quand cette destination est activée, les **audits sensibles de confidentialité** y sont aussi envoyés par une file dédiée, même si la case **Journal d'audit** est désactivée. Ouvrez **État des livraisons** pour consulter cette file.
 
 ## Protocole et authentification
 

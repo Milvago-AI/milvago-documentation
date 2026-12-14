@@ -207,3 +207,9 @@ Quels outils de clonage modifient effectivement ces identifiants reste en cours 
 | Fichier | `config\milvago.toml`, Administrateurs + SYSTEM en écriture, service en lecture | `milvago.toml`, root en écriture, groupe `milvago-agent` en lecture (mode `0640`) |
 
 Un `sync` ponctuel en ligne de commande honore `[tls]` exactement comme le service : la même configuration s'applique à chaque chemin qui parle au serveur.
+
+:::enterprise
+
+[Blocage des extensions navigateur (Enterprise)](../administration/extensions-navigateur.md).
+
+:::

@@ -9,6 +9,8 @@ title: Ajustes
 
 Haga clic en **Administración** > **Ajustes**. Las secciones dependen de sus permisos.
 
+En Enterprise, los ajustes usan la misma navegación con iconos y selección azul que los ajustes de Shadow AI. En una pantalla estrecha, las secciones aparecen encima del formulario; seleccione una sección para abrir sus ajustes. Esta presentación se aplica a los menús de la consola, tanto en el tema claro como en el oscuro.
+
 1. Abra **Directorio LDAP** en la navegación vertical.
 2. Complete los parámetros de conexión y atributos.
 3. Haga clic en **Probar la conexión** y corrija cualquier etapa indicada como fallida.
@@ -21,14 +23,19 @@ La pantalla Ajustes responde a la pregunta « **cómo se configuran esta organiz
 
 ## Organización
 
-Siempre presente. Cuatro campos, guardados juntos:
+Siempre presente. Cinco campos, guardados juntos:
 
 - **Nombre de la organización** — modificable por el propietario de la organización.
 - **URL pública de Milvago** — La consola del navegador, el inicio de sesión de Keycloak, los agentes y la extensión usan este origen. Solo el propietario de la organización raíz puede cambiarlo. Milvago actualiza el realm y la redirección de la consola mediante la API privada de Keycloak; los nuevos inicios de sesión usan la URL nueva. Los dispositivos ya inscritos conservan la URL anterior y deben volver a inscribirse para cambiar. Confirmar la URL también habilita las descargas de instaladores.
 - **Idioma predeterminado de la instancia** — « Se aplica a la página de inicio de sesión a la que se llega sin idioma. Los usuarios sin preferencia personal siguen su navegador y luego el inglés. Solo el propietario de la organización raíz puede cambiarlo. »
-- **Conservación de eventos (días)** — de 1 a 365; « El servidor valida y aplica el periodo de conservación. » Acortar esta duración exige un segundo factor verificado hace un momento y nunca está disponible para una clave API: la siguiente purga horaria elimina de inmediato el historial que quede más antiguo que la nueva duración, textos conservados incluidos. Alargarla no cambia.
+- **Conservación de eventos (días)** — de 1 a 1095; « El servidor valida y aplica el periodo de conservación. » Acortar esta duración exige un segundo factor verificado hace un momento y nunca está disponible para una clave API: la siguiente purga horaria elimina de inmediato el historial que quede más antiguo que la nueva duración, textos conservados incluidos. Alargarla no cambia.
+- **Conservación de la auditoría (días)** — de 730 a 1095. La base de datos impide borrar entradas antes de ese plazo. Reducirlo requiere un segundo factor reciente; una clave API no puede realizar esta acción.
 
 Un banner « Completar la configuración » aparece mientras la URL pública no esté confirmada en una instancia instalada en modo automático (`BOOTSTRAP_EMAIL`) — el asistente de [primera instalación](../installation/premiere-installation.md) fija directamente estos valores y nunca deja este banner detrás. Abre un asistente en dos pasos: idioma predeterminado de la instancia, luego nombre de la organización y URL HTTPS pública. El mismo banner lo recuerda de otro modo: « Los agentes y la extensión del navegador se conectarán a esta URL. Confírmela en Administración antes de desplegar. »
+
+La duración de los eventos también se aplica a los nuevos informes de salud de los detectores, al historial de descubrimiento y a las decisiones DLP. Cada informe o entrada del historial conserva el vencimiento fijado al recopilarse: aumentar el ajuste no prolonga un vencimiento existente. Reducirlo puede adelantar la eliminación. El inventario actual de descubrimiento mantiene su ventana de vigencia; conservar su historial no convierte una observación antigua en actual. Los vínculos de identidad y los textos capturados tienen sus propios plazos de conservación.
+
+Para la salud de los detectores, un plazo más corto restringe las lecturas de inmediato. Volver a ampliarlo no hace visibles los informes vencidos, aunque todavía estén pendientes de eliminación en la base de datos.
 
 ## Licencia
 

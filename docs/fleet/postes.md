@@ -117,15 +117,13 @@ A browser is presented as **active** only if its extension talked to the agent r
 
 ### Device policy
 
-The tab carries the **device override** of the organization policy — or of its group's. The editor is the same as [Shadow AI](../administration/shadow-ai.md), restricted to the sections a device can override: **Enrollment & collection**, **Services**, **Protections**, **Local masking**, and in Enterprise **Usage sensitivity**. The sections left in inheritance follow the group if there is one, otherwise the organization — the "Inherit" checkbox names the screen the section is inherited from.
+**Shadow AI** keeps collection and service access settings, with section-level inheritance. Open **Data Loss Prevention** from this policy to edit the device DLP override. DLP inherits the whole policy from the organization or the applicable group; adopting a local override replaces that inherited DLP policy. See [Data Loss Prevention](../administration/data-loss-prevention.md).
+
+In Enterprise, **Websites**, **Installed applications**, **Browser extensions** and **Model controls** are separate topics. Select the relevant topic and its inheritance checkbox. Switching topics keeps the draft; saving or discarding affects all policy changes in the draft. On a narrow screen, use the topic selector.
 
 The section header displays the scope ("Device override") and the current revision. Each save produces a new revision, distributed to the devices at their next synchronization; the effective application is observed in Monitoring.
 
-:::enterprise
-
-The **Usage sensitivity** section only exists in the editor if the edition serves that capability: without it, the section is not displayed at all, rather than an unusable grid.
-
-:::
+Open **Data Loss Prevention** to define protection rules for this device. Enterprise supplies predefined detectors; Community offers custom detectors and dictionaries.
 
 ![Milvago - Device policy](/img/docs/en/fleet-postes-06.png)
 

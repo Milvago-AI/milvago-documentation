@@ -64,3 +64,7 @@ When a connector must obtain credentials of its own rather than a personal key, 
 "In an organization that requires multi-factor authentication, a self-registered connector is accepted only if its token attests a second factor through its authentication methods list (`amr`); its declared level (`acr`) is trusted only for the connector supplied by Milvago. A token valid for more than one hour is refused, as is a client that has given itself mappers, a service account, or a flow other than authorization code with consent."
 
 :::
+
+## DLP decisions
+
+A DLP badge counts events with recorded rule evidence. Open an event to read the frozen rule name, identifier and revision, mode, consequence and outcome. Prepared, observed transmission, cancellation, blocked and detected after transmission are different states. A blocked attempt may be isolated from a conversation. Filters by rule, mode, consequence and outcome also apply to saved views and exports. Older events without evidence remain unattributed; keeping decision metadata does not grant access to prompt text. See [Data Loss Prevention](../administration/data-loss-prevention.md).

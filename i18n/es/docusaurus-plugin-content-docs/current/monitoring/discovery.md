@@ -3,61 +3,32 @@ sidebar_position: 5
 title: Discovery
 ---
 
-# Discovery
+# Descubrimiento web
 
-## Acceder a esta pantalla
+Abre **Supervisión > Inventario de IA**. En **Añadir filtro > Tipo**, introduce `web`, o aplica `type:web` en la barra de búsqueda. Las observaciones web requieren `policy.manage`. [Inventario de IA](./ai-applications.md) explica la misma sintaxis para software y servicios.
 
-En la barra lateral, haga clic en **Supervisión > Descubrimiento**; requiere `policy.manage`.
+El descubrimiento web muestra plataformas conocidas visitadas y dominios candidatos fuera de los proveedores ya cubiertos por tu edición. Las plataformas silenciadas y dominios cubiertos siguen excluidos. Una presencia web establece que se alcanzó un host; no significa que Milvago recopilara sus prompts, respuestas o conversaciones.
 
-1. Para activar los dominios candidatos, vaya a **Administración > Shadow AI > Plataformas de IA**, active **Descubrir dominios candidatos**, escriba un motivo de al menos ocho caracteres y guarde tras la MFA reciente. También se requiere `settings.manage`; solo aparecen observaciones futuras.
-2. Use **Promover** si el catálogo publicado lo ofrece, o **Ignorar** / **Reconsiderar**; la lista se recarga.
-3. En Enterprise, haga clic en un servicio o dominio para buscar y abrir dispositivos. Community no muestra ese diálogo ni cuentas OS; una demo de solo lectura no muestra acciones.
+## Buscar en la lista
 
-Discovery responde a la pregunta que plantea un RSSI desde el primer día: **¿qué IA usan mis gentes sin que yo las mire?** La pantalla lista lo que la flota alcanzó **más allá de lo que el catálogo cubre**: las plataformas de IA conocidas visitadas, y los dominios candidatos observados por los detectores.
+Usa `service:gemini` para coincidencias parciales, `service:gemini|gpt` para alternativas o `source:presence` / `source:candidate` para elegir la fuente. Con `devices.read`, `device:^LT-COM` busca nombres reales de equipos. Sin prefijo, busca en todos los metadatos disponibles del inventario. **Intro** aplica; borrar aplica inmediatamente.
 
-Exige la gestión de la política (`policy.manage`) — es una pantalla de decisión, no una consulta pasiva.
+El filtro y el total exacto se calculan antes de paginar en el servidor. **Siguiente** conserva la consulta. Esta lista ya no se trunca a 500 dominios o 256 plataformas. Los límites de los diálogos de detalle son independientes.
 
-![Milvago - Acceder a esta pantalla](/img/docs/en/monitoring-discovery-01.png)
+La columna **Pruebas** distingue presencia web y clasificación del candidato. Despliega su contador de observaciones para consultar detalles. Las plataformas conocidas conservan el número de cuentas del sistema operativo y, en Enterprise, intentos bloqueados. Son contadores agregados, no identidades de cuentas.
 
-## Plataformas conocidas alcanzadas
+## Revisar un candidato
 
-La primera tarjeta lleva las **plataformas de IA conocidas** que los dispositivos alcanzaron. El aviso de encabezado fija la frontera, en todas sus letras: **solo presencia** — el host fue alcanzado; ningún prompt, ninguna respuesta, ninguna dirección ni conversación se recopila en estas plataformas.
+En una instancia editable, **Marcar candidato publicado como promovido** solo aparece para dominios del catálogo publicado. La publicación sigue siendo necesaria antes de promover. **Ignorar** y **Reconsiderar** actualizan la clasificación y la lista. `state:ignored` encuentra candidatos ignorados. La demo de solo lectura no muestra botones de modificación.
 
-| Columna | Contenido |
-| --- | --- |
-| **Servicio** | la plataforma (botón en Enterprise, texto emergente « Mostrar los equipos que lo alcanzaron ») |
-| **Visitas** | el número de visitas registradas |
-| **Dispositivos** | el número de dispositivos distintos |
-| **Cuentas del sistema** | Enterprise únicamente: las cuentas del sistema conectadas en el momento de las visitas |
-| **Última conexión** | la fecha más reciente |
+La clasificación del candidato es una decisión de revisión. No activa recopilación de conversaciones ni reglas de bloqueo.
 
-![Milvago - Plataformas conocidas alcanzadas](/img/docs/en/monitoring-discovery-02.png)
+Para recopilar futuros candidatos, abre **Administración > Shadow AI > Plataformas de IA**, activa **Descubrir dominios candidatos**, indica un motivo de al menos ocho caracteres y guarda con MFA reciente. También requiere `settings.manage`. Un resultado vacío no demuestra que el descubrimiento esté desactivado: su enlace informa del ajuste guardado y abre la configuración sin cambiarla.
 
-Las dos tablas están acotadas del lado del servidor (500 dominios candidatos como máximo, plataformas del catálogo firmado): la paginación es una ayuda a la lectura, no un medio de ir a buscar menos. Una lista reducida bajo la página mostrada vuelve a la última página en lugar de presentar una tabla vacía.
+## Equipos detrás de un servicio
 
-## Dominios candidatos
+Selecciona una plataforma conocida para abrir sus equipos en ambas ediciones. Selecciona un dominio candidato en Enterprise para abrir sus equipos atribuidos. Los contadores candidatos de Community no tienen atribución: sus filas son texto y no coinciden con filtros de nombres de equipos.
 
-La segunda tarjeta lista los **dominios de IA** que los dispositivos señalan y que el catálogo no cubre, con su número de observaciones y dos acciones por línea:
+El diálogo muestra nombres, contadores y fechas, con búsqueda y paginación. Las plataformas conocidas usan la retención de eventos de la organización. La atribución de candidatos usa informes del detector conservados hasta 30 días. Los contadores anteriores de Enterprise pueden seguir visibles sin equipo atribuido; la búsqueda no les asigna uno.
 
-- **Marcar el candidato publicado como promovido** — ofrecida solo para un dominio que el catálogo publicado porta realmente; el servidor sigue siendo la autoridad y responde 409 si la publicación falta.
-- **Ignorar / Reconsiderar** — retirar un dominio de la señal, o devolverlo.
-
-![Milvago - Dominios candidatos](/img/docs/en/monitoring-discovery-03.png)
-
-En una instancia en solo lectura, las acciones no aparecen en lugar de prometer botones rechazados.
-
-A **cero candidatos, la pantalla es un estado normal, no un fallo**: la pantalla muestra « No se ha observado ningún dominio candidato », con un enlace que reactiva el descubrimiento — « El descubrimiento de dominios candidatos está desactivado de forma predeterminada. Actívelo en Shadow AI, Plataformas de IA, para que los equipos informen de los dominios de IA a los que acceden y que este catálogo no cubre. » El interruptor atraviesa la ruta de confidencialidad, con su motivo escrito y su MFA reciente.
-
-## ¿Quién alcanzó este dominio?
-
-Cada línea abre un diálogo titulado con el nombre de la plataforma o del dominio mismo; un aviso dentro dice **« Equipos que alcanzaron este dominio en los últimos N días. Los informes del detector se purgan después, así que una visita anterior ya no se cuenta aquí. »**, con una búsqueda (nombre de máquina o identificador de dispositivo, lo que porta un lector llegado de una ficha de dispositivo), el número de observaciones por dispositivo y la última fecha.
-
-Un solo diálogo responde a la misma pregunta desde las dos tablas, porque un lector que pregunta « quién fue » no se preocupa de saber qué tabla porta la respuesta.
-
-![Milvago - ¿Quién alcanzó este dominio?](/img/docs/en/monitoring-discovery-05.png)
-
-:::enterprise
-
-El diálogo de los equipos que alcanzaron una plataforma y la columna Cuentas del sistema solo existen en Enterprise: en Community, las líneas quedan en texto plano en lugar de llevar un control que respondería 404. El catálogo porta también la regla de higiene del descubrimiento: los dominios de los proveedores cubiertos — tras la reducción a la edición servida — nunca aparecen en Discovery, y una plataforma oculta por la organización sale de ella manteniendo sus visitas registradas.
-
-:::
+Abre un nombre de equipo para consultar su ficha. Una presencia, observación antigua o atribución ausente no demuestra ejecución actual, recopilación de conversaciones ni protección efectiva.

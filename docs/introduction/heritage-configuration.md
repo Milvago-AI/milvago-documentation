@@ -11,7 +11,7 @@ Milvago's Shadow AI configuration is read across three layers: **organization �
 
 ## The principle: sections, not blocks
 
-The configuration is not a single block but a **list of sections**: enrollment, collection, services, protections, local masking, usage sensitivity, model controls, operations. Inheritance is set **section by section**:
+The configuration is not a single block but a **list of sections**: enrollment, collection, services, protections, local masking, usage sensitivity, model controls, browser extension controls (Enterprise), operations. Inheritance is set **section by section**:
 
 - a section **defined** at a level applies to everything below;
 - a section **left in inheritance** follows the layer above;
@@ -24,8 +24,8 @@ A group that only wants to change "Protections" therefore defines only that sect
 | Level | Possible sections | Editing screen |
 | --- | --- | --- |
 | **Organization** | all, including Enrollment and Operations | Administration → Shadow AI |
-| **Device group** | collection, services, protections, local masking, usage sensitivity, model controls | Fleet → Groups |
-| **Device** | the same six sections as the group | device page → Device policy |
+| **Device group** | collection, services, protections, local masking, usage sensitivity, model controls, browser extension controls (Enterprise) | Fleet → Groups |
+| **Device** | the same usage sections as the group | device page → Device policy |
 
 Two sections remain organizational by nature: **Enrollment** (who can join, from which network) and **Operations** (agent updates). A group or a device can neither override nor weaken them — these are fleet decisions, not usage decisions.
 
@@ -67,3 +67,9 @@ Two rules complete the picture:
 The right alone is not always enough: settings that expose content — enabling text collection, relaxing a privacy protection — require **fresh MFA authentication**, regardless of the level the change starts from.
 
 See also: [Shadow AI](../administration/shadow-ai.md), [Device groups](../fleet/groupes.md), [Devices](../fleet/postes.md).
+
+:::enterprise
+
+[Browser extension blocking (Enterprise)](../administration/extensions-navigateur.md).
+
+:::

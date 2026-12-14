@@ -25,9 +25,11 @@ Toda modificación exige un **motivo escrito** de al menos 8 caracteres — « E
 - **Seudonimización predeterminada** — muestra por defecto un alias en las vistas individuales. Aún puede autorizarse una revelación de identidad.
 - **Solo informes agregados** — activa el modo de informes agregados y desactiva el acceso individual a los usos.
 - **Umbral de agregación** — de 1 a 100: los grupos de informe por debajo del umbral de personas distintas se ocultan.
-- **Conservación de vínculos de identidad (días)** — de 7 a 365 días para la asociación entre persona y eventos; después, revelar la identidad es imposible.
+- **Conservación de vínculos de identidad (días)** — de 7 a 1095 días para la asociación entre persona y eventos; después, revelar la identidad es imposible.
 - **Motivo de conservación ampliada** — justifica la conservación de eventos configurada en Ajustes más allá de 180 días. Se exige por encima de esa duración y no la cambia.
 - **Atributo OIDC del equipo** — el nombre exacto del atributo OIDC de equipo, no un nombre de equipo; sirve para repartir los informes.
+
+El vínculo entre la persona y sus eventos caduca independientemente de la conservación de eventos. Los metadatos permanecen disponibles hasta el final del plazo definido para la organización. Los textos siguen el plazo de conservación de la recopilación; ampliarlo no recupera información ya eliminada.
 
 :::enterprise
 

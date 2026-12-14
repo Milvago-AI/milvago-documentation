@@ -25,6 +25,12 @@ On every installer run, an already-running development Mailpit service is stoppe
 
 The gateway and development-mail containers run as `65532:65532` with all Linux capabilities dropped; the gateway adds only the capability required to bind its port. Use a dedicated sudo-capable installation account that is not a member of the `docker` group. Keep volume ownership specific to the service that owns each volume. Rootless Docker is not promised by this installation. Docker `userns-remap` is not enabled or qualified yet: test host-network readiness probing and volume ownership before enabling it.
 
+### Backups and recovery
+
+The installer does not yet configure automatic off-site backups or point-in-time recovery. Before relying on an instance for operational data, establish and test a recovery procedure covering PostgreSQL, the identity service and the instance's private configuration and encryption keys. Keep backup copies away from the server and restrict access to the keys.
+
+A persistent Docker volume survives container replacement; it does not protect against loss of its host. PostgreSQL physical recovery restores the entire cluster, including the identity database when it shares that cluster. See [PostgreSQL recovery](https://www.postgresql.org/docs/18/continuous-archiving.html). This can also roll back account changes, sessions and MFA credentials. Keep application traffic stopped until current access revocations and deletion decisions have been reconciled. A successful backup check alone does not establish that recovery is safe.
+
 ## 2. Run the installer
 
 ```bash
@@ -36,6 +42,8 @@ No GitHub account, token, or registry login is required. This address serves the
 The installer checks the required utilities, including `tar`, `gzip`, and CA certificates. It can install missing prerequisites through `apt-get`, `dnf`, or `yum`, and install Docker Engine and Compose on supported distributions. It may ask for your `sudo` password. This does not guarantee compatibility with every Linux distribution or version.
 
 The server image is public. The installer verifies its cosign signature and checks the Community agent bundle's SHA-256, signed Ed25519 update manifests, and expiration before making agent downloads available.
+
+Each generated release installer also pins the installation helpers and image-verification public key. It checks their contents before using them. An update refreshes these managed files while preserving the base Compose file, PostgreSQL initialization script and existing private configuration. Keep customizations in a separate override; do not edit the managed helpers or replace their verification key.
 
 ## 3. Choose local or public access
 
@@ -109,3 +117,56 @@ bash install-private.sh
 ```
 
 Run the installer only if both checksum checks report `OK`. The filename `install-private.sh` is historical; these downloads require no GitHub credentials.
+
+## Updating an existing installation
+
+The installer and source initialization with `--start` use the compact process layout.
+The API, maintenance, presence projection and partition maintenance run separately;
+Enterprise also has its export process. A one-shot `migrate` service prepares storage and
+initializes the instance before the API starts. The API has no migration credential.
+PostgreSQL and Keycloak must become healthy before initialization proceeds.
+
+The managed profile stores Keycloak in a separate PostgreSQL cluster. During an update, the installer stops the application, identity service and storage workers before preparing or transferring identity data, then verifies that step before starting Keycloak. Preserve the `database`, `identity-database` and `identity-state` volumes together with the instance’s private configuration and encryption keys. If identity preparation fails, keep traffic closed, correct the cause and rerun the same installer. Do not delete these volumes or bypass the identity check.
+
+For manual Compose operations, include `compose.compact.yaml` after the base file and
+before the generated private override. Preserve the same environment file. The installer
+manages the compact overlay; keep customizations in a separate override file. If migration
+fails, inspect the `migrate` service logs, correct the cause and rerun the same installer
+or initialization command. Committed checkpoints and database volumes must be retained.
+
+This layout runs on one host. With one API and the supplied worker and identity pool limits,
+reserve 67 PostgreSQL connection slots for Community or 71 for Enterprise, including the
+operator and startup allowances. Adding replicas or overlapping replacements requires a
+new connection budget; these counts do not establish a supported fleet size.
+
+Schedule a maintenance window. The installer and the local initialization command with `--start` drain the old API and storage workers before provisioning the projection login and starting the new version. Existing session keys, content keys, identity configuration and database volumes are preserved. Missing projection credentials are generated separately; existing projection credentials are not rotated.
+
+Storage preparation can take longer than an ordinary restart. Migration has a 30-minute deadline, and the managed installer waits for that phase before reporting readiness. If startup reaches its deadline, inspect the migration logs and restart the same configuration; committed migration checkpoints are retained. Bring all API and storage processes to the same release before reopening traffic.
+
+If database-role validation fails, correct that role or the supplied credential and rerun the update. Do not delete the database volume or give the projection worker a database-owner credential. For external PostgreSQL, have the database administrator perform the role-provisioning step described under [Environment variables](variables-environnement.md).
+
+Use `/health/live` to check that the application process is alive and `/readyz` to check storage readiness. When projection is configured, readiness also checks its required database structures and indexes. If `/readyz` returns `503` after database maintenance, inspect PostgreSQL and migration logs, then follow the update procedure above to rerun migration with the matching release. Preserve database volumes and existing credentials.
+
+### Identify the failing component
+
+- If `/health/live` responds but `/readyz` returns `503`, the process is running but storage is not ready. Check the migration result and PostgreSQL availability before reopening traffic; preserve the database and migration state.
+- In Enterprise, a successful readiness check does not activate the license. A business route returning `402 license_required` requires a valid Enterprise license for this instance, entered through setup or **Administration > Settings > License**.
+- A gateway `504` means that it did not receive an upstream response in time. From the private service network, compare the API response with the gateway response. If the API responds normally, inspect the proxy's upstream address and connectivity. If it is also slow, inspect PostgreSQL waits, storage latency and API admission before increasing timeouts.
+
+## Enable optional history sources
+
+If you already use historical requests with the compact layout and `compose.historical.yaml`, enable the sources you need in that profile’s environment file. All five options are off by default and can be enabled independently.
+
+- `MILVAGO_HISTORICAL_HEALTH=true` for detector health reports.
+- `MILVAGO_HISTORICAL_DLP=true` for DLP decisions.
+- `MILVAGO_HISTORICAL_DISCOVERY=true` for discovery events.
+- `MILVAGO_HISTORICAL_INVENTORY=true` for AI inventory.
+- `MILVAGO_HISTORICAL_CONVERSATIONS=true` for conversation history.
+
+Use the same release and environment file for the API, migration jobs and all historical workers. The historical profile runs `schema-migrate` to prepare storage before `migrate` initializes the instance. Wait for both jobs to succeed before restarting the API, `historical-worker`, `historical-maintenance` and `identity-maintenance`. If either job fails, keep traffic stopped, inspect its logs and retry the same configuration. Preserve the database volumes and the historical profile’s separate keys and credentials. The API still uses its restricted database login.
+
+Schedule the discovery migration during a maintenance window. It takes database locks on the partitioned discovery journal while recording admission provenance.
+
+The historical worker, historical cleanup and identity-retention maintenance each use one PostgreSQL connection. Include all three in the compact layout’s connection budget. The identity-maintenance process has no identity or content decryption keys. See [Historical requests](../administration/audit.md) for the console and access rules.
+
+`HISTORICAL_JOB_RESERVATION_BYTES` sets the logical storage budget reserved by each new historical request. It defaults to 16 MiB (`16777216`) and accepts an integer from 1 MiB to 64 GiB, within the actor, organization, and global limits already configured for the historical profile. For example, `268435456` reserves 256 MiB per request. This does not allocate that amount of RAM. Allow additional disk space for indexes, WAL, and backups; the logical quota does not measure total disk usage. Increasing this value does not raise the stored profile limits and can reduce the number of requests admitted concurrently.

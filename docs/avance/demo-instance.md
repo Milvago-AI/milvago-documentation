@@ -5,9 +5,14 @@ title: Demo instance
 
 # Demo instance
 
-A demo instance publishes the product on the Internet: anyone can visit it with a simple login, without being able to modify anything, with data that moves every five minutes. It relies on two environment variables and a dedicated Docker stack.
+An Enterprise demo lets visitors explore fictional activity and try configuration settings without saving them. Its synthetic fleet refreshes every five minutes.
 
 ![Milvago - Demo instance](/img/docs/en/avance-demo-instance-01.png)
+
+## Try the configuration
+
+Change switches, edit fields and explore the configuration drawers. Your changes remain in the current draft: **Save** and **Publish** are disabled. Validation and simulation previews do not save anything. Discard the draft or reload the page to return to the saved settings.
+
 
 ## Put the demo into service
 
@@ -20,7 +25,7 @@ A demo instance publishes the product on the Internet: anyone can visit it with 
 
 | Variable | Effect |
 | --- | --- |
-| `MILVAGO_DEMO_READONLY` | refuses **every** console mutation on the instance, whatever the caller's role, **before routing** — a route added later is covered without thinking about it. Second, coarser guard, on top of the role: two console routes are registered without permission (`PUT /api/profile`, `POST /auth/logout`), so a read-only role does not cover everything |
+| `MILVAGO_DEMO_READONLY` | prevents saving configuration or other persistent console changes, regardless of the caller’s role. Supported validation and simulation previews remain available without saving a draft. |
 | `MILVAGO_DEMO_MCP_KEY` | demo MCP key displayed on the profile page — **and nowhere else**, and only if the instance is read-only: an instance that accepts writes can manufacture its own keys, and a client instance must never display a credential it did not create |
 
 **Device ingestion** (`/v1`, `/v2`, `/v3`) remains deliberately out of the flag's scope: it is how the data arrives, and it requires a device credential that no visitor holds.
@@ -29,16 +34,16 @@ A demo instance publishes the product on the Internet: anyone can visit it with 
 
 `compose.demo.yaml` is a self-contained stack, distinct from the main compose: no published port except those of the **proxy**, no Community instance, and everything that is not the proxy is cut off from the Internet. Four layers enforce read-only:
 
-1. **The edge**: only `GET`/`HEAD` pass, plus logout; the ingestion paths, `/metrics` and `/ext` answer 404 publicly. `/mcp` is the one public machine endpoint: it accepts `POST` only — any other method there also answers 404 — proxied through to the application, still bound by its own read-only credential or OAuth token.
+1. **The edge**: browsing, signing out, switching organization and the explicitly supported draft validation/simulation requests are allowed. Configuration saves remain refused. Device ingestion, metrics, extensions and installers are not exposed publicly. The read-only MCP endpoint remains separately protected.
 2. **The server**: `MILVAGO_DEMO_READONLY`.
-3. **The role**: a `demo` role with eight read permissions — `overview.read`, `events.read`, `devices.read`, `members.read`, `content.read`, `reports.aggregate`, `policy.manage`, `audit.read`. `policy.manage` is what unlocks reading the Shadow AI configuration screens and the Discovery candidate list; the console still hides every action that writes, and the other three layers refuse it anyway.
+3. **The role**: the demo account can read activity, retained fictional content, inventory, coverage and governance. It also has the permissions needed to open configuration and catalogue pages. These permissions do not override the demo server’s refusal to save changes.
 4. **The identity**: password change and signup disabled — otherwise a visitor changes the shared password and locks out the following ones.
 
 ![Milvago - The stack](/img/docs/en/avance-demo-instance-02.png)
 
 ## No downloadable agent
 
-A demonstration shows the product; it **does not distribute an agent** able to enroll a real machine. The installer and deployment key routes require a permission the role does not carry, and the edge explicitly refuses the extension and installer paths with 404 — a rule that depends neither on the role, nor on the image content. Owned consequence: the Shadow AI configuration screens and the Discovery candidate list are visible, read-only, through `policy.manage`; the screens gated by a `*.manage` write permission the role does not carry — Settings, Members, Roles, Organizations, LDAP directory — stay hidden.
+The demonstration does not distribute an agent or deployment credential. Configuration pages let visitors try unsaved drafts with their permitted scope; shared configuration is never changed. Administration pages outside the demonstration role remain hidden.
 
 ## The demo data
 
@@ -50,3 +55,19 @@ The generator provisions what a device credential cannot reach, then speaks the 
 - Twelve themes rotate over an hour — spike of blocked uploads, detected secrets, uncovered platform, denied model… — so a visitor who stays sees the **shape** change, not only the counters rise.
 
 ![Milvago - The demo data](/img/docs/en/avance-demo-instance-03.png)
+
+## Agentic coding examples
+
+In Enterprise, open **Monitoring → Agentic coding** to explore fictional Codex, Claude Code, Claude Desktop (including Agent) and Antigravity App, CLI and IDE sessions. The demo includes several exchanges per session, fenced code, token counters, attachments, refused requests, missing-content examples and a long session for browsing earlier messages. The content follows the device's language: English, French, Spanish or Brazilian Portuguese.
+
+After updating the demo, rebuild and restart its **seeder** service. It adds the initial native examples to existing demo fleets without resetting their saved state or replaying browser history. Regular five-minute waves then continue adding varied sessions.
+
+These examples demonstrate the session explorer, not a complete execution trace or proof of native-client support. Codex OTLP examples have requests and usage counters without response text. Antigravity examples remain fictional and do not qualify its collection or protection. No commands are run and no source files are modified by the example transcripts.
+
+## Inventory and governance examples
+
+Open **Monitoring → AI inventory** to explore fictional OpenClaw and Hermes observations, Ollama on a custom port, Docker Desktop containers and WSL environments. An image name is shown as an indication; an observed process is shown as execution. A guest without sufficient visibility remains unavailable, and a host DNS query is never presented as a connection from that guest. Open an event to see its details in the side panel.
+
+The demo includes declared AI uses, review dates, risks and rules that allow a tool for the organization but deny it on one device. Declarations and authorizations remain separate from the technical observations.
+
+The Enterprise WSL examples include fictional Claude Code and Codex requests and responses, the WSL badge and coverage for each client. They illustrate the separate WSL file reader. Codex OTLP examples elsewhere still contain requests and usage without response text. All transcripts are fictional and do not prove code execution or complete client coverage.

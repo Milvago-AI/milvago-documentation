@@ -117,15 +117,13 @@ Un navegador se presenta **activo** solo si su extensión ha hablado con el agen
 
 ### Política del dispositivo
 
-La pestaña lleva la **excepción del dispositivo** a la política de la organización — o a la de su grupo. El editor es el mismo que el de [Shadow AI](../administration/shadow-ai.md), restringido a las secciones que un dispositivo puede sobrescribir: **Registro (enrollment) y recolección**, **Servicios**, **Protecciones**, **Enmascaramiento local**, y en Enterprise **Sensibilidad de los usos**. Las secciones dejadas en herencia siguen al grupo si existe, si no a la organización — la casilla « Heredar » nombra la pantalla de la que la sección se hereda.
+**Shadow AI** conserva la recolección y el acceso a servicios, con herencia por sección. Abra **Data Loss Prevention** desde esta política para editar la excepción DLP del dispositivo. DLP hereda la política completa de la organización o del grupo aplicable; adoptar una excepción local reemplaza esa política DLP heredada. Consulte [Data Loss Prevention](../administration/data-loss-prevention.md).
+
+En Enterprise, **Sitios web**, **Aplicaciones instaladas**, **Extensiones del navegador** y **Control de modelos** son secciones independientes. Seleccione la sección y su casilla de herencia. Cambiar de sección conserva el borrador; guardar o descartar afecta a todos sus cambios de política. En pantallas pequeñas, use el selector de sección.
 
 El encabezado de sección muestra el alcance (« Excepción del dispositivo ») y la revisión actual. Cada guardado produce una nueva revisión, distribuida a los dispositivos en su próxima sincronización; la aplicación efectiva se observa en Monitoring.
 
-:::enterprise
-
-La sección **Sensibilidad de los usos** solo existe en el editor si la edición sirve esta capacidad: sin ella, la sección no se muestra en absoluto, en lugar de una cuadrícula inutilizable.
-
-:::
+Abra **Data Loss Prevention** para definir reglas de protección para este dispositivo. Enterprise incluye detectores predefinidos; Community permite detectores personalizados y diccionarios.
 
 ![Milvago - Política del dispositivo](/img/docs/en/fleet-postes-06.png)
 

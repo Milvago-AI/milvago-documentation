@@ -11,7 +11,7 @@ In the sidebar, click **Fleet**, then **Groups**. It requires `devices.read` and
 
 1. With `devices.manage`, click **New group**, enter the required name and optional description, then create it.
 2. Open its name, click **Add devices**, select devices and confirm **Add (N)**. A device in another group moves to this group; failures are reported per device.
-3. From the record, rename, remove, or delete and confirm. With `policy.manage`, open **Group policy**, save the required sections, and wait for the next sync. Usage sensitivity is shown only in Enterprise.
+3. From the record, rename, remove, or delete and confirm. With `policy.manage`, open **Group policy**, save the required sections, and wait for the next sync. Open Data Loss Prevention to manage rules that apply to this group.
 
 Device groups carry a common Shadow AI policy to several devices at once. They answer the question: how to apply the same override to a set of machines without retyping it device by device.
 
@@ -81,7 +81,9 @@ Assigning a device to a group whose policy retains request and response text req
 
 ### Group policy
 
-The tab carries the **group override**. The editor is the same as [Shadow AI](../administration/shadow-ai.md), restricted to the sections a group can override: **Enrollment & collection**, **Services**, **Protections**, **Local masking**, and in Enterprise **Usage sensitivity**. The sections left in inheritance follow the organization — the "Inherit" checkbox names it.
+**Shadow AI** keeps collection and service access settings, with section-level inheritance. Open **Data Loss Prevention** from this policy to edit the group DLP override. DLP inherits the whole policy from the organization or the applicable group; adopting a local override replaces that inherited DLP policy. See [Data Loss Prevention](../administration/data-loss-prevention.md).
+
+In Enterprise, **Websites**, **Installed applications**, **Browser extensions** and **Model controls** are separate topics. Select the relevant topic and its inheritance checkbox. Switching topics keeps the draft; saving or discarding affects all policy changes in the draft. On a narrow screen, use the topic selector.
 
 The section header displays the scope ("Group override") and the current revision. Each save produces a new revision; the installations receive it at their next synchronization, and the effective application is observed in Monitoring.
 
@@ -98,3 +100,9 @@ The confirmation carries the exact consequence: "The devices of a deleted group 
 ![Milvago - Delete a group](/img/docs/en/fleet-groupes-05.png)
 
 See also: [Devices](postes.md), [Shadow AI](../administration/shadow-ai.md).
+
+:::enterprise
+
+[Browser extension blocking (Enterprise)](../administration/extensions-navigateur.md).
+
+:::

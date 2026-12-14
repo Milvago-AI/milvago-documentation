@@ -64,3 +64,7 @@ Quando um conector deve obter credenciais próprias em vez de uma chave pessoal,
 "Em uma organização que exige autenticação multifator, um conector que se registra sozinho só é aceito se o seu token atestar um segundo fator por meio da sua lista de métodos de autenticação (`amr`); o nível declarado (`acr`) só é confiável para o conector fornecido pelo Milvago. Um token válido por mais de uma hora é recusado, assim como um cliente que tenha atribuído a si mesmo mappers, uma conta de serviço, ou um fluxo diferente do código de autorização com consentimento."
 
 :::
+
+## Decisões DLP
+
+Um selo DLP conta eventos com evidência de regras. O detalhe mostra nome, identificador e revisão históricos, modo, consequência e resultado. Preparação, transmissão observada, cancelamento, bloqueio e detecção após envio são distintos. Uma tentativa bloqueada pode ficar isolada. Filtros também valem para visualizações e exportações. Eventos antigos sem evidência continuam sem atribuição; metadados não concedem leitura do texto. Consulte [Data Loss Prevention](../administration/data-loss-prevention.md).

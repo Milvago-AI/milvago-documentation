@@ -16,7 +16,7 @@ Dans la barre latérale, cliquez sur **Parc**, puis sur **Groupes**. Il faut `de
 1. Avec `devices.manage`, cliquez sur **Nouveau groupe**, renseignez le nom obligatoire et la description facultative, puis cliquez sur **Créer le groupe**. Le groupe apparaît dans la liste.
 2. Cliquez sur son nom, puis sur **Ajouter des postes**; cochez les postes, cliquez sur **Ajouter (N)** et vérifiez le résultat dans la liste. Un poste déjà membre d’un autre groupe est déplacé; les refus éventuels sont affichés poste par poste.
 3. Depuis la fiche, cliquez sur **Retirer du groupe**, **Renommer** ou **Supprimer**, puis confirmez l’action. Un poste retiré ou un groupe supprimé revient à la politique de l’organisation.
-4. Avec `policy.manage`, ouvrez **Politique du groupe**, modifiez les sections voulues et enregistrez. La révision est distribuée à la prochaine synchronisation; **Sensibilité des usages** n’est affichée qu’en Enterprise.
+4. Avec `policy.manage`, ouvrez **Politique du groupe**, modifiez les sections voulues et enregistrez. La révision est distribuée à la prochaine synchronisation. Ouvrez Data Loss Prevention pour gérer les règles applicables à ce groupe.
 
 ![Milvago - Groupes de postes](/img/docs/fr/fleet-groupes-01.png)
 
@@ -82,7 +82,9 @@ Affecter un poste à un groupe dont la politique conserve le texte des requêtes
 
 ### Politique du groupe
 
-L'onglet porte la **dérogation du groupe**. L'éditeur est le même que celui de [Shadow AI](../administration/shadow-ai.md), restreint aux sections qu'un groupe peut écraser : **Enrôlement & collecte**, **Services**, **Protections**, **Masquage local**, et en Enterprise **Sensibilité des usages**. Les sections laissées en héritage suivent l'organisation — la case « Hériter » la nomme.
+**Shadow AI** conserve les réglages de collecte et d’accès aux services, avec héritage par section. Ouvrez **Data Loss Prevention** depuis cette politique pour modifier la dérogation DLP du groupe. La DLP hérite de la politique entière de l’organisation ou du groupe applicable ; adopter une dérogation locale remplace cette politique DLP héritée. Voir [Data Loss Prevention](../administration/data-loss-prevention.md).
+
+Dans Enterprise, **Sites web**, **Applications installées**, **Extensions navigateur** et **Contrôle des modèles** sont des rubriques distinctes. Choisissez la rubrique concernée et sa case d’héritage. Changer de rubrique conserve le brouillon ; enregistrer ou abandonner concerne toutes ses modifications de politique. Sur petit écran, utilisez le sélecteur de rubrique.
 
 L'en-tête de section affiche la portée (« Dérogation du groupe ») et la révision courante. Chaque enregistrement produit une nouvelle révision ; les installations la reçoivent à leur prochaine synchronisation, et l'application effective s'observe dans Monitoring.
 
@@ -99,3 +101,9 @@ La confirmation porte la conséquence exacte : « Les postes d'un groupe supprim
 ![Milvago - Supprimer un groupe](/img/docs/fr/fleet-groupes-05.png)
 
 Voir aussi : [Postes](postes.md), [Shadow AI](../administration/shadow-ai.md).
+
+:::enterprise
+
+[Blocage des extensions navigateur (Enterprise)](../administration/extensions-navigateur.md).
+
+:::
