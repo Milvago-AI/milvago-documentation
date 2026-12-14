@@ -37,7 +37,7 @@ jobs:
         run: |
           docker save -o "$RUNNER_TEMP/docs-runtime.tar" milvago-docs:test
           docker run --rm --read-only --cap-drop ALL --security-opt no-new-privileges \
-            --memory 3g --cpus 2 --pids-limit 128 --tmpfs /tmp:rw,noexec,nosuid,size=2g \
+            --memory 6g --cpus 2 --pids-limit 128 --tmpfs /tmp:rw,noexec,nosuid,size=5g \
             --mount "type=bind,src=$RUNNER_TEMP/docs-runtime.tar,dst=/image.tar,readonly" \
             aquasec/trivy@sha256:790fd66d1697395d8693d1acaa1ea702406a20f109b6fc7bac8db623eca6c06c \
             image --cache-dir /tmp/cache --scanners vuln --exit-code 1 --timeout 5m --input /image.tar
