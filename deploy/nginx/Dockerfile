@@ -1,4 +1,4 @@
-FROM cgr.dev/chainguard/nginx@sha256:16d0e55ffe62f55744d9b903d8eb57e533d0f660332a9fbb967d78b4e77c8bdb
+FROM cgr.dev/chainguard/nginx@sha256:462eb4d9a3fd4953fefb31059a3d843b1f86f303130e6f31d32752e79bd635cd
 COPY nginx.conf /etc/nginx/nginx.conf
 COPY analytics-upstream.conf /etc/nginx/analytics-upstream.conf
 USER 65532:65532
