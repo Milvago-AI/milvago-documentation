@@ -9,6 +9,8 @@ title: Paramètres
 
 Dans la barre latérale, cliquez sur **Administration**, puis sur **Paramètres**. L’entrée est visible dans la console ; les sections et actions disponibles dépendent ensuite de vos permissions et, pour certains réglages, de votre rôle de propriétaire de l’organisation racine.
 
+Dans Enterprise, les réglages reprennent la navigation avec icônes et la sélection bleue des paramètres Shadow AI. Sur un écran étroit, les rubriques apparaissent au-dessus du formulaire ; sélectionnez une rubrique pour ouvrir ses réglages. Cette présentation est commune aux menus de la console, en thèmes clair et sombre.
+
 1. Ouvrez **Annuaire LDAP** dans la navigation verticale.
 2. Renseignez les paramètres de connexion et d’attributs.
 3. Cliquez sur **Tester la connexion** et corrigez toute étape signalée en échec.
@@ -21,12 +23,17 @@ L'écran Paramètres répond à la question « **comment cette organisation et c
 
 ## Organisation
 
-Toujours présente. Quatre champs, enregistrés ensemble :
+Toujours présente. Cinq champs, enregistrés ensemble :
 
 - **Nom de l'organisation** — modifiable par le propriétaire de l'organisation.
 - **URL publique de Milvago** — La console dans le navigateur, la connexion Keycloak, les agents et l’extension utilisent cette origine. Seul le propriétaire de l’organisation racine peut la modifier. Milvago met à jour le realm et la redirection de la console par l’API privée de Keycloak ; les nouvelles connexions utilisent la nouvelle URL. Les postes déjà enrôlés conservent leur ancienne URL et doivent être ré-enrôlés pour changer. La confirmation de l’URL active aussi le téléchargement des installateurs.
 - **Langue par défaut de l'instance** — « S'applique à la page de connexion atteinte sans langue. Les utilisateurs sans préférence personnelle suivent leur navigateur, puis l'anglais. Seul le propriétaire de l'organisation racine peut la modifier. »
-- **Conservation des événements (jours)** — de 1 à 365 ; « La durée est validée et appliquée par le serveur. » Raccourcir cette durée exige un second facteur vérifié à l'instant et n'est jamais accessible à une clé API : la purge horaire suivante supprime aussitôt l'historique devenu plus ancien que la nouvelle durée, textes conservés compris. L'allonger reste inchangé.
+- **Conservation des événements (jours)** — de 1 à 1095 ; « La durée est validée et appliquée par le serveur. » Raccourcir cette durée exige un second facteur vérifié à l'instant et n'est jamais accessible à une clé API : la purge horaire suivante supprime aussitôt l'historique devenu plus ancien que la nouvelle durée, textes conservés compris. L'allonger reste inchangé.
+- **Conservation de l’audit (jours)** — de 730 à 1095. La base refuse toute suppression avant cette durée. La réduire exige un second facteur récent ; une clé API ne peut pas effectuer cette action.
+
+La durée des événements s’applique aussi aux nouveaux rapports de santé des détecteurs, à l’historique de découverte et aux décisions DLP. Un rapport ou une entrée d’historique conserve l’expiration fixée lors de sa collecte : augmenter le réglage ne prolonge pas une expiration existante. Le réduire peut provoquer une suppression plus tôt. L’inventaire courant de découverte garde sa fenêtre de fraîcheur ; conserver son historique ne rend pas une ancienne observation actuelle. Les liens d’identité et les textes capturés ont leurs propres durées de conservation.
+
+Pour la santé des détecteurs, une durée plus courte restreint immédiatement les lectures. L’augmenter ensuite ne rend pas les rapports expirés de nouveau visibles, même s’ils attendent encore leur suppression en base.
 
 Un bandeau « Terminer l'installation » apparaît tant que l'URL publique n'est pas confirmée sur une instance installée en mode automatique (`BOOTSTRAP_EMAIL`) — l'assistant de [première installation](../installation/premiere-installation.md) règle directement ces valeurs et ne laisse jamais ce bandeau derrière lui. Il ouvre un assistant en deux étapes : langue par défaut de l'instance, puis nom de l'organisation et URL HTTPS publique. Le même bandeau le rappelle autrement : « Les agents et l'extension navigateur se connecteront à cette URL. Vérifiez-la dans Administration avant tout déploiement. »
 

@@ -11,7 +11,7 @@ La configuración Shadow AI de Milvago se lee en tres niveles: **organización �
 
 ## El principio: secciones, no bloques
 
-La configuración no es un bloque único sino una **lista de secciones**: registro (enrollment), recolección, servicios, protecciones, enmascaramiento local, sensibilidad de los usos, control de modelos, explotación. La herencia se regula **sección por sección**:
+La configuración no es un bloque único sino una **lista de secciones**: registro (enrollment), recolección, servicios, protecciones, enmascaramiento local, sensibilidad de los usos, control de modelos, extensiones del navegador (Enterprise), explotación. La herencia se regula **sección por sección**:
 
 - una sección **definida** en un nivel se aplica a todo lo que está debajo;
 - una sección **dejada en herencia** sigue el nivel superior;
@@ -24,8 +24,8 @@ Un grupo que solo quiere cambiar « Protecciones » define únicamente esa secci
 | Nivel | Secciones posibles | Pantalla de edición |
 | --- | --- | --- |
 | **Organización** | todas, incluidas Registro (enrollment) y Explotación | Administration → Shadow AI |
-| **Grupo de dispositivos** | recolección, servicios, protecciones, enmascaramiento local, sensibilidad de los usos, control de modelos | Parque → Grupos |
-| **Dispositivo** | las mismas seis secciones que el grupo | ficha del dispositivo → Política del dispositivo |
+| **Grupo de dispositivos** | recolección, servicios, protecciones, enmascaramiento local, sensibilidad de los usos, control de modelos, extensiones del navegador (Enterprise) | Parque → Grupos |
+| **Dispositivo** | las mismas secciones de uso que el grupo | ficha del dispositivo → Política del dispositivo |
 
 Dos secciones quedan por naturaleza en la organización: **Registro (enrollment)** (quién puede unirse, según qué red) y **Explotación** (actualizaciones del agente). Un grupo o un dispositivo no puede ni sobrescribirlas ni debilitarlas — son decisiones de parque, no de uso.
 
@@ -67,3 +67,9 @@ Dos reglas completan el conjunto:
 El derecho solo no siempre basta: los ajustes que exponen contenido — activar la recolección de texto, relajar una protección de confidencialidad — exigen una **autenticación MFA reciente**, sea cual sea el nivel desde el que parte la modificación.
 
 Véase también: [Shadow AI](../administration/shadow-ai.md), [Grupos de dispositivos](../fleet/groupes.md), [Dispositivos](../fleet/postes.md).
+
+:::enterprise
+
+[Bloqueo de extensiones del navegador (Enterprise)](../administration/extensions-navigateur.md).
+
+:::

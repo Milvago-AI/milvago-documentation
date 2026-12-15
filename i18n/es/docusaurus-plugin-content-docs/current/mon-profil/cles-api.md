@@ -64,3 +64,7 @@ Cuando un conector debe obtener sus propias credenciales en lugar de una clave p
 « En una organización que exige la autenticación multifactor, un conector que se registra por sí mismo solo se acepta si su token certifica un segundo factor mediante su lista de métodos de autenticación (`amr`); su nivel declarado (`acr`) solo se confía para el conector proporcionado por Milvago. Se rechaza un token válido durante más de una hora, así como un cliente que se haya dado a sí mismo mappers, una cuenta de servicio, o un flujo distinto del código de autorización con consentimiento. »
 
 :::
+
+## Decisiones DLP
+
+Una insignia DLP cuenta eventos con evidencia de reglas. El detalle muestra nombre, identificador y revisión históricos, modo, consecuencia y resultado. Preparación, transmisión observada, cancelación, bloqueo y detección posterior al envío son distintos. Un intento bloqueado puede quedar aislado. Los filtros se aplican también a vistas y exportaciones. Eventos antiguos sin evidencia permanecen sin atribución; los metadatos no conceden lectura del texto. Consulte [Data Loss Prevention](../administration/data-loss-prevention.md).

@@ -117,15 +117,13 @@ Um navegador é apresentado **ativo** apenas se sua extensão falou com o agente
 
 ### Política do dispositivo
 
-A aba porta a **exceção do dispositivo** à política da organização — ou à de seu grupo. O editor é o mesmo que o de [Shadow AI](../administration/shadow-ai.md), restrito às seções que um dispositivo pode sobrescrever: **Registro e coleta**, **Serviços**, **Proteções**, **Mascaramento local**, e na Enterprise **Sensibilidade dos usos**. As seções deixadas em herança seguem o grupo, se existir, senão a organização — a caixa "Herdar" nomeia a tela de onde a seção é herdada.
+**Shadow AI** mantém a coleta e o acesso aos serviços, com herança por seção. Abra **Data Loss Prevention** nesta política para editar a exceção DLP do dispositivo. A DLP herda a política inteira da organização ou do grupo aplicável; adotar uma exceção local substitui essa política DLP herdada. Veja [Data Loss Prevention](../administration/data-loss-prevention.md).
+
+No Enterprise, **Sites**, **Aplicativos instalados**, **Extensões do navegador** e **Controles de modelos** são seções independentes. Selecione a seção e sua opção de herança. Trocar de seção preserva o rascunho; salvar ou descartar afeta todas as suas alterações de política. Em telas pequenas, use o seletor de seção.
 
 O cabeçalho de seção exibe o escopo ("Exceção do dispositivo") e a revisão corrente. Cada gravação produz uma nova revisão, distribuída aos dispositivos em sua próxima sincronização; a aplicação efetiva observa-se no Monitoring.
 
-:::enterprise
-
-A seção **Sensibilidade dos usos** só existe no editor se a edição servir essa capacidade: sem ela, a seção não é exibida de todo, em vez de uma grade inutilizável.
-
-:::
+Abra **Data Loss Prevention** para definir regras de proteção deste dispositivo. Enterprise inclui detectores predefinidos; Community oferece detectores personalizados e dicionários.
 
 ![Milvago - Política do dispositivo](/img/docs/en/fleet-postes-06.png)
 

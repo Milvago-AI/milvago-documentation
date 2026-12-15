@@ -95,9 +95,11 @@ description: AI usage control · Shadow AI · Product documentation
 
 <li><a href="/docs/monitoring/conversations">Conversations</a></li>
 
+<li><a href="/docs/monitoring/agentic-coding">Agentic coding</a> <span className="mv-edition-tag">Enterprise</span></li>
+
 <li><a href="/docs/monitoring/cartographie">Mapping</a></li>
 
-<li><a href="/docs/monitoring/ai-applications">AI applications</a> <span className="mv-edition-tag">Enterprise</span></li>
+<li><a href="/docs/monitoring/ai-applications">AI inventory</a></li>
 
 <li><a href="/docs/monitoring/discovery">Discovery</a></li>
 

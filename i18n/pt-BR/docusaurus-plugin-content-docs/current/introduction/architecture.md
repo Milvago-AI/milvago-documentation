@@ -108,6 +108,10 @@ O console (React) é servido pelo mesmo binário; **nenhum recurso externo** é 
 - O **filtro de rede** (`filter`) observa o tráfego dos serviços cobertos no lado da máquina.
 - O **inventário** funde as aplicações de IA por dispositivo (jamais um instantâneo destrutivo: um levantamento vazio não apaga nada), com `first_seen` para colocar a pergunta "o que apareceu esta semana?".
 
+O suporte ao Antigravity se limita às versões Windows App, CLI e IDE e às configurações de conta documentadas. Consulte [Antigravity no Windows](../administration/antigravity.md) para implantação e cobertura. O isolamento no Linux continua sem qualificação. A detecção no inventário não comprova, por si só, coleta nem proteção.
+
+Consulte as [configurações do Shadow AI](../administration/shadow-ai.md) para conhecer os serviços disponíveis e o estado de proteção por dispositivo. O estado **Indisponível** não confirma a proteção; não confie nele para proteger dados sensíveis.
+
 ## Os canais, em resumo
 
 Para `/v2/events`, o agente primeiro grava o evento em seu armazenamento local criptografado. O servidor só devolve o identificador em `accepted_ids` depois de validar o dispositivo e confirmar a transação no PostgreSQL. Se o PostgreSQL estiver indisponível, a API responde temporariamente `503`: o agente mantém o mesmo identificador e tenta novamente. A repetição é esperada e continua idempotente; uma confirmação recebida significa que o PostgreSQL assumiu a guarda do evento.

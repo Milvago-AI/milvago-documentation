@@ -9,6 +9,8 @@ title: Configurações
 
 Clique em **Administração** > **Configurações**. As seções dependem das permissões.
 
+No Enterprise, as configurações usam a mesma navegação com ícones e seleção azul das configurações de Shadow AI. Em uma tela estreita, as seções aparecem acima do formulário; selecione uma seção para abrir suas configurações. Essa apresentação é comum aos menus do console, nos temas claro e escuro.
+
 1. Abra **Diretório LDAP** na navegação vertical.
 2. Preencha os parâmetros de conexão e atributos.
 3. Clique em **Testar a conexão** e corrija qualquer etapa indicada como falha.
@@ -21,14 +23,19 @@ A tela Configurações responde à pergunta "**como esta organização e esta in
 
 ## Organização
 
-Sempre presente. Quatro campos, salvos juntos:
+Sempre presente. Cinco campos, salvos juntos:
 
 - **Nome da organização** — modificável pelo proprietário da organização.
 - **URL pública do Milvago** — O console no navegador, o login do Keycloak, os agentes e a extensão usam essa origem. Somente o proprietário da organização raiz pode alterá-la. O Milvago atualiza o realm e o redirecionamento do console pela API privada do Keycloak; novos logins usam a nova URL. Dispositivos já inscritos mantêm a URL anterior e precisam ser reinscritos para mudar. Confirmar a URL também libera o download dos instaladores.
 - **Idioma padrão da instância** — "Aplica-se à página de login alcançada sem idioma. Os usuários sem preferência pessoal seguem o próprio navegador e depois o inglês. Apenas o proprietário da organização raiz pode alterá-lo."
-- **Retenção de eventos (dias)** — de 1 a 365; "O servidor valida e aplica o período de retenção." Encurtar essa duração exige um segundo fator verificado há instantes e nunca está disponível para uma chave de API: a próxima purga horária apaga imediatamente o histórico que ficar mais antigo que a nova duração, incluindo os textos retidos. Alongá-la permanece inalterado.
+- **Retenção de eventos (dias)** — de 1 a 1095; "O servidor valida e aplica o período de retenção." Encurtar essa duração exige um segundo fator verificado há instantes e nunca está disponível para uma chave de API: a próxima purga horária apaga imediatamente o histórico que ficar mais antigo que a nova duração, incluindo os textos retidos. Alongá-la permanece inalterado.
+- **Retenção da auditoria (dias)** — de 730 a 1095. O banco impede a exclusão de entradas antes desse prazo. Reduzi-lo exige um segundo fator recente; uma chave de API não pode realizar essa ação.
 
 Um banner "Concluir a configuração" aparece enquanto a URL pública não estiver confirmada em uma instância instalada em modo automático (`BOOTSTRAP_EMAIL`) — o assistente de [primeira instalação](../installation/premiere-installation.md) define esses valores diretamente e nunca deixa esse banner para trás. Ele abre um assistente em duas etapas: idioma padrão da instância, depois nome da organização e URL HTTPS pública. O mesmo banner o lembra de outro modo: "Os agentes e a extensão do navegador se conectarão a esta URL. Confirme-a em Administração antes de implantar."
+
+A duração dos eventos também se aplica aos novos relatórios de saúde dos detectores, ao histórico de descoberta e às decisões DLP. Cada relatório ou registro histórico mantém a expiração definida na coleta: aumentar a configuração não prolonga uma expiração existente. Reduzi-la pode antecipar a exclusão. O inventário atual de descoberta mantém sua janela de atualização; conservar o histórico não torna uma observação antiga atual. Os vínculos de identidade e os textos capturados têm seus próprios prazos de retenção.
+
+Para a saúde dos detectores, um prazo menor restringe as leituras imediatamente. Aumentá-lo depois não torna os relatórios expirados visíveis novamente, mesmo que ainda aguardem exclusão do banco de dados.
 
 ## Licença
 

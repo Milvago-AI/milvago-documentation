@@ -108,6 +108,10 @@ The console (React) is served by the same binary; **no external resource** is lo
 - The **network filter** (`filter`) observes the traffic of the covered services on the machine.
 - The **inventory** merges AI applications per device (never a destructive snapshot: an empty reading erases nothing), with `first_seen` to answer the question "what appeared this week?".
 
+Antigravity support is limited to the documented Windows App, CLI and IDE versions and account configurations. See [Antigravity on Windows](../administration/antigravity.md) for deployment and coverage. Linux confinement remains unqualified. Inventory detection alone does not establish collection or protection.
+
+See [Shadow AI settings](../administration/shadow-ai.md) for the available services and protection status per device. An **Unavailable** status does not confirm protection; do not rely on it to protect sensitive data.
+
 ## The channels, in summary
 
 For `/v2/events`, the agent first writes the event to its encrypted local store. The server returns its identifier in `accepted_ids` only after validating the device and committing PostgreSQL. If PostgreSQL is unavailable, the API temporarily returns `503`: the agent keeps the same identifier and retries. Replay is expected and remains idempotent; a received acknowledgement means PostgreSQL has taken custody of the event.

@@ -1,0 +1,31 @@
+services:
+  docs:
+    image: ${DOCS_IMAGE:?Set DOCS_IMAGE to the verified image tag or digest}
+    container_name: milvago-docs
+    user: "65532:65532"
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    pids_limit: 128
+    mem_limit: 256m
+    cpus: 1
+    restart: unless-stopped
+    ports:
+      - "${DOCS_BIND_ADDRESS:-127.0.0.1}:${DOCS_PORT:-8081}:8080"
+    volumes:
+      - type: bind
+        source: ${DOCS_SITE_DIRECTORY:-../build}
+        target: /srv
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ${DOCS_ANALYTICS_CONFIG:-./nginx/analytics-upstream.conf}
+        target: /etc/nginx/analytics-upstream.conf
+        read_only: true
+        bind:
+          create_host_path: false
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,nodev,size=32m,uid=65532,gid=65532,mode=0700

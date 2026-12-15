@@ -109,6 +109,10 @@ La console (React) est servie par le même binaire ; **aucune ressource externe*
 - L'**inventaire** fusionne les applications IA par poste (jamais un instantané destructif : un relevé vide n'efface rien), avec `first_seen` pour poser la question « qu'est-ce qui est apparu cette semaine ? ».
 
 
+La prise en charge d’Antigravity se limite aux versions Windows App, CLI et IDE et aux configurations de compte documentées. Consultez [Antigravity sous Windows](../administration/antigravity.md) pour le déploiement et la couverture. Le confinement Linux reste non qualifié. La détection dans l’inventaire ne prouve à elle seule ni collecte ni protection.
+
+Consultez les [réglages Shadow AI](../administration/shadow-ai.md) pour connaître les services disponibles et l'état de protection par poste. Un état **Indisponible** ne confirme pas la protection ; ne vous y fiez pas pour protéger des données sensibles.
+
 ## Les canaux, en résumé
 
 | Canal | Sens | Contenu |

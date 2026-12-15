@@ -66,3 +66,7 @@ Quand un connecteur doit obtenir ses propres identifiants plutôt qu'une clé pe
 « Dans une organisation qui exige l'authentification multifacteur, un connecteur inscrit de lui-même n'est accepté que si son jeton atteste un second facteur par sa liste de méthodes d'authentification (`amr`) ; son niveau déclaré (`acr`) n'est cru que pour le connecteur fourni par Milvago. Un jeton valable plus d'une heure est refusé, de même qu'un client qui s'est donné des mappeurs, un compte de service, ou un flux autre que le code d'autorisation avec consentement. »
 
 :::
+
+## Décisions DLP
+
+Un badge DLP compte les événements porteurs d’une preuve de règle. Le détail affiche nom, identifiant et révision figés, mode, conséquence et résultat. Préparation, transmission observée, annulation, blocage et détection après transmission sont distincts. Une tentative bloquée peut rester isolée. Les filtres par règle, mode, conséquence et résultat s’appliquent aux vues et exports. Un ancien événement sans preuve reste sans attribution ; les métadonnées ne donnent pas accès au texte. Voir [Data Loss Prevention](../administration/data-loss-prevention.md).

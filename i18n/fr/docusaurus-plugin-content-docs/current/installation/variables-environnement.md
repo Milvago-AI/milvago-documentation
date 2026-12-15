@@ -11,6 +11,11 @@ Toute la configuration du serveur passe par l'environnement : la console n'en li
 
 `MILVAGO_ROLE` choisit la responsabilité du processus. Sa valeur par défaut, `all`, conserve le processus combiné pour les déploiements existants. Dans Kubernetes, séparez les rôles et ne montez à chaque pod que les secrets dont il a besoin.
 
+L'installateur et l'initialiseur des sources avec `--start` choisissent le profil compact via
+`compose.compact.yaml` : migration ponctuelle, API et workers distincts. L'API ne reçoit ni
+`MIGRATION_DATABASE_URL` ni `BOOTSTRAP_EMAIL`. Conservez ce profil dans vos commandes Compose
+manuelles ; une commande limitée au fichier de base sélectionne le mode de compatibilité.
+
 | Valeur | Responsabilité | Particularités |
 | --- | --- | --- |
 | `all` | API, maintenance, exports Enterprise et migrations | mode de compatibilité ; réunit les secrets des rôles concernés |
@@ -18,13 +23,16 @@ Toute la configuration du serveur passe par l'environnement : la console n'en li
 | `api` | HTTP, console et agents | ne reçoit ni URL de migration ni identité d'initialisation |
 | `exports` | exports Enterprise | ne sert pas la console et n'exécute pas de migration |
 | `maintenance` | travaux d'entretien | ne sert pas la console et n'exécute pas de migration |
+| `partitions` | Préparer et retirer les partitions de stockage | une connexion de migration ; aucune écoute HTTP ni clé de chiffrement |
+| `projector` | Reconstruire les compteurs de présence à partir des métadonnées conservées | identifiant PostgreSQL distinct ; aucune écoute HTTP ni clé de session ou de contenu |
 
 ## Obligatoires selon le rôle
 
 | Variable | Rôle |
 | --- | --- |
 | `DATABASE_URL` | connexion PostgreSQL de runtime |
-| `MIGRATION_DATABASE_URL` | connexion utilisée uniquement par `all` et `migrate` pour les migrations (rôle privilégié) |
+| `MIGRATION_DATABASE_URL` | connexion propriétaire de la base pour `all`, `migrate` et `partitions` ; ne jamais la transmettre au processus de projection |
+| `PROJECTOR_DATABASE_URL` | connexion PostgreSQL dédiée, requise uniquement par `projector` |
 | `APP_URL` | origine HTTP ou HTTPS de l’application ; HTTPS active les cookies sécurisés |
 | `OIDC_ISSUER` | émetteur Keycloak (HTTP ou HTTPS) |
 | `OIDC_CLIENT_ID` / `OIDC_CLIENT_SECRET` | client OIDC de la console |
@@ -32,7 +40,13 @@ Toute la configuration du serveur passe par l'environnement : la console n'en li
 | `CONTENT_KEYS` | racines du contenu scellé, format `version:base64` (`1:<32 octets base64>,2:…`) ; la version la plus haute scelle, les antérieures ne font qu'ouvrir |
 | `POLICY_SIGNING_KEY` | graine Ed25519 de signature des politiques et catalogues (32 octets en base64) |
 
-`DATABASE_URL` et `CONTENT_KEYS` restent nécessaires aux rôles qui accèdent aux données. `APP_URL`, la configuration OIDC, `SESSION_KEY` et `POLICY_SIGNING_KEY` sont requis par l'API. `migrate` requiert également `APP_URL`, et `maintenance` requiert l'émetteur OIDC. En Milvago Enterprise, `migrate` requiert aussi `OIDC_ISSUER`, sauf si le serveur MCP est désactivé (`MILVAGO_MCP`). Le rôle `exports` n'est accepté que dans Milvago Enterprise et n'a besoin ni des secrets de session de console, ni de l'URL de migration, ni de l'identité d'initialisation.
+`DATABASE_URL` et `CONTENT_KEYS` sont nécessaires à `all`, `api`, `migrate`, `maintenance` et `exports`. `APP_URL`, la configuration OIDC, `SESSION_KEY` et `POLICY_SIGNING_KEY` sont requis par l'API. `migrate` requiert également `APP_URL`, et `maintenance` requiert l'émetteur OIDC. En Milvago Enterprise, `migrate` requiert aussi `OIDC_ISSUER`, sauf si le serveur MCP est désactivé (`MILVAGO_MCP`). Le rôle `exports` n'est accepté que dans Milvago Enterprise et n'a besoin ni des secrets de session de console, ni de l'URL de migration, ni de l'identité d'initialisation.
+
+Le processus `partitions` ne reçoit que sa connexion de migration. Le processus `projector` ne reçoit que sa connexion dédiée et les paramètres de son rôle : ne lui montez pas les secrets OIDC ni les clés de session, de contenu ou de signature des politiques. Ses droits PostgreSQL autorisent la lecture des métadonnées et l'écriture des données dérivées ; ils n'autorisent ni la modification des événements sources ni la lecture du contenu des messages et des identités conservées.
+
+Les piles gérées créent ce compte avant la migration. Avec un PostgreSQL externe, demandez à l'administrateur de la base d'exécuter `deploy/postgres-projector.sql` avant de lancer `migrate`. Fournissez les variables psql non secrètes `projector_role` et `database_name`, et le secret par la variable d'environnement `MILVAGO_PROJECTOR_PASSWORD`. Le script conserve un secret existant et refuse un rôle administratif, des appartenances à d'autres rôles ou une limite de connexions incompatible. En Enterprise, les fichiers Compose fournis définissent `DB_PROJECTOR_ROLE=milvago_commercial_projector` et utilisent `COMMERCIAL_PROJECTOR_PASSWORD` ; Community utilise `DB_PROJECTOR_PASSWORD`.
+
+Après la migration, gardez le service `projector` actif. Son redémarrage reprend les travaux durables en attente ; ne réimportez pas les événements et ne remplacez pas son identifiant par celui de migration pour contourner une erreur de droits.
 
 :::warning
 `SESSION_KEY` et `CONTENT_KEYS` ont des rôles distincts **par construction** : la session est jetable (une rotation coûte des reconnexions), le contenu scellé est durable. Une entrée `CONTENT_KEYS` égale à `SESSION_KEY` est refusée au démarrage.
@@ -43,6 +57,8 @@ Toute la configuration du serveur passe par l'environnement : la console n'en li
 | Variable | Défaut | Rôle |
 | --- | --- | --- |
 | `DB_RUNTIME_ROLE` | `milvago_runtime` | rôle PostgreSQL du runtime (RLS en Enterprise) ; format `^[a-z_][a-z0-9_]{0,62}$` |
+| `DB_PROJECTOR_ROLE` | `milvago_projector` | identifiant PostgreSQL restreint utilisé par la migration et la projection ; doit différer de `DB_RUNTIME_ROLE` |
+| `MILVAGO_PROJECTOR_CONNECTIONS` | `2` | connexions de projection par processus, de 2 à 4 ; un nouveau compte est limité à 4 au total pour tous les processus, une limite existante valide est conservée |
 | `STATIC_DIR` | `../console/dist` | bundle console servi par le même binaire |
 | `LISTEN_ADDR` | `:4020` | port d'écoute HTTP |
 | `COMMUNITY_ORG_NAME` | `Milvago` | nom de l'organisation Community créée au démarrage |

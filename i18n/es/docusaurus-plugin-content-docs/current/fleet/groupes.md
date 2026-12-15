@@ -11,7 +11,7 @@ En la barra lateral, haga clic en **Parque > Grupos**. Requiere `devices.read` y
 
 1. Con `devices.manage`, cree un grupo, abra su nombre, use **Añadir dispositivos**, selecciónelos y confirme.
 2. Renombre, retire o elimine confirmando; los dispositivos retirados vuelven a la política de organización.
-3. Con `policy.manage`, guarde la política de grupo: la revisión se distribuye en la próxima sincronización y la sensibilidad solo aparece en Enterprise.
+3. Con `policy.manage`, guarde la política de grupo: la revisión se distribuye en la próxima sincronización. Abra Data Loss Prevention para gestionar las reglas aplicables a este grupo.
 
 Los grupos de dispositivos llevan una política Shadow AI común a varios dispositivos de golpe. Responden a la pregunta: cómo aplicar la misma excepción a un conjunto de máquinas sin reescribirla dispositivo por dispositivo.
 
@@ -81,7 +81,9 @@ Asignar un dispositivo a un grupo cuya política conserva el texto de las solici
 
 ### Política del grupo
 
-La pestaña lleva la **excepción del grupo**. El editor es el mismo que el de [Shadow AI](../administration/shadow-ai.md), restringido a las secciones que un grupo puede sobrescribir: **Registro (enrollment) y recolección**, **Servicios**, **Protecciones**, **Enmascaramiento local**, y en Enterprise **Sensibilidad de los usos**. Las secciones dejadas en herencia siguen a la organización — la casilla « Heredar » la nombra.
+**Shadow AI** conserva la recolección y el acceso a servicios, con herencia por sección. Abra **Data Loss Prevention** desde esta política para editar la excepción DLP del grupo. DLP hereda la política completa de la organización o del grupo aplicable; adoptar una excepción local reemplaza esa política DLP heredada. Consulte [Data Loss Prevention](../administration/data-loss-prevention.md).
+
+En Enterprise, **Sitios web**, **Aplicaciones instaladas**, **Extensiones del navegador** y **Control de modelos** son secciones independientes. Seleccione la sección y su casilla de herencia. Cambiar de sección conserva el borrador; guardar o descartar afecta a todos sus cambios de política. En pantallas pequeñas, use el selector de sección.
 
 El encabezado de sección muestra el alcance (« Excepción del grupo ») y la revisión actual. Cada guardado produce una nueva revisión; las instalaciones la reciben en su próxima sincronización, y la aplicación efectiva se observa en Monitoring.
 
@@ -98,3 +100,9 @@ La confirmación lleva la consecuencia exacta: « Los dispositivos de un grupo e
 ![Milvago - Eliminar un grupo](/img/docs/en/fleet-groupes-05.png)
 
 Véase también: [Dispositivos](postes.md), [Shadow AI](../administration/shadow-ai.md).
+
+:::enterprise
+
+[Bloqueo de extensiones del navegador (Enterprise)](../administration/extensions-navigateur.md).
+
+:::

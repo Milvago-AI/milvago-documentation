@@ -11,7 +11,7 @@ Na barra lateral, clique em **Parque > Grupos**. Requer `devices.read` e não es
 
 1. Com `devices.manage`, crie um grupo, abra seu nome, use **Adicionar dispositivos**, selecione-os e confirme.
 2. Renomeie, remova ou exclua confirmando; dispositivos removidos voltam à política da organização.
-3. Com `policy.manage`, salve a política do grupo: a revisão é distribuída na próxima sincronização e a sensibilidade só aparece no Enterprise.
+3. Com `policy.manage`, salve a política do grupo: a revisão é distribuída na próxima sincronização. Abra Data Loss Prevention para gerenciar regras aplicáveis a este grupo.
 
 Os grupos de dispositivos portam uma política Shadow AI comum a vários dispositivos de uma vez. Eles respondem à pergunta: como aplicar a mesma exceção a um conjunto de máquinas sem redigitá-la dispositivo por dispositivo.
 
@@ -81,7 +81,9 @@ Afetar um dispositivo a um grupo cuja política retém o texto das solicitaçõe
 
 ### Política do grupo
 
-A aba porta a **exceção do grupo**. O editor é o mesmo que o de [Shadow AI](../administration/shadow-ai.md), restrito às seções que um grupo pode sobrescrever: **Registro e coleta**, **Serviços**, **Proteções**, **Mascaramento local**, e na Enterprise **Sensibilidade dos usos**. As seções deixadas em herança seguem a organização — a caixa "Herdar" a nomeia.
+**Shadow AI** mantém a coleta e o acesso aos serviços, com herança por seção. Abra **Data Loss Prevention** nesta política para editar a exceção DLP do grupo. A DLP herda a política inteira da organização ou do grupo aplicável; adotar uma exceção local substitui essa política DLP herdada. Veja [Data Loss Prevention](../administration/data-loss-prevention.md).
+
+No Enterprise, **Sites**, **Aplicativos instalados**, **Extensões do navegador** e **Controles de modelos** são seções independentes. Selecione a seção e sua opção de herança. Trocar de seção preserva o rascunho; salvar ou descartar afeta todas as suas alterações de política. Em telas pequenas, use o seletor de seção.
 
 O cabeçalho de seção exibe o escopo ("Exceção do grupo") e a revisão corrente. Cada gravação produz uma nova revisão; as instalações a recebem em sua próxima sincronização, e a aplicação efetiva observa-se no Monitoring.
 
@@ -98,3 +100,9 @@ A confirmação porta a consequência exata: "Os dispositivos de um grupo exclu�
 ![Milvago - Excluir um grupo](/img/docs/en/fleet-groupes-05.png)
 
 Veja também: [Dispositivos](postes.md), [Shadow AI](../administration/shadow-ai.md).
+
+:::enterprise
+
+[Bloqueio de extensões do navegador (Enterprise)](../administration/extensions-navigateur.md).
+
+:::

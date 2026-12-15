@@ -25,6 +25,12 @@ Mailpit est désactivé dans le profil installé. Il reste accessible uniquement
 
 Les conteneurs gateway et development-mail s'exécutent en `65532:65532`, avec toutes les capacités Linux retirées ; gateway ajoute uniquement la capacité nécessaire à la liaison de son port. Utilisez un compte d'installation dédié, autorisé à employer `sudo` mais non membre du groupe `docker`. Conservez un propriétaire de volume propre au service qui le possède. Cette installation ne promet pas Docker rootless. Docker `userns-remap` n'est pas activé ni qualifié : testez la sonde de disponibilité sur le réseau hôte et les propriétaires de volumes avant de l'activer.
 
+### Sauvegardes et restauration
+
+L'installeur ne configure pas encore les sauvegardes automatiques hors site ni la restauration à un instant précis. Avant de confier des données opérationnelles à une instance, établissez et testez une procédure de restauration couvrant PostgreSQL, le service d'identité, la configuration privée et les clés de chiffrement de l'instance. Conservez les copies hors du serveur et limitez l'accès aux clés.
+
+Un volume Docker persistant survit au remplacement du conteneur ; il ne protège pas contre la perte de son hôte. Une restauration physique PostgreSQL restaure le cluster entier, y compris la base d'identité lorsqu'elle partage ce cluster. Voir la [restauration PostgreSQL](https://www.postgresql.org/docs/18/continuous-archiving.html). Elle peut donc aussi annuler des modifications de comptes, de sessions et d'identifiants MFA. Maintenez le trafic applicatif arrêté jusqu'à la réconciliation des révocations d'accès et des décisions d'effacement actuelles. Un contrôle de sauvegarde réussi ne suffit pas à établir que la reprise est sûre.
+
 ## 2. Lancer l'installation
 
 ```bash
@@ -36,6 +42,8 @@ Aucun compte GitHub, jeton ou identifiant de registre n'est nécessaire. Cette a
 L'installateur vérifie les utilitaires nécessaires, dont `tar`, `gzip` et les certificats CA. Il peut installer les prérequis manquants avec `apt-get`, `dnf` ou `yum`, ainsi que Docker Engine et Compose sur les distributions prises en charge. Il peut demander votre mot de passe `sudo`. Cela ne garantit pas la compatibilité avec toutes les distributions ou versions de Linux.
 
 L'image du serveur est publique. L'installateur vérifie sa signature cosign, puis le SHA-256 du paquet de l'agent Community, ses manifestes de mise à jour signés Ed25519 et leur expiration avant de proposer le téléchargement des agents.
+
+Chaque installateur de release généré fixe aussi les fichiers utilitaires d'installation et la clé publique de vérification des images. Il vérifie leur contenu avant de les utiliser. Une mise à jour actualise ces fichiers gérés tout en conservant le Compose de base, le script d'initialisation PostgreSQL et la configuration privée existante. Placez vos adaptations dans une surcharge distincte ; ne modifiez pas les utilitaires gérés et ne remplacez pas leur clé de vérification.
 
 ## 3. Choisir un accès local ou public
 
@@ -109,3 +117,59 @@ bash install-private.sh
 ```
 
 Lancez l'installateur uniquement si les deux vérifications d'empreinte indiquent `OK`. Le nom `install-private.sh` est historique ; ces téléchargements ne nécessitent aucun identifiant GitHub.
+
+## Mettre à jour une installation existante
+
+L'installateur et l'initialisation des sources avec `--start` utilisent le profil compact.
+L'API, la maintenance, la projection des présences et l'entretien des partitions tournent
+dans des processus distincts ; Enterprise possède aussi son processus d'export.
+Le service ponctuel `migrate` prépare le stockage et initialise l'instance avant le
+démarrage de l'API. L'API ne reçoit pas d'identifiant de migration. PostgreSQL et Keycloak
+doivent être prêts avant cette initialisation.
+
+Le profil géré place Keycloak dans un cluster PostgreSQL séparé. Pendant une mise à jour, l'installateur arrête l'application, le service d'identité et les processus de stockage avant de préparer ou transférer les données d'identité, puis vérifie cette étape avant de démarrer Keycloak. Conservez les volumes `database`, `identity-database` et `identity-state`, ainsi que la configuration privée et les clés de chiffrement de l'instance. Si la préparation de l'identité échoue, maintenez le trafic fermé, corrigez la cause et relancez le même installateur. Ne supprimez pas ces volumes et ne contournez pas la vérification d'identité.
+
+Pour une commande Compose manuelle, ajoutez `compose.compact.yaml` après le fichier de
+base et avant la surcharge privée générée, en conservant le même fichier d'environnement.
+L'installateur gère le profil compact ; placez vos adaptations dans une surcharge distincte.
+Si la migration échoue, consultez les journaux du service `migrate`, corrigez la cause et
+relancez le même installateur ou initialiseur. Conservez les points de reprise validés
+et les volumes de la base.
+
+Ce profil fonctionne sur un hôte. Avec une API et les limites fournies pour les workers
+et le service d'identité, réservez 67 connexions PostgreSQL en Community ou 71 en Enterprise,
+y compris les marges de démarrage et d'exploitation. Toute réplique supplémentaire ou tout
+remplacement simultané impose de recalculer le budget ; ces nombres ne qualifient pas une
+taille de parc.
+
+Prévoyez une fenêtre de maintenance. L'installeur et la commande d'initialisation locale avec `--start` drainent les anciennes API et les processus de stockage avant de créer le compte de projection et de démarrer la nouvelle version. Les clés de session et de contenu, la configuration de l'identité et les volumes de base de données sont conservés. Les secrets de projection manquants sont générés séparément ; les secrets de projection existants ne sont pas renouvelés.
+
+La préparation du stockage peut prendre plus longtemps qu'un redémarrage ordinaire. L'application accorde jusqu'à 30 minutes à la migration, et l'installeur attend cette phase avant d'annoncer que le service est prêt. Si le démarrage atteint son délai maximal, consultez les journaux de migration puis redémarrez avec la même configuration ; les points de reprise validés sont conservés. Alignez toutes les API et tous les processus de stockage sur la même version avant de réouvrir le trafic.
+
+Si la validation du rôle PostgreSQL échoue, corrigez ce rôle ou le secret fourni, puis relancez la mise à jour. Ne supprimez pas le volume de la base et ne donnez pas un compte propriétaire au processus de projection. Pour un PostgreSQL externe, faites réaliser l'étape de création du rôle par l'administrateur de la base, comme indiqué dans [Variables d'environnement](variables-environnement.md).
+
+Utilisez `/health/live` pour vérifier que le processus de l’application fonctionne et `/readyz` pour vérifier la disponibilité du stockage. Lorsque la projection est configurée, cette dernière sonde contrôle aussi les structures et index de base nécessaires à la projection. Si `/readyz` renvoie `503` après une intervention sur la base, consultez les journaux PostgreSQL et de migration, puis suivez la procédure de mise à jour ci-dessus pour relancer la migration avec la version correspondante. Conservez les volumes de la base et les identifiants existants.
+
+### Identifier le composant en échec
+
+- Si `/health/live` répond mais que `/readyz` renvoie `503`, le processus fonctionne mais le stockage n'est pas prêt. Vérifiez le résultat de la migration et la disponibilité de PostgreSQL avant de rouvrir le trafic ; conservez la base et l'état de migration.
+- Dans Enterprise, une sonde de disponibilité réussie n'active pas la licence. Une route métier qui renvoie `402 license_required` nécessite une licence Enterprise valide pour cette instance, à saisir dans l'assistant initial ou dans **Administration > Paramètres > Licence**.
+- Une erreur `504` de la passerelle signifie qu'elle n'a pas reçu la réponse du service amont à temps. Depuis le réseau privé des services, comparez la réponse de l'API et celle de la passerelle. Si l'API répond normalement, vérifiez l'adresse amont du proxy et sa connectivité. Si elle est également lente, examinez les attentes PostgreSQL, la latence du stockage et l'admission des requêtes avant d'augmenter les délais.
+
+## Activer les sources historiques facultatives
+
+Si vous utilisez déjà les demandes historiques avec la configuration compacte et `compose.historical.yaml`, activez les sources voulues dans le fichier d’environnement de ce profil. Les cinq options sont désactivées par défaut et peuvent être activées séparément.
+
+- `MILVAGO_HISTORICAL_HEALTH=true` pour les rapports de santé du détecteur.
+- `MILVAGO_HISTORICAL_DLP=true` pour les décisions DLP.
+- `MILVAGO_HISTORICAL_DISCOVERY=true` pour les événements de découverte.
+- `MILVAGO_HISTORICAL_INVENTORY=true` pour l’inventaire IA.
+- `MILVAGO_HISTORICAL_CONVERSATIONS=true` pour l’historique des conversations.
+
+Utilisez la même version et le même fichier d’environnement pour l’API, les jobs de migration et tous les processus historiques. Le profil historique lance `schema-migrate` pour préparer le stockage avant que `migrate` initialise l’instance. Attendez la réussite des deux jobs avant de redémarrer l’API, `historical-worker`, `historical-maintenance` et `identity-maintenance`. Si un job échoue, gardez le trafic fermé, consultez ses journaux et relancez la même configuration. Conservez les volumes de données, les clés et les identifiants propres au profil historique. L’API conserve son compte PostgreSQL restreint.
+
+Prévoyez un créneau de maintenance pour la migration Découverte. Elle prend des verrous PostgreSQL sur le journal partitionné de découverte pendant l’ajout de la preuve d’arrivée des événements.
+
+Le traitement historique, son nettoyage et la maintenance de rétention des identités utilisent chacun une connexion PostgreSQL. Ajoutez ces trois connexions au budget de la configuration compacte. Le processus de maintenance des identités ne dispose d’aucune clé de déchiffrement des identités ou du contenu. Consultez [Demandes historiques](../administration/audit.md) pour l’accès à la console.
+
+`HISTORICAL_JOB_RESERVATION_BYTES` définit le budget logique de stockage réservé par chaque nouvelle demande historique. Il vaut 16 Mio (`16777216`) par défaut et accepte un entier de 1 Mio à 64 Gio, dans les limites par acteur, organisation et globales déjà configurées pour le profil historique. Par exemple, `268435456` réserve 256 Mio par demande. Ce réglage n’alloue pas cette quantité de RAM. Prévoyez du disque supplémentaire pour les index, le WAL et les sauvegardes : le quota logique ne mesure pas l’occupation totale du disque. Augmenter cette valeur ne relève pas les limites enregistrées du profil et peut réduire le nombre de demandes admises simultanément.

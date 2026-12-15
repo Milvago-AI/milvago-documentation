@@ -25,9 +25,11 @@ Toute modification exige un **motif écrit** d'au moins 8 caractères — « Ce 
 - **Pseudonymisation par défaut** — affiche par défaut un alias dans les vues individuelles. Une levée d’identité autorisée reste possible.
 - **Rapports agrégés uniquement** — active le mode rapports agrégés et désactive l’accès individuel aux usages.
 - **Seuil d’agrégation** — de 1 à 100 : les groupes de rapport sous le seuil de personnes distinctes sont masqués.
-- **Conservation des liens d’identité (jours)** — de 7 à 365 jours pour l’association personne-événements ; au-delà, une levée d’identité devient impossible.
+- **Conservation des liens d’identité (jours)** — de 7 à 1095 jours pour l’association personne-événements ; au-delà, une levée d’identité devient impossible.
 - **Justification de conservation prolongée** — justifie la conservation des événements réglée dans Paramètres au-delà de 180 jours. Elle est requise au-delà de cette durée et ne la modifie pas.
 - **Attribut OIDC de l’équipe** — le nom exact de l’attribut OIDC d’équipe, pas un nom d’équipe ; il sert à répartir les rapports.
+
+L’association entre la personne et ses événements expire indépendamment de la conservation des événements. Les métadonnées restent accessibles jusqu’à la fin de la durée définie pour l’organisation. Les textes suivent la durée de conservation de la collecte ; allonger une durée ne restaure pas les informations déjà purgées.
 
 :::enterprise
 
