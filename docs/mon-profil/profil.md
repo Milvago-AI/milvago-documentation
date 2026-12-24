@@ -28,6 +28,8 @@ A local account can edit its first and last names, then save the profile. For an
 
 The **Console language** list is available for every account type: Français, English, Español, and Português (Brasil). With **Default**, the console first follows an explicit choice already saved in this browser, then the browser's preferred language; when none of the four languages is requested, it is shown in English. Click **Save my profile** to apply the choice to the account and current session.
 
+To see what your role allows, select **Effective permissions**: see [Roles](../administration/roles.md#check-effective-permissions).
+
 ## Security and access
 
 The **Security and access** block lists, one row each, your email address, your password and your second factor. Each **Change**, **Add a device** or **Remove** button opens a secure Milvago sign-in page in the same tab, then brings you back to **My profile**, where a message confirms the change.
@@ -43,6 +45,8 @@ The **Second factor** row lists your devices, each with its name and the date it
 - With no device, **Configure my second factor** walks you through scanning a QR code with an authenticator app (Microsoft Authenticator, Google Authenticator, FreeOTP…), then entering the code it shows.
 - **Add a device** sets up another app, for example on a second phone; at sign-in, you choose which device shows the code.
 - **Remove** asks for confirmation first, then a code from one of your devices. If you signed in more than a few minutes ago, your password is asked again too. Without any device left, your sign-in only asks for your password, unless your organization requires a second factor: you then set up a new device at your next sign-in.
+
+Changing your password, or adding or removing a device, also ends the trust given to your browsers: the next sign-in asks for a code again. See [Sign in](connexion.md).
 
 When the second factor cannot be checked, the row says so and offers no action.
 

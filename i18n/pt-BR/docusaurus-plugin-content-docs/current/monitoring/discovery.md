@@ -23,7 +23,7 @@ Em uma instância editável, **Marcar candidato publicado como promovido** só a
 
 A classificação do candidato é uma decisão de revisão. Não ativa coleta de conversas nem regra de bloqueio.
 
-Para coletar futuros candidatos, abra **Administração > Shadow AI > Plataformas de IA**, ative **Descobrir domínios candidatos**, informe um motivo com pelo menos oito caracteres e salve com MFA recente. Também exige `settings.manage`. Um resultado vazio não comprova que a descoberta esteja desativada: o link informa a configuração salva e abre seus ajustes sem alterá-los.
+Para coletar futuros candidatos, abra **Administração > Shadow AI > Plataformas de IA**, ative **Descobrir domínios candidatos**, informe um motivo com pelo menos oito caracteres e salve com MFA recente. Também exige `privacy.manage`. Um resultado vazio não comprova que a descoberta esteja desativada: o link informa a configuração salva e abre seus ajustes sem alterá-los.
 
 ## Dispositivos por trás de um serviço
 

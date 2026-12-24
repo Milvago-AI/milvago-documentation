@@ -10,7 +10,7 @@ En Enterprise, esta pantalla muestra conversaciones web. Los intercambios de apl
 
 ## Acceder a esta pantalla
 
-En la barra lateral, haga clic en **Supervisión > Conversaciones**. Requiere `events.read` y no está disponible para consulta solo agregada.
+En la barra lateral, haga clic en **Supervisión > Conversaciones**. Requiere `conversations.read` y no está disponible para consulta solo agregada.
 
 1. Utilice la búsqueda compacta, el período y **Añadir filtro**, descritos a continuación.
 2. Abra una fila para leer el hilo y cargar mensajes anteriores. Cargue o guarde un perímetro desde **Vistas**.
@@ -71,7 +71,7 @@ Cada línea es una conversación, y la línea entera la abre — con un botón r
 | Columna | Contenido |
 | --- | --- |
 | **Herramienta / servicio** | el proveedor (botón de apertura) y la herramienta precisa (navegador o aplicación local) |
-| **Modelo** | el modelo utilizado, y su esfuerzo de razonamiento si lo hubiera; « Desconocido » cuando nada pudo observarse |
+| **Modelo** | el modelo utilizado, y su esfuerzo de razonamiento si lo hubiera; « Desconocido » cuando nada pudo observarse. **GRATIS** marca una sesión sin iniciar en el servicio de IA: « Sesión no iniciada: el servicio usa su versión gratuita y no indica el modelo. » |
 | **Dispositivo** | nombre de equipo, o « Nombre de equipo no disponible »; un identificador de dispositivo truncado a 8 caracteres siempre se muestra, al pasar el ratón se revela el identificador completo |
 | **Persona** | véase la regla de atribución más abajo |
 | **Última actividad** | con la hora de inicio del intercambio |
@@ -129,9 +129,20 @@ El texto conservado, si existe, se muestra con el aviso **« Esta lectura de con
 
 <img className="mv-doc-image--compact" src="/img/docs/en/monitoring-conversations-06.png" alt="Milvago - El detalle de un registro" />
 
+### Revelar una identidad {/* #reveal-an-identity */}
+
+Cuando una persona aparece con un alias, un lector autorizado puede mostrar su identidad durante un tiempo limitado.
+
+1. Abra el detalle de un evento que lleve el alias. Necesita `identity.reveal`, un permiso concedido por defecto solo a los propietarios.
+2. En **Motivo de este cambio**, explique por qué necesita la identidad, con al menos 8 caracteres.
+3. Seleccione **Revelar la identidad durante 15 minutos** y verifique su segundo factor si se le pide.
+4. Consulte **Identidad visible hasta**. Pasado ese momento, vuelve el alias.
+
+El motivo y el acceso quedan registrados en el registro de auditoría. Rotar los alias termina todas las revelaciones activas. No se puede revelar nada cuando el vínculo de identidad ha vencido o cuando la organización usa solo informes agregados: véase [Privacidad](../administration/confidentialite.md).
+
 ## Exportaciones y paginación
 
-- Las **exportaciones** contienen los metadatos correspondiendo exactamente a los filtros actuales; los textos eventuales exigen un derecho de lectura explícito, y cada consulta es auditada. La mención figura bajo la tabla, no en un aviso enterrado.
+- Las **exportaciones** contienen los metadatos correspondiendo exactamente a los filtros actuales; los textos eventuales exigen un derecho de lectura explícito, y cada consulta es auditada. Exportar requiere `events.read` y `exports.create`. Con `identity.reveal`, **Identidad en la exportación** ofrece **Alias seudonimizados**, la opción predeterminada, o **Incluir las identidades reveladas activas**, que añade solo las identidades reveladas en ese momento. La mención figura bajo la tabla, no en un aviso enterrado.
 - La **paginación** está numerada (primera y última página siempre alcanzables, ellipsis en los saltos) con un selector de tamaño de página arriba a la derecha y el recuento total de resultados. A cero resultados, la pantalla propone ampliar el período o retirar un filtro.
 
 ![Milvago - Exportaciones y paginación](/img/docs/en/monitoring-conversations-07.png)

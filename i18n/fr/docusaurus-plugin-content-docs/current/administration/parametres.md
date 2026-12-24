@@ -50,7 +50,7 @@ En Community, le panneau précise aussi : « La licence gratuite lève uniquemen
 - **Période de grâce jusqu'au** — visible seulement pendant la période de grâce qui suit une expiration Enterprise.
 - **Identifiant d'instance** — avec le bouton **Copier l'identifiant**, à transmettre à Milvago AI pour obtenir une licence.
 
-Le propriétaire de l'instance voit, sous ces informations, un champ pour coller le texte d'une nouvelle licence et le bouton **Enregistrer la licence** — « Licence enregistrée. » confirme l'enregistrement. Pour tout autre lecteur, l'écran porte l'avis « Seul le propriétaire de l'instance peut modifier la licence. »
+Le propriétaire de l'instance voit, sous ces informations, un champ pour coller le texte d'une nouvelle licence et le bouton **Enregistrer la licence** — « Licence enregistrée. » confirme l'enregistrement. Si le nombre de postes non révoqués atteint ou dépasse la limite de la nouvelle licence, l'import est refusé et la licence actuelle est conservée : révoquez des postes jusqu'à ce que leur nombre soit strictement inférieur à la nouvelle limite, puis réessayez. Pour tout autre lecteur, l'écran porte l'avis « Seul le propriétaire de l'instance peut modifier la licence. »
 
 En **Community**, le propriétaire de l'instance voit aussi, sous ce champ, une zone **Demander une licence gratuite** : une adresse e-mail (préremplie avec la sienne) et le bouton **Envoyer la demande** ; « Demande envoyée. Consultez la boîte de réception de {`adresse`} et collez ci-dessous la licence reçue. » confirme l'envoi. La demande part vers Milvago AI, qui répond par e-mail avec le texte à coller ici. Cette licence gratuite est perpétuelle et lève toutes les limites du mode restreint décrites ci-dessous.
 
@@ -78,7 +78,7 @@ Les comptes d'annuaire s'importent ensuite dans [Membres](membres.md).
 
 :::enterprise
 
-Créer, tester, modifier ou supprimer un annuaire est réservé à un propriétaire de l'organisation racine, pour l'organisation racine ou, après bascule vers elle, pour une organisation fille — la connexion de toute organisation consulte chaque annuaire du fournisseur d'identité partagé. Dans une organisation fille, les autres personnes voient à la place l'avis « Seul un propriétaire de l'organisation racine peut configurer un annuaire, car la connexion de toutes les organisations le consulte. » ou, quand un annuaire y est déjà configuré, « L'annuaire de cette organisation est configuré par un propriétaire de l'organisation racine, car la connexion de toutes les organisations le consulte. Ses utilisateurs s'importent dans Membres. »
+Chaque organisation a sa propre connexion et son propre annuaire. Seul un membre direct de l'organisation, dont le rôle y porte `ldap.manage`, peut le créer, le tester, le modifier ou le supprimer ; un rôle hérité d'une organisation mère ne suffit pas. Les autres personnes voient « Seul un membre de cette organisation qui y détient le droit sur l’annuaire peut configurer son annuaire. » ou, quand un annuaire est déjà configuré, « L’annuaire de cette organisation est configuré par ses membres qui détiennent le droit sur l’annuaire. Demandez à l’un d’eux de le modifier. »
 
 :::
 
@@ -88,7 +88,7 @@ Présente dans les mêmes conditions que **Annuaire LDAP** : la permission `sso.
 
 :::enterprise
 
-Les fournisseurs sont proposés sur la page de connexion de toutes les organisations : seul un propriétaire de l'organisation racine peut les configurer. Toute autre personne lit « L'authentification unique s'applique à toutes les organisations de cette instance : seul un propriétaire de l'organisation racine peut la configurer. »
+Les fournisseurs appartiennent à une organisation et ne sont proposés que pour sa connexion. Seul un membre direct dont le rôle dans cette organisation porte `sso.manage` peut les configurer ; un rôle hérité d'une organisation mère ne suffit pas. La carte **Domaines** prouve quels domaines de messagerie appartiennent à l'organisation. Voir [Vérifier vos domaines de messagerie](../avance/sso.md#verify-your-e-mail-domains).
 
 :::
 

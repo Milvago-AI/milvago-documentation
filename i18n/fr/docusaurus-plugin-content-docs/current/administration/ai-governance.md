@@ -11,7 +11,7 @@ Milvago s’appuie sur NIST AI RMF comme référentiel de gouvernance. L’inven
 
 ## Déclarer un usage métier ou un système IA
 
-Dans la même vue, ouvrez **Usages et systèmes IA déclarés**. Avec `policy.manage`, choisissez **Déclarer un usage** ou ouvrez une ligne existante. Le panneau à droite permet d’indiquer son nom, son responsable, son objectif métier et sa portée : organisation, groupe ou poste.
+Dans la même vue, ouvrez **Usages et systèmes IA déclarés**. La lecture nécessite `governance.read`. Pour choisir **Déclarer un usage** ou modifier une ligne existante, il vous faut `governance.manage` et `policy.manage`. Le panneau à droite permet d’indiquer son nom, son responsable, son objectif métier et sa portée : organisation, groupe ou poste.
 
 Vous pouvez relier les identifiants des applications de l’inventaire et déclarer les fournisseurs et modèles, jusqu’à 16 valeurs par liste. Sélectionnez les catégories de données, décrivez les impacts possibles et les mesures de protection, puis fixez une date de réexamen. Décrivez des catégories plutôt que de copier des données réelles ou des conversations. Le niveau de risque est une évaluation manuelle de votre organisation ; **Non évalué** signale une évaluation restant à faire.
 
@@ -21,7 +21,7 @@ Choisissez **Enregistrer le registre** avec un motif et un MFA récent. Le regis
 
 ## Publier une règle
 
-Avec `policy.manage`, ajoutez une règle et saisissez l’identifiant du logiciel affiché dans l’inventaire. Choisissez **Présence** ou **Exécution**. Une règle d’exécution nécessite une exécution observée ; un nom de paquet ou une image de conteneur ne suffit pas.
+Avec `governance.manage`, ajoutez une règle et saisissez l’identifiant du logiciel affiché dans l’inventaire. Choisissez **Présence** ou **Exécution**. Une règle d’exécution nécessite une exécution observée ; un nom de paquet ou une image de conteneur ne suffit pas.
 
 Choisissez l’organisation, un groupe ou un poste. Pour un groupe ou un poste, utilisez la liste de sélection. Choisissez **Autoriser** ou **Interdire**, indiquez le responsable, l’objectif et les conditions, puis une date de réexamen. Une fin de validité facultative met automatiquement fin à la règle. Saisissez un motif et publiez avec un second facteur récent. Enregistrer les sources de collecte ne publie pas ces autorisations.
 

@@ -5,26 +5,42 @@ title: Data Loss Prevention
 
 # Data Loss Prevention
 
-Abra **Administración → Data Loss Prevention** con `policy.manage`. Gestione **Reglas**, **Detectores**, **Diccionarios**, **Laboratorio** y **Despliegue**. Shadow AI conserva la inscripción, recopilación, acceso a servicios y descubrimiento.
+Abra **Administración → Data Loss Prevention** con `dlp.read`. Preparar cambios requiere `dlp.manage`; ponerlos en vigor requiere `dlp.publish`. Gestione la protección de los prompts en **Reglas**, los **Detectores** reutilizables, los **Diccionarios**, el **Laboratorio** y el **Despliegue**. Shadow AI conserva la inscripción, la recopilación, el acceso a servicios y el descubrimiento.
 
 Las organizaciones nuevas empiezan con la inspección de datos y el registro de decisiones DLP activados. Enterprise también activa de forma predeterminada la inspección de aplicaciones nativas. No se activa ninguna regla de protección automáticamente. Las opciones guardadas y los ajustes de inspección anteriores se conservan al actualizar. Estas opciones no activan la conservación de prompts. En Despliegue, la columna Dispositivo muestra su nombre cuando los permisos y la configuración de privacidad lo permiten; las vistas con alias y agregadas mantienen sus restricciones.
 
-Use **Desactivar** en la lista de reglas para detener su evaluación conservando el nombre, la condición, el alcance y la consecuencia. **Activar** habilita directamente una regla desactivada desde la lista, con los controles habituales del servidor. Abra la regla para ajustarla o elegir Simulación antes de probarla. Para eliminar una regla definitivamente, ábrala y seleccione **Eliminar regla**. La atribución histórica sigue disponible tras desactivarla o eliminarla.
+Use **Desactivar** en la lista de reglas para detener su evaluación conservando el nombre, la condición, el alcance y la consecuencia. **Activar** habilita directamente una regla desactivada desde la lista. Ambos botones actualizan el borrador: publíquelo para cambiar lo que aplican los dispositivos. Abra la regla para ajustarla o elegir Simulación antes de probarla. Para eliminar una regla definitivamente, ábrala y seleccione **Eliminar regla**. La atribución histórica sigue disponible tras desactivarla o eliminarla.
 
 ## Crear y aplicar una regla
 
-La tabla presenta aplicación, modo, consecuencia y prioridad. Busque por nombre, modo o acción. **Nueva regla** o su nombre abre el formulario a la derecha. Guardar publica el objeto con la política actual; cerrar un formulario modificado pide confirmación antes de descartar los cambios.
+La tabla presenta aplicación, modo, consecuencia y prioridad. Busque por nombre, modo o acción. **Nueva regla** o su nombre abre el formulario a la derecha. Guardar añade el objeto al borrador de la política; cerrar un formulario modificado pide confirmación antes de descartar los cambios.
 
 1. Asigne un nombre y empiece en **Simulación**.
 2. En **Se aplica a**, elija la **Organización** actual, **Grupos de dispositivos** o **Dispositivos**. Abra la lista desplegable con búsqueda integrada y marque uno o varios destinos. La selección se conserva al buscar y cambiar de página. La regla coincide con cualquiera de los destinos y se ejecuta una sola vez. La selección vacía es inválida. Los nombres respetan sus permisos. Una política de grupo/dispositivo ya limita su aplicación.
 3. Defina la **Condición**: texto, detector o carga de archivo. Combine con AND, OR, NOT o XOR. XOR significa exactamente una rama verdadera, incluso con más de dos ramas.
 4. Defina el **Ámbito** mediante los usos indicados abajo.
 5. Elija una **Consecuencia** compatible con la condición: registrar la coincidencia, advertir y solicitar confirmación, bloquear, ocultar coincidencias precisas o sustituir un término detectado.
-6. Guarde, pruebe en **Laboratorio** y compruebe **Despliegue** antes de ampliar la activación.
+6. Seleccione **Guardar cambios**. La consola muestra « Borrador guardado. Publíquelo para aplicarlo. »
+7. Seleccione **Publicar borrador** mientras la regla sigue en Simulación, pruébela en **Laboratorio** y compruebe **Despliegue**.
+8. Ponga la regla en **Activo**, guarde y publique de nuevo.
 
 Los grupos y dispositivos seleccionados aparecen como etiquetas eliminables debajo de la lista. Quitar la última etiqueta deja una selección vacía inválida; nunca selecciona toda la organización.
 
-Los tres iconos arriba a la derecha seleccionan visual, lenguaje o lado a lado, la opción predeterminada. El lenguaje inválido permanece visible y bloquea el guardado. Un cambio concurrente rechaza el guardado: conserve el borrador y compárelo con la revisión actual.
+Los tres iconos arriba a la derecha seleccionan visual, lenguaje o lado a lado, la opción predeterminada. El lenguaje inválido permanece visible y bloquea el guardado.
+
+## Guardar un borrador y publicarlo
+
+Guardar nunca cambia lo que aplican los dispositivos. La política en vigor no varía hasta que alguien publica el borrador.
+
+1. Edite reglas, detectores, diccionarios o las opciones situadas sobre la lista, y guarde con `dlp.manage`. El servidor comprueba la política y almacena un borrador para esta organización, grupo o dispositivo.
+2. Revise el borrador. Lo ve cualquier persona con `dlp.read` en este ámbito.
+3. Con `dlp.publish`, seleccione **Publicar borrador**. El botón no está disponible mientras tenga cambios sin guardar. Publicar crea una nueva revisión de la política, que los dispositivos reciben en su siguiente sincronización.
+
+Así puede encargar a una persona que prepare las reglas y a otra que las ponga en vigor. El registro de auditoría anota cada paso como `dlp.draft` y `dlp.publish`.
+
+Si alguien publica otra versión mientras su borrador está en espera, aparece **Revisar los cambios con la política activa**. Ábralo, compare la política activa con el borrador y seleccione **Guardar** para basar su borrador en la revisión actual antes de publicar. Publicar el resultado sustituye la política activa por su borrador: copie en él los cambios que quiera conservar. Si el servidor responde « Reload the policy and draft. », otra persona guardó antes: vuelva a cargar la página.
+
+![Milvago - Un borrador DLP guardado en espera de publicación](/img/docs/es/administration-data-loss-prevention-01.png)
 
 ## Elegir dónde se usa la IA
 
@@ -87,7 +103,7 @@ Las reglas obligatorias heredadas aparecen separadas con su organización de ori
 
 Publicar verifica las políticas combinadas, las capacidades y el consentimiento de inspección nativa. Si se supera un límite del motor, se rechaza toda la modificación. La validación admite hasta 1.024 organizaciones y 4.096 ámbitos por cambio; no hay aplicación parcial al superar ese límite. Nunca se activa silenciosamente la inspección nativa en un ámbito que la rechazó: actívela explícitamente o limite la regla a navegadores. Mover un dispositivo no elimina la contribución. Los controles incompatibles permanecen cerrados y se distinguen de una protección aplicada.
 
-El laboratorio Enterprise evalúa la política efectiva guardada con las contribuciones obligatorias. Guarde los cambios locales antes de probar.
+El laboratorio Enterprise evalúa la política efectiva en vigor, incluidas las reglas obligatorias. Publique una regla nueva en Simulación antes de probarla allí; un borrador solo guardado no forma parte de la política en vigor.
 
 ## Reglas simultáneas
 
@@ -103,7 +119,7 @@ El despliegue separa disponibilidad del motor y control de transmisión. Guardad
 
 Las observaciones de transcripciones/telemetría posteriores al envío muestran **Detectado tras la transmisión** y no evitan el envío inicial. La protección de Antigravity requiere un [despliegue Windows App o CLI compatible](antigravity.md) con control de transmisión actualizado. Descubrir una instalación no demuestra captura ni protección. Se inspeccionan superficies de texto compatibles; bytes de archivos, imágenes, OCR y extracción documental quedan fuera.
 
-Con DLP dedicada, un pegado debe caber en una inspección local completa de 32 KiB en UTF-8. Los pegados mayores se rechazan para no perder condiciones repartidas entre fragmentos. Una ruta de carga opaca sin autorización verificable específica del transporte se bloquea; confirmar la selección de un archivo no valida todos sus transportes posteriores.
+Cuando se aplica una política DLP dedicada, un pegado debe caber en una inspección local completa de 32 KiB en UTF-8. Los pegados más largos se rechazan para que no se escape, entre fragmentos, una condición que abarque el texto. Una ruta de carga opaca sin autorización verificada específica de la transferencia se bloquea; confirmar solo un selector de archivos no cualifica todos los transportes de carga posteriores.
 
 Con DLP contextual, la solicitud final debe exponer un grupo de texto completo que coincida exactamente con el envío autorizado. Se rechazan cambios de espacios, fragmentos, bloques pegados autorizados por separado, prompts comprimidos o ilegibles y pegados convertidos en adjuntos sin contenido y contexto de carga verificados. Un servicio compatible no implica que todos sus formatos de transferencia estén cualificados. En las vistas agregadas de Despliegue, un contador de estado solo aparece cuando cubre el mínimo configurado de dispositivos distintos.
 
@@ -119,12 +135,15 @@ Las claves API usan los mismos permisos que la consola:
 
 | Operación | REST |
 | --- | --- |
-| Leer/guardar política de organización | `GET` / `PUT /api/dlp/settings` |
-| Leer/guardar política de grupo/dispositivo | `GET` / `PUT /api/groups/{id}/dlp` o `/api/devices/{id}/dlp` |
+| Leer la política de organización en vigor | `GET /api/dlp/settings` |
+| Leer la política en vigor de un grupo o dispositivo | `GET /api/groups/{id}/dlp` o `GET /api/devices/{id}/dlp` |
+| Leer/guardar un borrador | `GET` / `PUT /api/dlp/draft`, `/api/groups/{id}/dlp/draft` o `/api/devices/{id}/dlp/draft` |
+| Publicar un borrador | `POST` en la misma dirección del borrador seguida de `/publish`, con su `version` |
+| Guardar y publicar en una llamada | `PUT` en la dirección de la política |
 | Compilar/evaluar | `POST /api/dlp/compile`, `POST /api/dlp/evaluate` |
 | Despliegue/decisiones | `GET /api/dlp/status`, `GET /api/dlp/decisions` |
 
-Guardar exige `policy.manage` y la `revision` actual. Decisiones exige `events.read` y visibilidad individual. El dominio de política es `endpoint`.
+La lectura requiere `dlp.read`. Guardar un borrador, compilar y evaluar requieren `dlp.manage`. Publicar, incluido un `PUT` directo en la dirección de la política, requiere `dlp.publish`. Los borradores llevan una `version` y la política una `revision`: un valor obsoleto devuelve HTTP 409. Las decisiones requieren `dlp.decisions.read` y visibilidad individual. El dominio de la política es `endpoint`.
 
 Enterprise ofrece `dlp_settings`, `dlp_group_policy`, `dlp_device_policy`, `dlp_status`, `dlp_decisions`, `dlp_compile` y `dlp_evaluate` por MCP. Leen o calculan sin guardar ni activar políticas. La evaluación API/MCP envía el ejemplo al servidor Milvago. Administra protección de dispositivos; no filtra respuestas REST Milvago ni otros resultados MCP. Se mantienen aislamiento organizativo y permisos de contenido/identidad. Consulte [Claves API y MCP](../mon-profil/cles-api.md).
 

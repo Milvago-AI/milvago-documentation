@@ -14,7 +14,10 @@ Esta sección reúne lo que concierne a los operadores y a la integración, desp
 - [Conectar al servicio del editor](service-editeur.md) — variables `MILVAGO_PUBLISHER_*` y opciones disponibles en la consola.
 - [Configuración del agente](agent-configuration.md) — el archivo `milvago.toml` bajo Windows y Linux, parámetro por parámetro.
 - [Verificar la conexión híbrida del agente](connexion-hybride.md) — registro, TLS mutuo y diagnóstico.
-- [SSO (Google / Microsoft Entra ID)](sso.md) — intermediación de identidad de Keycloak, vinculación en el primer inicio de sesión, restricción al dominio o al tenant.
+- [SSO (Google / Microsoft Entra ID)](sso.md) — intermediación de identidad de Keycloak, dominios verificados, vinculación en el primer inicio de sesión, restricción al dominio o al tenant.
+- [Dimensionar PostgreSQL y el autoscaling](dimensionnement-postgresql-hpa.md) — conexiones a la base de datos y capacidad.
+- [API y MCP de Discovery](discovery-api.md) — consultar el inventario y las autorizaciones desde un script o un asistente.
+- [Solución de problemas](depannage.md) — parta del síntoma que observa.
 
 ![Milvago - Contenido](/img/docs/en/avance-index-01.png)
 

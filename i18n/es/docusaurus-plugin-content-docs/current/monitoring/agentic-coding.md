@@ -51,6 +51,8 @@ Abra el detalle del dispositivo y compruebe el estado del recopilador Claude Des
 
 Tras activar o restablecer la recopilación, cree una conversación Chat nueva para verificar una solicitud y su respuesta. No se importan conversaciones anteriores ni períodos de interrupción. La pestaña Code utiliza otra vía de telemetría y la política Claude Desktop Agent; un recopilador Chat operativo no demuestra cobertura de Code o Cowork. Para sesiones Code locales, Anthropic documenta los [ajustes OpenTelemetry administrados](https://code.claude.com/docs/en/monitoring-usage#administrator-configuration). La configuración Cowork en la consola Anthropic solo se aplica a Cowork.
 
+Para conocer el significado de cada estado de recolector, véase [Dispositivos](../fleet/postes.md#native-collectors).
+
 ## Decisiones DLP
 
 Una insignia DLP cuenta eventos con evidencia de reglas. El detalle muestra nombre, identificador y revisión históricos, modo, consecuencia y resultado. Preparación, transmisión observada, cancelación, bloqueo y detección posterior al envío son distintos. Un intento bloqueado puede quedar aislado. Los filtros se aplican también a vistas y exportaciones. Eventos antiguos sin evidencia permanecen sin atribución; los metadatos no conceden lectura del texto. Consulte [Data Loss Prevention](../administration/data-loss-prevention.md).

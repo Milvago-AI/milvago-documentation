@@ -39,6 +39,14 @@ Columns: **Name** (with the amber "Content" badge if the key reads contents), **
 
 ![Milvago - The keys table](/img/docs/en/mon-profil-cles-api-02.png)
 
+## Keys of the organization
+
+With `apikeys.audit`, **Audit API keys** lists the keys created by all members of the organization: name, member identifier, permissions, and expiry or revocation date. The secret is never shown. The arrows move through the list, 50 keys at a time.
+
+With `apikeys.revoke`, select **Revoke** and confirm to stop a key at once, for example when its owner leaves. This requires a second factor verified recently. By default, only owners hold these two permissions.
+
+![Milvago - API keys of the organization](/img/docs/en/mon-profil-cles-api-03.png)
+
 :::enterprise
 
 ## MCP server
@@ -56,6 +64,38 @@ Signing in with your account is not permanent: a connector left unused for seven
 ### Read-only, and untrusted data
 
 "No tool changes a policy, a device, a member or a setting. The answers do contain data written by your users, though — hostnames, labels, and prompt text when the key has access to it: they leave for the model provider." The MCP server is not a bypass: it goes through the same RBAC and the same per-organization isolation, and an MCP key can never write. An API key or an MCP connector token only ever lists the members of its own organization, never those of a child organization, even when your own role spans a wider subtree in Enterprise.
+
+### Available tools {/* #available-tools */}
+
+Every tool only reads or computes. A tool answers only if the key or the signed-in person holds its permission; privacy settings and organization isolation still apply.
+
+| Topic | Tools | Permission |
+| --- | --- | --- |
+| Session | `session_context`, `settings` | none |
+| Overview | `overview`, `organizations`, `model_access_status` | `overview.read` |
+| Devices | `devices` | `devices.read` |
+| Groups | `device_groups` | `groups.read` |
+| Events | `events`, `shadow_events`, `shadow_event`, `tool_inventory` | `events.read` |
+| Conversations | `shadow_conversations`, `shadow_conversation` | `conversations.read` |
+| Cartography | `shadow_cartography` | `cartography.read` |
+| Reports | `aggregate_reports`, `discovery_summary` | `reports.aggregate` |
+| Policies | `shadow_settings`, `group_policy`, `device_policy` | `policy.read` |
+| Web discovery and detection | `discovery_candidates`, `discovery_candidate_devices`, `discovery_platforms`, `discovery_platform_devices`, `detector_health`, `shadow_operations`, `shadow_metrics` | `policy.manage` |
+| DLP | `dlp_settings`, `dlp_group_policy`, `dlp_device_policy`, `dlp_status` | `dlp.read` |
+| DLP tests | `dlp_compile`, `dlp_evaluate` | `dlp.manage` |
+| DLP decisions | `dlp_decisions` | `dlp.decisions.read` |
+| Software inventory | `discovery_applications`, `discovery_application`, `discovery_instances`, `discovery_locations`, `discovery_environments`, `discovery_environment`, `discovery_events`, `discovery_evidence`, `discovery_coverage`, `discovery_runs`, `discovery_run`, `discovery_catalog` | `discovery.read` |
+| Discovery setup | `discovery_system_binding` | `discovery.manage` |
+| Discovery signatures | `discovery_compile`, `discovery_evaluate` | `discovery.catalog.manage` |
+| AI governance | `ai_governance_framework`, `ai_governance_effective` | `discovery.read` |
+| AI governance records | `ai_governance_systems`, `ai_governance_policy`, `ai_governance_history` | `governance.read` |
+| Administration | `members` | `members.read` |
+| | `roles` | `roles.read` |
+| | `privacy_policy` | `privacy.read` |
+| | `audit` | `audit.read` |
+| | `observability` | `observability.manage` |
+
+Tools that name a device can also require `devices.read` and individual visibility. Prompt text comes only from `shadow_event` and `shadow_conversation`, and only when the key may read content. See the [Discovery API](../avance/discovery-api.md) for the inventory parameters.
 
 ### Connector self-registration
 

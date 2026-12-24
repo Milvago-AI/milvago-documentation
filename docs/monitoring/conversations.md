@@ -10,7 +10,7 @@ In Enterprise, this screen shows browser conversations. Native application excha
 
 ## Access this screen
 
-In the sidebar, click **Monitoring**, then **Conversations**. This screen requires `events.read` and is unavailable to aggregate-only readers.
+In the sidebar, click **Monitoring**, then **Conversations**. This screen requires `conversations.read` and is unavailable to aggregate-only readers.
 
 1. Use the compact search, period and **Add filter** controls described below.
 2. Open a row to read its thread; load earlier messages when needed. Save or load a scope from **Views**.
@@ -71,7 +71,7 @@ Each row is a conversation, and the whole row opens it — with a real button in
 | Column | Content |
 | --- | --- |
 | **Tool / service** | the provider (open button) and the precise tool (browser or local application) |
-| **Model** | the model used, and its reasoning effort where applicable; "Unknown" when nothing could be observed |
+| **Model** | the model used, and its reasoning effort where applicable; "Unknown" when nothing could be observed. **FREE** marks a session signed out of the AI service: "Signed-out session: the service uses its free tier and does not name the model." |
 | **Device** | machine name, or "machine name unavailable"; a truncated 8-character device identifier is always shown, hover reveals the full identifier |
 | **Person** | see the attribution rule below |
 | **Last activity** | with the start time of the exchange |
@@ -129,9 +129,20 @@ The stored text, if any, is displayed with the notice **"This content read has b
 
 <img className="mv-doc-image--compact" src="/img/docs/en/monitoring-conversations-06.png" alt="Milvago - The detail of a record" />
 
+### Reveal an identity {/* #reveal-an-identity */}
+
+When a person appears under an alias, an authorized reader can show their identity for a limited time.
+
+1. Open the detail of an event that carries the alias. You need `identity.reveal`, a permission given only to owners by default.
+2. Under **Reason for this change**, explain why you need the identity, in at least 8 characters.
+3. Select **Reveal identity for 15 minutes** and verify your second factor if asked.
+4. Check **Identity visible until**. After that time, the alias returns.
+
+The reason and the access are recorded in the audit log. Rotating the aliases ends every active reveal. Nothing can be revealed when the identity link has expired or when the organization uses aggregate reports only: see [Privacy](../administration/confidentialite.md).
+
 ## Exports and pagination
 
-- The **exports** contain the metadata corresponding exactly to the current filters; any texts require an explicit reading right, and every consultation is audited. The mention appears under the table, not buried in a disclaimer.
+- The **exports** contain the metadata corresponding exactly to the current filters; any texts require an explicit reading right, and every consultation is audited. Exporting requires `events.read` and `exports.create`. With `identity.reveal`, **Export identity** offers **Pseudonymous aliases**, the default, or **Include active identity reveals**, which adds only the identities currently revealed. The mention appears under the table, not buried in a disclaimer.
 - The **pagination** is numbered (first and last pages always reachable, ellipsis on jumps) with a page-size selector at the top right and the total result count. At zero results, the screen suggests widening the period or removing a filter.
 
 ![Milvago - Exports and pagination](/img/docs/en/monitoring-conversations-07.png)

@@ -23,7 +23,7 @@ En una instancia editable, **Marcar candidato publicado como promovido** solo ap
 
 La clasificación del candidato es una decisión de revisión. No activa recopilación de conversaciones ni reglas de bloqueo.
 
-Para recopilar futuros candidatos, abre **Administración > Shadow AI > Plataformas de IA**, activa **Descubrir dominios candidatos**, indica un motivo de al menos ocho caracteres y guarda con MFA reciente. También requiere `settings.manage`. Un resultado vacío no demuestra que el descubrimiento esté desactivado: su enlace informa del ajuste guardado y abre la configuración sin cambiarla.
+Para recopilar futuros candidatos, abre **Administración > Shadow AI > Plataformas de IA**, activa **Descubrir dominios candidatos**, indica un motivo de al menos ocho caracteres y guarda con MFA reciente. También requiere `privacy.manage`. Un resultado vacío no demuestra que el descubrimiento esté desactivado: su enlace informa del ajuste guardado y abre la configuración sin cambiarla.
 
 ## Equipos detrás de un servicio
 

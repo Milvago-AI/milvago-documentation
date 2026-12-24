@@ -80,6 +80,10 @@ Une organisation peut « **Imposer cette configuration aux organisations filles*
 
 ![Milvago - Les exports d'observabilité](/img/docs/fr/introduction-organisations-mere-fille-03.png)
 
+## Ce que chaque organisation conserve
+
+L'authentification unique, l'annuaire LDAP et les domaines de messagerie vérifiés appartiennent à une seule organisation. Une organisation fille n'en hérite pas, et un rôle hérité de la mère ne permet pas de les modifier : un membre direct de l'organisation les configure avec `sso.manage` ou `ldap.manage`. Voir [SSO](../avance/sso.md).
+
 ## Les réglages réservés à la racine
 
 Deux réglages d'instance ne sont modifiables que depuis l'organisation racine, par un propriétaire : l'**URL publique de l'agent** (celle que portent les installateurs) et la **langue par défaut** de la console. Une organisation fille les lit mais ne les change pas.

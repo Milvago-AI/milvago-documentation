@@ -43,6 +43,7 @@ Use `members.assign_role` to assign a role, `members.update_language` to change 
 
 - **Change role**: the new role applies after a new sign-in, and the member's current sessions are invalidated. The list of proposed roles omits "Owner" if you are not an owner.
 - **Change language**: the language applies the next time this member opens the console; "Default" follows their browser language, or English when it is not served. Their sessions stay open.
+- **Effective permissions**: shows what this person can do in the current organization and where their role comes from. It requires `roles.read`. See [Roles](roles.md#check-effective-permissions).
 - **Remove access**: the member loses access to this organization and their sessions are invalidated; their identity at the sign-in provider is retained. On your own account, a warning precedes the confirmation.
 
 The last owner of an organization can be neither demoted nor removed: whether through **Change role** or **Remove access**, the server refuses with "Assign another owner before removing or demoting the last owner." Assign a second owner first.

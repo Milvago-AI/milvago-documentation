@@ -11,7 +11,7 @@ Milvago usa NIST AI RMF como referencia. El inventario, las decisiones y las fec
 
 ## Declarar un uso empresarial o sistema de IA
 
-En la misma vista, abra **Usos y sistemas de IA declarados**. Con `policy.manage`, seleccione **Declarar un uso** o abra una fila existente. El panel derecho permite indicar el nombre, responsable, objetivo empresarial y ámbito: organización, grupo o dispositivo.
+En la misma vista, abra **Usos y sistemas de IA declarados**. La lectura requiere `governance.read`. Para seleccionar **Declarar un uso** o editar una fila existente, necesita `governance.manage` y `policy.manage`. El panel derecho permite indicar el nombre, responsable, objetivo empresarial y ámbito: organización, grupo o dispositivo.
 
 Puede vincular identificadores de aplicaciones del inventario y declarar proveedores y modelos, con hasta 16 valores por lista. Seleccione categorías de datos, describa impactos posibles y medidas de protección, y establezca una fecha de revisión. Describa categorías sin copiar datos reales ni conversaciones. El nivel de riesgo es una evaluación manual de su organización; **Sin evaluar** indica que la evaluación está pendiente.
 
@@ -21,7 +21,7 @@ Seleccione **Guardar registro** con un motivo y MFA reciente. El registro tiene 
 
 ## Publicar una regla
 
-Con `policy.manage`, añada una regla, indique el identificador del programa del inventario y elija **Presencia** o **Ejecución**. Una regla de ejecución requiere una ejecución observada; el nombre de un paquete o imagen no basta.
+Con `governance.manage`, añada una regla, indique el identificador del programa del inventario y elija **Presencia** o **Ejecución**. Una regla de ejecución requiere una ejecución observada; el nombre de un paquete o imagen no basta.
 
 Seleccione organización, grupo o equipo; para los dos últimos, use la lista de selección. Elija **Permitir** o **Prohibir**, indique responsable, objetivo, condiciones y fecha de revisión. Puede definir un fin de validez. Escriba un motivo y publique con MFA reciente. Guardar las fuentes de recopilación no publica estas autorizaciones.
 

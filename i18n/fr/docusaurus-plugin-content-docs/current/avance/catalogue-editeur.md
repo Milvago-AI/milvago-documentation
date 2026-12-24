@@ -31,6 +31,10 @@ Pour ouvrir l’écran d’édition, sélectionnez **Administration → Catalogu
 - Un catalogue **publié garde ses octets signés** : la réédition ne les réécrit pas.
 - Le serveur reste l'autorité : promouvoir ou publier quelque chose qu'il ne porte pas répond une erreur explicite, pas un succès silencieux.
 
+## Modifier les entrées
+
+L'éditeur sépare **Navigateur** et **Outils natifs**, avec une recherche et une modification en masse. Un catalogue contient jusqu'à 128 fournisseurs et 32 outils natifs. Les modifications vont dans un brouillon : vérifiez l'aperçu, puis publiez. La publication change ce que détecte chaque poste de l'instance : testez d'abord sur une instance hors production.
+
 ## La santé des détecteurs
 
 L'écran affiche le verdict du serveur par fournisseur **et par révision** : service, état, révision appliquée, postes, requêtes vues par le détecteur réseau et par le détecteur DOM. Les états lisent en termes de catalogue — une règle réseau qui ne correspond plus, des sélecteurs renommés par le site :

@@ -27,7 +27,7 @@ description: Controle dos usos de IA · Shadow AI · Documentação do produto
 
 <span>Auto-hospedado na sua infraestrutura</span>
 
-<span>Windows · Linux · 6 navegadores</span>
+<span>Windows · Linux · 6 navegadores · macOS em avaliação</span>
 
 </div>
 
@@ -61,6 +61,8 @@ description: Controle dos usos de IA · Shadow AI · Documentação do produto
 
 <li><a href="/pt-BR/docs/introduction/organisations-mere-fille">Organizações mãe e filha</a> <span className="mv-edition-tag">Enterprise</span></li>
 
+<li><a href="/pt-BR/docs/introduction/glossaire">Glossário</a></li>
+
 </ul>
 
 </div>
@@ -73,7 +75,9 @@ description: Controle dos usos de IA · Shadow AI · Documentação do produto
 
 <li><a href="/pt-BR/docs/installation/composants">Componentes</a></li>
 
-<li><a href="/pt-BR/docs/installation/docker">Docker</a></li>
+<li><a href="/pt-BR/docs/installation/docker">Docker</a> (Community)</li>
+
+<li><a href="/pt-BR/docs/installation/enterprise">Instalação Enterprise</a> <span className="mv-edition-tag">Enterprise</span></li>
 
 <li><a href="/pt-BR/docs/installation/premiere-installation">Primeira instalação</a></li>
 
@@ -105,6 +109,8 @@ description: Controle dos usos de IA · Shadow AI · Documentação do produto
 
 <li><a href="/pt-BR/docs/monitoring/reports">Relatórios</a></li>
 
+<li><a href="/pt-BR/docs/monitoring/rapport-synthese">Relatório de síntese</a></li>
+
 </ul>
 
 </div>
@@ -135,6 +141,14 @@ description: Controle dos usos de IA · Shadow AI · Documentação do produto
 
 <li><a href="/pt-BR/docs/administration/shadow-ai">Shadow AI</a></li>
 
+<li><a href="/pt-BR/docs/administration/data-loss-prevention">Data Loss Prevention</a></li>
+
+<li><a href="/pt-BR/docs/administration/controle-acces-ia">Controlar o acesso à IA</a></li>
+
+<li><a href="/pt-BR/docs/administration/antigravity">Antigravity</a> <span className="mv-edition-tag">Enterprise</span></li>
+
+<li><a href="/pt-BR/docs/administration/controle-navigateur">No navegador</a></li>
+
 <li><a href="/pt-BR/docs/administration/confidentialite">Confidencialidade</a></li>
 
 <li><a href="/pt-BR/docs/administration/organisations">Organizações</a> <span className="mv-edition-tag">Enterprise</span></li>
@@ -147,6 +161,12 @@ description: Controle dos usos de IA · Shadow AI · Documentação do produto
 
 <li><a href="/pt-BR/docs/administration/deploiement">Implantação</a></li>
 
+<li><a href="/pt-BR/docs/administration/ai-governance">Autorizações de IA e NIST</a></li>
+
+<li><a href="/pt-BR/docs/administration/extensions-navigateur">Bloquear extensões IA do navegador</a> <span className="mv-edition-tag">Enterprise</span></li>
+
+<li><a href="/pt-BR/docs/administration/discovery-setup">Configuração do Discovery</a></li>
+
 </ul>
 
 </div>
@@ -156,6 +176,8 @@ description: Controle dos usos de IA · Shadow AI · Documentação do produto
 <strong>Meu perfil</strong>
 
 <ul>
+
+<li><a href="/pt-BR/docs/mon-profil/connexion">Entrar</a></li>
 
 <li><a href="/pt-BR/docs/mon-profil/profil">Configurar meu perfil</a></li>
 
@@ -182,6 +204,12 @@ description: Controle dos usos de IA · Shadow AI · Documentação do produto
 <li><a href="/pt-BR/docs/avance/sso">SSO (Google / Microsoft Entra ID)</a></li>
 
 <li><a href="/pt-BR/docs/avance/dimensionnement-postgresql-hpa">Dimensionar PostgreSQL e o autoscaling</a></li>
+
+<li><a href="/pt-BR/docs/avance/connexion-hybride">Verificar a conexão híbrida do agente</a></li>
+
+<li><a href="/pt-BR/docs/avance/discovery-api">API e MCP do Discovery</a></li>
+
+<li><a href="/pt-BR/docs/avance/depannage">Solução de problemas</a></li>
 
 </ul>
 

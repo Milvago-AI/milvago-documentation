@@ -39,6 +39,14 @@ Columnas: **Nombre** (con el badge ámbar « Contenido » si la clave lee los co
 
 ![Milvago - La tabla de claves](/img/docs/en/mon-profil-cles-api-02.png)
 
+## Claves de la organización
+
+Con `apikeys.audit`, **Auditar claves API** enumera las claves creadas por todos los miembros de la organización: nombre, identificador del miembro, permisos y fecha de expiración o revocación. El secreto nunca se muestra. Las flechas recorren la lista, de 50 en 50 claves.
+
+Con `apikeys.revoke`, seleccione **Revocar** y confirme para detener una clave de inmediato, por ejemplo cuando su propietario se marcha. Requiere un segundo factor verificado recientemente. Por defecto, solo los propietarios tienen estos dos permisos.
+
+![Milvago - Claves API de la organización](/img/docs/es/mon-profil-cles-api-03.png)
+
 :::enterprise
 
 ## Servidor MCP
@@ -56,6 +64,38 @@ Una conexión con su cuenta no es permanente: un conector que permanezca sin usa
 ### Solo lectura, y datos no confiables
 
 « Ninguna herramienta modifica una política, un dispositivo, un miembro ni un ajuste. Las respuestas sí contienen datos escritos por sus usuarios — nombres de dispositivos, etiquetas, y el texto de los prompts si la clave tiene acceso: salen hacia el proveedor del modelo. » El servidor MCP no es una vía de escape: atraviesa el mismo RBAC y el mismo aislamiento por organización, y una clave MCP nunca puede escribir. Una clave API o un token de conector MCP solo lista los miembros de su propia organización, nunca los de una organización hija, aunque su propio rol abarque un subárbol más amplio en Enterprise.
+
+### Herramientas disponibles {/* #available-tools */}
+
+Todas las herramientas se limitan a leer o calcular. Una herramienta solo responde si la clave o la persona conectada tiene su permiso; los ajustes de privacidad y el aislamiento entre organizaciones siguen aplicándose.
+
+| Tema | Herramientas | Permiso |
+| --- | --- | --- |
+| Sesión | `session_context`, `settings` | ninguno |
+| Vista general | `overview`, `organizations`, `model_access_status` | `overview.read` |
+| Dispositivos | `devices` | `devices.read` |
+| Grupos | `device_groups` | `groups.read` |
+| Eventos | `events`, `shadow_events`, `shadow_event`, `tool_inventory` | `events.read` |
+| Conversaciones | `shadow_conversations`, `shadow_conversation` | `conversations.read` |
+| Cartografía | `shadow_cartography` | `cartography.read` |
+| Informes | `aggregate_reports`, `discovery_summary` | `reports.aggregate` |
+| Políticas | `shadow_settings`, `group_policy`, `device_policy` | `policy.read` |
+| Descubrimiento web y detección | `discovery_candidates`, `discovery_candidate_devices`, `discovery_platforms`, `discovery_platform_devices`, `detector_health`, `shadow_operations`, `shadow_metrics` | `policy.manage` |
+| DLP | `dlp_settings`, `dlp_group_policy`, `dlp_device_policy`, `dlp_status` | `dlp.read` |
+| Pruebas DLP | `dlp_compile`, `dlp_evaluate` | `dlp.manage` |
+| Decisiones DLP | `dlp_decisions` | `dlp.decisions.read` |
+| Inventario de software | `discovery_applications`, `discovery_application`, `discovery_instances`, `discovery_locations`, `discovery_environments`, `discovery_environment`, `discovery_events`, `discovery_evidence`, `discovery_coverage`, `discovery_runs`, `discovery_run`, `discovery_catalog` | `discovery.read` |
+| Configuración de Discovery | `discovery_system_binding` | `discovery.manage` |
+| Firmas de Discovery | `discovery_compile`, `discovery_evaluate` | `discovery.catalog.manage` |
+| Gobernanza de IA | `ai_governance_framework`, `ai_governance_effective` | `discovery.read` |
+| Registros de gobernanza de IA | `ai_governance_systems`, `ai_governance_policy`, `ai_governance_history` | `governance.read` |
+| Administración | `members` | `members.read` |
+| | `roles` | `roles.read` |
+| | `privacy_policy` | `privacy.read` |
+| | `audit` | `audit.read` |
+| | `observability` | `observability.manage` |
+
+Las herramientas que nombran un dispositivo también pueden requerir `devices.read` y visibilidad individual. El texto de los prompts solo procede de `shadow_event` y `shadow_conversation`, y solo cuando la clave puede leer contenidos. Consulte la [API de Discovery](../avance/discovery-api.md) para los parámetros del inventario.
 
 ### El registro automático de los conectores
 

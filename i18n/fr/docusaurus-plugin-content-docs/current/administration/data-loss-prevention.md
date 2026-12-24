@@ -5,26 +5,41 @@ title: Data Loss Prevention
 
 # Data Loss Prevention
 
-Ouvrez **Administration → Data Loss Prevention** avec `policy.manage`. Retrouvez les **Règles**, **Détecteurs**, **Dictionnaires**, le **Laboratoire** et le **Déploiement**. Shadow AI conserve l’inscription des postes, la collecte, les accès aux services et la découverte.
+Ouvrez **Administration → Data Loss Prevention** avec `dlp.read`. Préparer des modifications exige `dlp.manage` ; les mettre en vigueur exige `dlp.publish`. Retrouvez les **Règles**, **Détecteurs**, **Dictionnaires**, le **Laboratoire** et le **Déploiement**. Shadow AI conserve l’inscription des postes, la collecte, les accès aux services et la découverte.
 
 Les nouvelles organisations démarrent avec l’inspection des données et la journalisation des décisions DLP activées. En Enterprise, l’inspection des applications natives est également activée par défaut. Aucune règle de protection n’est activée automatiquement. Les choix enregistrés et les réglages d’inspection antérieurs sont conservés lors d’une mise à jour. Ces options n’activent pas la conservation des prompts. Dans Déploiement, la colonne Poste affiche le nom du poste lorsque vos droits et les réglages de confidentialité le permettent ; les vues par alias et agrégées conservent leurs restrictions.
 
-Utilisez **Désactiver** dans la liste des règles pour arrêter l’évaluation d’une règle en conservant son nom, sa condition, son périmètre et sa conséquence. **Activer** active directement une règle désactivée depuis la liste, sous réserve des contrôles habituels du serveur. Ouvrez la règle pour l’adapter ou choisir Simulation avant de la tester. Pour retirer définitivement une règle, ouvrez-la et choisissez **Supprimer la règle**. L’attribution historique reste disponible après désactivation ou suppression.
+Utilisez **Désactiver** dans la liste des règles pour arrêter l’évaluation d’une règle en conservant son nom, sa condition, son périmètre et sa conséquence. **Activer** active directement une règle désactivée depuis la liste. Les deux boutons modifient le brouillon : publiez-le pour changer ce que les postes appliquent. Ouvrez la règle pour l’adapter ou choisir Simulation avant de la tester. Pour retirer définitivement une règle, ouvrez-la et choisissez **Supprimer la règle**. L’attribution historique reste disponible après désactivation ou suppression.
 
 ## Créer et appliquer une règle
 
-Le tableau des règles présente leur application, mode, conséquence et priorité. Recherchez par nom, mode ou action. **Nouvelle règle** ou un clic sur son nom ouvre le formulaire à droite. Enregistrer publie cet objet avec la politique courante ; fermer un formulaire modifié demande confirmation avant d’abandonner les changements.
+Le tableau des règles présente leur application, mode, conséquence et priorité. Recherchez par nom, mode ou action. **Nouvelle règle** ou un clic sur son nom ouvre le formulaire à droite. Enregistrer ajoute cet objet au brouillon de la politique ; fermer un formulaire modifié demande confirmation avant d’abandonner les changements.
 
 1. Nommez la règle et commencez en **Simulation**.
 2. Dans **Application**, choisissez l’**Organisation** courante, les **Groupes de postes** ou les **Postes**. Ouvrez la liste déroulante et utilisez sa recherche intégrée ; cochez un ou plusieurs groupes ou postes. La sélection est conservée pendant les recherches et changements de page. La règle correspond à l’une des cibles sélectionnées et s’exécute une seule fois. Une sélection vide est invalide. Les noms proposés respectent vos droits. Depuis une politique de groupe ou de poste, cette politique limite déjà son application.
 3. Définissez la **Condition** : texte, détecteur ou téléversement. Combinez avec ET, OU, NON ou XOR. XOR signifie qu’exactement une branche est vraie, même avec plus de deux branches.
 4. Définissez le **Périmètre** à partir des usages ci-dessous.
 5. Choisissez une **Conséquence** compatible avec la condition : journaliser la correspondance, avertir et demander confirmation, bloquer, masquer des correspondances précises ou remplacer un terme détecté.
-6. Enregistrez, testez dans le **Laboratoire**, puis vérifiez le **Déploiement** avant une activation étendue.
+6. Sélectionnez **Enregistrer les modifications**. La console affiche « Brouillon enregistré. Publiez-le pour l’appliquer. »
+7. Sélectionnez **Publier le brouillon** tant que la règle est encore en Simulation, testez-la dans le **Laboratoire**, puis vérifiez le **Déploiement**.
+8. Passez la règle en **Actif**, enregistrez, puis publiez de nouveau.
 
 Les groupes et postes sélectionnés apparaissent sous la liste sous forme de tags retirables. Retirer le dernier tag laisse une sélection vide invalide ; cela ne sélectionne jamais toute l’organisation.
 
-Les trois icônes en haut à droite sélectionnent le visuel, le langage ou le côte à côte, affiché par défaut. Un langage invalide reste visible et empêche l’enregistrement. Une modification concurrente de la politique refuse l’enregistrement : conservez votre brouillon pour le rapprocher de la révision courante.
+Les trois icônes en haut à droite sélectionnent le visuel, le langage ou le côte à côte, affiché par défaut. Un langage invalide reste visible et empêche l’enregistrement.
+## Enregistrer un brouillon, puis le publier
+
+Enregistrer ne change jamais ce que les postes appliquent. La politique en vigueur reste inchangée tant que personne ne publie le brouillon.
+
+1. Modifiez les règles, les détecteurs, les dictionnaires ou les options au-dessus de la liste, puis enregistrez avec `dlp.manage`. Le serveur contrôle la politique et conserve un brouillon pour cette organisation, ce groupe ou ce poste.
+2. Relisez le brouillon. Toute personne disposant de `dlp.read` sur ce périmètre le voit.
+3. Avec `dlp.publish`, sélectionnez **Publier le brouillon**. Le bouton est indisponible tant que vous avez des modifications non enregistrées. La publication crée une nouvelle révision de la politique, que les postes reçoivent à leur prochaine synchronisation.
+
+Vous pouvez donc confier la préparation des règles à une personne et leur mise en vigueur à une autre. Le journal d'audit enregistre chaque étape sous `dlp.draft` et `dlp.publish`.
+
+Si quelqu'un publie une autre version pendant que votre brouillon attend, **Revoir les changements sur la politique active** apparaît. Ouvrez-le, comparez la politique active au brouillon, puis sélectionnez **Enregistrer** pour fonder votre brouillon sur la révision courante avant de publier. La publication du résultat remplace la politique active par votre brouillon : recopiez-y tout changement que vous voulez conserver. Si le serveur répond « Reload the policy and draft. », une autre personne a enregistré avant vous : rechargez la page.
+
+![Milvago - Un brouillon DLP enregistré en attente de publication](/img/docs/fr/administration-data-loss-prevention-01.png)
 
 ## Choisir les usages concernés
 
@@ -91,7 +106,7 @@ Les règles obligatoires héritées figurent séparément avec leur organisation
 
 La publication vérifie les politiques combinées, les capacités des cibles et l’autorisation d’inspection native. Un dépassement des limites du moteur refuse toute la modification. Le contrôle est borné à 1 024 organisations et 4 096 périmètres par modification ; au-delà, la modification est refusée sans application partielle. L’inspection native n’est jamais activée silencieusement dans un périmètre qui l’avait refusée : activez-la explicitement ou limitez la règle parentale aux navigateurs. Changer un poste de groupe ne retire pas la contribution. Un contrôle incompatible reste fermé et se distingue d’une protection appliquée.
 
-Le laboratoire Enterprise évalue la politique effective enregistrée, avec les règles obligatoires. Enregistrez les modifications locales avant de les tester.
+Le laboratoire Enterprise évalue la politique effective en vigueur, avec les règles obligatoires. Publiez une nouvelle règle en Simulation avant de l'y tester ; un brouillon seulement enregistré ne fait pas partie de la politique en vigueur.
 
 ## Exécuter toutes les règles
 
@@ -107,7 +122,7 @@ Le déploiement distingue le moteur du contrôle effectif de transmission. Enreg
 
 Les observations de transcriptions ou de télémétrie après envoi portent **Détecté après transmission** : elles ne peuvent pas empêcher l’envoi initial. La protection Antigravity nécessite un [déploiement Windows App ou CLI pris en charge](antigravity.md), avec un contrôle de transmission à jour. Découvrir une installation ne prouve ni capture ni protection. L’inspection couvre les surfaces textuelles prises en charge ; les octets des fichiers, images, OCR et extraction documentaire restent hors de cette inspection.
 
-Avec la DLP dédiée, un collage doit tenir dans une inspection locale complète de 32 Kio en UTF-8. Au-delà, il est refusé pour ne pas manquer une condition répartie entre fragments. Une route de téléversement opaque sans autorisation vérifiable propre au transfert est bloquée ; confirmer le choix d’un fichier ne qualifie pas tous ses transports ultérieurs.
+Quand une politique DLP dédiée s’applique, un collage doit tenir dans une inspection locale complète de 32 Kio en UTF-8. Au-delà, il est refusé pour ne pas manquer une condition répartie entre fragments. Une route de téléversement opaque sans autorisation vérifiable propre au transfert est bloquée ; confirmer le choix d’un fichier ne qualifie pas tous ses transports ultérieurs.
 
 Avec la DLP contextuelle, la requête finale doit exposer un groupe de texte complet correspondant exactement à l’envoi autorisé. Les changements d’espaces, les fragments, les blocs collés autorisés séparément, les prompts compressés ou illisibles et les collages convertis en pièce jointe sans contenu et contexte de téléversement vérifiés sont refusés. Un service pris en charge ne signifie pas que tous ses formats de transfert sont qualifiés. En vue agrégée de Déploiement, un compteur de statut ne s’affiche que s’il couvre le nombre minimal configuré de postes distincts.
 
@@ -123,12 +138,15 @@ Les clés API utilisent les mêmes droits que la console :
 
 | Opération | REST |
 | --- | --- |
-| Lire/enregistrer la politique d’organisation | `GET` / `PUT /api/dlp/settings` |
-| Lire/enregistrer une politique de groupe ou poste | `GET` / `PUT /api/groups/{id}/dlp` ou `/api/devices/{id}/dlp` |
+| Lire la politique d’organisation en vigueur | `GET /api/dlp/settings` |
+| Lire une politique de groupe ou de poste en vigueur | `GET /api/groups/{id}/dlp` ou `GET /api/devices/{id}/dlp` |
+| Lire/enregistrer un brouillon | `GET` / `PUT /api/dlp/draft`, `/api/groups/{id}/dlp/draft` ou `/api/devices/{id}/dlp/draft` |
+| Publier un brouillon | `POST` sur la même adresse de brouillon suivie de `/publish`, avec sa `version` |
+| Enregistrer et publier en un seul appel | `PUT` sur l’adresse de la politique |
 | Compiler/évaluer | `POST /api/dlp/compile`, `POST /api/dlp/evaluate` |
 | Déploiement/décisions | `GET /api/dlp/status`, `GET /api/dlp/decisions` |
 
-L’enregistrement exige `policy.manage` et la `revision` courante. Les décisions exigent `events.read` et une visibilité individuelle. Le domaine de politique est `endpoint`.
+La lecture exige `dlp.read`. Enregistrer un brouillon, compiler et évaluer exigent `dlp.manage`. Publier, y compris par un `PUT` direct sur l’adresse de la politique, exige `dlp.publish`. Les brouillons portent une `version` et la politique une `revision` : une valeur périmée renvoie HTTP 409. Les décisions exigent `dlp.decisions.read` et une visibilité individuelle. Le domaine de politique est `endpoint`.
 
 Enterprise expose `dlp_settings`, `dlp_group_policy`, `dlp_device_policy`, `dlp_status`, `dlp_decisions`, `dlp_compile` et `dlp_evaluate` via MCP. Ces outils lisent ou calculent sans enregistrer ni activer une politique. Une évaluation API/MCP transmet l’exemple au serveur Milvago. L’intégration administre la protection des postes ; elle ne filtre pas les réponses REST Milvago ni les autres résultats MCP. Isolation des organisations et droits sur le contenu et l’identité restent applicables. Voir [Clés API et MCP](../mon-profil/cles-api.md).
 

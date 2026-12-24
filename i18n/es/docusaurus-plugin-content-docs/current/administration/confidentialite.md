@@ -7,14 +7,14 @@ title: Confidencialidad
 
 ## Acceder a la pantalla
 
-En la barra lateral, haga clic en **Administración** > **Confidencialidad**. Necesita `settings.manage` para cambiar ajustes; con solo el derecho de borrar identidad, está disponible la rotación de alias.
+En la barra lateral, haga clic en **Administración** > **Privacidad**. Necesita `privacy.read` para ver los ajustes y `privacy.manage` para cambiarlos. La rotación de alias requiere `identity.rotate`.
 
 1. Modifique los ajustes necesarios.
 2. Indique un motivo de al menos 8 caracteres.
 3. Haga clic en **Guardar** y complete la verificación MFA si se solicita.
 4. Al volver a la consola, compruebe que se muestran los nuevos valores; se aplican sin volver a introducir los campos.
 
-La pantalla Privacidad responde a la pregunta « **hasta dónde identifica la plataforma a las personas** ». Configura la seudonimización predeterminada, la agregación de los informes, la conservación de los vínculos de identidad y los envíos al editor. El acceso exige el permiso `settings.manage` (« Gestionar los ajustes »); una cuenta que solo porta el derecho de revelar una identidad ve aquí la única rotación de alias.
+La pantalla Privacidad responde a la pregunta « **hasta dónde identifica la plataforma a las personas** ». Configura la seudonimización predeterminada, la agregación de los informes, la conservación de los vínculos de identidad y los envíos al editor. El acceso exige `privacy.read` (« Ver los ajustes de privacidad ») o `identity.rotate` (« Renovar los alias »); los cambios exigen `privacy.manage` (« Gestionar la privacidad »).
 
 Toda modificación exige un **motivo escrito** de al menos 8 caracteres — « Este motivo se conserva en el registro de auditoría. » — y una **autenticación multifacto reciente**: si falta, el servidor la rechaza y la consola redirige a la verificación, luego aplica la modificación al volver sin hacerla reintroducir.
 
@@ -43,15 +43,15 @@ El vínculo entre la persona y sus eventos caduca independientemente de la conse
 
 Un alias vincula los eventos de una misma persona sin mostrar su nombre. La rotación cambia los alias de **la organización seleccionada**, por ejemplo después de compartir una exportación seudonimizada. No se propaga a las organizaciones filiales ni elimina los eventos.
 
-La **rotación de los alias** recalcula los seudónimos de todas las personas y revoca los levantamientos de identidad activos. Exige el derecho de eliminación de identidad, un motivo escrito, y porta su propia advertencia: « Recalcular los alias y revocar las revelaciones activas. La rotación no garantiza el anonimato; los datos ya exportados y las correlaciones siguen siendo posibles. » La confirmación lee « Alias recalculados: N. Revelaciones activas revocadas. »
+La **rotación de los alias** recalcula los seudónimos de todas las personas y revoca los levantamientos de identidad activos. Exige `identity.rotate`, un motivo escrito y un segundo factor reciente, y porta su propia advertencia: « Recalcular los alias y revocar las revelaciones activas. La rotación no garantiza el anonimato; los datos ya exportados y las correlaciones siguen siendo posibles. » La confirmación lee « Alias recalculados: N. Revelaciones activas revocadas. »
 
 ## El levantamiento de identidad, en otras partes de la consola
 
-La rotación no es más que un lado del equilibrio: una identidad se **levanta** desde el detalle de una conversación (15 minutos, motivo obligatorio, lectura auditada) y se **recompone** sola al vencimiento de los vínculos de identidad. Véase [Conversaciones](../monitoring/conversations.md).
+La rotación no es más que un lado del equilibrio: una persona con `identity.reveal` puede mostrar una identidad durante 15 minutos desde el detalle de un evento. El motivo es obligatorio y la acción se audita. Una vez vencido el vínculo de identidad, la identidad ya no se puede revelar. Véase [Revelar una identidad](../monitoring/conversations.md#reveal-an-identity).
 
 ## Datos compartidos con el editor
 
-Cualquier cuenta con `settings.manage` ve el panel **Datos compartidos con el editor**. Permite elegir por separado:
+El panel **Datos compartidos con el editor** se ve con `privacy.read` y se modifica con `privacy.manage`. Cada opción es independiente:
 
 - **Importar automáticamente el catálogo del editor** — importa el catálogo firmado si hay una conexión configurada. Esta opción solo aparece para la organización raíz y se aplica a toda la instancia. Por sí sola no envía telemetría.
 - **Compartir el estado de los detectores** — consentimiento propio de la organización que comparte el estado agregado de los detectores por proveedor y revisión, sin texto de conversaciones.

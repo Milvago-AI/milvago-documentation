@@ -31,6 +31,10 @@ Para abrir la pantalla de edición, seleccione **Administración → Catálogo d
 - Un catálogo **publicado conserva sus bytes firmados**: la reedición no los reescribe.
 - El servidor sigue siendo la autoridad: promover o publicar algo que no porta responde un error explícito, no un éxito silencioso.
 
+## Editar las entradas
+
+El editor separa **Navegador** y **Herramientas nativas**, con búsqueda y edición masiva. Un catálogo admite hasta 128 proveedores y 32 herramientas nativas. Los cambios van a un borrador: revise la vista previa y publique. Publicar cambia lo que detecta cada dispositivo de la instancia, así que pruebe antes en una instancia que no sea de producción.
+
 ## La salud de los detectores
 
 La pantalla muestra el veredicto del servidor por proveedor **y por revisión**: servicio, estado, revisión aplicada, dispositivos, solicitudes vistas por el detector de red y por el detector DOM. Los estados leen en términos de catálogo — una regla de red que ya no corresponde, selectores renombrados por el sitio:

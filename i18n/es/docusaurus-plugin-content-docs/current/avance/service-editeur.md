@@ -21,12 +21,25 @@ Milvago Community también requiere estas tres variables, pero no se introduce u
 
 ## Elegir las funciones en la consola
 
-1. Inicie sesión con `settings.manage` y MFA reciente.
+1. Inicie sesión con `privacy.manage` y MFA reciente.
 2. En el menú lateral, abra **Administración → Privacidad**.
 3. En **Datos compartidos con el editor**, seleccione las opciones adecuadas: **Importar automáticamente el catálogo del editor**, **Compartir el estado de los detectores** o **Compartir el número de equipos**.
 4. Introduzca el motivo requerido y seleccione **Guardar**. La importación automática del catálogo solo se ofrece a la organización raíz.
 5. Si es propietario de la instancia, consulte la vista previa del servicio del editor mostrada bajo estas opciones.
 
 La conexión del servidor por sí sola no activa estas opciones.
+
+## Seguir las entregas
+
+La vista previa muestra exactamente lo que las opciones guardadas permiten que Milvago envíe. Mostrarla no envía nada. La **Cola del editor** muestra después el estado de las entregas, el número de intentos, el próximo intento y la **Última entrega correcta**.
+
+| Estado | Significado |
+| --- | --- |
+| **Vacía** | No hay nada en espera |
+| **Pendiente** | Un lote está esperando el envío |
+| **Reintento programado** | El último intento falló; el siguiente tiene fecha |
+| **Retenido: configuración o consentimiento modificado** | El destino, las credenciales o las opciones de compartición cambiaron después de preparar el lote |
+
+Milvago informa de un lote descartado cuando ha caducado o cuando cambiaron el destino, las credenciales o el consentimiento de compartición. Un lote descartado no se envía más tarde.
 
 Consulte [Privacidad](../administration/confidentialite.md) para los permisos y ajustes de la pantalla.

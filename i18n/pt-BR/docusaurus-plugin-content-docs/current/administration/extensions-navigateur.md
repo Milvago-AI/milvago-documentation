@@ -6,48 +6,56 @@ tags: [Enterprise]
 
 # Bloquear extensões IA do navegador
 
-Em **Administração → Shadow AI → Extensões do navegador**. É necessária a permissão `policy.manage`.
+Em **Administração → Shadow AI → Extensões do navegador**, o bloco **Extensões do navegador** permite ao administrador desativar as extensões oficiais visadas do Claude e do ChatGPT. O acesso exige `policy.manage`.
 
-1. Ativar **Bloquear Claude in Chrome**, **Bloquear ChatGPT no navegador**, ou ambos.
-2. Salvar as alterações.
-3. Aguardar a sincronização do dispositivo aprovado e a atualização das políticas do navegador; reiniciá-lo se necessário.
-4. Consultar **Acompanhamento dos dispositivos** e resolver erros antes de considerar o dispositivo protegido.
+1. Ative **Bloquear Claude in Chrome**, **Bloquear ChatGPT no navegador**, ou ambos.
+2. Selecione **Salvar alterações**.
+3. Aguarde a sincronização do dispositivo aprovado e, depois, a atualização das políticas da máquina pelo navegador. Reinicie o navegador se necessário.
+4. Consulte **Acompanhamento dos dispositivos**. Um relatório com falha ou desatualizado deve ser investigado antes de considerar o dispositivo protegido.
 
-Os dois controles vêm desativados. Eles também afetam extensões instaladas **antes do Milvago Enterprise**: elas devem ficar inutilizáveis e novas instalações devem ser recusadas após a aplicação da política. O controle não depende de a extensão Milvago estar carregada.
+Os dois controles vêm desativados. O bloqueio também atinge extensões instaladas **antes do Milvago Enterprise**: a extensão existente deve ficar inutilizável e uma nova instalação deve ser recusada depois que o navegador aplicar a política. O bloqueio não depende de a extensão Milvago estar carregada.
 
 ## Entender o acompanhamento dos dispositivos
 
-A tabela mostra a extensão e o navegador, o estado e **O que fazer**. **Verificar o agente** indica que ele não informou compatibilidade; não confirma nenhum bloqueio no navegador. Reconstruir a aplicação web não atualiza o agente. Instale ou repare o agente Enterprise atualizado com o serviço **Milvago Native Collector**.
+A tabela mostra a extensão e o navegador, o estado e **O que fazer**. **Verificar o agente** significa que a compatibilidade não foi informada; não comprova se o navegador está bloqueando algo. Atualizar somente a aplicação web não atualiza o agente do dispositivo. Instale ou repare o agente Enterprise atualizado com o serviço **Milvago Native Collector**.
 
-Os **Detalhes técnicos** contêm as revisões informada e esperada e o código de diagnóstico. Sem relatório, zero não é apresentado como revisão aplicada. São revisões de configuração, não versões de extensão. A tabela é atualizada a cada 30 segundos e descreve apenas regras salvas. Os relatórios agregados mostram contagens sem nomes de dispositivos nem detalhes técnicos.
+Os **Detalhes técnicos** contêm a revisão informada, a revisão esperada e o código de diagnóstico. A falta de relatório aparece como **Não informado**, e não como revisão zero. São revisões de configuração, não versões de extensão. O acompanhamento é atualizado a cada 30 segundos e trata apenas de configurações salvas. Os relatórios agregados mostram contagens sem nomes de dispositivos nem detalhes técnicos.
 
-O retorno dos dispositivos é paginado: use **Próximo** e **Anterior** para consultar outros dispositivos da organização, grupo ou dispositivo selecionado. As contagens agregadas abrangem todo o escopo selecionado, além da página exibida.
+O acompanhamento dos dispositivos é paginado: use **Próximo** e **Anterior** para examinar outros dispositivos da organização, grupo ou dispositivo selecionado. As contagens agregadas abrangem todo o escopo selecionado, e não apenas a página exibida.
 
-## Extensões e navegadores
+## Alvos exatos e navegadores cobertos
 
 | Controle | Extensão oficial | Identificador Chromium |
 | --- | --- | --- |
 | Claude | Claude in Chrome | `fcoeoabgfenejglbffodgkkbkcdhcgfn` |
 | ChatGPT | ChatGPT, publicada pela OpenAI | `hehggadaopoacecdllhhajmbjkdcmajg` |
 
-ChatGPT é a extensão de controle do navegador. ChatGPT search e extensões de terceiros ficam fora do catálogo.
+O alvo ChatGPT é a extensão de controle do navegador, não o ChatGPT search. Extensões de terceiros com nomes parecidos ficam fora deste catálogo.
 
-São usadas políticas da máquina para Chrome, Edge, Chromium, Brave, Vivaldi e Arc nas plataformas Windows/Linux disponíveis; Arc não está disponível no Linux. O comportamento depende da versão e das fontes de políticas do navegador.
+As políticas da máquina cobrem Chrome, Edge, Chromium, Brave, Vivaldi e Arc nas plataformas Windows/Linux disponíveis. O Arc não é compatível com Linux. A qualificação depende da versão do navegador e das fontes de políticas dele; **Política gravada** não comprova que o navegador aplique o bloqueio.
 
-Firefox informa **Não aplicável: sem extensão oficial identificada**. Nenhum equivalente oficial das duas extensões foi verificado. Seu painel de IA integrado fica fora do controle; o mecanismo de mesclagem de políticas Firefox fica preparado para futuras extensões verificadas.
+O Firefox informa **Não aplicável**: nenhum equivalente oficial das duas extensões foi verificado para o Firefox. O painel de IA integrado dele fica fora destes controles. O mecanismo de mesclagem de políticas do Firefox é mantido para futuros alvos verificados.
 
-## Herança e estados
+## Organização, grupo e dispositivo
 
-Grupos e dispositivos têm a mesma seção **Extensões do navegador**. Prioridade: **dispositivo > grupo > organização**, com herança opcional da organização superior. A seção é herdada por inteiro: desmarcar a herança permite definir ambos os controles; marcá-la restaura os valores superiores. Uma exceção do dispositivo pode permitir o que seu grupo bloqueia. Ver [Herança](../introduction/heritage-configuration.md).
+Use o mesmo tópico **Extensões do navegador** em **Parque → Grupos** ou no editor de política do dispositivo. A prioridade é **dispositivo > grupo > organização**, com herança opcional da organização pai.
 
-**Política gravada** confirma a gravação e releitura das configurações, sem confirmar a aplicação por cada perfil do navegador. **Pendente** indica revisão antiga; **Verificar o agente**, ausência de relatórios do componente; **Indisponível**, erro, conflito ou relatório desatualizado; **Não aplicável**, bloqueio desativado ou ausência de extensão oficial ou plataforma compatível.
+A seção **Extensões do navegador** é herdada por inteiro. Desmarque a caixa de herança para definir os dois controles localmente; marque-a novamente para seguir o nível superior. Uma exceção do dispositivo pode, portanto, permitir uma extensão bloqueada pelo grupo. Veja [Herança da configuração](../introduction/heritage-configuration.md).
 
-O serviço privilegiado **Milvago Native Collector** aplica uma política assinada e vinculada ao dispositivo. O agente mantém seus privilégios. Uma falha de rede não remove um bloqueio adotado; desativar a coleta também não o remove.
+## Estados, remoção e solução de problemas
 
-Para desbloquear, desativar o controle e salvar no escopo efetivo. As entradas anteriores são restauradas sem sobrescrever alterações administrativas posteriores. Restrições GPO, MDM ou cloud podem continuar. No Linux, fontes `ExtensionSettings` concorrentes geram um conflito explícito.
+- **Política gravada**: as configurações da máquina foram gravadas e relidas. Isso não confirma que todos os perfis do navegador as aplicaram.
+- **Pendente**: o relatório pertence a uma revisão efetiva antiga.
+- **Verificar o agente**: este dispositivo não informou compatibilidade com o novo componente.
+- **Indisponível**: falta uma gravação, há um conflito de política ou falta um relatório recente. Confira o motivo e a página de políticas do navegador.
+- **Não aplicável**: o bloqueio está desativado, não há alvo oficial ou a plataforma não é compatível.
 
-Para remover o coletor nativo Enterprise no Linux, executar `sudo python3 uninstall-native.py` no pacote antes de apagar arquivos. Isso também interrompe a coleta nativa e restaura as políticas do navegador do coletor. Para alterar apenas o bloqueio de extensões, usar os controles. No Windows, o instalador realiza a restauração. Conflitos pendentes impedem uma remoção silenciosa.
+O serviço privilegiado **Milvago Native Collector** aplica a política assinada e vinculada à máquina. O agente mantém seus privilégios atuais. Uma falha de rede não remove automaticamente um bloqueio adotado. Desativar a coleta não desativa estes controles.
 
-Um administrador local ou root pode alterar políticas ou parar serviços. Não se garante cobertura contra esse acesso, extensões desconhecidas ou distribuições de navegador não qualificadas.
+Para desbloquear, desative o controle correspondente e salve no escopo efetivo. O Milvago restaura as entradas anteriores sem sobrescrever alterações posteriores do administrador. Uma restrição externa por GPO, MDM ou nuvem do navegador pode continuar valendo. No Linux, documentos `ExtensionSettings` conflitantes são informados em vez de substituídos silenciosamente.
 
-O controle de extensões está integrado ao coletor nativo Enterprise existente: **Milvago Native Collector** no Windows e **milvago-collector.service** no Linux. Nenhum serviço adicional de políticas do navegador é instalado. Ao atualizar uma instalação anterior com um componente separado, ele é parado e removido, preservando o registro protegido e as restrições adotadas.
+Para remover o coletor nativo Enterprise no Linux, execute `sudo python3 uninstall-native.py` a partir do pacote antes de remover os arquivos. Isso também interrompe a coleta nativa e restaura as entradas de política do navegador do coletor; conflitos não resolvidos impedem a remoção silenciosa. Para alterar apenas o bloqueio de extensões, use os controles. A remoção no Windows faz a compensação pelo instalador.
+
+Uma conta de administrador ou root pode alterar políticas da máquina ou parar serviços. Estes controles não garantem proteção contra uma conta dessas, identidades de extensão desconhecidas ou distribuições de navegador não qualificadas.
+
+O controle de extensões do navegador é integrado ao coletor nativo Enterprise existente: **Milvago Native Collector** no Windows e **milvago-collector.service** no Linux. Não há serviço adicional de políticas do navegador. Ao atualizar uma instalação anterior com um componente separado, ele é parado e removido, preservando o registro protegido das políticas e as restrições adotadas.

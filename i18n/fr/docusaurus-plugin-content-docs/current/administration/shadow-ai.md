@@ -9,7 +9,7 @@ title: Shadow AI
 
 ## Accéder à l’écran
 
-Ouvrez **Administration → Shadow AI** avec `policy.manage`. Choisissez une rubrique, modifiez les champs puis cliquez sur **Enregistrer les changements**. Changer de rubrique conserve le brouillon ; l’enregistrement applique toutes ses modifications. La découverte des plateformes possède son propre enregistrement.
+Ouvrez **Administration → Shadow AI** avec `policy.read` ; les modifications exigent `policy.manage`. Choisissez une rubrique, modifiez les champs puis cliquez sur **Enregistrer les changements**. Changer de rubrique conserve le brouillon ; l’enregistrement applique toutes ses modifications. La découverte des plateformes possède son propre enregistrement.
 
 Cet écran gère l’enrôlement, la collecte et l’accès aux services IA. Les expressions protégées, fichiers, masquages, remplacements se configurent dans [Data Loss Prevention](data-loss-prevention.md).
 
@@ -17,7 +17,17 @@ Les politiques enregistrées sont signées et révisées. Les installations reç
 
 ## Les sections
 
-La protection, le masquage local et les détecteurs réutilisables se configurent désormais dans [Data Loss Prevention](data-loss-prevention.md), avec les onglets Règles, Détecteurs, Dictionnaires, Laboratoire et Déploiement. Shadow AI conserve l’enrôlement, la collecte, les accès et la découverte des plateformes.
+| Groupe | Rubrique | Rôle |
+| --- | --- | --- |
+| **Données et protection** | **Enrôlement & collecte** | Quels postes peuvent transmettre, et ce qui est collecté |
+| | **Plateformes IA** | Plateformes nommées dans Découverte et, en Enterprise, blocage de plateformes |
+| | **Gouvernance IA** | [Autorisations par poste](ai-governance.md) ; exige `governance.read` |
+| **Accès aux outils IA** | **Sites web** | Observer, bloquer ou rediriger les services couverts |
+| | **Applications installées** (Enterprise) | Observer ou filtrer les applications IA natives |
+| | **Extensions navigateur** (Enterprise) | [Bloquer les extensions IA du navigateur](extensions-navigateur.md) |
+| | **Contrôle des modèles** (Enterprise) | Autoriser ou interdire des modèles |
+
+Pour choisir entre ces contrôles, voir [Contrôler l'accès à l'IA](controle-acces-ia.md).
 
 ## Enrôlement & collecte
 
@@ -53,7 +63,7 @@ La description de section porte la limite d'édition : « Community associe l'ex
 
 Le bouton **Purge**, à côté de **Conserver le texte des requêtes et réponses**, ouvre une fenêtre pour choisir une date limite et confirmer la suppression définitive des textes conservés avant cette date. Il est accessible avec le droit de purger les contenus (`content.purge`, propriétaire par défaut) et exige un second facteur récemment vérifié. Les métadonnées des événements sont conservées.
 
-## Services
+## Sites web
 
 « Le catalogue et les domaines autorisés viennent du serveur. Un service activé n'implique pas une couverture exhaustive de son interface. » Chaque service couvert porte :
 
@@ -83,18 +93,15 @@ Le confinement au niveau système (WFP sous Windows, SELinux sous Linux) ne couv
 :::
 
 
-## Règles DLP
-
-La protection, le masquage local et les détecteurs réutilisables se configurent désormais dans [Data Loss Prevention](data-loss-prevention.md), avec les onglets Règles, Détecteurs, Dictionnaires, Laboratoire et Déploiement. Shadow AI conserve l’enrôlement, la collecte, les accès et la découverte des plateformes.
-
 ## Plateformes IA
 
 En Community, un court message sous l’explication de la détection de présence indique : “Avec Milvago Enterprise, vous pouvez bloquer l’accès aux URL de ces plateformes IA.”
 
-Cette section se règle **au niveau de l'organisation** : Découverte se lit là, les plateformes qu'elle a le droit de nommer s'y choisissent. Elle porte deux réglages distincts :
+Cette section se règle **au niveau de l'organisation** : Découverte se lit là, les plateformes qu'elle a le droit de nommer s'y choisissent. Elle porte ces réglages distincts :
 
-- **Découvrir les domaines candidats** — « Une fois activée, la découverte inspecte localement les corps des requêtes en mémoire pour reconnaître leur structure, sans les conserver. » L'interrupteur écrit dans les réglages de confidentialité : il exige `settings.manage`, une MFA fraîche et un motif écrit d'au moins 8 caractères, conservé au journal d'audit. Désactivée par défaut, l'écran Découverte reste vide avec l'avis qui renvoie ici.
+- **Découvrir les domaines candidats** — « Une fois activée, la découverte inspecte localement les corps des requêtes en mémoire pour reconnaître leur structure, sans les conserver. » L'interrupteur écrit dans les réglages de confidentialité : il exige `privacy.manage`, une MFA fraîche et un motif écrit d'au moins 8 caractères, conservé au journal d'audit. Désactivée par défaut, l'écran Découverte reste vide avec l'avis qui renvoie ici.
 - **La liste des plateformes connues** — regroupées par catégorie (Assistants généralistes, Assistants de programmation, Agrégateurs multi-modèles…), avec recherche et compte « Plateformes : N · masquées de Découverte : N ». Décocher une plateforme la **masque de Découverte** : « Présence seule : ces plateformes sont signalées comme atteintes, rien n'est lu dans leurs pages. Masquer une plateforme continue d'enregistrer ses visites et la retire de Découverte ; l'afficher de nouveau restitue son historique. » Le masquage ne traverse pas le catalogue signé : c'est un choix de lecture, pas un changement de détection, et il ne produit pas de nouvelle révision de politique.
+- **Bloquer** (Enterprise) — empêche une plateforme listée de s'ouvrir dans les navigateurs des postes de l'organisation. Le changement prend effet sans **Enregistrer les changements**. Voir [Bloquer une plateforme IA](controle-acces-ia.md#block-an-ai-platform).
 
 Une plateforme que l'édition capture déjà n'apparaît jamais dans la liste : le serveur n'envoie que ce que cette édition ne capture pas en entier, et une plateforme capturée ne peut pas atteindre Découverte.
 

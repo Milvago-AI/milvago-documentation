@@ -51,6 +51,8 @@ Abra os detalhes do dispositivo e verifique o estado do coletor Claude Desktop. 
 
 Após ativar ou restabelecer a coleta, crie uma conversa Chat nova para verificar uma solicitação e sua resposta. Conversas anteriores e períodos de interrupção não são importados. A aba Code usa outro caminho de telemetria e a política Claude Desktop Agent; um coletor Chat funcional não comprova cobertura de Code ou Cowork. Para sessões Code locais, a Anthropic documenta as [configurações OpenTelemetry gerenciadas](https://code.claude.com/docs/en/monitoring-usage#administrator-configuration). A configuração Cowork no console Anthropic se aplica somente ao Cowork.
 
+Para o significado de cada estado de coletor, consulte [Dispositivos](../fleet/postes.md#native-collectors).
+
 ## Decisões DLP
 
 Um selo DLP conta eventos com evidência de regras. O detalhe mostra nome, identificador e revisão históricos, modo, consequência e resultado. Preparação, transmissão observada, cancelamento, bloqueio e detecção após envio são distintos. Uma tentativa bloqueada pode ficar isolada. Filtros também valem para visualizações e exportações. Eventos antigos sem evidência continuam sem atribuição; metadados não concedem leitura do texto. Consulte [Data Loss Prevention](../administration/data-loss-prevention.md).

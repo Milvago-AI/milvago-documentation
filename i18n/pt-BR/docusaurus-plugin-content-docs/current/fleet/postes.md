@@ -75,7 +75,7 @@ O botão "**Baixar o agente**" abre um diálogo de download apenas: ele não cri
 
 O diálogo oferece **Windows ZIP** (um download com o MSI, o script de instalação e o JSON de provisionamento desta organização) e **Linux RPM** (serviço systemd para todo o dispositivo). Se sua conta usar um segundo fator, o ZIP do Windows só é entregue se esse fator tiver sido verificado nos últimos 5 minutos; caso contrário, o console o solicita novamente e o download é retomado automaticamente. Uma conta sem segundo fator baixa diretamente, e uma chave de API nunca pode baixar o ZIP. O RPM Linux não pede nova verificação e ainda contém a chave de implantação. Após a instalação, o dispositivo se registra uma única vez e mantém o estado em um cache criptografado. A versão baixada aparece abaixo do cartão.
 
-**macOS ZIP** exige uma sessão pessoal e um segundo fator verificado nos últimos cinco minutos. Quando há uma versão verificada para esta edição, o ZIP contém o instalador (`.pkg`) e o arquivo `milvago-provision.json` da organização atual. Mantenha o ZIP e o JSON privados. Se o console indicar que não há uma versão verificada, entre em contato com o administrador do servidor.
+Para macOS, o diálogo oferece dois downloads. **Baixar o instalador do macOS (.pkg)** instala os arquivos do agente, mas não registra o Mac. O **ZIP de registro do macOS** exige uma sessão pessoal e um segundo fator verificado nos últimos cinco minutos. Quando há uma versão verificada para esta edição, o ZIP contém o instalador (`.pkg`) e o arquivo `milvago-provision.json` da organização atual. Mantenha o ZIP e o JSON privados. Se o console indicar que não há uma versão verificada, entre em contato com o administrador do servidor. A instalação nativa e o registro no macOS ainda não estão qualificados para produção: use-os apenas para avaliação.
 
 O MSI incluído em cada ZIP do Windows é idêntico para todas as organizações; o JSON é específico desta organização. Proteja o ZIP e o JSON. Girar a chave invalida os arquivos de provisionamento Windows e RPM Linux anteriores, sem afetar os dispositivos registrados.
 
@@ -104,7 +104,7 @@ As ações da ficha dependem do estado: "Aprovar" em um dispositivo em espera, "
 | **Usuário conectado** | conta do SO no momento do sinal, ou "Não sinalizado" |
 | **Domínio declarado** | domínio de máquina declarado na inscrição e seu tipo (Active Directory, Entra ID, realm Linux), ou ausente se o dispositivo não declarou nenhum — caso dos agentes anteriores à versão 0.5.45 |
 | **Grupo** | etiqueta de afetação, detalhada abaixo |
-| **Coletores nativos** | apenas Enterprise: estado de cada coletor de inventário, versão, último sucesso, árvores ignoradas e modificações de configuração gerida detectadas |
+| **Coletores nativos** | apenas Enterprise: estado de cada coletor, versão, último sucesso, árvores de armazenamento ignoradas e mudanças de configuração gerida; veja [Coletores nativos](#native-collectors) |
 | **Extensões do navegador** | presença viva da extensão por navegador, detalhada abaixo |
 | **Estado** | Em espera / Ativo / Revogado |
 | **Última conexão** | horário |
@@ -112,6 +112,26 @@ As ações da ficha dependem do estado: "Aprovar" em um dispositivo em espera, "
 #### O grupo de um dispositivo
 
 A linha Grupo lê-se em dois tempos. Fechada, ela mostra a afetação corrente — a etiqueta do grupo, clicável para sua ficha, ou "Nenhum grupo" — seguida do link "Abrir o grupo". Um clique na etiqueta transforma a linha em lista de escolha: uma etiqueta por grupo da organização, mais "Nenhum grupo" para desvincular o dispositivo. Clicar o grupo já portado fecha a linha sem registrar nada.
+
+#### Coletores nativos {/* #native-collectors */}
+
+:::enterprise
+
+Cada aplicativo nativo tem seu próprio estado. Um aplicativo instalado não é necessariamente coletado.
+
+| Estado | O que fazer |
+| --- | --- |
+| "Reinicie o Claude Code ou o Codex para aplicar a nova configuração" | Encerre o aplicativo e abra-o novamente |
+| "Aguardando a telemetria da ferramenta" | Envie uma nova solicitação no aplicativo e aguarde a próxima sincronização |
+| "Texto coletado" | Nada: metadados e texto chegam |
+| "Somente metadados, nenhum texto coletado" | Esperado quando a retenção de texto está desativada; caso contrário, confira a [política de coleta](../administration/shadow-ai.md) |
+| "Captura de conversas suspensa: esta versão do aplicativo não foi validada…" | Atualize o agente e o catálogo de detecção quando essa versão for compatível |
+| "Captura de conversas indisponível: não foi possível acessar o armazenamento local de conversas." | Confira se o aplicativo está instalado normalmente e se o usuário o abriu pelo menos uma vez |
+| "Algumas conversas não puderam ser coletadas: seu formato ou tamanho não é compatível…" | Confira o número de árvores de armazenamento ignoradas e depois atualize o agente |
+| "Captura de conversas desativada pela política ou indisponível porque sua autorização está ausente ou é inválida." | Confira a coleta e **Aplicativos instalados** na política efetiva |
+| "A telemetria do Codex é substituída pela configuração do usuário…" | Remova a seção `[otel]` do arquivo `~/.codex/config.toml` do usuário e reinicie o Codex |
+
+:::
 
 #### As extensões de navegador
 
@@ -165,7 +185,7 @@ A revogação mantém o histórico do dispositivo. Você pode manter a chave de 
 Três ações diferentes, a não confundir:
 
 - **Aprovar**: dar acesso. Reservada ao dispositivo em espera; o dispositivo passa ao estado ativo e começa a transmitir.
-- **Revogar**: cortar o acesso conservando o histórico. A confirmação o enuncia: o dispositivo "perderá o acesso ao envio de eventos e às novas políticas. Será necessária uma nova inscrição para restabelecer o acesso."
+- **Revogar**: cortar o acesso conservando o histórico. A confirmação o enuncia: o dispositivo "perderá o acesso ao envio de eventos e às novas políticas. A revogação é permanente: para registrar este dispositivo novamente, exclua-o e reinstale nele o pacote da organização."
 - **Excluir**: ir mais longe que a revogação, definitivamente. A confirmação porta o texto completo: "A exclusão remove a identidade do dispositivo: ele perde imediatamente o direito de reportar, exatamente como se estivesse revogado, e seu agente descarta a fila local. É permanente e vai além da revogação: o dispositivo desaparece do console junto com seus eventos, sua exceção de política e suas observações locais. A revogação interrompe os envios, mas preserva o histórico." Excluir um dispositivo exige um segundo fator verificado há instantes e nunca está disponível para uma chave de API, porque a exclusão apaga todo o histórico dele — eventos e o texto retido das solicitações e respostas incluído. Enquanto o dispositivo ainda tiver texto retido, excluí-lo também exige o direito de purgar conteúdos (`content.purge`, reservado ao proprietário por padrão); caso contrário, o servidor recusa com "Este dispositivo ainda tem texto de prompt retido: excluí-lo exige o direito de purgar conteúdos."
 
 ![Milvago - Aprovar, revogar, excluir](/img/docs/en/fleet-postes-08.png)

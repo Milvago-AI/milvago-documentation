@@ -43,6 +43,7 @@ Use `members.assign_role` para asignar un rol, `members.update_language` para ca
 
 - **Cambiar el rol**: el nuevo rol se aplica tras una nueva conexión, y las sesiones actuales del miembro se invalidan. La lista de roles propuestos omite « Propietario » si usted no es propietario.
 - **Cambiar el idioma**: el idioma se aplica a la próxima apertura de la consola por este miembro; « Predeterminado » sigue el idioma de su navegador, o el inglés si no se ofrece. Sus sesiones permanecen abiertas.
+- **Permisos efectivos**: muestra lo que esta persona puede hacer en la organización actual y de dónde proviene su rol. Requiere `roles.read`. Véase [Roles](roles.md#check-effective-permissions).
 - **Retirar el acceso**: el miembro pierde el acceso a esta organización y sus sesiones se invalidan; su identidad en el proveedor de inicio de sesión se conserva. En su propia cuenta, un aviso precede a la confirmación.
 
 El último propietario de una organización no puede ser ni degradado ni retirado: ya sea vía **Cambiar el rol** o **Retirar el acceso**, el servidor rechaza con « Asigne otro propietario antes de retirar o degradar al último propietario. » Asigne primero un segundo propietario.

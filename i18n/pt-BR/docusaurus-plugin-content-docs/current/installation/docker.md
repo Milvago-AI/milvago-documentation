@@ -3,11 +3,17 @@ sidebar_position: 2
 title: Instalação com Docker
 ---
 
-# Instalação com Docker
+# Instalar o Milvago Community
 
-## Antes de começar
+Esta página trata do Milvago Community. Para a Enterprise, consulte [Instalação Enterprise](enterprise.md).
 
-Para acesso compartilhado, prepare um host Linux com acesso como `root` ou por `sudo`. Instale o `curl`, sincronize o relógio do host e prepare externamente a este instalador um DNS e um proxy reverso HTTPS que encaminhem para a porta `4020` do endereço IP privado do host Milvago. O script não cria registros DNS nem certificados.
+## 1. Preparar o servidor
+
+Use um servidor Linux com acesso à Internet, Bash, `curl` e uma conta `root` ou com permissão para usar `sudo`. O comando `curl` precisa estar disponível antes de executar o comando abaixo.
+
+Para acesso compartilhado, escolha o endereço que as pessoas usarão para abrir o Milvago, como `https://milvago.example.com`. Configure o DNS e um proxy reverso HTTPS que encaminhe as solicitações para o endereço IP privado do servidor Milvago na porta **4020**. Permita essa conexão no firewall do servidor. O instalador configura a URL da aplicação; ele não cria registros DNS nem emite o certificado HTTPS.
+
+Confirme que o relógio do servidor está sincronizado, principalmente antes de configurar a autenticação de dois fatores.
 
 A partir do instalador 1.0.3, um comando Docker existente é verificado antes da instalação de pré-requisitos ou pacotes Docker. No WSL, um comando encontrado em `/mnt/` é recusado com instruções para ativar **Docker Desktop > Settings > Resources > WSL integration** para essa distribuição. Se `docker --version` falhar, repare ou remova o comando existente antes de tentar novamente. Um comando Docker do Linux que funciona é preservado; Docker ou Compose ausentes ainda podem ser instalados em distribuições compatíveis.
 
@@ -27,19 +33,35 @@ O instalador ainda não configura backups automáticos fora do local nem recuper
 
 Um volume Docker persistente sobrevive à substituição do contêiner; ele não protege contra a perda do host. A recuperação física do PostgreSQL restaura todo o cluster, incluindo o banco de identidade quando ele compartilha esse cluster. Consulte a [recuperação do PostgreSQL](https://www.postgresql.org/docs/18/continuous-archiving.html). Ela também pode reverter alterações de contas, sessões e credenciais MFA. Mantenha o tráfego da aplicação parado até reconciliar as revogações de acesso e as decisões de exclusão vigentes. Uma verificação de backup bem-sucedida não basta para determinar que a recuperação é segura.
 
-## Instalar a versão publicada mais recente
-
-Execute o comando a seguir:
+## 2. Executar o instalador
 
 ```bash
 curl -fsSL https://get.milvago.ai | bash
 ```
 
-Não é necessário login no GitHub, token do GitHub ou credencial de registro. O instalador publicado mais recente fixa uma versão e um resumo exatos da imagem. Ele também verifica a assinatura cosign da imagem, os hashes SHA-256 e as assinaturas Ed25519 dos agentes.
+Não é necessário conta no GitHub, token ou login em registro. Esse endereço fornece o instalador publicado mais recente; cada instalador fixa uma versão exata do servidor e o resumo da imagem.
+
+O instalador verifica os utilitários necessários, entre eles `tar`, `gzip` e os certificados de autoridades. Ele pode instalar pré-requisitos ausentes por meio de `apt-get`, `dnf` ou `yum` e instalar o Docker Engine e o Compose em distribuições compatíveis. Ele pode pedir sua senha do `sudo`. Isso não garante compatibilidade com todas as distribuições ou versões do Linux.
+
+A imagem do servidor é pública. O instalador verifica sua assinatura cosign e confere o SHA-256 do pacote de agentes Community, os manifestos de atualização assinados com Ed25519 e a expiração antes de disponibilizar os downloads do agente.
 
 Cada instalador de versão gerado também fixa os arquivos auxiliares de instalação e a chave pública de verificação das imagens. Ele verifica o conteúdo antes de usá-los. Uma atualização renova esses arquivos gerenciados e preserva o Compose base, o script de inicialização do PostgreSQL e a configuração privada existente. Coloque suas adaptações em outro arquivo de configuração; não edite os arquivos auxiliares gerenciados nem substitua a chave de verificação.
 
-O instalador solicita `Milvago public URL [http://localhost:4020]:`. Para acesso compartilhado, informe a URL pública que as pessoas usarão para abrir o Milvago, por exemplo `https://milvago.example.com`. Ela deve usar `http` ou `https` e não pode incluir caminho, consulta nem fragmento. Um valor inválido interrompe a instalação. Esse modo público vincula o gateway à rede do host na porta `4020`; mantenha o proxy reverso HTTPS à frente dele.
+## 3. Escolher acesso local ou público
+
+Na pergunta:
+
+```text
+Milvago public URL [http://localhost:4020]:
+```
+
+Para acesso compartilhado, informe o endereço público completo:
+
+```text
+https://milvago.example.com
+```
+
+O prefixo `https://` ou `http://` é obrigatório. Você pode incluir uma porta, mas não caminho, consulta nem fragmento. Uma URL inválida interrompe o instalador com uma mensagem explicativa. Ele não adiciona o protocolo automaticamente. Esse modo público vincula o gateway à rede do host na porta `4020`; mantenha o proxy reverso HTTPS à frente dele.
 
 Deixe a pergunta vazia para uma instalação local. Ela usa `http://localhost:4020` e vincula a porta `4020` somente a `127.0.0.1`. Um valor explícito `http://localhost:4020` ou `http://127.0.0.1:4020` seleciona o mesmo modo local. O modo local não abre portas adicionais no host; a aplicação e o serviço de identidade permanecem internos.
 
@@ -49,13 +71,17 @@ Abra uma instalação local em um navegador no próprio servidor. De outro compu
 ssh -L 4020:127.0.0.1:4020 usuario@servidor
 ```
 
-Para ignorar essa pergunta, informe a URL no comando. O `sudo` ainda poderá ser solicitado se for necessário instalar pacotes:
+A pergunta é lida do terminal mesmo quando o script é enviado por pipe ao Bash. Sem terminal de controle e sem URL fornecida, o instalador seleciona o modo local.
+
+### Informar a URL diretamente
+
+Para pular a pergunta, informe a URL ao Bash no mesmo comando:
 
 ```bash
 curl -fsSL https://get.milvago.ai | MILVAGO_PUBLIC_URL=https://milvago.example.com bash
 ```
 
-O instalador pode instalar automaticamente pré-requisitos por meio de `apt-get`, `dnf` ou `yum`, e componentes do Docker nas distribuições compatíveis. Ele não garante compatibilidade com todas as distribuições ou versões do Linux. A pergunta sobre a URL é lida do terminal, mesmo na execução por pipe. Sem terminal de controle e sem URL fornecida, ele seleciona o modo local.
+Substitua o endereço de exemplo pelo seu. A mesma validação se aplica. Isso pula a pergunta da URL; não dispensa a autenticação `sudo` quando necessária. Sem terminal, `MILVAGO_PUBLIC_URL` é obrigatória.
 
 Para uma instalação local não interativa, defina a variável vazia:
 
@@ -67,7 +93,9 @@ O modo localhost padrão está disponível a partir da versão `1.0.2` do instal
 
 Em uma execução posterior, o instalador preserva a URL configurada. Ele para se uma URL fornecida, inclusive uma mudança entre modo local e público, entrar em conflito com ela; altere-a em **Administração > Configurações**.
 
-## Concluir a configuração
+## 4. Concluir a configuração
+
+Quando a instalação terminar:
 
 1. Abra a URL exibida pelo instalador.
 2. Consulte `MILVAGO_SETUP_TOKEN` no arquivo privado `.env` no caminho indicado pelo instalador. Uma instalação nova normalmente usa `$HOME/milvago-community`. Se o script estiver em uma cópia existente do repositório do Milvago, poderá usar esse diretório. O caminho absoluto informado em `MILVAGO_DIR` tem prioridade.
@@ -76,9 +104,9 @@ Em uma execução posterior, o instalador preserva a URL configurada. Ele para s
 
 Mantenha o arquivo `.env` privado. Ele contém os segredos da instância.
 
-## Instalar uma versão fixada
+## Instalar uma versão específica
 
-Em um servidor Linux, baixe anonimamente os ativos imutáveis da versão `v1.0.5`, verifique-os e execute o instalador:
+Para escolher uma versão explicitamente e verificar os arquivos baixados antes de executar, use a URL exata da versão. Para o servidor **1.0.5**, que usa o agente e a extensão Community **0.6.4**:
 
 ```bash
 mkdir -p milvago-install && cd milvago-install

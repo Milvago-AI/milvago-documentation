@@ -13,7 +13,7 @@ En la barra lateral, haga clic en **Supervisión > Informes**. Requiere `reports
 2. Haga clic en un nodo para aislar o retirar una selección.
 3. Haga clic en **Exportar** para descargar todas las semanas publicadas del desglose actual; sin semanas, el botón no aparece.
 
-Reports es la vista de síntesis **agregada y publicada** de los usos: semanas completas y fijas, publicadas una vez, jamás recalculadas. Responde a « ¿qué pasa, semana tras semana, por equipo o por parque? » sin exponer a los individuos: los grupos pequeños y los vínculos identificantes se omiten.
+Reports es la vista de síntesis **agregada y publicada** de los usos: semanas completas y fijas, publicadas una vez, jamás recalculadas. Responde a « ¿qué pasa, semana tras semana, por equipo o por parque? » sin exponer a los individuos: los grupos pequeños y los vínculos identificantes se omiten. Para un informe imprimible sobre un período y unos filtros que usted elija, use el [informe de síntesis](rapport-synthese.md).
 
 Exige el permiso `reports.aggregate` — es la única pantalla de Monitoring accesible a un lector de agregados sin lectura de los dispositivos ni de las conversaciones.
 

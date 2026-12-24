@@ -5,26 +5,42 @@ title: Data Loss Prevention
 
 # Data Loss Prevention
 
-Abra **Administração → Data Loss Prevention** com `policy.manage`. Gerencie **Regras**, **Detectores**, **Dicionários**, **Laboratório** e **Implantação**. Shadow AI mantém inscrição, coleta, acesso a serviços e descoberta.
+Abra **Administração → Data Loss Prevention** com `dlp.read`. Preparar alterações exige `dlp.manage`; colocá-las em vigor exige `dlp.publish`. Gerencie **Regras**, **Detectores**, **Dicionários**, **Laboratório** e **Implantação**. Shadow AI mantém inscrição, coleta, acesso a serviços e descoberta.
 
 Novas organizações começam com a inspeção de dados e o registro de decisões DLP ativados. A edição Enterprise também ativa a inspeção de aplicações nativas por padrão. Nenhuma regra de proteção é ativada automaticamente. As escolhas salvas e as configurações anteriores de inspeção são preservadas na atualização. Essas opções não ativam a retenção de prompts. Em Implantação, a coluna Dispositivo mostra o nome quando as permissões e as configurações de privacidade permitem; as visualizações com aliases e agregadas mantêm suas restrições.
 
-Use **Desativar** na lista de regras para interromper sua avaliação preservando o nome, a condição, o escopo e a consequência. **Ativar** habilita diretamente uma regra desativada na lista, com as verificações habituais do servidor. Abra a regra para ajustá-la ou escolher Simulação antes de testar. Para remover uma regra permanentemente, abra-a e escolha **Excluir regra**. A atribuição histórica permanece disponível após a desativação ou exclusão.
+Use **Desativar** na lista de regras para interromper sua avaliação preservando o nome, a condição, o escopo e a consequência. **Ativar** habilita diretamente uma regra desativada na lista. Os dois botões atualizam o rascunho: publique-o para mudar o que os dispositivos aplicam. Abra a regra para ajustá-la ou escolher Simulação antes de testar. Para remover uma regra permanentemente, abra-a e escolha **Excluir regra**. A atribuição histórica permanece disponível após a desativação ou exclusão.
 
 ## Criar e aplicar uma regra
 
-A tabela apresenta aplicação, modo, consequência e prioridade. Pesquise por nome, modo ou ação. **Nova regra** ou o nome de uma regra abre o formulário à direita. Salvar publica o objeto com a política atual; fechar um formulário alterado pede confirmação antes de descartar alterações.
+A tabela apresenta aplicação, modo, consequência e prioridade. Pesquise por nome, modo ou ação. **Nova regra** ou o nome de uma regra abre o formulário à direita. Salvar adiciona o objeto ao rascunho da política; fechar um formulário alterado pede confirmação antes de descartar alterações.
 
 1. Dê um nome e comece em **Simulação**.
 2. Em **Aplica-se a**, escolha a **Organização** atual, **Grupos de dispositivos** ou **Dispositivos**. Abra a lista suspensa com pesquisa integrada e marque um ou mais destinos. A seleção é mantida ao pesquisar e mudar de página. A regra corresponde a qualquer destino selecionado e executa uma única vez. Uma seleção vazia é inválida. Os nomes respeitam suas permissões. Uma política de grupo/dispositivo já limita sua aplicação.
 3. Defina a **Condição**: texto, detector ou upload. Combine com AND, OR, NOT ou XOR. XOR significa exatamente uma condição verdadeira, mesmo com mais de duas alternativas.
 4. Defina o **Escopo** pelos usos abaixo.
 5. Escolha uma **Consequência** compatível com a condição: registrar a correspondência, alertar e solicitar confirmação, bloquear, ocultar correspondências precisas ou substituir um termo detectado.
-6. Salve, teste no **Laboratório** e confira **Implantação** antes de ampliar a ativação.
+6. Selecione **Salvar alterações**. O console mostra "Rascunho salvo. Publique para aplicar."
+7. Selecione **Publicar rascunho** enquanto a regra ainda está em Simulação, teste-a no **Laboratório** e confira **Implantação**.
+8. Defina a regra como **Ativo**, salve e publique novamente.
 
 Os grupos e dispositivos selecionados aparecem como tags removíveis abaixo da lista. Remover a última tag deixa uma seleção vazia inválida; nunca seleciona toda a organização.
 
-Os três ícones no alto à direita selecionam visual, linguagem ou lado a lado, o padrão. Linguagem inválida continua visível e impede salvar. Uma alteração concorrente recusa o salvamento: mantenha o rascunho e compare com a revisão atual.
+Os três ícones no alto à direita selecionam visual, linguagem ou lado a lado, o padrão. Linguagem inválida continua visível e impede salvar.
+
+## Salvar um rascunho e depois publicá-lo
+
+Salvar nunca muda o que os dispositivos aplicam. A política em vigor permanece igual até que alguém publique o rascunho.
+
+1. Edite regras, detectores, dicionários ou as opções acima da lista e salve com `dlp.manage`. O servidor verifica a política e armazena um rascunho para esta organização, grupo ou dispositivo.
+2. Revise o rascunho. Todos com `dlp.read` neste escopo podem vê-lo.
+3. Com `dlp.publish`, selecione **Publicar rascunho**. O botão fica indisponível enquanto você tiver edições não salvas. A publicação cria uma nova revisão da política, que os dispositivos recebem na próxima sincronização.
+
+Assim, uma pessoa pode preparar as regras e outra colocá-las em vigor. O log de auditoria registra cada etapa como `dlp.draft` e `dlp.publish`.
+
+Se alguém publicar outra versão enquanto seu rascunho aguarda, **Revisar alterações com a política ativa** aparece. Abra, compare a política ativa com o rascunho e selecione **Salvar** para basear o rascunho na revisão atual antes de publicar. Publicar o resultado substitui a política ativa pelo seu rascunho: copie para ele toda alteração que quiser manter. Se o servidor responder "Reload the policy and draft.", outra pessoa salvou primeiro: recarregue a página.
+
+![Milvago - Um rascunho DLP salvo aguardando publicação](/img/docs/pt-BR/administration-data-loss-prevention-01.png)
 
 ## Escolher onde a IA é usada
 
@@ -91,7 +107,7 @@ Regras obrigatórias herdadas aparecem separadas com sua organização de origem
 
 Publicar verifica políticas combinadas, capacidades e consentimento de inspeção nativa. Ultrapassar limites do motor recusa toda a alteração. A validação permite até 1.024 organizações e 4.096 escopos por mudança; ultrapassar esse limite não gera aplicação parcial. A inspeção nativa nunca é ativada silenciosamente em um escopo que a recusou: ative-a explicitamente ou limite a regra aos navegadores. Mover um dispositivo não remove a contribuição. Controles incompatíveis permanecem fechados e se distinguem de proteção aplicada.
 
-O laboratório Enterprise avalia a política efetiva salva com as contribuições obrigatórias. Salve alterações locais antes de testar.
+O laboratório Enterprise avalia a política efetiva em vigor, incluindo as regras obrigatórias. Publique uma nova regra em Simulação antes de testá-la ali; um rascunho apenas salvo não faz parte da política em vigor.
 
 ## Regras simultâneas
 
@@ -107,7 +123,7 @@ A implantação separa disponibilidade do motor e controle de transmissão. Salv
 
 Observações de transcrições/telemetria após o envio mostram **Detectado após transmissão** e não impedem o envio inicial. A proteção do Antigravity exige uma [implantação Windows App ou CLI compatível](antigravity.md), com controle de transmissão atualizado. Descobrir uma instalação não comprova captura nem proteção. A inspeção cobre superfícies de texto compatíveis; bytes de arquivos, imagens, OCR e extração documental ficam fora dela.
 
-Com DLP dedicada, uma colagem deve caber em uma inspeção local completa de 32 KiB em UTF-8. Colagens maiores são recusadas para não perder condições distribuídas entre fragmentos. Uma rota de upload opaca sem autorização verificável específica do transporte é bloqueada; confirmar a seleção de um arquivo não valida todos os transportes posteriores.
+Quando se aplica uma política DLP dedicada, uma colagem deve caber em uma inspeção local completa de 32 KiB em UTF-8. Colagens maiores são recusadas para não perder condições distribuídas entre fragmentos. Uma rota de upload opaca sem autorização verificável específica do transporte é bloqueada; confirmar a seleção de um arquivo não valida todos os transportes posteriores.
 
 Com DLP contextual, a solicitação final deve expor um grupo de texto completo exatamente igual ao envio autorizado. Alterações de espaços, fragmentos, blocos colados autorizados separadamente, prompts comprimidos ou ilegíveis e colagens convertidas em anexos sem conteúdo e contexto de envio verificados são recusados. Um serviço compatível não significa que todos os formatos de transferência estejam qualificados. Nas visualizações agregadas de Implantação, uma contagem de status só aparece quando abrange o mínimo configurado de dispositivos distintos.
 
@@ -123,12 +139,15 @@ Chaves API usam as mesmas permissões do console:
 
 | Operação | REST |
 | --- | --- |
-| Ler/salvar política da organização | `GET` / `PUT /api/dlp/settings` |
-| Ler/salvar política de grupo/dispositivo | `GET` / `PUT /api/groups/{id}/dlp` ou `/api/devices/{id}/dlp` |
+| Ler a política da organização em vigor | `GET /api/dlp/settings` |
+| Ler a política em vigor de um grupo ou dispositivo | `GET /api/groups/{id}/dlp` ou `GET /api/devices/{id}/dlp` |
+| Ler/salvar um rascunho | `GET` / `PUT /api/dlp/draft`, `/api/groups/{id}/dlp/draft` ou `/api/devices/{id}/dlp/draft` |
+| Publicar um rascunho | `POST` no mesmo endereço do rascunho seguido de `/publish`, com sua `version` |
+| Salvar e publicar em uma chamada | `PUT` no endereço da política |
 | Compilar/avaliar | `POST /api/dlp/compile`, `POST /api/dlp/evaluate` |
 | Implantação/decisões | `GET /api/dlp/status`, `GET /api/dlp/decisions` |
 
-Salvar exige `policy.manage` e a `revision` atual. Decisões exigem `events.read` e visibilidade individual. O domínio de política é `endpoint`.
+A leitura exige `dlp.read`. Salvar um rascunho, compilar e avaliar exigem `dlp.manage`. Publicar, inclusive um `PUT` direto no endereço da política, exige `dlp.publish`. Os rascunhos têm uma `version` e a política, uma `revision`: um valor desatualizado retorna HTTP 409. Decisões exigem `dlp.decisions.read` e visibilidade individual. O domínio de política é `endpoint`.
 
 Enterprise oferece `dlp_settings`, `dlp_group_policy`, `dlp_device_policy`, `dlp_status`, `dlp_decisions`, `dlp_compile` e `dlp_evaluate` por MCP. Leem ou calculam sem salvar nem ativar políticas. A avaliação API/MCP envia o exemplo ao servidor Milvago. A integração administra proteção dos dispositivos; não filtra respostas REST Milvago nem outros resultados MCP. Isolamento organizacional e permissões de conteúdo/identidade continuam válidos. Consulte [Chaves API e MCP](../mon-profil/cles-api.md).
 
