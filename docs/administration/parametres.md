@@ -9,6 +9,8 @@ title: Settings
 
 Click **Administration** > **Settings** in the sidebar. Sections and actions depend on your permissions.
 
+In Enterprise, settings use the same icon navigation and blue selection as Shadow AI settings. On a narrow screen, the sections appear above the form; select a section to open its settings. The console uses this presentation across its menus in both light and dark themes.
+
 1. Open **LDAP directory** in the vertical navigation.
 2. Enter the connection and attribute settings.
 3. Click **Test connection** and correct any step reported as failed.
@@ -21,12 +23,17 @@ The Settings screen answers the question "**how this organization and this insta
 
 ## Organization
 
-Always present. Four fields, saved together:
+Always present. Five fields, saved together:
 
 - **Organization name** — changeable by the organization owner.
 - **Public Milvago URL** — The browser console, Keycloak sign-in, agents, and the browser extension use this origin. Only the root organization owner can change it. Milvago updates the Keycloak realm and console redirect through its private API; new sign-ins use the new URL. Already enrolled devices keep their previous URL and must be re-enrolled to move. Confirming the URL also enables installer downloads.
 - **Instance default language** — "Applies to the sign-in page reached without a language. Users without a personal preference follow their own browser, then English. Only the root organization owner can change it."
-- **Event retention (days)** — from 1 to 365; "The server validates and applies the retention period." Shortening this duration requires a second factor verified moments ago and is never available to an API key: the next hourly purge immediately deletes the history that becomes older than the new duration, retained texts included. Lengthening it is unchanged.
+- **Event retention (days)** — from 1 to 1095; "The server validates and applies the retention period." Shortening this duration requires a second factor verified moments ago and is never available to an API key: the next hourly purge immediately deletes the history that becomes older than the new duration, retained texts included. Lengthening it is unchanged.
+- **Audit retention (days)** — from 730 to 1095. The database refuses deletion before this duration. Shortening it requires a recent second factor; API keys cannot do this.
+
+The event duration also governs new detector health reports, discovery history and DLP decisions. A report or history record keeps the expiry assigned when it was collected: increasing the setting does not extend an existing expiry. Reducing the setting can delete it sooner. Discovery's current inventory still uses its freshness window; retaining its history does not make an old observation current. Identity links and captured text have their own retention settings.
+
+For detector health, a shorter retention period restricts reads immediately. Increasing it again does not make expired reports visible again, including reports still awaiting database cleanup.
 
 A "Complete setup" banner appears as long as the public URL is not confirmed on an instance installed in automatic mode (`BOOTSTRAP_EMAIL`) — the [first installation](../installation/premiere-installation.md) wizard sets these values directly and never leaves this banner behind. It opens a two-step wizard: instance default language, then organization name and public HTTPS URL. The same banner restates it differently: "Agents and the browser extension will connect to this URL. Confirm it in Administration before deploying."
 

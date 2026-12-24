@@ -11,7 +11,7 @@ La configuration Shadow AI de Milvago se lit en trois étages : **organisation �
 
 ## Le principe : des sections, pas des blocs
 
-La configuration n'est pas un bloc unique mais une **liste de sections** : enrôlement, collecte, services, protections, masquage local, sensibilité des usages, contrôle des modèles, exploitation. L'héritage se règle **section par section** :
+La configuration n'est pas un bloc unique mais une **liste de sections** : enrôlement, collecte, services, protections, masquage local, sensibilité des usages, contrôle des modèles, extensions navigateur (Enterprise), exploitation. L'héritage se règle **section par section** :
 
 - une section **définie** à un niveau s'applique à tout ce qui est en dessous ;
 - une section **laissée en héritage** suit l'étage supérieur ;
@@ -24,8 +24,8 @@ Un groupe qui ne veut changer que « Protections » définit donc uniquement cet
 | Niveau | Sections possibles | Écran d'édition |
 | --- | --- | --- |
 | **Organisation** | toutes, y compris Enrôlement et Exploitation | Administration → Shadow AI |
-| **Groupe de postes** | collecte, services, protections, masquage local, sensibilité des usages, contrôle des modèles | Parc → Groupes |
-| **Poste** | les mêmes six sections que le groupe | fiche du poste → Politique du poste |
+| **Groupe de postes** | collecte, services, protections, masquage local, sensibilité des usages, contrôle des modèles, extensions navigateur (Enterprise) | Parc → Groupes |
+| **Poste** | les mêmes sections d’usage que le groupe | fiche du poste → Politique du poste |
 
 Deux sections restent par nature à l'organisation : **Enrôlement** (qui peut rejoindre, selon quel réseau) et **Exploitation** (mises à jour de l'agent). Un groupe ou un poste ne peut ni les écraser ni les affaiblir — ce sont des décisions de parc, pas d'usage.
 
@@ -67,3 +67,9 @@ Deux règles complètent l'ensemble :
 Le droit seul ne suffit pas toujours : les réglages qui exposent du contenu — activer la collecte de texte, relâcher une protection de confidentialité — exigent une **authentification MFA fraîche**, quel que soit le niveau d'où la modification part.
 
 Voir aussi : [Shadow AI](../administration/shadow-ai.md), [Groupes de postes](../fleet/groupes.md), [Postes](../fleet/postes.md).
+
+:::enterprise
+
+[Blocage des extensions navigateur (Enterprise)](../administration/extensions-navigateur.md).
+
+:::

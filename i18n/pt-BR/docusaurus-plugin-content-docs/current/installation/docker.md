@@ -21,6 +21,12 @@ Em cada execução, o instalador interrompe um serviço Mailpit de desenvolvimen
 
 Os contêineres gateway e development-mail são executados como `65532:65532`, com todos os recursos do Linux removidos; gateway adiciona somente o recurso necessário para associar sua porta. Use uma conta dedicada de instalação, autorizada a usar `sudo`, mas que não pertença ao grupo `docker`. Mantenha o proprietário de cada volume específico do serviço que possui o volume. Esta instalação não promete Docker rootless. O Docker `userns-remap` ainda não está ativado nem qualificado: teste a sondagem de disponibilidade na rede do host e a propriedade dos volumes antes de ativá-lo.
 
+### Backups e recuperação
+
+O instalador ainda não configura backups automáticos fora do local nem recuperação para um instante específico. Antes de confiar dados operacionais a uma instância, estabeleça e teste um procedimento que cubra PostgreSQL, o serviço de identidade, a configuração privada e as chaves de criptografia da instância. Guarde as cópias fora do servidor e restrinja o acesso às chaves.
+
+Um volume Docker persistente sobrevive à substituição do contêiner; ele não protege contra a perda do host. A recuperação física do PostgreSQL restaura todo o cluster, incluindo o banco de identidade quando ele compartilha esse cluster. Consulte a [recuperação do PostgreSQL](https://www.postgresql.org/docs/18/continuous-archiving.html). Ela também pode reverter alterações de contas, sessões e credenciais MFA. Mantenha o tráfego da aplicação parado até reconciliar as revogações de acesso e as decisões de exclusão vigentes. Uma verificação de backup bem-sucedida não basta para determinar que a recuperação é segura.
+
 ## Instalar a versão publicada mais recente
 
 Execute o comando a seguir:
@@ -30,6 +36,8 @@ curl -fsSL https://get.milvago.ai | bash
 ```
 
 Não é necessário login no GitHub, token do GitHub ou credencial de registro. O instalador publicado mais recente fixa uma versão e um resumo exatos da imagem. Ele também verifica a assinatura cosign da imagem, os hashes SHA-256 e as assinaturas Ed25519 dos agentes.
+
+Cada instalador de versão gerado também fixa os arquivos auxiliares de instalação e a chave pública de verificação das imagens. Ele verifica o conteúdo antes de usá-los. Uma atualização renova esses arquivos gerenciados e preserva o Compose base, o script de inicialização do PostgreSQL e a configuração privada existente. Coloque suas adaptações em outro arquivo de configuração; não edite os arquivos auxiliares gerenciados nem substitua a chave de verificação.
 
 O instalador solicita `Milvago public URL [http://localhost:4020]:`. Para acesso compartilhado, informe a URL pública que as pessoas usarão para abrir o Milvago, por exemplo `https://milvago.example.com`. Ela deve usar `http` ou `https` e não pode incluir caminho, consulta nem fragmento. Um valor inválido interrompe a instalação. Esse modo público vincula o gateway à rede do host na porta `4020`; mantenha o proxy reverso HTTPS à frente dele.
 
@@ -83,3 +91,58 @@ bash install-private.sh
 ```
 
 Execute o instalador somente se ambas as verificações de checksum indicarem `OK`. O nome `install-private.sh` é histórico; não exige credenciais do GitHub.
+
+## Atualizar uma instalação existente
+
+O instalador e a inicialização a partir das fontes com `--start` usam o perfil compacto.
+A API, a manutenção, a projeção de presenças e a manutenção de partições são executadas
+separadamente; o Enterprise também tem seu processo de exportação. O serviço pontual
+`migrate` prepara o armazenamento e inicializa a instância antes de iniciar a API.
+A API não recebe credenciais de migração. PostgreSQL e Keycloak devem estar prontos antes
+dessa inicialização.
+
+O perfil gerenciado armazena o Keycloak em um cluster PostgreSQL separado. Durante uma atualização, o instalador interrompe a aplicação, o serviço de identidade e os processos de armazenamento antes de preparar ou transferir os dados de identidade, e verifica essa etapa antes de iniciar o Keycloak. Preserve os volumes `database`, `identity-database` e `identity-state`, junto com a configuração privada e as chaves de criptografia da instância. Se a preparação da identidade falhar, mantenha o tráfego interrompido, corrija a causa e execute novamente o mesmo instalador. Não exclua esses volumes nem ignore a verificação de identidade.
+
+Para executar o Compose manualmente, adicione `compose.compact.yaml` depois do arquivo base
+e antes da configuração privada gerada, mantendo o mesmo arquivo de ambiente. O instalador
+gerencia o perfil compacto; coloque suas adaptações em outro arquivo de configuração.
+Se a migração falhar, consulte os logs do serviço `migrate`, corrija a causa e execute novamente
+o mesmo instalador ou inicializador. Preserve os pontos de retomada confirmados e os volumes
+do banco.
+
+Esse perfil funciona em um host. Com uma API e os limites fornecidos para os processos e o
+serviço de identidade, reserve 67 conexões PostgreSQL no Community ou 71 no Enterprise,
+incluindo as margens de inicialização e operação. Cada réplica adicional ou substituição
+simultânea exige recalcular o orçamento; esses números não qualificam um tamanho de frota.
+
+Planeje uma janela de manutenção. O instalador e o comando de inicialização local com `--start` drenam as APIs e os processos de armazenamento antigos antes de criar o usuário de projeção e iniciar a nova versão. As chaves de sessão e conteúdo, a configuração de identidade e os volumes do banco são preservados. As credenciais de projeção ausentes são geradas separadamente; as existentes não são renovadas.
+
+A preparação do armazenamento pode demorar mais que uma reinicialização comum. A migração tem um prazo de 30 minutos, e o instalador aguarda essa etapa antes de informar que o serviço está pronto. Se o prazo de inicialização terminar, consulte os logs da migração e reinicie com a mesma configuração; os pontos de retomada confirmados são preservados. Atualize todas as APIs e os processos de armazenamento para a mesma versão antes de reabrir o tráfego.
+
+Se a validação do papel PostgreSQL falhar, corrija esse papel ou a credencial fornecida e repita a atualização. Não exclua o volume do banco nem forneça uma credencial de proprietário ao processo de projeção. Para PostgreSQL externo, o administrador deve executar a etapa de provisionamento do papel descrita em [Variáveis de ambiente](variables-environnement.md).
+
+Use `/health/live` para verificar se o processo da aplicação está ativo e `/readyz` para verificar a disponibilidade do armazenamento. Quando a projeção está configurada, essa última sonda também verifica as estruturas e índices do banco necessários para a projeção. Se `/readyz` retornar `503` após uma intervenção no banco, consulte os logs do PostgreSQL e da migração e siga o procedimento de atualização acima para executar novamente a migração com a versão correspondente. Preserve os volumes e as credenciais existentes.
+
+### Identificar o componente com falha
+
+- Se `/health/live` responde, mas `/readyz` retorna `503`, o processo está funcionando, mas o armazenamento ainda não está pronto. Verifique o resultado da migração e a disponibilidade do PostgreSQL antes de reabrir o tráfego; preserve o banco e o estado da migração.
+- No Enterprise, uma verificação de disponibilidade bem-sucedida não ativa a licença. Uma rota de negócio que retorna `402 license_required` exige uma licença Enterprise válida para essa instância, informada no assistente inicial ou em **Administração > Configurações > Licença**.
+- Um `504` do gateway significa que ele não recebeu a resposta do serviço de destino a tempo. Na rede privada dos serviços, compare a resposta da API com a do gateway. Se a API responder normalmente, verifique o endereço de destino do proxy e a conectividade. Se ela também estiver lenta, examine as esperas do PostgreSQL, a latência do armazenamento e a admissão de solicitações antes de aumentar os tempos limite.
+
+## Ativar fontes históricas opcionais
+
+Se você já usa consultas históricas com o layout compacto e `compose.historical.yaml`, ative as fontes desejadas no arquivo de ambiente desse perfil. As cinco opções vêm desativadas e podem ser ativadas separadamente.
+
+- `MILVAGO_HISTORICAL_HEALTH=true` para relatórios de saúde do detector.
+- `MILVAGO_HISTORICAL_DLP=true` para decisões DLP.
+- `MILVAGO_HISTORICAL_DISCOVERY=true` para eventos de descoberta.
+- `MILVAGO_HISTORICAL_INVENTORY=true` para o inventário de IA.
+- `MILVAGO_HISTORICAL_CONVERSATIONS=true` para o histórico de conversas.
+
+Use a mesma versão e o mesmo arquivo de ambiente para a API, os jobs de migração e todos os processos históricos. O perfil histórico executa `schema-migrate` para preparar o armazenamento antes de `migrate` inicializar a instância. Aguarde o sucesso dos dois jobs antes de reiniciar a API, `historical-worker`, `historical-maintenance` e `identity-maintenance`. Se um deles falhar, mantenha o tráfego interrompido, consulte os logs e repita a mesma configuração. Preserve os volumes, as chaves e as credenciais separadas do perfil histórico. A API mantém sua conta restrita no PostgreSQL.
+
+Agende a migração de descoberta para uma janela de manutenção. Ela adquire bloqueios no PostgreSQL sobre o registro particionado de descoberta ao adicionar o registro de admissão dos eventos.
+
+O processamento histórico, sua limpeza e a manutenção da retenção de identidades usam uma conexão PostgreSQL cada um. Inclua as três no orçamento de conexões do layout compacto. O processo de manutenção de identidades não possui chaves para descriptografar identidades ou conteúdo. Consulte [Consultas históricas](../administration/audit.md) para ver como acessar o console.
+
+`HISTORICAL_JOB_RESERVATION_BYTES` define o orçamento lógico de armazenamento reservado por cada nova consulta histórica. O padrão é 16 MiB (`16777216`), e o valor deve ser um inteiro entre 1 MiB e 64 GiB, dentro dos limites por ator, organização e globais já configurados para o perfil histórico. Por exemplo, `268435456` reserva 256 MiB por consulta. Essa configuração não aloca essa quantidade de RAM. Reserve espaço adicional para índices, WAL e backups: a cota lógica não mede o uso total do disco. Aumentar esse valor não amplia os limites salvos do perfil e pode reduzir o número de consultas admitidas simultaneamente.

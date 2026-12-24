@@ -123,15 +123,13 @@ Un navigateur est présenté **actif** seulement si son extension a parlé à l'
 
 ### Politique du poste
 
-L'onglet porte la **dérogation du poste** à la politique de l'organisation — ou à celle de son groupe. L'éditeur est le même que celui de [Shadow AI](../administration/shadow-ai.md), restreint aux sections qu'un poste peut écraser : **Enrôlement & collecte**, **Services**, **Protections**, **Masquage local**, et en Enterprise **Sensibilité des usages**. Les sections laissées en héritage suivent le groupe s'il existe, sinon l'organisation — la case « Hériter » nomme l'écran dont la section est héritée.
+**Shadow AI** conserve les réglages de collecte et d’accès aux services, avec héritage par section. Ouvrez **Data Loss Prevention** depuis cette politique pour modifier la dérogation DLP du poste. La DLP hérite de la politique entière de l’organisation ou du groupe applicable ; adopter une dérogation locale remplace cette politique DLP héritée. Voir [Data Loss Prevention](../administration/data-loss-prevention.md).
+
+Dans Enterprise, **Sites web**, **Applications installées**, **Extensions navigateur** et **Contrôle des modèles** sont des rubriques distinctes. Choisissez la rubrique concernée et sa case d’héritage. Changer de rubrique conserve le brouillon ; enregistrer ou abandonner concerne toutes ses modifications de politique. Sur petit écran, utilisez le sélecteur de rubrique.
 
 L'en-tête de section affiche la portée (« Dérogation du poste ») et la révision courante. Chaque enregistrement produit une nouvelle révision, distribuée aux postes à leur prochaine synchronisation ; l'application effective s'observe dans Monitoring.
 
-:::enterprise
-
-La section **Sensibilité des usages** n'existe dans l'éditeur que si l'édition sert cette capacité : sans elle, la section n'est pas affichée du tout, plutôt qu'une grille inutilisable.
-
-:::
+Ouvrez **Data Loss Prevention** pour définir les règles de protection de ce poste. Enterprise fournit des détecteurs prédéfinis ; Community propose des détecteurs personnalisés et des dictionnaires.
 
 ![Milvago - Politique du poste](/img/docs/fr/fleet-postes-06.png)
 

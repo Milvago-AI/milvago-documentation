@@ -25,9 +25,11 @@ Toda alteração exige um **motivo escrito** de no mínimo 8 caracteres — "Est
 - **Pseudonimização por padrão** — exibe por padrão um alias nas visualizações individuais. Uma revelação de identidade autorizada ainda pode ocorrer.
 - **Somente relatórios agregados** — ativa o modo de relatórios agregados e desativa o acesso individual aos usos.
 - **Limite de agregação** — de 1 a 100: grupos de relatório abaixo do limite de pessoas distintas são ocultos.
-- **Retenção dos vínculos de identidade (dias)** — de 7 a 365 dias para a associação entre pessoa e eventos; depois disso, revelar a identidade é impossível.
+- **Retenção dos vínculos de identidade (dias)** — de 7 a 1095 dias para a associação entre pessoa e eventos; depois disso, revelar a identidade é impossível.
 - **Justificativa de retenção prolongada** — justifica a retenção de eventos configurada em Configurações acima de 180 dias. É exigida acima dessa duração e não a altera.
 - **Atributo OIDC da equipe** — o nome exato do atributo OIDC da equipe, não um nome de equipe; ele distribui os relatórios.
+
+O vínculo entre a pessoa e seus eventos expira independentemente da retenção dos eventos. Os metadados permanecem disponíveis até o fim do prazo definido para a organização. Os textos seguem o prazo de retenção da coleta; ampliá-lo não restaura informações já excluídas.
 
 :::enterprise
 

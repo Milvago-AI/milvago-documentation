@@ -5,33 +5,19 @@ title: Shadow AI
 
 # Shadow AI
 
+**Data and protection** groups collection, enrollment and management topics before **AI tool access**. Select a topic without losing the current draft.
+
 ## Open the page
 
-In the sidebar, click **Administration**, then **Shadow AI**. You need `policy.manage`.
+Open **Administration → Shadow AI** with `policy.manage`. Choose a topic, edit the relevant fields and click **Save changes**. Switching topics keeps the policy draft; saving applies all changes in that draft. Platform discovery has its own save action.
 
-1. Select the rule section in the vertical navigation.
-2. Change the relevant fields.
-3. Click **Save changes**. The Draft badge disappears and the confirmation states that installations receive the new revision at their next synchronization.
+This screen manages enrollment, collection and AI service access. Protected phrases, uploads, masking and replacements are configured in [Data Loss Prevention](data-loss-prevention.md).
 
-The "Shadow AI administration" screen carries the **policy applied to AI usage**: what is collected, which services are observed, blocked or redirected, what is masked on the way out of the device, what Discovery is allowed to name. It answers the question "**which rules do my devices apply**". Access requires the `policy.manage` permission ("Manage policy (Shadow AI)").
-
-The line under the title sets the frame: "Collection, protection and operations in one consistent policy." The policy is **signed and revised** — every save produces a new revision, distributed to the installations at their next synchronization; a device never applies a revision older than its own.
+Saved policies are signed and revised. Installations receive the new revision at synchronization; saved configuration and effective component availability remain distinct.
 
 ## The sections
 
-A vertical navigation splits the screen, numbered in the order of the policy:
-
-1. **Enrollment & collection** — how a device obtains the right to report, and what collection keeps.
-2. **Services** — the covered services and their behavior; in Enterprise, model controls.
-3. **Protections** — blocking of attachments and protected words.
-4. **Local masking** — replacement of detected data before anything is sent.
-5. **Usage sensitivity** — Enterprise only; the section does not exist elsewhere.
-6. **AI platforms** — what Discovery reports, at the organization level.
-7. **Operations** — signed updates and pilot fleet, under the diagnostic flag.
-
-Every save reads "Configuration saved. Installations will receive it at their next synchronization." As long as fields change, a "Draft" badge signals the unsaved state.
-
-![Milvago - The sections](/img/docs/en/administration-shadow-ai-01.png)
+Protection, local masking and reusable detectors are now managed in [Data Loss Prevention](data-loss-prevention.md). Use its Rules, Detectors, Dictionaries, Laboratory and Deployment tabs. Shadow AI keeps enrollment, collection, access controls and platform discovery.
 
 ## Enrollment & collection
 
@@ -54,8 +40,10 @@ This section exists only at the organization level: neither a group nor a device
 ### Browser collection
 
 - **Enable collection** — the usage in the browser. Devices stop collecting when they receive the updated policy.
-- **Retain request and response text** — "Off by default. Enabling requires a second factor verified moments ago, never an API key. Reading requires a separate permission." The console then redirects to the second-factor verification and replays the change on return. Text retention is bounded by "Text retention (days)", from 1 to 30. Turning content off stops new collection and removes queued text at the next policy refresh; it does not delete the metadata already received.
+- **Retain request and response text** — "Off by default. Enabling requires a second factor verified moments ago, never an API key. Reading requires a separate permission." The console then redirects to the second-factor verification and replays the change on return. Text retention is bounded by "Text retention (days)", from 1 to 1095. Turning content off stops new collection and removes queued text at the next policy refresh; it does not delete the metadata already received.
 - **Retain submitted file names** — "Names only, never contents." They are collected where a file actually enters the composer — selection, drop, paste; a file added through a path the page does not expose stays invisible.
+
+Text retention is counted from the event date. A delayed event can therefore be accepted as metadata while its text has already expired.
 
 If you turn off browser collection while a device is offline, its first upload after reconnecting can still contain text or file names allowed by its previous policy. If collection is still paused, the server rejects that batch. The agent then removes the text and file names from its queue. When you enable collection again, the agent can send the remaining event metadata under the same enrollment. Resuming collection does not restore the discarded text or file names.
 
@@ -76,11 +64,11 @@ The **Purge** button next to **Retain request and response text** opens a dialog
 
 :::enterprise
 
-The Community package builds only the ChatGPT and Claude adapters: its factory catalog and its execution never name the other services. Enterprise covers nine providers — ChatGPT, Claude, Le Chat, Copilot, Gemini, NotebookLM, DeepSeek, Perplexity, Grok.
+The Community package builds only the ChatGPT and Claude adapters: its factory catalog and its execution never name the other services. Enterprise covers nine providers — ChatGPT, Claude, Mistral Vibe, Copilot, Gemini, NotebookLM, DeepSeek, Perplexity, Grok.
 
 ### Model controls
 
-When the edition qualifies model controls, the Services section gains a "Model controls" block: "Service restrictions take precedence. These rules refine allowed or denied models for each platform." Each platform, per channel (Browser or Local application), carries a rule — "No restriction", "Allow all except listed", "Deny all except listed" — and, where applicable, a list of up to 100 model identifiers, one per line. "Unverifiable Unknown or Auto models are blocked while a restriction is active."
+In Enterprise, open the dedicated **Model controls** topic under **AI access**. "Service restrictions take precedence. These rules refine allowed or denied models for each platform." Each platform, per channel (Browser or Local application), carries a rule — "No restriction", "Allow all except listed", "Deny all except listed" — and, where applicable, a list of up to 100 model identifiers, one per line. "Unverifiable Unknown or Auto models are blocked while a restriction is active."
 
 In the updated Enterprise extension for managed Chrome and Firefox, denying `example-pro` also blocks `EXAMPLE-PRO`, `example-pro-latest`, `example-pro-0613` and `example-pro-2026-12-21`. A suffix made of digits and hyphens must contain at least one digit. Add `example-pro-mini` separately to block it. An allowlist requires an exact match, including case.
 
@@ -88,61 +76,16 @@ For Gemini in a managed Chromium browser or Firefox, enter `gemini-auto` exactly
 
 An "Applied device status" table lists, per device and platform, the state (Needs update, Pending, Applied, Unavailable), the expected revision and any reason: "Saved rules remain distinct from revisions actually applied." The device appears there under its real name for a reader holding `devices.read` outside aggregate-only reporting; other readers see the device alias. In aggregate-only reporting, the table only counts devices per platform, channel and state, without naming a device. Observing the name of the model that answered remains open to both editions; the decision to allow or deny a model is Enterprise.
 
+Use **Next** and **Previous** to inspect further devices. A page with no model restrictions describes only those devices. In aggregate-only reporting, counts cover the whole fleet before the privacy threshold is applied.
+
 System-level confinement (WFP on Windows, SELinux on Linux) only covers registered executables at their installed path. A copy of the executable placed elsewhere is not confined.
 
 :::
 
-![Milvago - Model controls](/img/docs/en/administration-shadow-ai-03.png)
 
-## Protections
+## DLP rules
 
-### Attachments
-
-**Block file uploads** seals the **measured** upload routes of the catalog (`kind:"file"`) — the URLs an upload actually triggers on the site, read on the spot and published in the signed catalog, never guessed. No heuristic on the method, the host or the body shape: only measured upload routes are sealed, so a legitimate upload is never intercepted. "Interception depends on the browser and supported interfaces."
-
-### Protected words and phrases
-
-"Detections are applied locally according to the signed policy." The block carries:
-
-- **Protected phrases** — one phrase per line; do not put access credentials in a rule.
-- Three match tiers, set separately: **Exact match**, **Unicode variants**, **Approximate match** (the latter can be Off).
-- **Exceptions** — one per line; they reduce the detection coverage.
-- **Message shown when blocked**.
-
-![Milvago - Protected words and phrases](/img/docs/en/administration-shadow-ai-04.png)
-
-## Local masking
-
-"Acts on the captured text, on the device, before anything is sent: each detected item is replaced by its label, for example [email]. Independent from usage sensitivity (dashboards) and from text retention. Detection is heuristic and limited to supported formats; review results before expanding deployment." Two switches: **Enable masking**, and **Require review before sending**.
-
-:::enterprise
-
-The **built-in categories** — Email, Phone, IBAN, Payment card, Social identifier (France), Social Security number (United States), IP address — are an Enterprise capability. The network guard only retains what carries a prompt: a prompt route of the catalog, or a body shaped like a prompt — the composer has already stopped or masked the text at the source. The markers carry the **rule label** and a number per distinct value as soon as there are several: `[IP]`, or `[IP1]` and `[IP2]`.
-
-:::
-
-### Custom masking rules
-
-Both editions define custom rules: a **label**, a bounded **regular expression** (without backreferences or lookaround — the server rejects unsafe patterns), **Enabled**, **Ignore case**. A label recognized by its own expression is reported and blocks the save: the label becomes the marker inserted into the masked text (`[LABEL]`, `[LABEL1]`…), and an expression that would capture it would mask its own markers on every pass, endlessly.
-
-In Community, without built-in categories, the screen states it explicitly: "This edition ships no built-in detection patterns: define your own regular expressions under \"Custom masking rules\" below."
-
-![Milvago - Custom masking rules](/img/docs/en/administration-shadow-ai-05.png)
-
-:::enterprise
-
-## Usage sensitivity
-
-The section exists in Enterprise only when the edition qualifies sensitivity — otherwise it is not displayed at all, never empty. "Decides which detected categories mark an event as sensitive in the journal, the cartography and exports. Does not change the captured text: masking is configured under Local masking. Categories indicate sensitivity; they do not certify compliance."
-
-Three blocks:
-
-- **Browser usage sensitivity** and **Local application sensitivity** — the categories that mark an event as sensitive: personal data, plus Source code, Medical data and Keywords.
-- **Medical terms** — "A text containing one of these terms receives the \"Medical data\" label. Case-insensitive substring search, on the device." One term per line, 100 at most, 60 characters each; an empty list means no detection.
-
-Keywords come from the protected phrases of Protections.
-
-:::
+Protection, local masking and reusable detectors are now managed in [Data Loss Prevention](data-loss-prevention.md). Use its Rules, Detectors, Dictionaries, Laboratory and Deployment tabs. Shadow AI keeps enrollment, collection, access controls and platform discovery.
 
 ## AI platforms
 
@@ -155,7 +98,6 @@ This section is set **at the organization level**: Discovery is read there, and 
 
 A platform the edition already captures never appears in the list: the server only sends what this edition does not capture fully, and a captured platform cannot reach Discovery.
 
-![Milvago - AI platforms](/img/docs/en/administration-shadow-ai-06.png)
 
 ## Operations
 
@@ -166,3 +108,11 @@ A "Server-reported status" block shows the announced state and the signed versio
 ## Inheritance and derogations
 
 The policy is read in cascade: **organization → device group → device**. At the organization level, every section can be **enforced** on the descendants that inherit; a group or a device can derogate section by section, the derogation closest to the device winning. See [Configuration inheritance](../introduction/heritage-configuration.md), [Device groups](../fleet/groupes.md) and [Devices](../fleet/postes.md).
+
+:::enterprise
+
+[Browser extension blocking (Enterprise)](extensions-navigateur.md).
+
+:::
+
+For device-specific authorization, review dates and exceptions, see [AI authorizations and NIST](../administration/ai-governance.md). **Locations** groups observations by device; **Evidence** shows how recognition was established and can be filtered by the selected location.

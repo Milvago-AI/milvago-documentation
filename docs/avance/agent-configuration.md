@@ -247,3 +247,9 @@ Which cloning tools actually change these identifiers is still being measured; t
 | File | `config\milvago.toml`, Administrators + SYSTEM in write, service in read | `milvago.toml`, root in write, `milvago-agent` group in read (mode `0640`) |
 
 A one-off command-line `sync` honors `[tls]` exactly like the service: the same configuration applies to every path that talks to the server.
+
+:::enterprise
+
+[Browser extension blocking (Enterprise)](../administration/extensions-navigateur.md).
+
+:::

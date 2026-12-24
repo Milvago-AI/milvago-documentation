@@ -5,62 +5,31 @@ title: Cartografía
 
 # Cartografía de las solicitudes
 
-## Acceder a esta pantalla
+La cartografía permite entender qué personas y aplicaciones utilizan cada servicio de IA y qué modelos se observan. Abra **Supervisión > Cartografía** con el permiso events.read. Los lectores limitados a agregados utilizan Informes.
 
-En la barra lateral, haga clic en **Supervisión > Cartografía**. Requiere `events.read` y no está disponible para consulta solo agregada.
+## Explorar un servicio
 
-1. Haga clic en **Afinar los filtros**, defina período y criterios, y después en **Aplicar**.
-2. Seleccione o excluya valores en los rieles; retire una etiqueta o use **Borrar**. **Ocultar personas** muestra una vista global.
-3. Un nodo, cinta o **Ver estas solicitudes** abre Conversaciones con el alcance dibujado. La exportación y el informe conservan filtros, selecciones y exclusiones; la identidad revelada requiere `identity.reveal`.
+1. Elija el período y abra los filtros si necesita otros criterios.
+2. En **Vista guiada**, elija un servicio. La tarjeta muestra solicitudes, personas, aplicaciones, modelos identificados y bloqueos.
+3. El servicio se abre en cuatro columnas: **Personas → Navegadores / aplicaciones → Servicio → Modelos**.
+4. Seleccione una persona, aplicación o modelo para acotar la vista. Seleccione de nuevo el mismo valor para quitarlo. Puede buscar una persona o mostrar más entradas.
+5. Abra **Recorridos observados** para consultar las combinaciones exactas y sus recuentos. Las columnas son resúmenes; no implican que cada persona haya utilizado todas las aplicaciones o modelos.
+6. El enlace de solicitudes o el botón del registro de un recorrido abre Conversaciones con el período y la selección. **Todos los servicios** vuelve al resumen.
 
-La cartografía responde a una sola pregunta: **quién habla con qué**. Dibuja, sobre el período elegido, los flujos entre las personas, las herramientas, los servicios y los modelos, en cintas cuya anchura representa las solicitudes y cuyo color representa al editor del servicio.
+La vista guiada incluye todos los flujos devueltos para el período, sin una ventana limitada a diez personas. Un modelo desconocido permanece sin atribuir; nunca se deduce.
 
-No responde a « ¿estoy observando bien? »: la salud de la captura vive en Discovery, con el resto de lo que habla de cobertura. Navegaciones e inventarios no se convierten en solicitudes — el pie de la tarjeta lo dice cuando el período está vacío.
+Si la carga supera el plazo o el resultado es demasiado grande, reduzca el período o ajuste los filtros y vuelva a intentarlo. Un mapa con más de 10 000 rutas distintas se rechaza explícitamente; Milvago no presenta un mapa truncado como un resultado completo.
 
-![Milvago - Acceder a esta pantalla](/img/docs/en/monitoring-cartographie-01.png)
+## Opciones y diagrama completo
 
-## Lo que la pantalla cuenta
+**Opciones avanzadas** contiene el selector de personas, la opción para ocultarlas y las vistas guardadas. Ocultar personas agrupa el uso por aplicaciones, servicios y modelos; los enlaces ya no identifican a una persona.
 
-Cuatro indicadores bajo la barra de filtros: **Solicitudes**, **Respuestas**, **Conversaciones identificadas**, y, en Enterprise, **Eventos sensibles** (tonalidad ámbar en cuanto el valor es > 0). Una línea de información nombra lo que la tarjeta no puede hacer: « N eventos sin persona verificada » — la identidad verificada proviene de una asociación OIDC; en su defecto, la cuenta OS detrás de la herramienta se muestra a título informativo. Las navegaciones se cuentan aparte.
+**Diagrama completo** conserva las bandas y filtros laterales para el análisis cruzado. Su ancho representa las solicitudes. Muestra hasta diez personas a la vez; los recuentos y el selector indican esa ventana. Cambiar de vista borra la selección y mantiene las exclusiones, que siguen indicadas y se pueden restablecer.
 
-![Milvago - Lo que la pantalla cuenta](/img/docs/en/monitoring-cartographie-02.png)
+Una cuenta del sistema operativo es informativa, no una persona verificada. La explicación de atribución y las navegaciones contadas por separado están en Opciones avanzadas. Las navegaciones y los inventarios nunca se convierten en solicitudes.
 
-## La tarjeta: rieles y cintas
+## Informes y exportaciones
 
-El diagrama está organizado en cuatro columnas conectadas por cintas:
+Abra **Informes y exportaciones** para el informe de síntesis y la exportación JSON/CSV. Se aplican el período, la selección y las exclusiones actuales. Revelar identidades requiere los permisos y la verificación correspondientes.
 
-- a la izquierda, **Personas** y **Navegadores / aplicaciones**;
-- al centro, las **cintas** mismas, una por flujo (persona × herramienta × servicio × modelo);
-- a la derecha, **Servicios** y **Modelos**.
-
-Cada columna lleva su recuento de valores presentes en el período (« 10 / 47 »). Al pasar el ratón sobre una cinta o un nodo, una infoburbuja detalla el volumen, los bloqueados y, en Enterprise, el número de eventos sensibles.
-
-![Milvago - La tarjeta: rieles y cintas](/img/docs/en/monitoring-cartographie-04.png)
-
-- **Ocultar personas (uso global)**: una casilla de la barra de filtros cambia la vista a « Herramientas → servicios → modelos » — el polo personas desaparece, el uso se vuelve global. Es una vista de cliente: los filtros laterales **nunca amplían** lo que el servidor devolvió, solo deciden lo que se dibuja.
-- Los **filtros laterales** (rieles, plegables) excluyen o aíslan valores de cada columna. Una selección que la nueva vista ya no dibuja se retira automáticamente en lugar de falsear el enlace hacia el registro.
-- Pulsar un nodo o una cinta **profundiza en Conversations**: el enlace transmite el período y la selección actual, naturaleza « prompt ». La selección se lee en el pie de la tarjeta (pastillas removibles, botón « Borrar »), con un « Ver estas solicitudes » que lleva exactamente lo que la pantalla muestra — selección y exclusiones incluidas.
-
-![Milvago - La tarjeta: rieles y cintas](/img/docs/en/monitoring-cartographie-05-gauche.png)
-
-## Leyenda y estados
-
-- La leyenda lleva « Sin atribuir » (los flujos sin persona) y, en Enterprise, « Sensible ».
-- A cero solicitudes en el período, la tarjeta lo asume: « Ninguna solicitud en este periodo », con la precisión de que las navegaciones e inventarios no se convierten en solicitudes.
-- La barra de filtros es plegable aquí (la tarjeta queda compacta); el botón « Afinar los filtros » la abre, y un « Restablecer » dedicado retira los filtros laterales.
-
-![Milvago - Leyenda y estados](/img/docs/en/monitoring-cartographie-05-droite.png)
-
-:::enterprise
-
-En Enterprise, la anchura de las cintas se duplica con una codificación de **sensibilidad detectada**: rayado en las cintas, contador por nodo, KPI dedicado y riel de filtrado. En Community, la tarjeta se limita al par solicitudes/bloqueadas — nada se nombra sensibilidad, ni en la tarjeta ni en el registro.
-
-:::
-
-![Milvago - Leyenda y estados](/img/docs/en/monitoring-cartographie-06.png)
-
-## Exportaciones
-
-La exportación cubre lo que usted mira, no la barra de filtros desnuda: las pastillas de selección y las exclusiones de los rieles se recogen en el informe, exactamente como los enlaces de detalle. Como en el registro, la exportación contiene los metadatos correspondiendo exactamente a los filtros; los textos eventuales exigen un derecho de lectura explícito, y cada consulta es auditada.
-
-![Milvago - Exportaciones](/img/docs/en/monitoring-cartographie-07.png)
+Si ninguna solicitud coincide, se muestra un estado vacío explícito. Enterprise también muestra la sensibilidad detectada; Community no muestra ese indicador.

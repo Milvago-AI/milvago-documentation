@@ -11,6 +11,11 @@ Toda a configuração do servidor passa pelo ambiente: o console nunca lê uma d
 
 `MILVAGO_ROLE` seleciona a responsabilidade do processo. Seu valor padrão, `all`, preserva o processo combinado para implantações existentes. No Kubernetes, separe os papéis e monte apenas os segredos necessários para cada pod.
 
+O instalador e o inicializador a partir das fontes com `--start` selecionam o perfil compacto
+por meio de `compose.compact.yaml`: migração pontual, API e processos separados. A API não
+recebe `MIGRATION_DATABASE_URL` nem `BOOTSTRAP_EMAIL`. Mantenha esse perfil nos comandos
+manuais do Compose; um comando limitado ao arquivo base seleciona o modo de compatibilidade.
+
 | Valor | Responsabilidade | Particularidades |
 | --- | --- | --- |
 | `all` | API, manutenção, exportações Enterprise e migrações | modo de compatibilidade; reúne os segredos dos papéis envolvidos |
@@ -18,13 +23,16 @@ Toda a configuração do servidor passa pelo ambiente: o console nunca lê uma d
 | `api` | HTTP, console e agentes | não recebe URL de migração nem identidade de inicialização |
 | `exports` | exportações Enterprise | não serve o console e não executa migrações |
 | `maintenance` | tarefas de manutenção | não serve o console e não executa migrações |
+| `partitions` | Preparar e remover partições de armazenamento | uma conexão de migração; sem escuta HTTP nem chaves de criptografia |
+| `projector` | Reconstruir contadores de presença a partir dos metadados mantidos | usuário PostgreSQL separado; sem escuta HTTP nem chaves de sessão ou conteúdo |
 
 ## Obrigatórias conforme o papel
 
 | Variável | Papel |
 | --- | --- |
 | `DATABASE_URL` | conexão PostgreSQL de runtime |
-| `MIGRATION_DATABASE_URL` | conexão usada apenas por `all` e `migrate` nas migrações (papel privilegiado) |
+| `MIGRATION_DATABASE_URL` | conexão do proprietário do banco para `all`, `migrate` e `partitions`; nunca a forneça ao processo de projeção |
+| `PROJECTOR_DATABASE_URL` | conexão PostgreSQL dedicada, obrigatória apenas para `projector` |
 | `APP_URL` | origem HTTP ou HTTPS da aplicação; HTTPS ativa os cookies seguros |
 | `OIDC_ISSUER` | emissor Keycloak (HTTP ou HTTPS) |
 | `OIDC_CLIENT_ID` / `OIDC_CLIENT_SECRET` | cliente OIDC do console |
@@ -32,7 +40,13 @@ Toda a configuração do servidor passa pelo ambiente: o console nunca lê uma d
 | `CONTENT_KEYS` | raízes do conteúdo lacrado, formato `version:base64` (`1:<32 bytes base64>,2:…`); a versão mais alta lacra, as anteriores apenas abrem |
 | `POLICY_SIGNING_KEY` | semente Ed25519 de assinatura das políticas e catálogos (32 bytes em base64) |
 
-`DATABASE_URL` e `CONTENT_KEYS` continuam necessários para os papéis que acessam dados. A API exige `APP_URL`, configuração OIDC, `SESSION_KEY` e `POLICY_SIGNING_KEY`. `migrate` também exige `APP_URL`, e `maintenance` exige o emissor OIDC. No Milvago Enterprise, `migrate` também exige `OIDC_ISSUER`, a menos que o servidor MCP esteja desativado (`MILVAGO_MCP`). O papel `exports` é aceito somente no Milvago Enterprise e não precisa de segredos de sessão do console, URL de migração nem identidade de inicialização.
+`DATABASE_URL` e `CONTENT_KEYS` são necessários para `all`, `api`, `migrate`, `maintenance` e `exports`. A API exige `APP_URL`, configuração OIDC, `SESSION_KEY` e `POLICY_SIGNING_KEY`. `migrate` também exige `APP_URL`, e `maintenance` exige o emissor OIDC. No Milvago Enterprise, `migrate` também exige `OIDC_ISSUER`, a menos que o servidor MCP esteja desativado (`MILVAGO_MCP`). O papel `exports` é aceito somente no Milvago Enterprise e não precisa de segredos de sessão do console, URL de migração nem identidade de inicialização.
+
+O processo `partitions` recebe somente sua conexão de migração. O processo `projector` recebe apenas sua conexão dedicada e os parâmetros de seu papel: não monte nele segredos OIDC nem chaves de sessão, conteúdo ou assinatura de políticas. Suas permissões PostgreSQL permitem ler metadados e gravar dados derivados; não permitem alterar eventos de origem nem ler conteúdo de mensagens ou identidades mantidas.
+
+As pilhas gerenciadas criam esse usuário antes da migração. Com PostgreSQL externo, peça ao administrador do banco para executar `deploy/postgres-projector.sql` antes de iniciar `migrate`. Forneça as variáveis psql não secretas `projector_role` e `database_name` e a credencial pela variável de ambiente `MILVAGO_PROJECTOR_PASSWORD`. O script preserva uma credencial existente e recusa papéis administrativos, associações a outros papéis ou limites de conexões incompatíveis. No Enterprise, os arquivos Compose fornecidos definem `DB_PROJECTOR_ROLE=milvago_commercial_projector` e usam `COMMERCIAL_PROJECTOR_PASSWORD`; o Community usa `DB_PROJECTOR_PASSWORD`.
+
+Após a migração, mantenha o serviço `projector` ativo. Reiniciá-lo retoma o trabalho durável pendente; não reimporte eventos nem use a credencial de migração para contornar um erro de permissões.
 
 :::warning
 `SESSION_KEY` e `CONTENT_KEYS` têm papéis distintos **por construção**: a sessão é descartável (uma rotação custa novas conexões), o conteúdo lacrado é durável. Uma entrada `CONTENT_KEYS` igual a `SESSION_KEY` é recusada na inicialização.
@@ -43,6 +57,8 @@ Toda a configuração do servidor passa pelo ambiente: o console nunca lê uma d
 | Variável | Padrão | Papel |
 | --- | --- | --- |
 | `DB_RUNTIME_ROLE` | `milvago_runtime` | papel PostgreSQL do runtime (RLS na Enterprise); formato `^[a-z_][a-z0-9_]{0,62}$` |
+| `DB_PROJECTOR_ROLE` | `milvago_projector` | usuário PostgreSQL restrito usado pela migração e pela projeção; deve ser diferente de `DB_RUNTIME_ROLE` |
+| `MILVAGO_PROJECTOR_CONNECTIONS` | `2` | conexões de projeção por processo, de 2 a 4; um novo usuário tem limite global de 4 entre processos, enquanto um limite existente válido é preservado |
 | `STATIC_DIR` | `../console/dist` | bundle do console servido pelo mesmo binário |
 | `LISTEN_ADDR` | `:4020` | porta de escuta HTTP |
 | `COMMUNITY_ORG_NAME` | `Milvago` | nome da organização Community criada na inicialização |

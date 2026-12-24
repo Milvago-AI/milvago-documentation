@@ -54,6 +54,39 @@ src/css/         Site styles and design tokens
 static/img/      Logos and console screenshots
 ```
 
+## Container deployment
+
+The runtime in `deploy/nginx` serves the compiled static site. It uses a digest-pinned
+Chainguard Nginx distroless image and runs as UID/GID 65532, with a read-only filesystem,
+all capabilities dropped, and `no-new-privileges`. Node.js is only a build dependency.
+
+```bash
+npm ci
+npm run build
+docker build --network none -t milvago-docs:local deploy/nginx
+python3 deploy/tests/run.py milvago-docs:local
+DOCS_IMAGE=milvago-docs:local docker compose -f deploy/compose.yaml up -d
+```
+
+The default listener is `127.0.0.1:8081`; put it behind the existing HTTPS reverse proxy.
+Set `DOCS_BIND_ADDRESS`, `DOCS_PORT` and `DOCS_SITE_DIRECTORY` when the deployment needs
+different bindings. The site directory must already exist and be readable by UID 65532.
+For production, use the verified image digest as `DOCS_IMAGE`.
+
+If first-party Umami tracking is enabled in the site build, copy
+`deploy/nginx/analytics-upstream.conf`, set its `server host:port;` line to the private
+Umami endpoint, and point `DOCS_ANALYTICS_CONFIG` to that copy. Only `/s/script.js`
+(GET/HEAD) and `/s/api/send` (POST, at most 8 KiB) are proxied. Analytics connection
+failures return an uncacheable empty response; documentation remains available.
+The proxy configuration preserves the existing private-network trust boundary for
+forwarded visitor addresses; restrict those CIDRs further when the upstream proxy is known.
+
+CI builds and scans the runtime and runs isolated HTTP regressions. The npm audit gate
+rejects moderate or higher alerts. The remaining low-severity `deepmerge` advisory
+(GHSA-gcqx-w48m-w2h4, no upstream fix) concerns trusted build-time configuration;
+the Node dependency tree is absent from the delivered runtime. Do not feed untrusted
+configuration into the build.
+
 ## Contributing
 
 Corrections, clarifications and translations are welcome. Every page has an *Edit this page*

@@ -247,3 +247,9 @@ Quais ferramentas de clonagem realmente alteram esses identificadores ainda est�
 | Arquivo | `config\milvago.toml`, Administradores + SYSTEM em escrita, serviço em leitura | `milvago.toml`, root em escrita, grupo `milvago-agent` em leitura (modo `0640`) |
 
 Um `sync` pontual em linha de comando honra `[tls]` exatamente como o serviço: a mesma configuração se aplica a cada caminho que fala ao servidor.
+
+:::enterprise
+
+[Bloqueio de extensões do navegador (Enterprise)](../administration/extensions-navigateur.md).
+
+:::

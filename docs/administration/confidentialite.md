@@ -25,9 +25,11 @@ Every change requires a **written reason** of at least 8 characters — "This re
 - **Pseudonymous by default** — shows an alias by default in individual views. An authorized identity reveal can still be possible.
 - **Aggregate reports only** — enables aggregate reports and disables individual access to usage.
 - **Aggregation threshold** — from 1 to 100: report groups below the distinct-person threshold are hidden.
-- **Identity link retention days** — from 7 to 365 days for the person-to-event association; after that, identity reveal is impossible.
+- **Identity link retention days** — from 7 to 1095 days for the person-to-event association; after that, identity reveal is impossible.
 - **Reason for extended retention** — justifies event retention set in Settings beyond 180 days. It is required above that duration and does not change it.
 - **OIDC team claim** — the exact OIDC team claim name, not a team name; it distributes reports.
+
+The person-to-event link expires independently of event retention. Event metadata remains available until the organization’s event-retention period ends. Retained text follows the collection retention setting; extending a duration cannot restore information already purged.
 
 :::enterprise
 

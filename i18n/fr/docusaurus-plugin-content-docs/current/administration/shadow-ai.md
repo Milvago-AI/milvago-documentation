@@ -5,35 +5,19 @@ title: Shadow AI
 
 # Shadow AI
 
+**Données et protection** regroupe collecte, inscription et gestion avant **Accès aux outils IA**. Changer de rubrique conserve le brouillon en cours.
+
 ## Accéder à l’écran
 
-Dans la barre latérale, cliquez sur **Administration**, puis sur **Shadow AI**. Vous devez disposer de `policy.manage` (« Gérer la politique (Shadow AI) »).
+Ouvrez **Administration → Shadow AI** avec `policy.manage`. Choisissez une rubrique, modifiez les champs puis cliquez sur **Enregistrer les changements**. Changer de rubrique conserve le brouillon ; l’enregistrement applique toutes ses modifications. La découverte des plateformes possède son propre enregistrement.
 
-Pour modifier une règle :
+Cet écran gère l’enrôlement, la collecte et l’accès aux services IA. Les expressions protégées, fichiers, masquages, remplacements se configurent dans [Data Loss Prevention](data-loss-prevention.md).
 
-1. Sélectionnez sa section dans la navigation verticale.
-2. Modifiez les champs concernés.
-3. Cliquez sur **Enregistrer les modifications**. Le badge Brouillon disparaît et la confirmation indique que les installations recevront la nouvelle révision à leur prochaine synchronisation.
-
-L'écran « Administration Shadow AI » porte la **politique appliquée aux usages d'IA** : ce qui est collecté, quels services sont observés, bloqués ou redirigés, ce qui est masqué au départ du poste, ce que Découverte a le droit de nommer. Il répond à la question « **quelles règles mes postes appliquent-ils** ». L'accès exige la permission `policy.manage` (« Gérer la politique (Shadow AI) »).
-
-La ligne sous le titre fixe le cadre : « Collecte, protection et exploitation, dans une politique cohérente. » La politique est **signée et révisée** — chaque enregistrement produit une nouvelle révision, distribuée aux installations à leur prochaine synchronisation ; un poste n'applique jamais une révision plus ancienne que la sienne.
+Les politiques enregistrées sont signées et révisées. Les installations reçoivent la nouvelle révision à la synchronisation ; configuration enregistrée et disponibilité effective des composants restent distinctes.
 
 ## Les sections
 
-Une navigation verticale découpe l'écran, numérotée dans l'ordre de la politique :
-
-1. **Enrôlement & collecte** — comment un poste obtient le droit de transmettre, et ce que la collecte conserve.
-2. **Services** — les services couverts et leur comportement ; en Enterprise, le contrôle des modèles.
-3. **Protections** — blocage des pièces jointes et mots protégés.
-4. **Masquage local** — remplacement des données détectées avant tout envoi.
-5. **Sensibilité des usages** — Enterprise uniquement ; la section n'existe pas dans le reste.
-6. **Plateformes IA** — ce que Découverte signale, au niveau de l'organisation.
-7. **Exploitation** — mises à jour signées et parc pilote, sous drapeau de diagnostic.
-
-Chaque enregistrement lit « Configuration enregistrée. Les installations la recevront à leur prochaine synchronisation. » Tant que des champs changent, un badge « Brouillon » signale l'état non enregistré.
-
-![Milvago - Les sections](/img/docs/fr/administration-shadow-ai-01.png)
+La protection, le masquage local et les détecteurs réutilisables se configurent désormais dans [Data Loss Prevention](data-loss-prevention.md), avec les onglets Règles, Détecteurs, Dictionnaires, Laboratoire et Déploiement. Shadow AI conserve l’enrôlement, la collecte, les accès et la découverte des plateformes.
 
 ## Enrôlement & collecte
 
@@ -56,8 +40,10 @@ Cette section n'existe qu'au niveau de l'organisation : ni un groupe, ni un post
 ### Collecte navigateur
 
 - **Activer la collecte** — les usages dans le navigateur. Les postes cessent de collecter dès qu’ils reçoivent la politique mise à jour.
-- **Conserver le texte des requêtes et réponses** — « Désactivé par défaut. L'activation exige un second facteur vérifié à l'instant, jamais une clé d'API. La lecture nécessite une autorisation distincte. » La console redirige alors vers la vérification du second facteur et rejoue le changement au retour. La conservation des textes est bornée par « Conservation des textes (jours) », de 1 à 30. Désactiver le contenu arrête les nouvelles collectes et retire les textes en attente au prochain rafraîchissement de politique ; il ne supprime pas les métadonnées déjà reçues.
+- **Conserver le texte des requêtes et réponses** — « Désactivé par défaut. L'activation exige un second facteur vérifié à l'instant, jamais une clé d'API. La lecture nécessite une autorisation distincte. » La console redirige alors vers la vérification du second facteur et rejoue le changement au retour. La conservation des textes est bornée par « Conservation des textes (jours) », de 1 à 1095. Désactiver le contenu arrête les nouvelles collectes et retire les textes en attente au prochain rafraîchissement de politique ; il ne supprime pas les métadonnées déjà reçues.
 - **Conserver les noms des fichiers transmis** — « Les noms seuls, jamais le contenu. » Ils sont relevés là où un fichier entre réellement dans le composeur — sélection, dépôt, collage ; un fichier ajouté par un chemin que la page n'expose pas reste invisible.
+
+La conservation des textes est calculée depuis la date de l’événement. Un événement reçu en retard peut donc être accepté comme métadonnée alors que son texte a déjà expiré.
 
 Si vous désactivez la collecte navigateur pendant qu’un poste est hors ligne, son premier envoi à la reconnexion peut encore contenir du texte ou des noms de fichiers autorisés par l’ancienne politique. Si la collecte est toujours suspendue, le serveur refuse ce lot. L’agent efface alors le texte et les noms de fichiers de sa file d’attente. À la réactivation de la collecte, il peut transmettre les métadonnées restantes avec le même enrôlement. La reprise de la collecte ne restaure ni le texte ni les noms effacés.
 
@@ -78,11 +64,11 @@ Le bouton **Purge**, à côté de **Conserver le texte des requêtes et réponse
 
 :::enterprise
 
-Le paquet Community ne construit que les adaptateurs ChatGPT et Claude : son catalogue d'usine et son exécution ne nomment jamais les autres services. Enterprise couvre neuf fournisseurs — ChatGPT, Claude, Le Chat, Copilot, Gemini, NotebookLM, DeepSeek, Perplexity, Grok.
+Le paquet Community ne construit que les adaptateurs ChatGPT et Claude : son catalogue d'usine et son exécution ne nomment jamais les autres services. Enterprise couvre neuf fournisseurs — ChatGPT, Claude, Mistral Vibe, Copilot, Gemini, NotebookLM, DeepSeek, Perplexity, Grok.
 
 ### Contrôle des modèles
 
-Quand l'édition qualifie le contrôle des modèles, la section Services gagne un bloc « Contrôle des modèles » : « Les restrictions de services sont prioritaires. Ces règles précisent les modèles autorisés ou refusés par plateforme. » Chaque plateforme, par canal (Navigateur ou Application locale), porte une règle — « Sans restriction », « Tout autoriser sauf la liste », « Tout interdire sauf la liste » — et, le cas échéant, une liste de 100 identifiants de modèles au maximum, à raison d’un par ligne. « Les modèles Unknown ou Auto non vérifiables sont bloqués tant qu'une restriction est active. »
+Dans Enterprise, ouvrez la rubrique dédiée **Contrôle des modèles** dans **Accès aux outils IA**. « Les restrictions de services sont prioritaires. Ces règles précisent les modèles autorisés ou refusés par plateforme. » Chaque plateforme, par canal (Navigateur ou Application locale), porte une règle — « Sans restriction », « Tout autoriser sauf la liste », « Tout interdire sauf la liste » — et, le cas échéant, une liste de 100 identifiants de modèles au maximum, à raison d’un par ligne. « Les modèles Unknown ou Auto non vérifiables sont bloqués tant qu'une restriction est active. »
 
 Avec l’extension Enterprise mise à jour pour Chrome et Firefox administrés, interdire `example-pro` bloque aussi `EXAMPLE-PRO`, `example-pro-latest`, `example-pro-0613` et `example-pro-2026-12-21`. Un suffixe composé de chiffres et de tirets doit contenir au moins un chiffre. Pour bloquer `example-pro-mini`, ajoutez-le séparément. La liste des modèles autorisés exige une correspondance exacte, majuscules et minuscules comprises.
 
@@ -90,61 +76,16 @@ Pour Gemini dans un navigateur Chromium administré ou dans Firefox administré,
 
 Un tableau « État appliqué par poste » recense, par poste et plateforme, l'état (À mettre à jour, En attente, Appliqué, Indisponible), la révision attendue et la raison éventuelle : « Les règles enregistrées restent distinctes des révisions effectivement appliquées. » Le poste y apparaît sous son nom réel pour qui porte `devices.read` hors consultation agrégée seule ; les autres lecteurs voient l'alias du poste. En consultation agrégée seule, le tableau ne compte que les postes par plateforme, canal et état, sans désigner de poste. L'observation du nom du modèle ayant répondu reste ouverte aux deux éditions ; la décision d'autoriser ou refuser un modèle est Enterprise.
 
+Utilisez **Suivant** et **Précédent** pour consulter les autres postes. Une page sans restriction de modèle ne décrit que les postes de cette page. En consultation agrégée seule, les compteurs portent sur toute la flotte avant l’application du seuil de confidentialité.
+
 Le confinement au niveau système (WFP sous Windows, SELinux sous Linux) ne couvre que les exécutables enregistrés, à leur emplacement d'installation. Une copie de l'exécutable placée ailleurs n'est pas confinée.
 
 :::
 
-![Milvago - Contrôle des modèles](/img/docs/fr/administration-shadow-ai-03.png)
 
-## Protections
+## Règles DLP
 
-### Pièces jointes
-
-**Bloquer les envois de fichiers** scelle les routes de téléversement **mesurées** du catalogue (`kind:"file"`) — les URL qu'un envoi déclenche réellement sur le site, relevées sur place et publiées dans le catalogue signé, jamais devinées. Aucune heuristique sur la méthode, l'hôte ou la forme du corps : seules les routes de téléversement mesurées sont concernées, afin d’éviter d’intercepter un envoi légitime. « L'interception dépend du navigateur et des interfaces prises en charge. »
-
-### Mots et expressions à protéger
-
-« Les détections sont appliquées localement selon la politique signée. » Le bloc porte :
-
-- **Expressions protégées** — une expression par ligne ; ne pas y placer d'identifiants d'accès.
-- Trois paliers de correspondance, réglés séparément : **Correspondance exacte**, **Variantes Unicode**, **Correspondance approchée** (ce dernier peut être Désactivé).
-- **Exceptions** — une par ligne ; elles réduisent le périmètre de détection.
-- **Message présenté lors d'un blocage**.
-
-![Milvago - Mots et expressions à protéger](/img/docs/fr/administration-shadow-ai-04.png)
-
-## Masquage local
-
-« Agit sur le texte capturé, sur le poste, avant tout envoi : chaque donnée détectée est remplacée par son étiquette, par exemple [email]. Indépendant de la sensibilité des usages (tableaux de bord) et de la conservation des textes. Les détections restent heuristiques et limitées aux formats pris en charge ; vérifiez les résultats avant d'élargir le déploiement. » Deux interrupteurs : **Activer le masquage**, et **Demander une relecture avant envoi**.
-
-:::enterprise
-
-Les **catégories intégrées** — E-mail, Téléphone, IBAN, Carte de paiement, Identifiant social (France), Numéro de sécurité sociale (États-Unis), Adresse IP — sont une capacité Enterprise. La garde réseau ne retient que ce qui porte un prompt : une route de prompt du catalogue, ou un corps ayant la forme d'un prompt — le composeur a déjà arrêté ou masqué le texte à la source. Les marqueurs portent le **libellé de la règle** et un numéro par valeur distincte dès qu'il y en a plusieurs : `[IP]`, ou `[IP1]` et `[IP2]`.
-
-:::
-
-### Règles de masquage personnalisées
-
-Les deux éditions définissent des règles personnalisées : un **libellé**, une **expression régulière** bornée (sans références arrière ni assertions — le serveur refuse les motifs dangereux), **Active**, **Ignorer la casse**. Un libellé que sa propre expression reconnaît est signalé et bloqué à l'enregistrement : le libellé devient le marqueur inséré dans le texte masqué (`[LIBELLE]`, `[LIBELLE1]`…), et une expression qui le capturerait masquerait ses propres marqueurs à chaque passage, sans fin.
-
-En Community, sans catégories intégrées, l'écran l'explicitement : « Cette édition ne fournit pas de motifs de détection intégrés : définissez vos propres expressions régulières dans « Règles de masquage personnalisées » ci-dessous. »
-
-![Milvago - Règles de masquage personnalisées](/img/docs/fr/administration-shadow-ai-05.png)
-
-:::enterprise
-
-## Sensibilité des usages
-
-La section n'existe en Enterprise que si l'édition qualifie la sensibilité — sans quoi elle n'est pas affichée du tout, jamais vide. « Détermine quelles catégories détectées rendent un événement « sensible » dans le journal, la cartographie et les exports. Ne modifie pas le texte capturé : le masquage se règle dans « Masquage local ». Les catégories sont des indices de sensibilité, pas une certification de conformité. »
-
-Trois blocs :
-
-- **Sensibilité des usages navigateur** et **Sensibilité des applications locales** — les catégories qui marquent un événement sensible : les données personnelles, plus Code source, Données médicales et Mots-clés.
-- **Termes médicaux** — « Un texte contenant l'un de ces termes reçoit l'étiquette « Données médicales ». Recherche de sous-chaîne, insensible à la casse, sur le poste. » Un terme par ligne, 100 au maximum, 60 caractères chacun ; liste vide, aucune détection.
-
-Les mots-clés viennent des expressions protégées de « Protections ».
-
-:::
+La protection, le masquage local et les détecteurs réutilisables se configurent désormais dans [Data Loss Prevention](data-loss-prevention.md), avec les onglets Règles, Détecteurs, Dictionnaires, Laboratoire et Déploiement. Shadow AI conserve l’enrôlement, la collecte, les accès et la découverte des plateformes.
 
 ## Plateformes IA
 
@@ -157,7 +98,6 @@ Cette section se règle **au niveau de l'organisation** : Découverte se lit là
 
 Une plateforme que l'édition capture déjà n'apparaît jamais dans la liste : le serveur n'envoie que ce que cette édition ne capture pas en entier, et une plateforme capturée ne peut pas atteindre Découverte.
 
-![Milvago - Plateformes IA](/img/docs/fr/administration-shadow-ai-06.png)
 
 ## Exploitation
 
@@ -168,3 +108,11 @@ Un bloc « État constaté par le serveur » affiche l'état annoncé et les ver
 ## Héritage et dérogations
 
 La politique se lit en cascade : **organisation → groupe de postes → poste**. Au niveau organisation, chaque section peut être **imposée** aux descendants qui héritent ; un groupe ou un poste peut déroger section par section, la dérogation la plus proche du poste gagnant. Voir [Héritage de la configuration](../introduction/heritage-configuration.md), [Groupes de postes](../fleet/groupes.md) et [Postes](../fleet/postes.md).
+
+:::enterprise
+
+[Blocage des extensions navigateur (Enterprise)](extensions-navigateur.md).
+
+:::
+
+Pour les autorisations par poste, les dates de réexamen et les exceptions, consultez [Autorisations IA et NIST](../administration/ai-governance.md). **Emplacements** regroupe les observations par poste ; **Preuves** explique leur reconnaissance et se filtre par emplacement sélectionné.

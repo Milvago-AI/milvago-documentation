@@ -5,33 +5,64 @@ title: Conversations
 
 # Conversations
 
+
+En Enterprise, esta pantalla muestra conversaciones web. Los intercambios de aplicaciones nativas se encuentran en [Programación agéntica](./agentic-coding.md).
+
 ## Acceder a esta pantalla
 
 En la barra lateral, haga clic en **Supervisión > Conversaciones**. Requiere `events.read` y no está disponible para consulta solo agregada.
 
-1. Elija **24 h**, **7 d**, **30 d** o **Personalizado**, complete los criterios y haga clic en **Aplicar**; la tabla vuelve a la primera página.
-2. Abra una fila y cargue mensajes anteriores cuando sea necesario; guarde el perímetro con **Guardar esta vista**.
-3. Elija JSON o CSV y haga clic en **Exportar**. El archivo y el informe de síntesis usan exactamente los filtros; las identidades reveladas requieren `identity.reveal`.
+1. Utilice la búsqueda compacta, el período y **Añadir filtro**, descritos a continuación.
+2. Abra una fila para leer el hilo y cargar mensajes anteriores. Cargue o guarde un perímetro desde **Vistas**.
+3. Abra **Informes y exportaciones** para exportar metadatos o consultar el informe de síntesis.
 
 El registro de conversaciones agrupa los intercambios Shadow AI observados en los dispositivos de la organización: quién habló con qué servicio, desde qué dispositivo, con qué resultado (observado, bloqueado, enmascarado). Responde a la pregunta « **qué** » que la vista general deja abierta después del « cuánto ».
 
 La línea de información bajo el título define el grano de la lectura: una conversación agrupa los registros de un mismo intercambio en un mismo dispositivo; un registro sin identificador de conversación queda aislado.
 
-![Milvago - Acceder a esta pantalla](/img/docs/en/monitoring-conversations-01.png)
-
 ## La barra de filtros
 
-Se muestra de entrada, sin botón « Afinar los filtros ». Lleva:
+La barra compacta reúne la búsqueda en metadatos, el período, **Añadir filtro** y **Vistas**, encima de los resultados.
 
-- el **período**, en segmentos directos (24 h, 7 d, 30 d) o personalizado (del / al, ambas cotas siendo obligatorias y ordenadas);
-- los **identificadores**: persona (actor) y dispositivo;
-- las **dimensiones de uso**: navegador o aplicación, servicio, modelo, y una búsqueda de texto completo;
-- la **acción** (observada, bloqueada, redirigida) y la **naturaleza** (prompt, respuesta, navegación);
-- la presencia de un **adjunto**.
+- Escriba una búsqueda en los metadatos y pulse Intro o el botón de flecha. No busca en el texto almacenado de prompts o respuestas.
+- Abra **Período** para elegir 24 h, 7 d o 30 d. **Personalizado** muestra las dos fechas y horas; el final no debe preceder al inicio.
+- Use **Añadir filtro**, elija un criterio, escriba su regex y pulse **Aplicar**. **Dispositivo** busca el nombre del equipo; **Persona** usa su identificador seudónimo.
+- Los criterios activos aparecen debajo de la barra. Pulse uno para editarlo o su botón de eliminación para quitar solo ese valor. Los valores múltiples procedentes de la cartografía siguen separados. **Restablecer** borra los criterios y vuelve a las últimas 24 horas.
+- **DLP y criterios técnicos** contiene el identificador de regla DLP, modo, consecuencia y resultado. La sensibilidad de uso está disponible en Enterprise.
+- **Vistas** carga los perímetros guardados y permite guardar la vista actual. Una vista puede compartirse con la organización; propietarios y administradores pueden gestionar las vistas compartidas.
 
-![Milvago - La barra de filtros](/img/docs/en/monitoring-conversations-02.png)
+Cambiar el perímetro aplicado devuelve la tabla a la primera página. Escape cierra un editor sin aplicar el borrador; mover el foco fuera también lo cierra.
 
-Las **vistas guardadas** completan la barra: una vista lleva un nombre, puede estar **compartida con la organización** (entonces gestionable por los Propietarios y Admins), y aplicarla reinicia la paginación. Cambiar un filtro siempre vuelve a la página 1.
+Abra **Informes y exportaciones** en la cabecera para elegir JSON o CSV, exportar metadatos o abrir el informe de síntesis. Estas acciones usan el mismo perímetro aplicado, incluidos los criterios procedentes de la cartografía. Las identidades reveladas siguen requiriendo el permiso correspondiente.
+
+## Búsqueda estructurada
+
+La búsqueda y los filtros visuales describen el mismo ámbito. **Todos los filtros aceptan expresiones regulares sin distinguir mayúsculas**, en cualquier parte del valor. Sin prefijo, se buscan todos los metadatos consultables: servicio, modelo, nombre del equipo, aplicación, alias o identificador de atribución, acción, tipo, origen, etiquetas, referencias técnicas y decisiones DLP conservadas. No se buscan el contenido protegido, los nombres de adjuntos ni las identidades personales ocultas.
+
+```text
+LT-COM
+device:^LT-COM app:chrome|firefox
+action:block|redirect
+```
+
+Escriba `LT-COM` para buscar en todo, o `device:^LT-COM` para buscar solo nombres de equipos. La búsqueda libre mantiene su forma sin prefijo al añadir filtros. Entrecomille valores con espacios. Campos distintos usan Y; valores repetidos usan O. Use `=valor` tras un operador para un valor literal. Los enlaces y vistas existentes conservan su ámbito exacto. Seleccione el período por separado. Un borrador inválido no cambia los resultados.
+
+Pulse Intro o la flecha para aplicar un borrador no vacío. La cruz borra y aplica inmediatamente, conservando el período y el entorno. Añadir, editar o quitar un filtro visual actualiza la misma consulta. Los valores sugeridos pueden sustituirse por una regex.
+
+| Operador | Regex |
+| --- | --- |
+| `service:` | Servicio |
+| `model:` | Model |
+| `device:` | Regex del nombre del equipo; no requiere UUID |
+| `device_id:` | Regex del identificador técnico, para enlaces existentes y uso avanzado |
+| `person:` | Regex del identificador seudónimo de persona o atribución del sistema |
+| `action:` | Regex de acción, por ejemplo `block\|redirect` |
+| `kind:` | Regex de tipo, por ejemplo `prompt\|response` |
+| `attachment:` | Regex sobre `yes` o `no` |
+
+Use `^` y `$` para anclar, `|` para alternativas y `[.]` para un punto literal. Se admiten grupos, clases y repeticiones como `{2,3}`. No se admiten aserciones, referencias hacia atrás ni opciones integradas. Se rechazan patrones demasiado largos o complejos. Las lecturas regex tienen cinco segundos de presupuesto. La resolución de nombres se limita a 10 000 equipos por organización; superar el límite devuelve un error, no resultados incompletos.
+
+Los criterios `rule:`, `mode:`, `consequence:` y `outcome:` también aceptan regex. Enterprise ofrece `sensitivity:` y la misma barra en [Codificación agéntica](./agentic-coding.md).
 
 ## La tabla
 
@@ -77,8 +108,14 @@ Abrir una conversación despliega un diálogo a pantalla completa: resumen del i
 - **PROMPT OCULTO / RESPUESTA OCULTA**, con la causa nombrada: « lectura no autorizada » (derecho faltante), « texto no conservado » (la recolección del texto está desactivada o el contenido purgado), « identidad no revelada ».
 - Los **archivos adjuntos** se listan con un icono por tipo — leído en la extensión del nombre, la única información disponible: ningún byte de archivo se lee jamás.
 - Un envío **acompañado de un archivo** produce dos registros (el archivo va hacia el proveedor desde el adjuntado); en la visualización, el archivo adjunto se une a la burbuja de su mensaje — un plegado de visualización solamente, cada registro conservando su marca de tiempo y su detalle.
-- Una burbuja **bloqueada** lleva el motivo del rechazo, nombrado y no bruto: « Modelo denegado por la política », « No se pudo identificar el modelo », « Control local no disponible ».
-- Las **navegaciones** aparecen como líneas de referencia en el hilo, pulsables hacia su detalle.
+- Una burbuja **bloqueada** lleva el motivo del rechazo, nombrado y no bruto:
+  - « Palabra protegida detectada » — el texto contenía una frase protegida configurada en Bloquear;
+  - « Archivo rechazado por la política » — **Bloquear el envío de archivos** detuvo un archivo; su nombre solo aparece si se conservan los nombres de archivo;
+  - « Control local no disponible » — la extensión no pudo verificar el envío (agente local inaccesible, texto distinto del revisado, política aún no recibida): rechaza en lugar de dejar salir un texto sin revisar;
+  - « Modelo denegado por la política » y « No se pudo identificar el modelo » — control por modelo, una capacidad Enterprise.
+
+  Un envío rechazado produce un solo registro bloqueado: la extensión completa el registro del envío que detuvo en lugar de añadir un segundo.
+- Las **navegaciones** aparecen como líneas de referencia en el hilo, pulsables hacia su detalle. La visita a un servicio bloqueado o redirigido se registra como una navegación bloqueada o redirigida, con el motivo « Servicio bloqueado por la política » o « Servicio redirigido por la política ». Consulte [En el navegador](../administration/controle-navigateur.md) para lo que ve la persona.
 
 ![Milvago - Lo que muestra una burbuja](/img/docs/en/monitoring-conversations-05.png)
 
@@ -104,3 +141,9 @@ El texto conservado, si existe, se muestra con el aviso **« Esta lectura de con
 El filtro y la columna de **sensibilidad de los usos** están reservados a Enterprise: Community nunca los muestra, en el registro como en la tarjeta. En Enterprise, un evento sensible lleva un badge ámbar, y los contenidos enmascarados llevan las etiquetas de las reglas de enmascaramiento que los detectaron.
 
 :::
+
+## Decisiones DLP
+
+Una insignia DLP cuenta eventos con evidencia de reglas. El detalle muestra nombre, identificador y revisión históricos, modo, consecuencia y resultado. Preparación, transmisión observada, cancelación, bloqueo y detección posterior al envío son distintos. Un intento bloqueado puede quedar aislado. Los filtros se aplican también a vistas y exportaciones. Eventos antiguos sin evidencia permanecen sin atribución; los metadatos no conceden lectura del texto. Consulte [Data Loss Prevention](../administration/data-loss-prevention.md).
+
+Si las consultas históricas están activadas, el espacio debajo de esta vista prepara metadatos de eventos Shadow AI de períodos más largos. Utiliza sus propias fechas UTC y una búsqueda literal; no reutiliza los filtros de conversaciones. Consulte [Consultas históricas](../administration/audit.md) para conocer los límites, la caducidad y los permisos.

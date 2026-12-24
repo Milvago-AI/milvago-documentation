@@ -3,63 +3,32 @@ sidebar_position: 5
 title: Discovery
 ---
 
-# Discovery
+# Découverte web
 
-Discovery répond à la question que pose un RSSI dès le premier jour : **quelles IA mes gens utilisent-ils, que je ne regarde pas ?** L'écran liste ce que la flotte a atteint **au-delà de ce que le catalogue couvre** : les plateformes IA connues visitées, et les domaines candidats observés par les détecteurs.
+Ouvrez **Surveillance > Inventaire IA**. Dans **Ajouter un filtre > Type**, saisissez `web`, ou appliquez `type:web` dans la barre de recherche. Les observations web nécessitent `policy.manage`. [Inventaire IA](./ai-applications.md) décrit la même syntaxe pour les logiciels et services.
 
-Il exige la gestion de la politique (`policy.manage`) — c'est un écran de décision, pas une consultation passive.
+La découverte web présente les plateformes connues atteintes et les domaines candidats au-delà des fournisseurs déjà couverts par votre édition. Les plateformes masquées et domaines couverts restent exclus. Une présence web établit qu’un hôte a été atteint ; elle ne signifie pas que Milvago a collecté ses prompts, réponses ou conversations.
 
-## Accéder à l’écran
+## Rechercher dans la liste
 
-Dans la barre latérale, cliquez sur **Supervision**, puis sur **Découverte**. Le droit `policy.manage` est requis.
+Utilisez `service:gemini` pour une correspondance partielle du domaine, `service:gemini|gpt` pour des alternatives, ou `source:presence` / `source:candidate` pour choisir la source. Avec `devices.read`, `device:^LT-COM` recherche les vrais noms des postes. Sans préfixe, la recherche couvre toutes les métadonnées disponibles de l’inventaire. **Entrée** applique ; effacer applique immédiatement.
 
-Pour activer la remontée des domaines candidats, allez dans **Administration > Shadow AI > Plateformes IA**, cochez **Découvrir les domaines candidats**, saisissez un motif d’au moins huit caractères, puis enregistrez après la MFA fraîche demandée. Il faut aussi `settings.manage`. Seules les observations futures peuvent alors apparaître.
+Le filtrage et le total exact sont calculés avant la pagination serveur. **Suivant** conserve la requête. Cette liste recherchable n’est plus tronquée à 500 domaines ou 256 plateformes. Les limites des fenêtres de détail restent distinctes.
 
-1. Dans une ligne de domaine candidat, cliquez sur **Promouvoir** seulement si le bouton est proposé (catalogue publié), ou sur **Ignorer** / **Réexaminer**. La liste se recharge avec le nouveau statut.
-2. En Enterprise, cliquez sur le service ou le domaine pour voir les postes, recherchez par nom ou identifiant, choisissez **Par page**, puis cliquez sur un poste pour sa fiche.
-3. En instance de démonstration en lecture seule, les boutons d’action sont absents. En Community, les noms restent du texte : la liste des postes et les comptes OS ne sont pas disponibles.
+La colonne **Preuves** distingue présence web et classement d’un candidat. Dépliez le nombre d’observations pour consulter les détails web. Les plateformes connues conservent leur nombre de comptes OS et, dans Enterprise, de tentatives bloquées. Il s’agit de compteurs agrégés, pas des identités des comptes.
 
-![Milvago - Discovery](/img/docs/fr/monitoring-discovery-01.png)
+## Examiner un candidat
 
-## Plateformes connues atteintes
+Sur une instance modifiable, **Marquer le candidat publié comme promu** n’est proposé que pour un domaine présent dans le catalogue publié. La publication reste obligatoire avant la promotion. **Ignorer** et **Réexaminer** actualisent le classement et la liste. `state:ignored` retrouve les candidats ignorés. La démo en lecture seule n’affiche aucun bouton de modification.
 
-La première carte porte les **plateformes IA connues** que les postes ont atteintes. La notice d'en-tête fixe la frontière, en toutes lettres : **présence seule** — l'hôte a été atteint ; aucun prompt, aucune réponse, aucune adresse ni conversation n'est collecté sur ces plateformes.
+Le classement d’un candidat est une décision de revue. Il n’active ni collecte des conversations ni règle de blocage.
 
-| Colonne | Contenu |
-| --- | --- |
-| **Service** | la plateforme (bouton en Enterprise, infobulle « Afficher les postes qui l'ont atteint ») |
-| **Visites** | le nombre de visites enregistrées |
-| **Postes** | le nombre de postes distincts |
-| **Comptes OS** | Enterprise uniquement : les comptes OS connectés au moment des visites |
-| **Dernier contact** | la date la plus récente |
+Pour collecter de futurs candidats, ouvrez **Administration > Shadow AI > Plateformes IA**, activez **Découvrir les domaines candidats**, indiquez un motif d’au moins huit caractères, puis enregistrez avec une MFA récente. `settings.manage` est aussi nécessaire. Un résultat vide ne prouve pas que la découverte est désactivée : le lien de l’état vide indique le réglage enregistré et ouvre cette configuration sans la modifier.
 
-![Milvago - Plateformes connues](/img/docs/fr/monitoring-discovery-02.png)
+## Postes derrière un service
 
-Les deux tables sont bornées côté serveur (500 domaines candidats au plus, plateformes du catalogue signé) : la pagination est une aide à la lecture, pas un moyen d'aller chercher moins. Une liste réduite sous la page affichée retombe sur la dernière page au lieu de présenter une table vide.
+Sélectionnez une plateforme connue pour ouvrir ses postes dans les deux éditions. Sélectionnez un domaine candidat dans Enterprise pour ouvrir ses postes attribués. Les compteurs candidats Community n’ont pas d’attribution aux postes : leurs lignes restent du texte et ne correspondent pas à un filtre sur le nom du poste.
 
-## Domaines candidats
+La fenêtre présente les noms des postes, nombres d’observations et dates, avec recherche et pagination. Une plateforme connue utilise la durée de conservation des événements de l’organisation. L’attribution d’un candidat repose sur les relevés du détecteur conservés au maximum 30 jours. Les anciens compteurs candidats Enterprise peuvent rester visibles sans poste attribué ; la recherche ne leur invente pas de machine.
 
-La deuxième carte liste les **domaines d'IA** que les postes signalent et que le catalogue ne couvre pas, avec leur nombre d'observations et deux actions par ligne :
-
-- **Marquer le candidat publié comme promu** — offerte seulement pour un domaine que le catalogue publié porte réellement ; le serveur reste l'autorité et répond 409 si la publication manque.
-- **Ignorer / Réexaminer** — retirer un domaine du signal, ou le remettre.
-
-![Milvago - Domaines candidats](/img/docs/fr/monitoring-discovery-03.png)
-
-Sur une instance en lecture seule, les actions n'apparaissent pas plutôt que de promettre des boutons refusés.
-
-À **zéro candidat, l'écran est un état normal, pas un échec** : l'écran affiche « Aucun domaine candidat observé », avec un lien qui réactive la découverte — « La découverte des domaines candidats est désactivée par défaut. Activez-la dans Shadow AI, Plateformes IA, pour que les postes signalent les domaines d'IA qu'ils atteignent et que ce catalogue ne couvre pas. » L'interrupteur traverse la route de confidentialité, avec son motif écrit et sa MFA fraîche.
-
-## Qui a atteint ce domaine ?
-
-Chaque ligne ouvre un dialogue titré avec le nom de la plateforme ou du domaine lui-même ; un encadré à l'intérieur porte **« Postes ayant atteint ce domaine sur les N derniers jours. Les relevés du détecteur sont purgés au-delà : une visite plus ancienne n'est plus comptée ici. »**, avec une recherche (nom de machine ou identifiant de poste, ce que porte un lecteur venu d'une fiche de poste), le nombre d'observations par poste et la dernière date.
-
-Un seul dialogue répond à la même question depuis les deux tables, parce qu'un lecteur demandant « qui y est allé » ne se soucie pas de savoir quelle table porte la réponse.
-
-![Milvago - Qui a atteint ce domaine ?](/img/docs/fr/monitoring-discovery-05.png)
-
-:::enterprise
-
-Le dialogue « atteint par les postes » et la colonne Comptes OS n'existent qu'en Enterprise : en Community, les lignes restent en texte plein plutôt que de porter un contrôle qui répondrait 404. Le catalogue porte aussi la règle d'hygiène de la découverte : les domaines des fournisseurs couverts — après réduction à l'édition servie — n'apparaissent jamais dans Discovery, et une plateforme masquée par l'organisation en sort tout en gardant ses visites enregistrées.
-
-:::
+Ouvrez le nom d’un poste pour consulter sa fiche. Une présence, une observation ancienne ou une attribution manquante ne prouve ni exécution actuelle, ni collecte des conversations, ni protection effective.

@@ -10,7 +10,11 @@ tags: [Enterprise]
 
 Click **Administration** > **Observability** in the sidebar. This Enterprise-only page requires `observability.manage`.
 
-1. Enable a destination, then enter its URL and optional **Authorization** header.
+The page uses the same workspace as Shadow AI: select a topic in the left navigation, or in **Choose a topic** on a narrow screen. **Grafana** and **Custom destination (SIEM)** each open their own form. **Organization** contains inheritance and child organization settings; **Exported data** describes the exported metadata; **Delivery status** shows collector acknowledgements and the sensitive audit queue.
+
+Edits remain in one draft when you change topics. **Save observability** saves all destinations together; **Discard draft** restores the last saved configuration.
+
+1. Open a destination, enable it, then enter its URL and optional **Authorization** header.
 2. Select streams and save the configuration.
 3. Test the saved configuration.
 
@@ -36,11 +40,11 @@ The **downloadable dashboard** uses a **Prometheus** data source. Configure the 
 
 ## Custom SIEM destination
 
-The second card, titled **Custom destination (SIEM)**, is a custom OTLP slot. It implements neither a vendor-specific SIEM API nor syslog. It needs a compatible OTLP/HTTP JSON receiver, such as a collector configured to transform and forward the data to your SIEM. The final protocol, credentials and schema depend on that external configuration.
+The **Custom destination (SIEM)** topic is a custom OTLP slot. It implements neither a vendor-specific SIEM API nor syslog. It needs a compatible OTLP/HTTP JSON receiver, such as a collector configured to transform and forward the data to your SIEM. The final protocol, credentials and schema depend on that external configuration.
 
 If your SIEM requires Syslog over TLS or a specific API, configure that conversion and its authentication in the collector. Milvago's **Authorization** field authenticates only its request to the specified OTLP receiver.
 
-When enabled, this destination also receives **sensitive privacy audits** through a dedicated queue, even when the **Audit log** stream is off. The queue status appears at the bottom of the page.
+When enabled, this destination also receives **sensitive privacy audits** through a dedicated queue, even when the **Audit log** stream is off. Open **Delivery status** to inspect this queue.
 
 ## Protocol and authentication
 

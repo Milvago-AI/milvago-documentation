@@ -1,71 +1,35 @@
-﻿---
+---
 sidebar_position: 3
 title: Cartographie
 ---
 
 # Cartographie des requêtes
 
-La cartographie répond à une seule question : **qui parle à quoi**. Elle dessine, sur la période choisie, les flux entre les personnes, les outils, les services et les modèles, en rubans dont la largeur représente les requêtes et la couleur l'éditeur du service.
+La cartographie permet de comprendre quelles personnes et applications utilisent chaque service IA, et quels modèles sont observés. Ouvrez **Supervision > Cartographie** avec le droit events.read. Les lecteurs limités aux agrégats passent par Rapports.
 
-Elle ne répond pas à « est-ce que j'observe bien » : la santé de la capture vit dans Découverte, avec le reste de ce qui parle de couverture. Navigations et inventaires ne sont pas convertis en requêtes — le pied de carte le dit quand la période est vide.
+## Explorer un service
 
-## Accéder à l’écran
+1. Choisissez la période. **Affiner les filtres** ouvre les autres critères.
+2. Dans la **Vue guidée**, choisissez la carte d'un service. Elle présente ses requêtes, personnes, applications, modèles identifiés et blocages.
+3. Le service s'ouvre en quatre colonnes : **Personnes → Navigateurs / applications → Service → Modèles**.
+4. Sélectionnez une personne, une application ou un modèle pour affiner la vue. Cliquez à nouveau sur la même valeur pour la retirer. Vous pouvez rechercher une personne ou afficher davantage d'entrées.
+5. Ouvrez **Parcours observés** pour examiner les combinaisons exactes et leurs compteurs. Les colonnes sont des synthèses ; elles ne signifient pas que chaque personne a utilisé chaque application ou modèle.
+6. **Voir ces requêtes** ou le bouton **Journal** d'un parcours ouvre Conversations avec la période et la sélection. **Tous les services** revient à la vue d'ensemble.
 
-Dans la barre latérale, cliquez sur **Supervision**, puis sur **Cartographie**. Il faut `events.read` et une organisation qui n’est pas en consultation agrégée seule.
+La vue guidée inclut tous les flux renvoyés sur la période, sans fenêtre limitée à dix personnes. Un modèle inconnu reste **Non attribué** ; il n'est jamais déduit.
 
-1. Cliquez sur **Affiner les filtres**, définissez la période et les critères, puis cliquez sur **Appliquer**. La carte se limite au périmètre demandé.
-2. Cochez **Masquer les personnes** pour une lecture globale. Dans les rails, sélectionnez ou excluez des valeurs; retirez une pastille ou cliquez sur **Effacer** pour annuler la sélection.
-3. Cliquez sur un nœud, un ruban ou **Voir ces requêtes** pour ouvrir **Conversations** avec la période et la vue réellement dessinée.
-4. Choisissez JSON ou CSV puis **Exporter**, ou cliquez sur **Rapport de synthèse**. L’export et le rapport reprennent les critères, sélections et exclusions; l’identité révélée exige `identity.reveal`.
+Si le chargement dépasse le délai ou si le résultat est trop volumineux, réduisez la période ou affinez les filtres, puis réessayez. Une carte contenant plus de 10 000 chemins distincts est refusée explicitement ; Milvago ne présente pas une carte tronquée comme un résultat complet.
 
-![Milvago - Cartographie des requêtes](/img/docs/fr/monitoring-cartographie-01.png)
+## Options et diagramme complet
 
-## Ce que l'écran compte
+**Options avancées** regroupe le choix des personnes, **Masquer les personnes (usage global)** et les vues enregistrées. Masquer les personnes regroupe les usages par applications, services et modèles ; les liens des parcours ne désignent alors aucune personne.
 
-Quatre indicateurs sous la barre de filtres : **Requêtes**, **Réponses**, **Conversations identifiées**, et, en Enterprise, **Événements sensibles** (tonalité ambre dès que la valeur est > 0). Une ligne d'information nomme ce que la carte ne peut pas faire : « N événements sans personne vérifiée » — l'identité vérifiée vient d'une association OIDC ; à défaut, le compte OS derrière l'outil est affiché à titre informatif. Les navigations sont comptées à part.
+**Diagramme complet** conserve les rubans et filtres latéraux pour l'analyse croisée. Leur largeur représente les requêtes. Il affiche jusqu'à dix personnes à la fois ; ses compteurs et le sélecteur rendent cette fenêtre explicite. Changer de vue efface la sélection et conserve les exclusions de filtres, qui restent signalées et peuvent être réinitialisées.
 
-![Milvago - Ce que l'écran compte](/img/docs/fr/monitoring-cartographie-02.png)
+Un compte OS est une indication, pas une personne vérifiée. L'explication de l'attribution et les navigations comptées séparément figurent dans Options avancées. Les navigations et inventaires ne sont jamais convertis en requêtes.
 
-## La carte : rails et rubans
+## Rapports et exports
 
-Le diagramme est organisé en quatre colonnes reliées par des rubans :
+Ouvrez **Rapports et exports** pour le rapport de synthèse et l'export JSON/CSV. Ils reprennent la période, la sélection et les exclusions courantes. Les identités révélées exigent les droits et la vérification correspondants.
 
-- à gauche, **Personnes** et **Navigateurs / applications** ;
-- au centre, les **rubans** eux-mêmes, un par flux (personne × outil × service × modèle) ;
-- à droite, **Services** et **Modèles**.
-
-Chaque colonne porte son compte de valeurs présentes sur la période (« 10 / 47 »). Au survol d'un ruban ou d'un nœud, une infobulle détaille le volume, les bloqués et, en Enterprise, le nombre d'événements sensibles.
-
-- **Masquer les personnes (usage global)** : une case de la barre de filtres bascule la vue en « Outils → services → modèles » — le pôle personnes disparaît, l'usage devient global. C'est une vue client : les filtres latéraux **n'élargissent jamais** ce que le serveur a renvoyé, ils décident seulement de ce qui est dessiné.
-- Les **filtres latéraux** (rails, repliables) excluent ou isolent des valeurs de chaque colonne. Une sélection que la nouvelle vue ne dessine plus est retirée automatiquement plutôt que de fausser le lien vers le journal.
-- Cliquer un nœud ou un ruban **creuse dans Conversations** : le lien transmet la période et la sélection courante, nature « prompt ». La sélection se lit dans le pied de carte (pastilles amovibles, bouton « Effacer »), avec un « Voir ces requêtes » qui emporte exactement ce que l'écran montre — sélection et exclusions comprises.
-
-![Milvago - La carte : rails et rubans](/img/docs/fr/monitoring-cartographie-04.png)
-
-## Légende et états
-
-- La légende porte « Non attribué » (les flux sans personne) et, en Enterprise, « Sensible ».
-- À zéro requête sur la période, la carte l'assume : « Aucune requête dans cette période », avec la précision que les navigations et inventaires ne sont pas convertis en requêtes.
-- La barre de filtres est repliable ici (la carte reste compacte) ; le bouton « Affiner les filtres » l'ouvre, et un « Réinitialiser » dédié retire les filtres latéraux.
-
-<div className="mv-doc-image-pair">
-
-![Milvago - Filtres Personnes et Navigateurs ou applications](/img/docs/fr/monitoring-cartographie-05-gauche.png)
-
-![Milvago - Filtres Services et Modèles](/img/docs/fr/monitoring-cartographie-05-droite.png)
-
-</div>
-
-:::enterprise
-
-En Enterprise, la largeur des rubans se double d'un codage de **sensibilité détectée** : hachures sur les rubans, compteur par nœud, KPI dédié et rail de filtrage. En Community, la carte se limite au couple requêtes/bloqués — rien n'est nommé sensibilité, ni sur la carte ni dans le journal.
-
-:::
-
-![Milvago - Légende et états](/img/docs/fr/monitoring-cartographie-06.png)
-
-## Exports
-
-L'export couvre ce que vous regardez, pas la barre de filtres nue : les pastilles de sélection et les exclusions des rails se replient dans le rapport, exactement comme les liens de détail. Comme pour le journal, l'export contient les métadonnées correspondant exactement aux filtres ; les textes éventuels exigent un droit de lecture explicite, et chaque consultation est auditée.
-
-![Milvago - Exports](/img/docs/fr/monitoring-cartographie-07.png)
+Si aucune requête ne correspond, la page affiche un état vide explicite. Enterprise expose aussi la sensibilité détectée ; Community n'affiche pas cet indicateur.

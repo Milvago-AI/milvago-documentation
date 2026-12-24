@@ -3,62 +3,32 @@ sidebar_position: 5
 title: Discovery
 ---
 
-# Discovery
+# Web discovery
 
-## Access this screen
+Open **Monitoring > AI inventory**. In **Add filter > Type**, enter `web`, or apply `type:web` in the search bar. Web observations require `policy.manage`. [AI inventory](./ai-applications.md) explains the same search syntax for software and services.
 
-In the sidebar, click **Monitoring**, then **Discovery**. `policy.manage` is required.
+Web discovery shows known platforms reached and candidate domains beyond the providers already covered by your edition. Muted platforms and covered domains stay excluded. A web presence establishes that a host was reached; it does not mean Milvago collected its prompts, responses or conversation contents.
 
-To collect candidate domains, go to **Administration > Shadow AI > AI platforms**, enable **Discover candidate domains**, enter a reason of at least eight characters, then save after the requested fresh MFA. `settings.manage` is also required and only future observations can appear.
+## Search the list
 
-1. For a candidate, click **Promote** only when it is offered by a published catalogue, or click **Ignore** / **Reconsider**; the list reloads with the new status.
-2. In Enterprise, click a service or domain to list devices, search by name or identifier and open a device record. Community has neither that dialog nor OS accounts; a read-only demo shows no action buttons.
+Use `service:gemini` for a partial domain match, `service:gemini|gpt` for alternatives, or `source:presence` / `source:candidate` to select an observation source. With `devices.read`, `device:^LT-COM` searches real device names. Without a prefix, search all available inventory metadata. **Enter** applies; clearing applies immediately.
 
-Discovery answers the question a CISO asks on day one: **which AIs are my people using that I am not looking at?** The screen lists what the fleet reached **beyond what the catalog covers**: the known AI platforms visited, and the candidate domains observed by the detectors.
+Filtering and the exact total are computed before server pagination. **Next** keeps the query. There is no 500-domain or 256-platform cutoff in this searchable list. Limits on device detail dialogs remain separate.
 
-It requires policy management (`policy.manage`) — it is a decision screen, not a passive consultation.
+The **Evidence** column distinguishes web presence from candidate classification. Expand its observation count for web details. Known platforms retain their OS-account count and, in Enterprise, blocked-attempt count. These are aggregate counts, not account identities.
 
-![Milvago - Access this screen](/img/docs/en/monitoring-discovery-01.png)
+## Review a candidate
 
-## Known platforms reached
+On a writable instance, **Mark published candidate as promoted** is offered only for a domain present in the published catalogue. Publication is still required before promotion. **Ignore** and **Reconsider** update the classification and refresh the list. Use `state:ignored` to find ignored candidates. A read-only demo offers no mutation buttons.
 
-The first card carries the **known AI platforms** that the devices reached. The header notice sets the boundary, in full: **presence only** — the host was reached; no prompt, no response, no address or conversation is collected on these platforms.
+Candidate classification is a review decision. It does not enable conversation collection or create a blocking rule.
 
-| Column | Content |
-| --- | --- |
-| **Service** | the platform (a button in Enterprise, tooltip "Show the devices that reached this") |
-| **Visits** | the number of recorded visits |
-| **Devices** | the number of distinct devices |
-| **OS accounts** | Enterprise only: the OS accounts logged in at the time of the visits |
-| **Last seen** | the most recent date |
+To collect future candidates, open **Administration > Shadow AI > AI platforms**, enable **Discover candidate domains**, give a reason of at least eight characters, then save with fresh MFA. This also requires `settings.manage`. An empty search result does not establish that discovery is disabled; the link in the empty state reports the saved setting and opens this configuration without changing it.
 
-![Milvago - Known platforms reached](/img/docs/en/monitoring-discovery-02.png)
+## Devices behind a service
 
-Both tables are bounded server-side (at most 500 candidate domains, platforms from the signed catalog): pagination is a reading aid, not a way to fetch less. A shortened list under the displayed page falls back to the last page instead of presenting an empty table.
+Select a known platform to open the device list in either edition. Select a candidate domain in Enterprise to open its attributed devices. Community candidate counters have no device attribution, so their rows are plain text and do not match a device-name filter.
 
-## Candidate domains
+The dialog shows device names, observation counts and dates, with search and pagination. A known platform uses the organization's event-retention window. Candidate attribution uses retained detector reports, up to 30 days. Enterprise's older candidate counts can remain visible without an attributed device; the search does not assign them to a machine.
 
-The second card lists the **AI domains** that the devices report and that the catalog does not cover, with their number of observations and two actions per row:
-
-- **Mark published candidate as promoted** — offered only for a domain the published catalog actually carries; the server remains the authority and answers 409 if the publication is missing.
-- **Ignore / Reconsider** — remove a domain from the signal, or put it back.
-
-![Milvago - Candidate domains](/img/docs/en/monitoring-discovery-03.png)
-
-On a read-only instance, the actions do not appear rather than promising buttons that would be refused.
-
-At **zero candidates, the screen is a normal state, not a failure**: the screen shows "No candidate domain observed", with a link that re-enables discovery — "Candidate discovery is off by default. Turn it on under Shadow AI, AI platforms, for devices to report the AI domains they reach that this catalogue does not cover." The switch goes through the privacy route, with its written reason and its fresh MFA.
-
-## Who reached this domain?
-
-Each row opens a dialog titled with the platform or domain name itself; a notice inside reads **"Machines that reached this domain over the last N days. Detector reports are purged after that, so an older visit is no longer counted here."**, alongside a search (machine name or device identifier, what a reader coming from a device page carries), the number of observations per device and the latest date.
-
-A single dialog answers the same question from both tables, because a reader asking "who went there" does not care which table carries the answer.
-
-![Milvago - Who reached this domain?](/img/docs/en/monitoring-discovery-05.png)
-
-:::enterprise
-
-The "reached by devices" dialog and the OS accounts column only exist in Enterprise: in Community, the rows remain plain text rather than carrying a control that would answer 404. The catalog also carries the discovery hygiene rule: the domains of the covered providers — after narrowing to the served edition — never appear in Discovery, and a platform masked by the organization leaves it while keeping its visits recorded.
-
-:::
+Open a device name to inspect its record. A presence, old observation or missing attribution is not proof of current execution, conversation capture or effective protection.

@@ -11,6 +11,11 @@ Toda la configuración del servidor pasa por el entorno: la consola nunca lee un
 
 `MILVAGO_ROLE` selecciona la responsabilidad del proceso. Su valor predeterminado, `all`, conserva el proceso combinado para los despliegues existentes. En Kubernetes, separe los roles y monte solo los secretos que necesita cada pod.
 
+El instalador y el inicializador desde las fuentes con `--start` seleccionan el perfil compacto
+mediante `compose.compact.yaml`: migración puntual, API y procesos separados. La API no recibe
+`MIGRATION_DATABASE_URL` ni `BOOTSTRAP_EMAIL`. Conserve este perfil en los comandos manuales de
+Compose; un comando limitado al archivo base selecciona el modo de compatibilidad.
+
 | Valor | Responsabilidad | Particularidades |
 | --- | --- | --- |
 | `all` | API, mantenimiento, exportaciones Enterprise y migraciones | modo de compatibilidad; reúne los secretos de los roles correspondientes |
@@ -18,13 +23,16 @@ Toda la configuración del servidor pasa por el entorno: la consola nunca lee un
 | `api` | HTTP, consola y agentes | no recibe URL de migración ni identidad de inicialización |
 | `exports` | exportaciones Enterprise | no sirve la consola ni ejecuta migraciones |
 | `maintenance` | tareas de mantenimiento | no sirve la consola ni ejecuta migraciones |
+| `partitions` | Preparar y retirar particiones de almacenamiento | una conexión de migración; sin escucha HTTP ni claves de cifrado |
+| `projector` | Reconstruir contadores de presencia desde los metadatos conservados | usuario PostgreSQL separado; sin escucha HTTP ni claves de sesión o contenido |
 
 ## Obligatorias según el rol
 
 | Variable | Función |
 | --- | --- |
 | `DATABASE_URL` | conexión PostgreSQL de runtime |
-| `MIGRATION_DATABASE_URL` | conexión usada solo por `all` y `migrate` para las migraciones (rol privilegiado) |
+| `MIGRATION_DATABASE_URL` | conexión del propietario de la base para `all`, `migrate` y `partitions`; no debe entregarse al proceso de proyección |
+| `PROJECTOR_DATABASE_URL` | conexión PostgreSQL dedicada, obligatoria solo para `projector` |
 | `APP_URL` | origen HTTP o HTTPS de la aplicación; HTTPS activa las cookies seguras |
 | `OIDC_ISSUER` | emisor Keycloak (HTTP o HTTPS) |
 | `OIDC_CLIENT_ID` / `OIDC_CLIENT_SECRET` | cliente OIDC de la consola |
@@ -32,7 +40,13 @@ Toda la configuración del servidor pasa por el entorno: la consola nunca lee un
 | `CONTENT_KEYS` | raíces del contenido sellado, formato `version:base64` (`1:<32 bytes base64>,2:…`); la versión más alta sella, las anteriores solo abren |
 | `POLICY_SIGNING_KEY` | semilla Ed25519 de firma de las políticas y catálogos (32 bytes en base64) |
 
-`DATABASE_URL` y `CONTENT_KEYS` siguen siendo necesarios para los roles que acceden a los datos. La API requiere `APP_URL`, la configuración OIDC, `SESSION_KEY` y `POLICY_SIGNING_KEY`. `migrate` también requiere `APP_URL`, y `maintenance` requiere el emisor OIDC. En Milvago Enterprise, `migrate` también requiere `OIDC_ISSUER`, salvo que el servidor MCP esté desactivado (`MILVAGO_MCP`). El rol `exports` solo se acepta en Milvago Enterprise y no necesita secretos de sesión de consola, URL de migración ni identidad de inicialización.
+`DATABASE_URL` y `CONTENT_KEYS` son necesarios para `all`, `api`, `migrate`, `maintenance` y `exports`. La API requiere `APP_URL`, la configuración OIDC, `SESSION_KEY` y `POLICY_SIGNING_KEY`. `migrate` también requiere `APP_URL`, y `maintenance` requiere el emisor OIDC. En Milvago Enterprise, `migrate` también requiere `OIDC_ISSUER`, salvo que el servidor MCP esté desactivado (`MILVAGO_MCP`). El rol `exports` solo se acepta en Milvago Enterprise y no necesita secretos de sesión de consola, URL de migración ni identidad de inicialización.
+
+El proceso `partitions` recibe únicamente su conexión de migración. El proceso `projector` recibe únicamente su conexión dedicada y los parámetros de su rol: no monte en él secretos OIDC ni claves de sesión, contenido o firma de políticas. Sus permisos PostgreSQL permiten leer metadatos y escribir datos derivados; no permiten modificar eventos fuente ni leer el contenido de los mensajes o las identidades conservadas.
+
+Las pilas gestionadas crean este usuario antes de la migración. Con PostgreSQL externo, solicite al administrador de la base que ejecute `deploy/postgres-projector.sql` antes de iniciar `migrate`. Proporcione las variables psql no secretas `projector_role` y `database_name`, y la credencial mediante la variable de entorno `MILVAGO_PROJECTOR_PASSWORD`. El script conserva una credencial existente y rechaza roles administrativos, membresías o límites de conexiones incompatibles. En Enterprise, los archivos Compose suministrados establecen `DB_PROJECTOR_ROLE=milvago_commercial_projector` y utilizan `COMMERCIAL_PROJECTOR_PASSWORD`; Community utiliza `DB_PROJECTOR_PASSWORD`.
+
+Después de la migración, mantenga activo el servicio `projector`. Al reiniciarlo, reanuda el trabajo pendiente duradero; no reimporte eventos ni utilice la credencial de migración para eludir un error de permisos.
 
 :::warning
 `SESSION_KEY` y `CONTENT_KEYS` tienen funciones distintas **por construcción**: la sesión es desechable (una rotación cuesta reconexiones), el contenido sellado es durable. Una entrada `CONTENT_KEYS` igual a `SESSION_KEY` se rechaza en el arranque.
@@ -43,6 +57,8 @@ Toda la configuración del servidor pasa por el entorno: la consola nunca lee un
 | Variable | Por defecto | Función |
 | --- | --- | --- |
 | `DB_RUNTIME_ROLE` | `milvago_runtime` | rol PostgreSQL del runtime (RLS en Enterprise); formato `^[a-z_][a-z0-9_]{0,62}$` |
+| `DB_PROJECTOR_ROLE` | `milvago_projector` | usuario PostgreSQL restringido usado por la migración y la proyección; debe ser distinto de `DB_RUNTIME_ROLE` |
+| `MILVAGO_PROJECTOR_CONNECTIONS` | `2` | conexiones de proyección por proceso, de 2 a 4; un nuevo usuario tiene un límite global de 4 entre procesos, mientras se conserva un límite existente válido |
 | `STATIC_DIR` | `../console/dist` | bundle de consola servido por el mismo binario |
 | `LISTEN_ADDR` | `:4020` | puerto de escucha HTTP |
 | `COMMUNITY_ORG_NAME` | `Milvago` | nombre de la organización Community creada en el arranque |
