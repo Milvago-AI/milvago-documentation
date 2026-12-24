@@ -9,9 +9,9 @@ title: Dispositivos
 
 En la barra lateral, haga clic en **Parque > Dispositivos**. Requiere `devices.read` y no está disponible en consulta solo agregada.
 
-1. Con `installers.manage`, haga clic en **Descargar agente**, elija el paquete para el sistema operativo, instálelo, vuelva y actualice. Con `devices.manage`, apruebe un dispositivo pendiente cuando corresponda.
+1. Con `installers.download` y `deployment_keys.read`, haga clic en **Descargar agente**, elija el paquete para el sistema operativo, instálelo, vuelva y actualice. Con `devices.approve`, apruebe un dispositivo pendiente cuando corresponda.
 2. Abra un dispositivo y elija Detalles, política o, en Enterprise con `events.read`, herramientas locales. Cambie el grupo desde su etiqueta; la revisión se aplica en la próxima sincronización.
-3. Aprobar, revocar y eliminar requieren `devices.manage` y confirmación; la eliminación masiva informa los fallos por dispositivo.
+3. Aprobar, revocar y eliminar requieren `devices.approve`, `devices.revoke` y `devices.delete` y confirmación; la eliminación masiva informa los fallos por dispositivo.
 
 La pantalla **Dispositivos** recensa los aparatos registrados ante el servidor y responde a la pregunta: qué dispositivos reportan información, y cuáles todavía tienen el derecho de hacerlo. Se encuentra en la sección **Parque** de la navegación, con [Grupos de dispositivos](groupes.md).
 
@@ -27,9 +27,9 @@ La línea de información bajo el título fija el alcance del agente, según la 
 | Acción | Condición |
 | --- | --- |
 | Ver la lista y las fichas | derecho `devices.read`, y no una consulta agregada sola |
-| Descargar el agente | derecho `installers.manage` |
-| Aprobar, revocar, eliminar | derecho `devices.manage` |
-| Cambiar el grupo de un dispositivo | derecho `devices.manage` |
+| Descargar el agente | derechos `installers.download` y `deployment_keys.read` |
+| Aprobar, revocar, eliminar | derechos `devices.approve`, `devices.revoke` y `devices.delete` |
+| Cambiar el grupo de un dispositivo | derecho `devices.assign_group` |
 | Regular la política del dispositivo | derecho `policy.manage` |
 
 ## La lista de dispositivos
@@ -152,7 +152,7 @@ A falta de observación, la pantalla lo enuncia: « Ninguna herramienta local se
 
 Al desinstalar el RPM, el dispositivo sigue registrado en el servidor. Antes de retirarlo definitivamente, compruebe su identidad y su organización.
 
-1. Con el permiso `devices.manage`, seleccione **Revocar** y confirme. Compruebe que el estado sea **Revocado**. Esta identidad no se podrá volver a aprobar.
+1. Con el permiso `devices.revoke`, seleccione **Revocar** y confirme. Compruebe que el estado sea **Revocado**. Esta identidad no se podrá volver a aprobar.
 2. Desinstale el agente si sigue instalado. Si el dispositivo está sin conexión, revóquelo ahora en el servidor y complete la desinstalación cuando vuelva a estar disponible.
 3. Con el permiso `audit.read`, compruebe en el [registro de auditoría](../administration/audit.md) que la entrada `device.revoked` corresponda al dispositivo y al administrador que realizó la operación.
 

@@ -20,7 +20,7 @@ The section shows one block per provider — **Google Workspace** and **Microsof
 
 ## Who can configure it
 
-- The **SSO** section appears with the `directory.manage` permission ("Manage LDAP directory and SSO") and a license outside restricted mode: a Community instance without a license shows neither the section nor SSO sign-in.
+- The **SSO** section appears with the `sso.manage` permission ("Manage SSO") and a license outside restricted mode: a Community instance without a license shows neither the section nor SSO sign-in.
 - Saving or removing a provider requires a second factor verified moments ago, and neither action is available to an API key.
 - The client secret is never shown again once saved: the field stays empty, and leaving it empty keeps the stored secret.
 

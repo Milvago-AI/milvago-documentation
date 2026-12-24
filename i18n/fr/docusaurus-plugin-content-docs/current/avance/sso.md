@@ -20,7 +20,7 @@ La section affiche un bloc par fournisseur — **Google Workspace** et **Microso
 
 ## Qui peut le configurer
 
-- La section **SSO** apparaît avec la permission `directory.manage` (« Gérer l'annuaire LDAP et le SSO ») et une licence hors mode restreint : une instance Community sans licence n'affiche ni la section, ni la connexion SSO.
+- La section **SSO** apparaît avec la permission `sso.manage` (« Gérer le SSO ») et une licence hors mode restreint : une instance Community sans licence n'affiche ni la section, ni la connexion SSO.
 - Enregistrer ou supprimer un fournisseur exige un second facteur vérifié à l'instant, et aucune des deux actions n'est accessible à une clé API.
 - Le secret client n'est plus jamais réaffiché une fois enregistré : le champ reste vide, et le laisser vide conserve le secret stocké.
 

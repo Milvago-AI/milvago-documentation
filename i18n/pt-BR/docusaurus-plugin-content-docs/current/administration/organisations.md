@@ -47,6 +47,6 @@ Agir sobre outra organização a partir desta lista — renomeá-la, excluí-la,
 Cada linha abre a página própria da organização: "A identidade da organização e os meios de implantação que lhe pertencem."
 
 - **Detalhes** — identificador, organização principal ("Nenhuma — organização raiz" para a raiz, link para a principal caso contrário) e a sua função nela.
-- **Chave de implantação** — com `installers.manage`, o painel da chave própria desta organização. Ele existe para que um administrador de uma principal possa girar ou revogar a chave de uma filha **sem mudar para o contexto dela**. Veja [Implantação](deploiement.md).
+- **Chave de implantação** — com `deployment_keys.read`, o painel da chave própria desta organização. Ele existe para que um administrador de uma principal possa girar ou revogar a chave de uma filha **sem mudar para o contexto dela**. Veja [Implantação](deploiement.md).
 
 ![Milvago - A página de uma organização](/img/docs/en/administration-organisations-03.png)

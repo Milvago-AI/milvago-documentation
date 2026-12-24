@@ -49,6 +49,6 @@ Agir sur une autre organisation depuis cette liste — la renommer, la supprimer
 Chaque ligne ouvre la page propre à l'organisation : « Identité de l'organisation et moyens de déploiement qui lui sont propres. »
 
 - **Informations** — identifiant, organisation mère (« Aucune — organisation racine » pour la racine, lien vers la mère sinon) et votre rôle dans elle.
-- **Clé de déploiement** — avec `installers.manage`, le panneau de la clé propre à cette organisation. Il existe pour qu'un administrateur d'une mère puisse faire tourner ou révoquer la clé d'une fille **sans basculer dans son contexte**. Voir [Déploiement](deploiement.md).
+- **Clé de déploiement** — avec `deployment_keys.read`, le panneau de la clé propre à cette organisation. Il existe pour qu'un administrateur d'une mère puisse faire tourner ou révoquer la clé d'une fille **sans basculer dans son contexte**. Voir [Déploiement](deploiement.md).
 
 ![Milvago - La page d'une organisation](/img/docs/fr/administration-organisations-03.png)

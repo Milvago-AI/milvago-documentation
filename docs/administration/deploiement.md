@@ -7,7 +7,7 @@ title: Deployment
 
 ## Open deployment settings
 
-There is no **Deployment** navigation entry. Click **Administration** > **Settings** > **Deployment key**; in Enterprise, you can also use **Administration** > **Organizations** > the relevant organization > **Deployment key**. You need `installers.manage`.
+There is no **Deployment** navigation entry. Click **Administration** > **Settings** > **Deployment key**; in Enterprise, you can also use **Administration** > **Organizations** > the relevant organization > **Deployment key**. You need `deployment_keys.read`.
 
 1. Click **Generate a key**, **Rotate**, or **Revoke**, according to the displayed state.
 2. Read the warning describing the effect on installers already distributed.
@@ -29,15 +29,15 @@ For a large rollout, allow up to **30 installation requests per minute per deplo
 
 | What was exposed? | Action |
 | --- | --- |
-| One enrolled device | With `devices.manage`, revoke that device in [Devices](../fleet/postes.md). Rotating the deployment key alone leaves its identity active. |
-| A package or provisioning file containing the deployment key | With `installers.manage`, select the affected organization and revoke the key to suspend new enrollments, or rotate it to resume with a replacement. Withdraw the old packages from distribution and download new ones before the next installation. |
+| One enrolled device | With `devices.revoke`, revoke that device in [Devices](../fleet/postes.md). Rotating the deployment key alone leaves its identity active. |
+| A package or provisioning file containing the deployment key | With `deployment_keys.read`, `deployment_keys.revoke` and `deployment_keys.rotate`, select the affected organization and revoke the key to suspend new enrollments, or rotate it to resume with a replacement. Withdraw the old packages from distribution and download new ones before the next installation. |
 | Both the device and the installation file | Take both actions. Review recent and pending enrollments in that organization. Revoke any unauthorized devices separately. |
 
 With `audit.read`, open the affected organization’s [audit log](audit.md) and check the action, target and time. Keep keys and provisioning files out of support tickets.
 
 ## Downloading the agent
 
-Confirm the **public HTTPS URL** in [Settings](parametres.md), then click **Windows ZIP**. One archive contains the immutable MSI, its matching PowerShell script, this organization's provisioning JSON, and a `README.md` with the installation command. The download requires `installers.manage`. If your account uses a second factor, the ZIP requires a verification less than 5 minutes old: the console asks for it again when needed, then the ZIP downloads automatically. An API key can never download it; the Linux RPM asks for no new verification. The ZIP and JSON contain a deployment token: protect them until they are deleted or the key is rotated or revoked.
+Confirm the **public HTTPS URL** in [Settings](parametres.md), then click **Windows ZIP**. One archive contains the immutable MSI, its matching PowerShell script, this organization's provisioning JSON, and a `README.md` with the installation command. The download requires `installers.download` and `deployment_keys.read`. If your account uses a second factor, the ZIP requires a verification less than 5 minutes old: the console asks for it again when needed, then the ZIP downloads automatically. An API key can never download it; the Linux RPM asks for no new verification. The ZIP and JSON contain a deployment token: protect them until they are deleted or the key is rotated or revoked.
 
 Extract `milvago-windows-package.zip` into a restricted folder. In that folder, run the script as an administrator:
 
@@ -75,7 +75,7 @@ If approval is pending, keep the local installation data. Approve the Mac in **D
 
 ## Replace a device certificate
 
-This action is available on approved devices that already use certificate authentication. It requires `devices.manage` and MFA verified within five minutes. It immediately disables the previous certificate and preserves the device history and the organization’s deployment key.
+This action is available on approved devices that already use certificate authentication. It requires `devices.approve` and `devices.revoke` and MFA verified within five minutes. It immediately disables the previous certificate and preserves the device history and the organization’s deployment key.
 
 If the device key is lost or the certificate has expired, first restore access to the operating system’s protected key store. The agent must still have its encrypted state. If the state is missing, revoke the device and enroll it again.
 

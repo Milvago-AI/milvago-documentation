@@ -20,7 +20,7 @@ A seção exibe um bloco por provedor — **Google Workspace** e **Microsoft Ent
 
 ## Quem pode configurá-lo
 
-- A seção **SSO** aparece com a permissão `directory.manage` ("Gerenciar o diretório LDAP e o SSO") e uma licença fora do modo restrito: uma instância Community sem licença não exibe nem a seção, nem o login SSO.
+- A seção **SSO** aparece com a permissão `sso.manage` ("Gerenciar SSO") e uma licença fora do modo restrito: uma instância Community sem licença não exibe nem a seção, nem o login SSO.
 - Salvar ou remover um provedor exige um segundo fator verificado há instantes, e nenhuma das duas ações está disponível para uma chave de API.
 - O segredo do cliente nunca é exibido novamente depois de salvo: o campo permanece vazio, e deixá-lo vazio mantém o segredo armazenado.
 

@@ -7,7 +7,7 @@ title: Membres
 
 ## Accéder à l’écran
 
-Dans la barre latérale, cliquez sur **Administration**, puis sur **Membres**. Vous devez disposer de `members.read` ; pour inviter, importer ou modifier un membre, vous devez aussi disposer de `members.manage`.
+Ouvrez **Administration → Membres** avec `members.read`. L’invitation et l’import depuis l’annuaire nécessitent `members.invite` et la lecture des rôles.
 
 Pour inviter une personne :
 
@@ -41,7 +41,7 @@ Le sélecteur **Par page** propose 10, 20, 50, 100 ou 200 membres. Le compteur p
 
 ## Les actions par membre
 
-Les trois actions n'apparaissent que si vous portez `members.manage` (`members.manage` : « Gérer les membres »), que le membre appartient à l'organisation courante, que ce n'est pas votre propre compte, et — pour un propriétaire — que vous êtes vous-même propriétaire de l'organisation. Sinon la cellule montre un verrou avec, au survol, la raison exacte : « C'est vous : vous ne pouvez pas modifier votre propre accès. », « Propriétaire : seul un propriétaire peut le modifier. », ou « Basculez sur cette organisation pour gérer ce membre. » Ces mêmes actions exigent aussi que vos propres permissions couvrent chacune de celles du rôle actuel du membre — la même règle que pour accorder un rôle ; une clé API est liée de la même façon par ses propres permissions.
+Utilisez `members.assign_role` pour attribuer un rôle, `members.update_language` pour changer la langue et `members.remove` pour retirer un accès. Vous ne pouvez pas modifier votre propre accès. Pour réaffecter un membre, vous devez détenir les droits des deux rôles. Seul un propriétaire ayant récemment validé son second facteur peut modifier l’accès d’un autre propriétaire.
 
 - **Modifier le rôle** : le nouveau rôle s'applique après une nouvelle connexion, et les sessions actuelles du membre sont invalidées. La liste des rôles proposés omet « Propriétaire » si vous n'êtes pas propriétaire.
 - **Modifier la langue** : la langue s'applique à la prochaine ouverture de la console par ce membre ; « Par défaut » suit la langue de son navigateur, ou l'anglais si elle n'est pas servie. Ses sessions restent ouvertes.
@@ -70,6 +70,6 @@ Un nouveau compte local reçoit « Votre invitation à Milvago », dans la langu
 
 ## Importer depuis l'annuaire
 
-Quand un annuaire LDAP est configuré pour l'organisation, un second bouton apparaît : « Importer depuis l'annuaire ». Il ouvre une recherche sur l'annuaire, et l'import crée le membre avec le rôle choisi. L'import exige `members.manage` et un annuaire joignable en LDAPS ou StartTLS vérifié ; un compte d'annuaire sans adresse e-mail est refusé.
+Quand un annuaire LDAP est configuré pour l'organisation, un second bouton apparaît : « Importer depuis l'annuaire ». Il ouvre une recherche sur l'annuaire, et l'import crée le membre avec le rôle choisi. L'import exige `members.invite` et un annuaire joignable en LDAPS ou StartTLS vérifié ; un compte d'annuaire sans adresse e-mail est refusé.
 
 L'annuaire lui-même se configure dans [Paramètres](parametres.md).

@@ -47,6 +47,6 @@ Acting on another organization from this list — renaming it, deleting it, or r
 Every row opens the page specific to the organization: "The organization's identity and the deployment means that belong to it."
 
 - **Details** — identifier, parent organization ("None — root organization" for the root, link to the parent otherwise) and your role in it.
-- **Deployment key** — with `installers.manage`, the panel of the key specific to this organization. It exists so that an administrator of a parent can rotate or revoke the key of a child **without switching to its context**. See [Deployment](deploiement.md).
+- **Deployment key** — with `deployment_keys.read`, the panel of the key specific to this organization. It exists so that an administrator of a parent can rotate or revoke the key of a child **without switching to its context**. See [Deployment](deploiement.md).
 
 ![Milvago - The page of an organization](/img/docs/en/administration-organisations-03.png)

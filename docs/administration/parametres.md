@@ -70,7 +70,7 @@ A license is bound to this instance's identifier (shown above): reinstalling Mil
 
 ## LDAP directory
 
-Present with the `directory.manage` permission ("Manage LDAP directory and SSO") and a license outside restricted mode: on a Community instance without a license, this section does not show up. An LDAP directory specific to the organization, materialized at the identity provider: directory type (Active Directory, and the pre-filled conventions for the others, editable), connection URL `ldap://` or `ldaps://`, bind DN, users DN, attributes, filter, scope, timeouts, pagination. The screen requires a verified transport — LDAPS or StartTLS — before any transmission of credentials: "LDAP requires LDAPS or StartTLS before any directory credentials are transmitted.", the validation refuses otherwise.
+Present with the `ldap.manage` permission ("Manage LDAP") and a license outside restricted mode: on a Community instance without a license, this section does not show up. An LDAP directory specific to the organization, materialized at the identity provider: directory type (Active Directory, and the pre-filled conventions for the others, editable), connection URL `ldap://` or `ldaps://`, bind DN, users DN, attributes, filter, scope, timeouts, pagination. The screen requires a verified transport — LDAPS or StartTLS — before any transmission of credentials: "LDAP requires LDAPS or StartTLS before any directory credentials are transmitted.", the validation refuses otherwise.
 
 The **Test connection** button replays the two steps ("Connection and authentication succeeded." or the failed step); **Save directory** activates the LDAP connection; **Remove directory** warns: "Users of this directory will no longer be able to sign in." Testing, saving and removing the directory each require a second factor verified moments ago; none of these three actions is available to an API key.
 
@@ -84,7 +84,7 @@ Creating, testing, changing or deleting a directory is reserved to an owner of t
 
 ## SSO
 
-Present under the same conditions as **LDAP directory**: the `directory.manage` permission and a license outside restricted mode. It configures sign-in with **Google Workspace** and **Microsoft Entra ID**: for each provider, the **Redirect URI** to register at the provider, the client ID, the client secret — never shown again, left empty to keep it — and the Google Workspace domain or the Microsoft Entra tenant that restricts who can sign in. **Save** and **Remove provider** each require a second factor verified moments ago, and neither is available to an API key. The full procedure is in [SSO (Google / Microsoft Entra ID)](../avance/sso.md).
+Present under the same conditions as **LDAP directory**: the `sso.manage` permission and a license outside restricted mode. It configures sign-in with **Google Workspace** and **Microsoft Entra ID**: for each provider, the **Redirect URI** to register at the provider, the client ID, the client secret — never shown again, left empty to keep it — and the Google Workspace domain or the Microsoft Entra tenant that restricts who can sign in. **Save** and **Remove provider** each require a second factor verified moments ago, and neither is available to an API key. The full procedure is in [SSO (Google / Microsoft Entra ID)](../avance/sso.md).
 
 :::enterprise
 
@@ -94,7 +94,7 @@ The providers are offered on the sign-in page of every organization: only an own
 
 ## Deployment key
 
-Present with the `installers.manage` permission ("Manage installers"). See [Deployment](deploiement.md), which describes it in detail.
+Present with the `deployment_keys.read` permission ("View deployment keys"). See [Deployment](deploiement.md), which describes it in detail.
 
 ## Connector self-registration
 

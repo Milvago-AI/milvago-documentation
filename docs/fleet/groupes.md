@@ -9,7 +9,7 @@ title: Device groups
 
 In the sidebar, click **Fleet**, then **Groups**. It requires `devices.read` and is unavailable to aggregate-only readers.
 
-1. With `devices.manage`, click **New group**, enter the required name and optional description, then create it.
+1. With `groups.manage`, click **New group**, enter the required name and optional description, then create it.
 2. Open its name, click **Add devices**, select devices and confirm **Add (N)**. A device in another group moves to this group; failures are reported per device.
 3. From the record, rename, remove, or delete and confirm. With `policy.manage`, open **Group policy**, save the required sections, and wait for the next sync. Open Data Loss Prevention to manage rules that apply to this group.
 
@@ -24,7 +24,7 @@ The information line under the title carries the two reading rules: "A group app
 | Action | Condition |
 | --- | --- |
 | See the groups and their pages | `devices.read` right |
-| Create, rename, delete, assign devices | `devices.manage` right |
+| Create, rename, delete, assign devices | `groups.manage` and `devices.assign_group` rights |
 | Set the group policy | `policy.manage` right |
 
 Groups exist in both editions: a group is a fleet organization tool, not an inventory function.

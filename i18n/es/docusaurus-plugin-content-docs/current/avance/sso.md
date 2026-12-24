@@ -20,7 +20,7 @@ La sección muestra un bloque por proveedor — **Google Workspace** y **Microso
 
 ## Quién puede configurarlo
 
-- La sección **SSO** aparece con el permiso `directory.manage` (« Gestionar el directorio LDAP y el SSO ») y una licencia fuera del modo restringido: una instancia Community sin licencia no muestra ni la sección ni el inicio de sesión SSO.
+- La sección **SSO** aparece con el permiso `sso.manage` (« Gestionar SSO ») y una licencia fuera del modo restringido: una instancia Community sin licencia no muestra ni la sección ni el inicio de sesión SSO.
 - Guardar o eliminar un proveedor exige un segundo factor verificado hace un momento, y ninguna de las dos acciones está disponible para una clave API.
 - El secreto de cliente nunca vuelve a mostrarse una vez guardado: el campo permanece vacío, y dejarlo vacío conserva el secreto almacenado.
 

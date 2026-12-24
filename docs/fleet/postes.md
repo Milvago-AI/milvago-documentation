@@ -9,9 +9,9 @@ title: Devices
 
 In the sidebar, click **Fleet**, then **Devices**. It requires `devices.read` and is unavailable to aggregate-only readers.
 
-1. With `installers.manage`, click **Download agent**, choose the package for your operating system, install it, return here and click **Refresh**. Approve a pending device with `devices.manage` to make it active when the enrollment rule permits it.
+1. With `installers.download` and `deployment_keys.read`, click **Download agent**, choose the package for your operating system, install it, return here and click **Refresh**. Approve a pending device with `devices.approve` to make it active when the enrollment rule permits it.
 2. Open a device name, then choose **Details**, **Device policy**, or, in Enterprise with `events.read`, **Local tools**. To change its group, click the group tag (or **No group**) and select the target; the revision applies at the next sync.
-3. **Approve**, **Revoke**, and **Delete** require `devices.manage` and confirmation. Select several rows then **Delete (N)** for bulk deletion; failures are reported per device.
+3. **Approve**, **Revoke**, and **Delete** require `devices.approve`, `devices.revoke` and `devices.delete` and confirmation. Select several rows then **Delete (N)** for bulk deletion; failures are reported per device.
 
 The **Devices** screen lists the devices enrolled with the server and answers the question: which devices report information, and which still have the right to do so. It is located in the **Fleet** section of the navigation, with [Device groups](groupes.md).
 
@@ -27,9 +27,9 @@ The information line under the title states the agent scope, according to the ed
 | Action | Condition |
 | --- | --- |
 | See the list and the pages | `devices.read` right, and not an aggregate-only consultation |
-| Download the agent | `installers.manage` right |
-| Approve, revoke, delete | `devices.manage` right |
-| Change a device's group | `devices.manage` right |
+| Download the agent | `installers.download` and `deployment_keys.read` rights |
+| Approve, revoke, delete | `devices.approve`, `devices.revoke` and `devices.delete` rights |
+| Change a device's group | `devices.assign_group` right |
 | Set the device policy | `policy.manage` right |
 
 ## The device list
@@ -152,7 +152,7 @@ Failing any observation, the screen states it: "No local tool reported", and the
 
 Uninstalling the RPM leaves the device registered on the server. To retire it permanently, check the device identity and organization before you act.
 
-1. With `devices.manage`, select **Revoke** and confirm. Check that the device shows **Revoked**. This identity cannot be approved again.
+1. With `devices.revoke`, select **Revoke** and confirm. Check that the device shows **Revoked**. This identity cannot be approved again.
 2. Remove the agent from the device if it is still installed. If the device is offline, revoke it on the server now and complete local removal when it is available.
 3. With `audit.read`, check the `device.revoked` entry in the [audit log](../administration/audit.md) for the device and the administrator who performed the action.
 

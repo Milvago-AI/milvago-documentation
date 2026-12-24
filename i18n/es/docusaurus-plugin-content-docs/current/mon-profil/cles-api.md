@@ -28,7 +28,7 @@ El botón « Nueva clave de API » abre el diálogo de creación, limitado a 5 c
 
 Dos advertencias se presentan en el momento en que se toma la decisión, no después:
 
-- Al marcar `installers.manage` (« Gestionar los instaladores ») se lee « Este permiso sobrevive a la clave »: « Una clave que puede descargar el instalador puede leer la clave de despliegue de la organización, que no caduca. La capacidad de inscribir dispositivos sobrevivirá por tanto a esta clave: para retirarla, rote la clave de despliegue en Ajustes. »
+- Al marcar `installers.download` y `deployment_keys.read` se lee « Este permiso sobrevive a la clave »: « Una clave que puede descargar el instalador puede leer la clave de despliegue de la organización, que no caduca. La capacidad de inscribir dispositivos sobrevivirá por tanto a esta clave: para retirarla, rote la clave de despliegue en Ajustes. »
 - En Enterprise, activar la lectura del contenido lee « El texto de los prompts podrá salir hacia un LLM externo »: « Esta clave también abre el servidor MCP. Un modelo conectado con ella podrá leer el texto que enviaron sus usuarios, y ese texto se transmitirá al proveedor de ese modelo. Sin esta casilla, la misma herramienta solo ve metadatos. »
 
 La clave secreta se muestra **una sola vez**, en un diálogo que sobrevive a la recarga de la lista: « Copie esta clave ahora: no volverá a mostrarse, a nadie. » Si la pierde, revoque la clave y cree otra.

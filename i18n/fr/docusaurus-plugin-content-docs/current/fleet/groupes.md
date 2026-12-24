@@ -13,7 +13,7 @@ La ligne d'information sous le titre porte les deux règles de lecture : « Un g
 
 Dans la barre latérale, cliquez sur **Parc**, puis sur **Groupes**. Il faut `devices.read` et une organisation qui n’est pas en consultation agrégée seule.
 
-1. Avec `devices.manage`, cliquez sur **Nouveau groupe**, renseignez le nom obligatoire et la description facultative, puis cliquez sur **Créer le groupe**. Le groupe apparaît dans la liste.
+1. Avec `groups.manage`, cliquez sur **Nouveau groupe**, renseignez le nom obligatoire et la description facultative, puis cliquez sur **Créer le groupe**. Le groupe apparaît dans la liste.
 2. Cliquez sur son nom, puis sur **Ajouter des postes**; cochez les postes, cliquez sur **Ajouter (N)** et vérifiez le résultat dans la liste. Un poste déjà membre d’un autre groupe est déplacé; les refus éventuels sont affichés poste par poste.
 3. Depuis la fiche, cliquez sur **Retirer du groupe**, **Renommer** ou **Supprimer**, puis confirmez l’action. Un poste retiré ou un groupe supprimé revient à la politique de l’organisation.
 4. Avec `policy.manage`, ouvrez **Politique du groupe**, modifiez les sections voulues et enregistrez. La révision est distribuée à la prochaine synchronisation. Ouvrez Data Loss Prevention pour gérer les règles applicables à ce groupe.
@@ -25,7 +25,7 @@ Dans la barre latérale, cliquez sur **Parc**, puis sur **Groupes**. Il faut `de
 | Action | Condition |
 | --- | --- |
 | Voir les groupes et leurs fiches | droit `devices.read` |
-| Créer, renommer, supprimer, affecter des postes | droit `devices.manage` |
+| Créer, renommer, supprimer, affecter des postes | droits `groups.manage` et `devices.assign_group` |
 | Régler la politique du groupe | droit `policy.manage` |
 
 Les groupes existent dans les deux éditions : un groupe est un outil d'organisation du parc, pas une fonction d'inventaire.

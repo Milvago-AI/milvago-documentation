@@ -13,9 +13,9 @@ La ligne d'information sous le titre fixe le périmètre de l'agent, selon l'éd
 
 Dans la barre latérale, cliquez sur **Parc**, puis sur **Postes**. Il faut `devices.read` et une organisation qui n’est pas en consultation agrégée seule.
 
-1. Avec `installers.manage`, cliquez sur **Télécharger l’agent**, choisissez le paquet correspondant au système du poste, puis installez le paquet sur le poste. Revenez dans **Parc > Postes**, cliquez sur **Actualiser** et approuvez le poste s’il est en attente : il devient actif, ou reste en attente selon la règle d’enrôlement.
+1. Avec `installers.download` et `deployment_keys.read`, cliquez sur **Télécharger l’agent**, choisissez le paquet correspondant au système du poste, puis installez le paquet sur le poste. Revenez dans **Parc > Postes**, cliquez sur **Actualiser** et approuvez le poste s’il est en attente : il devient actif, ou reste en attente selon la règle d’enrôlement.
 2. Cliquez sur le nom d’un poste pour ouvrir sa fiche, puis sur **Informations**, **Politique du poste** ou, en Enterprise avec `events.read`, **Outils locaux**. Pour changer de groupe, cliquez sur l’étiquette de groupe (ou **Aucun groupe**) puis sur le groupe cible; la nouvelle révision est appliquée à la prochaine synchronisation.
-3. Avec `devices.manage`, cliquez sur **Approuver**, **Révoquer** ou **Supprimer**, puis confirmez. Pour supprimer plusieurs postes, cochez-les dans la liste puis cliquez sur **Supprimer (N)** et confirmez; les éventuels échecs sont indiqués poste par poste.
+3. Avec `devices.approve`, `devices.revoke` et `devices.delete`, cliquez sur **Approuver**, **Révoquer** ou **Supprimer**, puis confirmez. Pour supprimer plusieurs postes, cochez-les dans la liste puis cliquez sur **Supprimer (N)** et confirmez; les éventuels échecs sont indiqués poste par poste.
 
 - **Community** : « L'agent Community couvre les usages navigateur. Aucun inventaire d'applications installées n'est inclus. Un poste en attente ou révoqué ne peut pas envoyer d'événements. »
 - **Enterprise** : « L'agent Enterprise couvre le navigateur et l'inventaire ciblé des outils. Un poste en attente ou révoqué ne peut pas envoyer d'événements. »
@@ -27,9 +27,9 @@ Dans la barre latérale, cliquez sur **Parc**, puis sur **Postes**. Il faut `dev
 | Action | Condition |
 | --- | --- |
 | Voir la liste et les fiches | droit `devices.read`, et pas une consultation agrégée seule |
-| Télécharger l'agent | droit `installers.manage` |
-| Approuver, révoquer, supprimer | droit `devices.manage` |
-| Changer le groupe d'un poste | droit `devices.manage` |
+| Télécharger l'agent | droits `installers.download` et `deployment_keys.read` |
+| Approuver, révoquer, supprimer | droits `devices.approve`, `devices.revoke` et `devices.delete` |
+| Changer le groupe d'un poste | droit `devices.assign_group` |
 | Régler la politique du poste | droit `policy.manage` |
 
 ## La liste des postes
@@ -152,7 +152,7 @@ Deux règles de lecture, assumées par l'écran lui-même :
 
 La désinstallation du RPM laisse le poste inscrit sur le serveur. Avant son retrait définitif, vérifiez l’identité du poste et son organisation.
 
-1. Avec le droit `devices.manage`, sélectionnez **Révoquer** et confirmez. Vérifiez que le poste porte la mention **Révoqué**. Cette identité ne pourra plus être approuvée.
+1. Avec le droit `devices.revoke`, sélectionnez **Révoquer** et confirmez. Vérifiez que le poste porte la mention **Révoqué**. Cette identité ne pourra plus être approuvée.
 2. Désinstallez l’agent s’il est encore présent. Si le poste est hors ligne, révoquez-le dès maintenant sur le serveur et terminez la désinstallation quand il sera accessible.
 3. Avec le droit `audit.read`, vérifiez dans le [journal d’audit](../administration/audit.md) que l’entrée `device.revoked` correspond au poste et à l’administrateur qui a effectué l’opération.
 

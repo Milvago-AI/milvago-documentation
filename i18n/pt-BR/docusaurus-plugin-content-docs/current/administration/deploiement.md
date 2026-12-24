@@ -7,7 +7,7 @@ title: Implantação
 
 ## Acessar as configurações de implantação
 
-Não há uma entrada **Implantação**. Clique em **Administração** > **Configurações** > **Chave de implantação**; no Enterprise também use **Administração** > **Organizações** > a organização > **Chave de implantação**. Você precisa de `installers.manage`.
+Não há uma entrada **Implantação**. Clique em **Administração** > **Configurações** > **Chave de implantação**; no Enterprise também use **Administração** > **Organizações** > a organização > **Chave de implantação**. Você precisa de `deployment_keys.read`.
 
 1. Clique em **Gerar uma chave**, **Girar** ou **Revogar**, conforme o estado exibido.
 2. Leia o aviso que descreve o efeito sobre os instaladores já distribuídos.
@@ -29,15 +29,15 @@ Para implantações em larga escala, planeje no máximo **30 solicitações de i
 
 | Item exposto | Ação |
 | --- | --- |
-| Um dispositivo já registrado | Com `devices.manage`, revogue esse dispositivo em [Dispositivos](../fleet/postes.md). A rotação da chave de implantação por si só mantém a identidade do dispositivo ativa. |
-| Um pacote ou arquivo de provisionamento com a chave de implantação | Com `installers.manage`, selecione a organização afetada. Revogue a chave para suspender novos registros ou faça a rotação para continuar com uma nova chave. Retire os pacotes antigos das ferramentas de distribuição e baixe os novos antes da próxima instalação. |
+| Um dispositivo já registrado | Com `devices.revoke`, revogue esse dispositivo em [Dispositivos](../fleet/postes.md). A rotação da chave de implantação por si só mantém a identidade do dispositivo ativa. |
+| Um pacote ou arquivo de provisionamento com a chave de implantação | Com `deployment_keys.read`, `deployment_keys.revoke` e `deployment_keys.rotate`, selecione a organização afetada. Revogue a chave para suspender novos registros ou faça a rotação para continuar com uma nova chave. Retire os pacotes antigos das ferramentas de distribuição e baixe os novos antes da próxima instalação. |
 | O dispositivo e o arquivo de instalação | Execute as duas ações. Confira os registros recentes e pendentes dessa organização. Revogue separadamente os dispositivos não autorizados. |
 
 Com `audit.read`, abra o [registro de auditoria](audit.md) da organização afetada. Confira a ação, o alvo e o horário. Não anexe chaves nem arquivos de provisionamento a chamados de suporte.
 
 ## Baixar o agente
 
-Confirme a **URL HTTPS pública** em [Configurações](parametres.md) e clique em **Windows ZIP**. Um único arquivo contém o MSI imutável, o script PowerShell correspondente, o JSON de provisionamento desta organização e um `README.md` com o comando de instalação. O download exige `installers.manage`. Se sua conta usar um segundo fator, o ZIP exige uma verificação com menos de 5 minutos: o console a solicita novamente se necessário e o ZIP é baixado automaticamente. Uma chave de API nunca pode baixá-lo; o RPM Linux não pede nova verificação. O ZIP e o JSON contêm um token de implantação: proteja-os até excluí-los ou girar ou revogar a chave.
+Confirme a **URL HTTPS pública** em [Configurações](parametres.md) e clique em **Windows ZIP**. Um único arquivo contém o MSI imutável, o script PowerShell correspondente, o JSON de provisionamento desta organização e um `README.md` com o comando de instalação. O download exige `installers.download` e `deployment_keys.read`. Se sua conta usar um segundo fator, o ZIP exige uma verificação com menos de 5 minutos: o console a solicita novamente se necessário e o ZIP é baixado automaticamente. Uma chave de API nunca pode baixá-lo; o RPM Linux não pede nova verificação. O ZIP e o JSON contêm um token de implantação: proteja-os até excluí-los ou girar ou revogar a chave.
 
 Extraia `milvago-windows-package.zip` em uma pasta protegida. Nessa pasta, execute o script como administrador:
 
@@ -75,7 +75,7 @@ Se o Mac estiver aguardando aprovação, mantenha os dados locais de instalaçã
 
 ## Substituir o certificado de um dispositivo
 
-Esta ação está disponível para dispositivos aprovados que já usam certificado. Exige a permissão `devices.manage` e MFA verificada nos últimos cinco minutos. Desativa imediatamente o certificado anterior e mantém o histórico do dispositivo e a chave de implantação da organização.
+Esta ação está disponível para dispositivos aprovados que já usam certificado. Exige as permissões `devices.approve` e `devices.revoke` e MFA verificada nos últimos cinco minutos. Desativa imediatamente o certificado anterior e mantém o histórico do dispositivo e a chave de implantação da organização.
 
 Se a chave for perdida ou o certificado expirar, primeiro restabeleça o acesso ao armazenamento protegido do sistema. O agente deve manter o estado criptografado. Se o estado tiver sido perdido, revogue o dispositivo e registre-o novamente.
 

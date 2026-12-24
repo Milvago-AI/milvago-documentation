@@ -30,7 +30,7 @@ Le bouton « Nouvelle clé API » ouvre le dialogue de création, plafonné à 5
 
 Deux avertissements se présentent au moment où la décision se prend, pas après :
 
-- Cocher `installers.manage` (« Gérer les installeurs ») lit « Cette permission dépasse la durée de vie de la clé » : « Une clé qui peut télécharger l'installateur peut lire la clé de déploiement de l'organisation, qui n'expire pas. La capacité d'enrôler des postes survivra donc à l'expiration de cette clé : pour la retirer, faites tourner la clé de déploiement dans Paramètres. »
+- Cocher `installers.download` et `deployment_keys.read` lit « Cette permission dépasse la durée de vie de la clé » : « Une clé qui peut télécharger l'installateur peut lire la clé de déploiement de l'organisation, qui n'expire pas. La capacité d'enrôler des postes survivra donc à l'expiration de cette clé : pour la retirer, faites tourner la clé de déploiement dans Paramètres. »
 - En Enterprise, activer la lecture du contenu lit « Le texte des prompts pourra sortir vers un LLM externe » : « Cette clé ouvre aussi le serveur MCP. Un modèle branché avec elle pourra lire le texte que vos utilisateurs ont soumis, et ce texte sera transmis au fournisseur de ce modèle. Sans cette case, le même outil ne voit que les métadonnées. »
 
 La clé secrète s'affiche **une seule fois**, dans un dialogue qui survit au rechargement de la liste : « Copiez cette clé maintenant : elle ne sera plus jamais affichée, à personne. » Si vous la perdez, révoquez la clé et créez-en une autre.

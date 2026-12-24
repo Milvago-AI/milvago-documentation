@@ -28,7 +28,7 @@ O botão "Nova chave de API" abre o diálogo de criação, limitado a 5 chaves a
 
 Dois avisos se apresentam no momento em que a decisão é tomada, não depois:
 
-- Marcar `installers.manage` ("Gerenciar os instaladores") lê "Esta permissão sobrevive à chave": "Uma chave que pode baixar o instalador consegue ler a chave de implantação da organização, que não expira. A capacidade de inscrever dispositivos sobreviverá, portanto, a esta chave: para retirá-la, faça a rotação da chave de implantação em Configurações."
+- Marcar `installers.download` e `deployment_keys.read` lê "Esta permissão sobrevive à chave": "Uma chave que pode baixar o instalador consegue ler a chave de implantação da organização, que não expira. A capacidade de inscrever dispositivos sobreviverá, portanto, a esta chave: para retirá-la, faça a rotação da chave de implantação em Configurações."
 - Na Enterprise, ativar a leitura do conteúdo lê "O texto dos prompts poderá sair para um LLM externo": "Esta chave também abre o servidor MCP. Um modelo conectado com ela poderá ler o texto que seus usuários enviaram, e esse texto será transmitido ao provedor daquele modelo. Sem esta caixa, a mesma ferramenta vê apenas metadados."
 
 A chave secreta é exibida **uma única vez**, em um diálogo que sobrevive ao recarregamento da lista: "Copie esta chave agora: ela não será exibida novamente, a ninguém." Se você a perder, revogue a chave e crie outra.

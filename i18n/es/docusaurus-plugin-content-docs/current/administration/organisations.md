@@ -47,6 +47,6 @@ Actuar sobre otra organización desde esta lista — renombrarla, eliminarla, o 
 Cada línea abre la página propia de la organización: « La identidad de la organización y los medios de despliegue que le pertenecen. »
 
 - **Informaciones** — identificador, organización principal (« Ninguna — organización raíz » para la raíz, enlace hacia la principal si no) y su rol en ella.
-- **Clave de despliegue** — con `installers.manage`, el panel de la clave propia de esta organización. Existe para que un administrador de una principal pueda rotar o revocar la clave de una hija **sin cambiar a su contexto**. Véase [Despliegue](deploiement.md).
+- **Clave de despliegue** — con `deployment_keys.read`, el panel de la clave propia de esta organización. Existe para que un administrador de una principal pueda rotar o revocar la clave de una hija **sin cambiar a su contexto**. Véase [Despliegue](deploiement.md).
 
 ![Milvago - La página de una organización](/img/docs/en/administration-organisations-03.png)

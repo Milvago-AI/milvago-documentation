@@ -70,7 +70,7 @@ Uma licença está vinculada ao identificador desta instância (exibido acima): 
 
 ## Diretório LDAP
 
-Presente com a permissão `directory.manage` ("Gerenciar o diretório LDAP e o SSO") e uma licença fora do modo restrito: em uma instância Community sem licença, esta seção não aparece. Um diretório LDAP próprio da organização, materializado no provedor de identidade: tipo de diretório (Active Directory, e as convenções pré-preenchidas para os demais, editáveis), URL de conexão `ldap://` ou `ldaps://`, DN de conexão, DN de usuários, atributos, filtro, escopo, tempos-limite, paginação. A tela impõe um transporte verificado — LDAPS ou StartTLS — antes de qualquer transmissão de credenciais: "LDAP requires LDAPS or StartTLS before any directory credentials are transmitted.", a validação recusa caso contrário.
+Presente com a permissão `ldap.manage` ("Gerenciar LDAP") e uma licença fora do modo restrito: em uma instância Community sem licença, esta seção não aparece. Um diretório LDAP próprio da organização, materializado no provedor de identidade: tipo de diretório (Active Directory, e as convenções pré-preenchidas para os demais, editáveis), URL de conexão `ldap://` ou `ldaps://`, DN de conexão, DN de usuários, atributos, filtro, escopo, tempos-limite, paginação. A tela impõe um transporte verificado — LDAPS ou StartTLS — antes de qualquer transmissão de credenciais: "LDAP requires LDAPS or StartTLS before any directory credentials are transmitted.", a validação recusa caso contrário.
 
 O botão **Testar a conexão** reproduz as duas etapas ("A conexão e a autenticação funcionaram." ou a etapa em falha); **Salvar o diretório** ativa a conexão LDAP; **Remover o diretório** adverte: "Os usuários deste diretório não poderão mais fazer login." Testar, salvar e remover o diretório exigem cada um um segundo fator verificado há instantes; nenhuma dessas três ações está disponível para uma chave de API.
 
@@ -84,7 +84,7 @@ Criar, testar, alterar ou excluir um diretório é reservado a um proprietário 
 
 ## SSO
 
-Presente nas mesmas condições que **Diretório LDAP**: a permissão `directory.manage` e uma licença fora do modo restrito. Ela configura o login com **Google Workspace** e **Microsoft Entra ID**: para cada provedor, a **URI de redirecionamento** a ser registrada no provedor, o ID do cliente, o segredo do cliente — nunca exibido novamente, deixado em branco para mantê-lo — e o domínio do Google Workspace ou o tenant do Microsoft Entra que restringe quem pode entrar. **Salvar** e **Remover o provedor** exigem cada um um segundo fator verificado há instantes, e nenhum dos dois está disponível para uma chave de API. O procedimento completo está em [SSO (Google / Microsoft Entra ID)](../avance/sso.md).
+Presente nas mesmas condições que **Diretório LDAP**: a permissão `sso.manage` e uma licença fora do modo restrito. Ela configura o login com **Google Workspace** e **Microsoft Entra ID**: para cada provedor, a **URI de redirecionamento** a ser registrada no provedor, o ID do cliente, o segredo do cliente — nunca exibido novamente, deixado em branco para mantê-lo — e o domínio do Google Workspace ou o tenant do Microsoft Entra que restringe quem pode entrar. **Salvar** e **Remover o provedor** exigem cada um um segundo fator verificado há instantes, e nenhum dos dois está disponível para uma chave de API. O procedimento completo está em [SSO (Google / Microsoft Entra ID)](../avance/sso.md).
 
 :::enterprise
 
@@ -94,7 +94,7 @@ Os provedores são oferecidos na página de login de todas as organizações: so
 
 ## Chave de implantação
 
-Presente com a permissão `installers.manage` ("Gerenciar os instaladores"). Veja [Implantação](deploiement.md), que a descreve em detalhe.
+Presente com a permissão `deployment_keys.read` ("Ver chaves de implantação"). Veja [Implantação](deploiement.md), que a descreve em detalhe.
 
 ## Registro automático de conectores
 

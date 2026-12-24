@@ -5,70 +5,95 @@ title: Rôles
 
 # Rôles
 
-## Accéder à l’écran
+Ouvrez **Administration → Rôles** avec `roles.read`. Votre profil indique les droits effectifs et leur organisation d’origine. La confidentialité, l’édition et la licence peuvent limiter les actions disponibles.
 
-Dans la barre latérale, cliquez sur **Administration**, puis sur **Rôles**. Vous devez disposer de `roles.manage` pour voir l'écran — dans les rôles intégrés, seul le Propriétaire porte ce droit. Créer, modifier ou supprimer un rôle, et lister ses porteurs, vont plus loin encore : le serveur exige le rôle Propriétaire lui-même.
+Seul un propriétaire connecté à la console et ayant validé le second facteur depuis moins de cinq minutes peut créer, modifier ou supprimer un rôle. Le même contrôle protège les changements de propriétaire. Les rôles intégrés sont fixes. Réaffectez les membres avant de supprimer un rôle.
 
-1. Cliquez sur **Nouveau rôle**.
-2. Saisissez son nom et cochez les permissions à accorder.
-3. Cliquez sur **Enregistrer**.
-4. Vérifiez que le rôle apparaît dans la liste avec les permissions choisies.
+## Créer un rôle
 
-L'écran Rôles répond à la question « **qui a le droit de faire quoi** ». Il définit les rôles de l'organisation et, pour chacun, l'ensemble de permissions qu'il accorde. L'accès exige la permission `roles.manage` — dans les rôles intégrés, seul le Propriétaire la porte ; sans elle, l'écran affiche « Accès réservé au propriétaire ». La gestion des rôles est réservée au rôle Propriétaire par son nom, pas seulement par une permission : le serveur vérifie que le rôle de l'appelant est `owner`, si bien que `roles.manage` n'est plus proposé à la création d'un rôle personnalisé — l'y accorder n'aurait aucun effet.
+Créez un rôle vide, dupliquez un rôle ou choisissez l’un des huit modèles. Ajustez les droits, vérifiez les prérequis et comparez le résultat avant d’enregistrer. Le modèle sert de point de départ. Si une autre personne modifie le rôle, rechargez la page et vérifiez ses changements.
 
-## Le principe : des permissions, pas des libellés
-
-Les autorisations sont portées par des **permissions** vérifiées par le serveur à chaque appel, jamais par le nom d'un rôle. Un rôle n'est qu'un ensemble nommé de permissions : lui donner un nom flatteur ne lui donne aucun droit supplémentaire, et une édition déclarée par le client n'accorde jamais d'autorisation.
-
-Les permissions du catalogue, et leur libellé dans la console :
-
-| Permission | Libellé |
+| Modèle | Droits initiaux |
 | --- | --- |
-| `overview.read` | Vue d'ensemble |
-| `events.read` | Événements & cartographie |
-| `devices.read` | Voir les postes |
-| `devices.manage` | Gérer les postes |
-| `members.read` | Voir les membres |
-| `members.manage` | Gérer les membres |
-| `roles.manage` | Gérer les rôles |
-| `settings.manage` | Gérer les paramètres |
-| `policy.manage` | Gérer la politique (Shadow AI) |
-| `installers.manage` | Gérer les installeurs |
-| `content.read` | Lire les contenus |
-| `content.purge` | Purger les contenus conservés |
-| `audit.read` | Journal d'audit |
-| `organizations.manage` | Gérer les organisations |
-| `directory.manage` | Gérer l'annuaire LDAP et le SSO |
-| `reports.aggregate` | Lire les rapports agrégés |
-| `identity.reveal` | Lever les identités |
-| `identity.erase` | Effacer les identités et renouveler les alias |
-| `observability.manage` | Gérer l'observabilité (Enterprise uniquement) |
+| Analyste sécurité | `events.read`, `conversations.read`, `cartography.read`, `devices.read`, `discovery.read`, `dlp.decisions.read`, `history.query` |
+| Responsable DLP | `dlp.read`, `dlp.manage`, `dlp.publish`, `dlp.decisions.read`, `devices.read`, `groups.read` |
+| Délégué à la protection des données | `privacy.read`, `privacy.manage`, `retention.read`, `retention.manage`, `audit.read`, `reports.aggregate`, `identity.reveal`, `events.read`, `conversations.read` |
+| Auditeur | `audit.read`, `reports.aggregate`, `roles.read`, `history.query` |
+| Technicien informatique | `devices.read`, `devices.enroll`, `devices.approve`, `devices.revoke`, `devices.assign_group`, `groups.read`, `groups.manage` |
+| Responsable gouvernance IA | `devices.read`, `discovery.read`, `governance.read`, `governance.manage`, `ai.governance.approve` |
+| Responsable déploiement | `installers.download`, `deployment_keys.read` |
+| Direction | `overview.read`, `reports.aggregate`, `reports.export` |
 
-![Milvago - Le principe : des permissions, pas des libellés](/img/docs/fr/administration-roles-01.png)
+## Droits distincts
 
-## Rôles intégrés et rôles personnalisés
+Pour préparer un brouillon DLP, accordez `dlp.read` et `dlp.manage`. Pour publier une version enregistrée, accordez `dlp.read` et `dlp.publish`. L’export des événements exige `events.read` et `exports.create`. Celui des rapports exige `reports.aggregate` et `reports.export`.
 
-Quatre rôles intégrés existent dans toute organisation, portés avec la mention « intégré » et en lecture seule :
+`apikeys.create` autorise la création de [clés API](../mon-profil/cles-api.md) personnelles. À chaque requête, seuls les droits sélectionnés que le créateur détient encore dans cette organisation s’appliquent. Une clé ne peut pas gérer les rôles. Les paquets contenant un identifiant de déploiement exigent `installers.download` et `deployment_keys.read`.
 
-- **Propriétaire** (`owner`) : toutes les permissions du catalogue.
-- **Administrateur** (`admin`) : les permissions d'exploitation — vue d'ensemble, événements, postes (voir et gérer), membres (voir et gérer), paramètres, politique, installeurs, contenus (lecture) et rapports agrégés — sans `roles.manage`, `observability.manage`, `content.purge`, `audit.read`, `organizations.manage`, `directory.manage`, `identity.reveal` ni `identity.erase`.
-- **Lecteur** (`viewer`) : vue d'ensemble, événements et postes en lecture, et rapports agrégés.
-- **Reporter** (`reporter`) : vue d'ensemble et rapports agrégés seulement, le rôle intégré le plus restreint. Contrairement aux trois premiers, `reporter` n'a pas encore de nom d'affichage dédié : les listes de choix de rôle le montrent sous son nom brut « reporter ».
+## Rôles intégrés
 
-Le bouton « Nouveau rôle » crée un rôle personnalisé : un nom, et les permissions cochées une à une. À la création comme à l'édition, rien n'est précoché — un rôle commence sans autorisation et s'élargit délibérément. Un nom déjà pris est signalé avant l'enregistrement.
+| Permission | Action | `owner` | `admin` | `viewer` | `reporter` |
+| --- | --- | :---: | :---: | :---: | :---: |
+| `ai.governance.approve` | Approuver les décisions de gouvernance IA | ✓ | — | — | — |
+| `apikeys.audit` | Auditer les clés API | ✓ | — | — | — |
+| `apikeys.create` | Créer des clés API personnelles | ✓ | ✓ | ✓ | ✓ |
+| `apikeys.revoke` | Révoquer les clés API des membres | ✓ | — | — | — |
+| `audit.read` | Journal d'audit | ✓ | — | — | — |
+| `cartography.read` | Consulter la cartographie | ✓ | ✓ | ✓ | — |
+| `content.purge` | Purger les contenus conservés | ✓ | — | — | — |
+| `content.read` | Lire les contenus | ✓ | ✓ | — | — |
+| `conversations.read` | Consulter les conversations | ✓ | ✓ | ✓ | — |
+| `deployment_keys.read` | Consulter les clés de déploiement | ✓ | ✓ | — | — |
+| `deployment_keys.revoke` | Révoquer les clés de déploiement | ✓ | ✓ | — | — |
+| `deployment_keys.rotate` | Renouveler les clés de déploiement | ✓ | ✓ | — | — |
+| `devices.approve` | Approuver des postes | ✓ | ✓ | — | — |
+| `devices.assign_group` | Affecter les postes aux groupes | ✓ | ✓ | — | — |
+| `devices.delete` | Supprimer des postes | ✓ | ✓ | — | — |
+| `devices.enroll` | Enrôler des postes | ✓ | ✓ | — | — |
+| `devices.read` | Voir les postes | ✓ | ✓ | ✓ | — |
+| `devices.revoke` | Révoquer des postes | ✓ | ✓ | — | — |
+| `discovery.catalog.manage` | Gérer les signatures de découverte | ✓ | ✓ | — | — |
+| `discovery.manage` | Gérer la découverte | ✓ | ✓ | — | — |
+| `discovery.read` | Consulter la découverte | ✓ | ✓ | ✓ | — |
+| `discovery.run` | Lancer une découverte | ✓ | ✓ | — | — |
+| `dlp.decisions.read` | Consulter les décisions DLP | ✓ | ✓ | ✓ | — |
+| `dlp.manage` | Préparer et simuler la DLP | ✓ | ✓ | — | — |
+| `dlp.publish` | Publier la DLP | ✓ | ✓ | — | — |
+| `dlp.read` | Consulter la DLP | ✓ | ✓ | — | — |
+| `events.read` | Consulter les événements | ✓ | ✓ | ✓ | — |
+| `exports.create` | Exporter les événements | ✓ | ✓ | ✓ | — |
+| `filters.share` | Partager des filtres | ✓ | ✓ | ✓ | — |
+| `governance.manage` | Gérer la gouvernance IA | ✓ | ✓ | — | — |
+| `governance.read` | Consulter la gouvernance IA | ✓ | ✓ | — | — |
+| `groups.manage` | Gérer les groupes | ✓ | ✓ | — | — |
+| `groups.read` | Consulter les groupes | ✓ | ✓ | ✓ | — |
+| `history.query` | Interroger l’historique | ✓ | ✓ | ✓ | — |
+| `identity.erase` | Effacer les identités | ✓ | — | — | — |
+| `identity.reveal` | Lever les identités | ✓ | — | — | — |
+| `identity.rotate` | Renouveler les alias | ✓ | — | — | — |
+| `installers.download` | Télécharger les installeurs | ✓ | ✓ | — | — |
+| `ldap.manage` | Gérer LDAP | ✓ | — | — | — |
+| `members.assign_role` | Attribuer les rôles | ✓ | ✓ | — | — |
+| `members.invite` | Inviter et importer des membres | ✓ | ✓ | — | — |
+| `members.read` | Voir les membres | ✓ | ✓ | — | — |
+| `members.remove` | Retirer des membres | ✓ | ✓ | — | — |
+| `members.update_language` | Modifier la langue des membres | ✓ | ✓ | — | — |
+| `observability.manage` | Gérer l'observabilité (Enterprise uniquement) | ✓ | — | — | — |
+| `organizations.manage` | Gérer les organisations | ✓ | — | — | — |
+| `overview.read` | Vue d'ensemble | ✓ | ✓ | ✓ | ✓ |
+| `policy.manage` | Gérer la politique (Shadow AI) | ✓ | ✓ | — | — |
+| `policy.read` | Consulter la politique Shadow AI | ✓ | ✓ | — | — |
+| `privacy.manage` | Gérer la confidentialité | ✓ | ✓ | — | — |
+| `privacy.read` | Consulter la confidentialité | ✓ | ✓ | — | — |
+| `reports.aggregate` | Lire les rapports agrégés | ✓ | ✓ | ✓ | ✓ |
+| `reports.export` | Exporter les rapports | ✓ | ✓ | ✓ | ✓ |
+| `retention.manage` | Gérer les durées de conservation | ✓ | ✓ | — | — |
+| `retention.read` | Consulter les durées de conservation | ✓ | ✓ | — | — |
+| `roles.manage` | Gérer les rôles | ✓ | — | — | — |
+| `roles.read` | Consulter les rôles | ✓ | ✓ | — | — |
+| `settings.manage` | Gérer les paramètres | ✓ | ✓ | — | — |
+| `sso.manage` | Gérer le SSO | ✓ | — | — | — |
 
-Les rôles intégrés ne se modifient pas ; les rôles personnalisés portent « Modifier » et « Supprimer », ce dernier désactivé sur votre propre rôle (« Vous ne pouvez pas supprimer votre propre rôle. »).
+## Mise à niveau
 
-![Milvago - Rôles intégrés et rôles personnalisés](/img/docs/fr/administration-roles-02.png)
-
-## Supprimer un rôle encore attribué
-
-Une suppression refusée parce que des membres portent encore le rôle ouvre un dialogue dédié : « Le rôle « … » ne peut pas être supprimé tant qu'il est attribué. Réattribuez ou retirez les membres ci-dessous, puis relancez la suppression. » Il liste les porteurs et offre deux sorties, sans quitter la page : **Réattribuer** chaque membre à un autre rôle, ou **Retirer l'accès**. Tant que des membres portent le rôle, le bouton « Supprimer le rôle » reste bloqué (« Des membres portent encore ce rôle. ») ; plus aucun porteur, il s'ouvre.
-
-Un membre sans droit de gestion des membres voit la liste des porteurs mais pas leurs actions, avec l'avis qui le renvoie à un gestionnaire des membres.
-
-:::enterprise
-
-En Enterprise, la liste des membres d'un rôle et les réattributions portent sur l'organisation courante seulement ; le rôle lui-même reste propre à chaque organisation. Les permissions `organizations.manage` (arbre d'organisations) et `directory.manage` (annuaire LDAP) ne servent qu'en multi-organisations.
-
-:::
+La migration répartit les anciens droits une seule fois. Les rôles existants conservent la création de clés personnelles. Après la mise à niveau, vérifiez les rôles personnalisés et les clés actives. Les clés sans droit utilisable sont révoquées. Limitez les nouveaux rôles aux droits nécessaires.
