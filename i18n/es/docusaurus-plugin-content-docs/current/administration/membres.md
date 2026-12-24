@@ -7,7 +7,7 @@ title: Miembros
 
 ## Acceder a la pantalla
 
-En la barra lateral, haga clic en **Administración** y después en **Miembros**. Necesita `members.read`; para invitar, importar o cambiar un miembro también necesita `members.manage`.
+Abra **Administración → Miembros** con `members.read`. Para invitar o importar desde el directorio, necesita `members.invite` y acceso a la lista de roles.
 
 1. Haga clic en **Invitar a un miembro**.
 2. Introduzca su correo electrónico y elija el rol y el idioma de consola.
@@ -39,7 +39,7 @@ En vacío, la pantalla lee « Ningún miembro visible »: esto describe lo que s
 
 ## Las acciones por miembro
 
-Las tres acciones solo aparecen si usted porta `members.manage` (`members.manage`: « Gestionar los miembros »), si el miembro pertenece a la organización actual, si no es su propia cuenta, y — para un propietario — si usted mismo es propietario de la organización. En caso contrario, la celda muestra un candado con, al pasar el ratón, la razón exacta: « Este es usted: no puede cambiar su propio acceso. », « Propietario: solo un propietario puede cambiar a este miembro. », o « Cambie a esta organización para gestionar a este miembro. » Estas mismas acciones también exigen que sus propios permisos cubran cada uno de los del rol actual del miembro — la misma regla que para conceder un rol; una clave API está vinculada de la misma manera por sus propios permisos.
+Use `members.assign_role` para asignar un rol, `members.update_language` para cambiar el idioma y `members.remove` para retirar el acceso. No puede modificar su propio acceso. Para reasignar un miembro, necesita los permisos de ambos roles. Solo un propietario con MFA reciente puede cambiar el acceso de otro propietario.
 
 - **Cambiar el rol**: el nuevo rol se aplica tras una nueva conexión, y las sesiones actuales del miembro se invalidan. La lista de roles propuestos omite « Propietario » si usted no es propietario.
 - **Cambiar el idioma**: el idioma se aplica a la próxima apertura de la consola por este miembro; « Predeterminado » sigue el idioma de su navegador, o el inglés si no se ofrece. Sus sesiones permanecen abiertas.
@@ -68,6 +68,6 @@ Una cuenta local nueva recibe « Su invitación a Milvago », en el idioma de co
 
 ## Importar del directorio
 
-Cuando un directorio LDAP está configurado para la organización, aparece un segundo botón: « Importar del directorio ». Abre una búsqueda en el directorio, y la importación crea el miembro con el rol elegido. La importación exige `members.manage` y un directorio accesible en LDAPS o StartTLS verificado; una cuenta de directorio sin dirección de correo se rechaza.
+Cuando un directorio LDAP está configurado para la organización, aparece un segundo botón: « Importar del directorio ». Abre una búsqueda en el directorio, y la importación crea el miembro con el rol elegido. La importación exige `members.invite` y un directorio accesible en LDAPS o StartTLS verificado; una cuenta de directorio sin dirección de correo se rechaza.
 
 El directorio en sí se configura en [Ajustes](parametres.md).

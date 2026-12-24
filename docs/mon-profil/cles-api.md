@@ -28,7 +28,7 @@ The "New API key" button opens the creation dialog, capped at 5 active keys per 
 
 Two warnings appear when the decision is made, not after:
 
-- Selecting `installers.manage` ("Manage installers") reads "This permission outlives the key": "A key that can download the installer can read the organization's deployment key, which does not expire. The ability to enrol devices will therefore outlive this key: to take it away, rotate the deployment key in Settings."
+- Selecting `installers.download` and `deployment_keys.read` reads "This permission outlives the key": "A key that can download the installer can read the organization's deployment key, which does not expire. The ability to enrol devices will therefore outlive this key: to take it away, rotate the deployment key in Settings."
 - In Enterprise, enabling content reading reads "Prompt text will be able to leave for an external LLM": "This key also opens the MCP server. A model connected with it will be able to read the text your users submitted, and that text will be sent to that model's provider. Without this box, the same tool sees metadata only."
 
 The secret key is displayed **once**, in a dialog that survives reloading the list: "Copy this key now: it will never be shown again, to anyone." If you lose it, revoke the key and create another one.

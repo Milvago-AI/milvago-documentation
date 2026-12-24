@@ -7,7 +7,7 @@ title: Despliegue
 
 ## Acceder a los ajustes de despliegue
 
-No hay entrada **Despliegue**. Haga clic en **Administración** > **Ajustes** > **Clave de despliegue**; en Enterprise también puede usar **Administración** > **Organizaciones** > la organización > **Clave de despliegue**. Necesita `installers.manage`.
+No hay entrada **Despliegue**. Haga clic en **Administración** > **Ajustes** > **Clave de despliegue**; en Enterprise también puede usar **Administración** > **Organizaciones** > la organización > **Clave de despliegue**. Necesita `deployment_keys.read`.
 
 1. Haga clic en **Generar una clave**, **Rotar** o **Revocar**, según el estado mostrado.
 2. Lea la advertencia que describe el efecto sobre los instaladores ya distribuidos.
@@ -29,15 +29,15 @@ Para un despliegue masivo, planifique un máximo de **30 solicitudes de instalac
 
 | Elemento expuesto | Acción |
 | --- | --- |
-| Un dispositivo ya registrado | Con `devices.manage`, revoque ese dispositivo en [Dispositivos](../fleet/postes.md). La rotación de la clave de despliegue por sí sola deja activa su identidad. |
-| Un paquete o archivo de aprovisionamiento que contiene la clave de despliegue | Con `installers.manage`, seleccione la organización afectada. Revoque la clave para suspender los registros nuevos o rótela para continuar con una clave nueva. Retire los paquetes anteriores de las herramientas de distribución y descargue los nuevos antes de la siguiente instalación. |
+| Un dispositivo ya registrado | Con `devices.revoke`, revoque ese dispositivo en [Dispositivos](../fleet/postes.md). La rotación de la clave de despliegue por sí sola deja activa su identidad. |
+| Un paquete o archivo de aprovisionamiento que contiene la clave de despliegue | Con `deployment_keys.read`, `deployment_keys.revoke` y `deployment_keys.rotate`, seleccione la organización afectada. Revoque la clave para suspender los registros nuevos o rótela para continuar con una clave nueva. Retire los paquetes anteriores de las herramientas de distribución y descargue los nuevos antes de la siguiente instalación. |
 | El dispositivo y el archivo de instalación | Realice ambas operaciones. Revise los registros recientes y pendientes de esa organización. Revoque los dispositivos no autorizados por separado. |
 
 Con `audit.read`, abra el [registro de auditoría](audit.md) de la organización afectada. Compruebe la acción, el objetivo y la hora. No adjunte claves ni archivos de aprovisionamiento a las solicitudes de soporte.
 
 ## Descargar el agente
 
-Confirme la **URL HTTPS pública** en [Ajustes](parametres.md) y haga clic en **Windows ZIP**. Un solo archivo contiene el MSI inmutable, su script de PowerShell, el JSON de aprovisionamiento de esta organización y un `README.md` con el comando de instalación. La descarga requiere `installers.manage`. Si su cuenta utiliza un segundo factor, el ZIP exige una verificación de menos de 5 minutos: la consola la vuelve a pedir si hace falta y el ZIP se descarga automáticamente. Una clave API nunca puede descargarlo; el RPM de Linux no pide una nueva verificación. El ZIP y el JSON contienen un token de despliegue: protéjalos hasta eliminarlos o rotar o revocar la clave.
+Confirme la **URL HTTPS pública** en [Ajustes](parametres.md) y haga clic en **Windows ZIP**. Un solo archivo contiene el MSI inmutable, su script de PowerShell, el JSON de aprovisionamiento de esta organización y un `README.md` con el comando de instalación. La descarga requiere `installers.download` y `deployment_keys.read`. Si su cuenta utiliza un segundo factor, el ZIP exige una verificación de menos de 5 minutos: la consola la vuelve a pedir si hace falta y el ZIP se descarga automáticamente. Una clave API nunca puede descargarlo; el RPM de Linux no pide una nueva verificación. El ZIP y el JSON contienen un token de despliegue: protéjalos hasta eliminarlos o rotar o revocar la clave.
 
 Extraiga `milvago-windows-package.zip` en una carpeta protegida. Allí, ejecute el script como administrador:
 
@@ -75,7 +75,7 @@ Si el Mac está pendiente de aprobación, conserve los datos locales de instalac
 
 ## Sustituir el certificado de un dispositivo
 
-Esta acción está disponible para dispositivos aprobados que ya usan un certificado. Requiere el permiso `devices.manage` y una MFA verificada en los últimos cinco minutos. Desactiva de inmediato el certificado anterior y conserva el historial del dispositivo y la clave de despliegue de la organización.
+Esta acción está disponible para dispositivos aprobados que ya usan un certificado. Requiere los permisos `devices.approve` y `devices.revoke` y una MFA verificada en los últimos cinco minutos. Desactiva de inmediato el certificado anterior y conserva el historial del dispositivo y la clave de despliegue de la organización.
 
 Si se pierde la clave o caduca el certificado, restablezca primero el acceso al almacén protegido del sistema. El agente debe conservar su estado cifrado. Si se perdió el estado, revoque el dispositivo y vuelva a registrarlo.
 

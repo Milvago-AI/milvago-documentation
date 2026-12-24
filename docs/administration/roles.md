@@ -5,70 +5,95 @@ title: Roles
 
 # Roles
 
-## Open the page
+Open **Administration → Roles** with `roles.read`. In your profile, check effective permissions and the organization they come from. Privacy rules, edition and license can further limit access.
 
-In the sidebar, click **Administration**, then **Roles**. You need `roles.manage` to see the screen — among built-in roles, only the Owner has this permission. Creating, editing or deleting a role, and listing who holds one, go further still: the server requires the Owner role itself.
+Only an owner using an interactive session with MFA verified within the last five minutes can create, edit or delete a role. The same verification protects changes to owner membership. Built-in roles are fixed. Reassign members before deleting a role.
 
-1. Click **New role**.
-2. Enter its name and select the permissions to grant.
-3. Click **Save**.
-4. Verify that the role appears in the list with the selected permissions.
+## Create a role
 
-The Roles screen answers the question "**who is allowed to do what**". It defines the organization's roles and, for each of them, the set of permissions it grants. Access requires the `roles.manage` permission — among the built-in roles, only the Owner carries it; without it, the screen shows "Owner access required". Managing roles is reserved to the Owner role by name, not merely by permission: the server checks that the caller's role is `owner`, so `roles.manage` is no longer offered when building a custom role — granting it to one would have no effect.
+Choose a new role, duplicate a role or select one of the eight templates. Adjust the permissions, check the prerequisites and compare the result before saving. A template is a starting point. If another person edits the role, reload and review their changes.
 
-## The principle: permissions, not labels
-
-Authorization is carried by **permissions** verified by the server on every call, never by the name of a role. A role is only a named set of permissions: giving it a flattering name grants it no extra rights, and an edition declared by the client never grants authorization.
-
-The permissions of the catalog, and their label in the console:
-
-| Permission | Label |
+| Template | Initial permissions |
 | --- | --- |
-| `overview.read` | Overview |
-| `events.read` | Events & cartography |
-| `devices.read` | View devices |
-| `devices.manage` | Manage devices |
-| `members.read` | View members |
-| `members.manage` | Manage members |
-| `roles.manage` | Manage roles |
-| `settings.manage` | Manage settings |
-| `policy.manage` | Manage policy (Shadow AI) |
-| `installers.manage` | Manage installers |
-| `content.read` | Read content |
-| `content.purge` | Purge retained content |
-| `audit.read` | Audit log |
-| `organizations.manage` | Manage organizations |
-| `directory.manage` | Manage LDAP directory and SSO |
-| `reports.aggregate` | Read aggregated reports |
-| `identity.reveal` | Reveal identities |
-| `identity.erase` | Erase identities and renew aliases |
-| `observability.manage` | Manage observability (Enterprise only) |
+| Security analyst | `events.read`, `conversations.read`, `cartography.read`, `devices.read`, `discovery.read`, `dlp.decisions.read`, `history.query` |
+| DLP manager | `dlp.read`, `dlp.manage`, `dlp.publish`, `dlp.decisions.read`, `devices.read`, `groups.read` |
+| Data protection officer | `privacy.read`, `privacy.manage`, `retention.read`, `retention.manage`, `audit.read`, `reports.aggregate`, `identity.reveal`, `events.read`, `conversations.read` |
+| Auditor | `audit.read`, `reports.aggregate`, `roles.read`, `history.query` |
+| IT technician | `devices.read`, `devices.enroll`, `devices.approve`, `devices.revoke`, `devices.assign_group`, `groups.read`, `groups.manage` |
+| AI governance manager | `devices.read`, `discovery.read`, `governance.read`, `governance.manage`, `ai.governance.approve` |
+| Deployment manager | `installers.download`, `deployment_keys.read` |
+| Management | `overview.read`, `reports.aggregate`, `reports.export` |
 
-![Milvago - The principle: permissions, not labels](/img/docs/en/administration-roles-01.png)
+## Separate permissions
 
-## Built-in and custom roles
+To prepare a DLP draft, grant `dlp.read` and `dlp.manage`. To publish a saved version, grant `dlp.read` and `dlp.publish`. An event export requires `events.read` and `exports.create`. A report export requires `reports.aggregate` and `reports.export`.
 
-Four built-in roles exist in every organization, carried with the "built-in" mention and in read-only:
+`apikeys.create` allows personal [API keys](../mon-profil/cles-api.md). Each request is limited to the selected permissions still held by the creator in that organization. A key cannot manage roles. Installer packages contain a deployment credential and require both `installers.download` and `deployment_keys.read`.
 
-- **Owner** (`owner`): all the permissions of the catalog.
-- **Administrator** (`admin`): the operating permissions — overview, events, devices (view and manage), members (view and manage), settings, policy, installers, content (read), and aggregated reports — without `roles.manage`, `observability.manage`, `content.purge`, `audit.read`, `organizations.manage`, `directory.manage`, `identity.reveal` or `identity.erase`.
-- **Viewer** (`viewer`): overview, events and devices in read, and aggregated reports.
-- **Reporter** (`reporter`): overview and aggregated reports only, the narrowest built-in role. Unlike the first three, `reporter` has no dedicated display name yet: role pickers show it as the raw name "reporter".
+## Built-in roles
 
-The "New role" button creates a custom role: a name, and the permissions checked one by one. At creation as at editing, nothing is pre-checked — a role starts without authorization and widens deliberately. A name already taken is reported before saving.
+| Permission | Action | `owner` | `admin` | `viewer` | `reporter` |
+| --- | --- | :---: | :---: | :---: | :---: |
+| `ai.governance.approve` | Approve AI governance decisions | ✓ | — | — | — |
+| `apikeys.audit` | Audit API keys | ✓ | — | — | — |
+| `apikeys.create` | Create personal API keys | ✓ | ✓ | ✓ | ✓ |
+| `apikeys.revoke` | Revoke member API keys | ✓ | — | — | — |
+| `audit.read` | Audit log | ✓ | — | — | — |
+| `cartography.read` | View cartography | ✓ | ✓ | ✓ | — |
+| `content.purge` | Purge retained content | ✓ | — | — | — |
+| `content.read` | Read content | ✓ | ✓ | — | — |
+| `conversations.read` | View conversations | ✓ | ✓ | ✓ | — |
+| `deployment_keys.read` | View deployment keys | ✓ | ✓ | — | — |
+| `deployment_keys.revoke` | Revoke deployment keys | ✓ | ✓ | — | — |
+| `deployment_keys.rotate` | Rotate deployment keys | ✓ | ✓ | — | — |
+| `devices.approve` | Approve devices | ✓ | ✓ | — | — |
+| `devices.assign_group` | Assign devices to groups | ✓ | ✓ | — | — |
+| `devices.delete` | Delete devices | ✓ | ✓ | — | — |
+| `devices.enroll` | Enroll devices | ✓ | ✓ | — | — |
+| `devices.read` | View devices | ✓ | ✓ | ✓ | — |
+| `devices.revoke` | Revoke devices | ✓ | ✓ | — | — |
+| `discovery.catalog.manage` | Manage discovery signatures | ✓ | ✓ | — | — |
+| `discovery.manage` | Manage discovery | ✓ | ✓ | — | — |
+| `discovery.read` | View discovery | ✓ | ✓ | ✓ | — |
+| `discovery.run` | Run discovery | ✓ | ✓ | — | — |
+| `dlp.decisions.read` | View DLP decisions | ✓ | ✓ | ✓ | — |
+| `dlp.manage` | Prepare and simulate DLP | ✓ | ✓ | — | — |
+| `dlp.publish` | Publish DLP | ✓ | ✓ | — | — |
+| `dlp.read` | View DLP | ✓ | ✓ | — | — |
+| `events.read` | View events | ✓ | ✓ | ✓ | — |
+| `exports.create` | Export events | ✓ | ✓ | ✓ | — |
+| `filters.share` | Share filters | ✓ | ✓ | ✓ | — |
+| `governance.manage` | Manage AI governance | ✓ | ✓ | — | — |
+| `governance.read` | View AI governance | ✓ | ✓ | — | — |
+| `groups.manage` | Manage groups | ✓ | ✓ | — | — |
+| `groups.read` | View groups | ✓ | ✓ | ✓ | — |
+| `history.query` | Search history | ✓ | ✓ | ✓ | — |
+| `identity.erase` | Erase identities | ✓ | — | — | — |
+| `identity.reveal` | Reveal identities | ✓ | — | — | — |
+| `identity.rotate` | Renew aliases | ✓ | — | — | — |
+| `installers.download` | Download installers | ✓ | ✓ | — | — |
+| `ldap.manage` | Manage LDAP | ✓ | — | — | — |
+| `members.assign_role` | Assign roles | ✓ | ✓ | — | — |
+| `members.invite` | Invite and import members | ✓ | ✓ | — | — |
+| `members.read` | View members | ✓ | ✓ | — | — |
+| `members.remove` | Remove members | ✓ | ✓ | — | — |
+| `members.update_language` | Change member language | ✓ | ✓ | — | — |
+| `observability.manage` | Manage observability (Enterprise only) | ✓ | — | — | — |
+| `organizations.manage` | Manage organizations | ✓ | — | — | — |
+| `overview.read` | Overview | ✓ | ✓ | ✓ | ✓ |
+| `policy.manage` | Manage policy (Shadow AI) | ✓ | ✓ | — | — |
+| `policy.read` | View Shadow AI policy | ✓ | ✓ | — | — |
+| `privacy.manage` | Manage privacy | ✓ | ✓ | — | — |
+| `privacy.read` | View privacy settings | ✓ | ✓ | — | — |
+| `reports.aggregate` | Read aggregated reports | ✓ | ✓ | ✓ | ✓ |
+| `reports.export` | Export reports | ✓ | ✓ | ✓ | ✓ |
+| `retention.manage` | Manage retention | ✓ | ✓ | — | — |
+| `retention.read` | View retention | ✓ | ✓ | — | — |
+| `roles.manage` | Manage roles | ✓ | — | — | — |
+| `roles.read` | View roles | ✓ | ✓ | — | — |
+| `settings.manage` | Manage settings | ✓ | ✓ | — | — |
+| `sso.manage` | Manage SSO | ✓ | — | — | — |
 
-Built-in roles are not modified; custom roles carry "Edit" and "Delete", the latter disabled on your own role ("You cannot delete the role you currently hold.").
+## Upgrade
 
-![Milvago - Built-in and custom roles](/img/docs/en/administration-roles-02.png)
-
-## Deleting a role still assigned
-
-A deletion refused because members still hold the role opens a dedicated dialog: "The role "…" cannot be deleted while it is assigned. Reassign or remove the members below, then retry the deletion." It lists the holders and offers two ways out, without leaving the page: **Reassign** each member to another role, or **Remove access**. As long as members hold the role, the "Delete role" button stays blocked ("Members still hold this role."); with no holder left, it opens.
-
-A member without the member-management right sees the list of holders but not their actions, with the notice that refers them to a member manager.
-
-:::enterprise
-
-In Enterprise, the member list of a role and the reassignments cover the current organization only; the role itself remains specific to each organization. The `organizations.manage` (organization tree) and `directory.manage` (LDAP directory) permissions only serve in multi-organization setups.
-
-:::
+The upgrade splits previous permissions once. Existing roles keep personal key creation. Review custom roles and active keys after upgrading. Keys with no eligible scope are revoked. Grant new roles only the permissions they need.

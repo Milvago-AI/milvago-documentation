@@ -9,7 +9,7 @@ title: Grupos de dispositivos
 
 Na barra lateral, clique em **Parque > Grupos**. Requer `devices.read` e não está disponível para consulta somente agregada.
 
-1. Com `devices.manage`, crie um grupo, abra seu nome, use **Adicionar dispositivos**, selecione-os e confirme.
+1. Com `groups.manage`, crie um grupo, abra seu nome, use **Adicionar dispositivos**, selecione-os e confirme.
 2. Renomeie, remova ou exclua confirmando; dispositivos removidos voltam à política da organização.
 3. Com `policy.manage`, salve a política do grupo: a revisão é distribuída na próxima sincronização. Abra Data Loss Prevention para gerenciar regras aplicáveis a este grupo.
 
@@ -24,7 +24,7 @@ A linha de informação sob o título porta as duas regras de leitura: "Um grupo
 | Ação | Condição |
 | --- | --- |
 | Ver os grupos e suas fichas | direito `devices.read` |
-| Criar, renomear, excluir, afetar dispositivos | direito `devices.manage` |
+| Criar, renomear, excluir, afetar dispositivos | direitos `groups.manage` e `devices.assign_group` |
 | Regular a política do grupo | direito `policy.manage` |
 
 Os grupos existem nas duas edições: um grupo é uma ferramenta de organização do parque, não uma função de inventário.

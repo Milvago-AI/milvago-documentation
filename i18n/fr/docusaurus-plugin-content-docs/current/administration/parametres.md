@@ -70,7 +70,7 @@ Une licence est liée à l'identifiant de cette instance (affiché ci-dessus) : 
 
 ## Annuaire LDAP
 
-Présente avec la permission `directory.manage` (« Gérer l'annuaire LDAP et le SSO ») et une licence hors mode restreint : dans une instance Community sans licence, cette section ne s'affiche pas. Un annuaire LDAP propre à l'organisation, matérialisé chez le fournisseur d'identité : type d'annuaire (Active Directory, et les conventions pré-remplies pour les autres, modifiables), URL de connexion `ldap://` ou `ldaps://`, DN de connexion, DN des utilisateurs, attributs, filtre, portée, délais, pagination. L'écran impose un transport vérifié — LDAPS ou StartTLS — avant toute transmission d'identifiants : « LDAP requires LDAPS or StartTLS before any directory credentials are transmitted. », la validation le refuse sinon.
+Présente avec la permission `ldap.manage` (« Gérer LDAP ») et une licence hors mode restreint : dans une instance Community sans licence, cette section ne s'affiche pas. Un annuaire LDAP propre à l'organisation, matérialisé chez le fournisseur d'identité : type d'annuaire (Active Directory, et les conventions pré-remplies pour les autres, modifiables), URL de connexion `ldap://` ou `ldaps://`, DN de connexion, DN des utilisateurs, attributs, filtre, portée, délais, pagination. L'écran impose un transport vérifié — LDAPS ou StartTLS — avant toute transmission d'identifiants : « LDAP requires LDAPS or StartTLS before any directory credentials are transmitted. », la validation le refuse sinon.
 
 Le bouton **Tester la connexion** rejoue les deux étapes (« Connexion et authentification réussies. » ou l'étape en échec) ; **Enregistrer l'annuaire** active la connexion LDAP ; **Supprimer l'annuaire** prévient : « Les utilisateurs de cet annuaire ne pourront plus se connecter. » Tester, enregistrer et supprimer l'annuaire exigent chacun un second facteur vérifié à l'instant ; aucune de ces trois actions n'est accessible à une clé API.
 
@@ -84,7 +84,7 @@ Créer, tester, modifier ou supprimer un annuaire est réservé à un propriéta
 
 ## SSO
 
-Présente dans les mêmes conditions que **Annuaire LDAP** : la permission `directory.manage` et une licence hors mode restreint. Elle configure la connexion avec **Google Workspace** et **Microsoft Entra ID** : pour chaque fournisseur, l'**URI de redirection** à enregistrer chez le fournisseur, l'ID client, le secret client — jamais réaffiché, laissé vide pour le conserver — et le domaine Google Workspace ou le tenant Microsoft Entra qui restreint qui peut se connecter. **Enregistrer** et **Supprimer le fournisseur** exigent chacun un second facteur vérifié à l'instant, et aucun des deux n'est accessible à une clé API. La procédure complète est dans [SSO (Google / Microsoft Entra ID)](../avance/sso.md).
+Présente dans les mêmes conditions que **Annuaire LDAP** : la permission `sso.manage` et une licence hors mode restreint. Elle configure la connexion avec **Google Workspace** et **Microsoft Entra ID** : pour chaque fournisseur, l'**URI de redirection** à enregistrer chez le fournisseur, l'ID client, le secret client — jamais réaffiché, laissé vide pour le conserver — et le domaine Google Workspace ou le tenant Microsoft Entra qui restreint qui peut se connecter. **Enregistrer** et **Supprimer le fournisseur** exigent chacun un second facteur vérifié à l'instant, et aucun des deux n'est accessible à une clé API. La procédure complète est dans [SSO (Google / Microsoft Entra ID)](../avance/sso.md).
 
 :::enterprise
 
@@ -94,7 +94,7 @@ Les fournisseurs sont proposés sur la page de connexion de toutes les organisat
 
 ## Clé de déploiement
 
-Présente avec la permission `installers.manage` (« Gérer les installeurs »). Voir [Déploiement](deploiement.md), qui la décrit en détail.
+Présente avec la permission `deployment_keys.read` (« Consulter les clés de déploiement »). Voir [Déploiement](deploiement.md), qui la décrit en détail.
 
 ## Inscription automatique des connecteurs
 

@@ -70,7 +70,7 @@ Una licencia está vinculada al identificador de esta instancia (mostrado arriba
 
 ## Directorio LDAP
 
-Presente con el permiso `directory.manage` (« Gestionar el directorio LDAP y el SSO ») y una licencia fuera del modo restringido: en una instancia Community sin licencia, esta sección no se muestra. Un directorio LDAP propio de la organización, materializado en el proveedor de identidad: tipo de directorio (Active Directory, y las convenciones prellenadas para los demás, editables), URL de conexión `ldap://` o `ldaps://`, DN de conexión, DN de usuarios, atributos, filtro, ámbito, tiempos de espera, paginación. La pantalla impone un transporte verificado — LDAPS o StartTLS — antes de toda transmisión de credenciales: « LDAP requires LDAPS or StartTLS before any directory credentials are transmitted. », la validación lo rechaza si no.
+Presente con el permiso `ldap.manage` (« Gestionar LDAP ») y una licencia fuera del modo restringido: en una instancia Community sin licencia, esta sección no se muestra. Un directorio LDAP propio de la organización, materializado en el proveedor de identidad: tipo de directorio (Active Directory, y las convenciones prellenadas para los demás, editables), URL de conexión `ldap://` o `ldaps://`, DN de conexión, DN de usuarios, atributos, filtro, ámbito, tiempos de espera, paginación. La pantalla impone un transporte verificado — LDAPS o StartTLS — antes de toda transmisión de credenciales: « LDAP requires LDAPS or StartTLS before any directory credentials are transmitted. », la validación lo rechaza si no.
 
 El botón **Probar la conexión** repite las dos etapas (« La conexión y la autenticación funcionaron. » o la etapa en fallo); **Guardar el directorio** activa la conexión LDAP; **Eliminar el directorio** advierte: « Los usuarios de este directorio ya no podrán iniciar sesión. » Probar, guardar y eliminar el directorio exigen cada uno un segundo factor verificado hace un momento; ninguna de estas tres acciones está disponible para una clave API.
 
@@ -84,7 +84,7 @@ Crear, probar, modificar o eliminar un directorio está reservado a un propietar
 
 ## SSO
 
-Presente bajo las mismas condiciones que **Directorio LDAP**: el permiso `directory.manage` y una licencia fuera del modo restringido. Configura el inicio de sesión con **Google Workspace** y **Microsoft Entra ID**: para cada proveedor, la **URI de redirección** que hay que registrar en el proveedor, el ID de cliente, el secreto de cliente — nunca vuelve a mostrarse, se deja en blanco para conservarlo — y el dominio de Google Workspace o el tenant de Microsoft Entra que restringe quién puede iniciar sesión. **Guardar** y **Eliminar el proveedor** exigen cada uno un segundo factor verificado hace un momento, y ninguno está disponible para una clave API. El procedimiento completo está en [SSO (Google / Microsoft Entra ID)](../avance/sso.md).
+Presente bajo las mismas condiciones que **Directorio LDAP**: el permiso `sso.manage` y una licencia fuera del modo restringido. Configura el inicio de sesión con **Google Workspace** y **Microsoft Entra ID**: para cada proveedor, la **URI de redirección** que hay que registrar en el proveedor, el ID de cliente, el secreto de cliente — nunca vuelve a mostrarse, se deja en blanco para conservarlo — y el dominio de Google Workspace o el tenant de Microsoft Entra que restringe quién puede iniciar sesión. **Guardar** y **Eliminar el proveedor** exigen cada uno un segundo factor verificado hace un momento, y ninguno está disponible para una clave API. El procedimiento completo está en [SSO (Google / Microsoft Entra ID)](../avance/sso.md).
 
 :::enterprise
 
@@ -94,7 +94,7 @@ Los proveedores se ofrecen en la página de inicio de sesión de todas las organ
 
 ## Clave de despliegue
 
-Presente con el permiso `installers.manage` (« Gestionar los instaladores »). Véase [Despliegue](deploiement.md), que la describe en detalle.
+Presente con el permiso `deployment_keys.read` (« Ver claves de despliegue »). Véase [Despliegue](deploiement.md), que la describe en detalle.
 
 ## Registro automático de conectores
 

@@ -7,7 +7,7 @@ title: Membros
 
 ## Acessar a tela
 
-Clique em **Administração** > **Membros**. Você precisa de `members.read`; para convidar, importar ou alterar um membro, também precisa de `members.manage`.
+Abra **Administração → Membros** com `members.read`. Convites e importações do diretório exigem `members.invite` e acesso à lista de funções.
 
 1. Clique em **Convidar membro**.
 2. Informe e-mail, função e idioma.
@@ -39,7 +39,7 @@ Vazia, a tela lê "Nenhum membro visível": isso descreve o que seus direitos pe
 
 ## As ações por membro
 
-As três ações só aparecem se você possuir `members.manage` (`members.manage`: "Gerenciar os membros"), se o membro pertencer à organização atual, se não for a sua própria conta e — para um proprietário — se você mesmo for proprietário da organização. Caso contrário, a célula mostra um cadeado com, ao passar o mouse, o motivo exato: "Este é você: não pode alterar o seu próprio acesso.", "Proprietário: apenas um proprietário pode alterar este membro.", ou "Mude para esta organização para gerenciar este membro." Essas mesmas ações também exigem que suas próprias permissões cubram cada uma das permissões da função atual do membro — a mesma regra para conceder uma função; uma chave de API é vinculada da mesma forma por suas próprias permissões.
+Use `members.assign_role` para atribuir uma função, `members.update_language` para alterar o idioma e `members.remove` para remover o acesso. Você não pode alterar seu próprio acesso. Para reatribuir um membro, precisa das permissões das duas funções. Somente um proprietário com MFA recente pode alterar o acesso de outro proprietário.
 
 - **Alterar a função**: a nova função se aplica após um novo login, e as sessões atuais do membro são invalidadas. A lista de funções propostas omite "Proprietário" se você não for proprietário.
 - **Alterar o idioma**: o idioma se aplica à próxima abertura do console por este membro; "Padrão" segue o idioma do navegador dele, ou o inglês quando não é servido. As sessões dele permanecem abertas.
@@ -68,6 +68,6 @@ Uma nova conta local recebe "Seu convite para o Milvago", no idioma do console e
 
 ## Importar do diretório
 
-Quando um diretório LDAP está configurado para a organização, um segundo botão aparece: "Importar do diretório". Ele abre uma busca no diretório, e a importação cria o membro com a função escolhida. A importação exige `members.manage` e um diretório alcançável por LDAPS ou StartTLS verificado; uma conta de diretório sem endereço de e-mail é recusada.
+Quando um diretório LDAP está configurado para a organização, um segundo botão aparece: "Importar do diretório". Ele abre uma busca no diretório, e a importação cria o membro com a função escolhida. A importação exige `members.invite` e um diretório alcançável por LDAPS ou StartTLS verificado; uma conta de diretório sem endereço de e-mail é recusada.
 
 O diretório em si é configurado em [Configurações](parametres.md).

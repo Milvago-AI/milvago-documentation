@@ -5,70 +5,95 @@ title: Funções
 
 # Funções
 
-## Acessar a tela
+Abra **Administração → Funções** com `roles.read`. Consulte no perfil as permissões efetivas e a organização de origem. A privacidade, a edição e a licença podem limitar as ações.
 
-Clique em **Administração** > **Funções**. Você precisa de `roles.manage` para ver a tela — entre as funções integradas, apenas o Proprietário possui essa permissão. Criar, editar ou excluir uma função, e listar quem a ocupa, vão além: o servidor exige a própria função Proprietário.
+Somente um proprietário com sessão interativa e segundo fator verificado há menos de cinco minutos pode criar, editar ou excluir uma função. A mesma verificação protege mudanças de proprietário. As funções integradas são fixas. Reatribua os membros antes de excluir uma função.
 
-1. Clique em **Nova função**.
-2. Informe o nome e selecione as permissões a conceder.
-3. Clique em **Salvar**.
-4. Verifique se a função aparece na lista com as permissões escolhidas.
+## Criar uma função
 
-A tela Funções responde à pergunta "**quem tem direito a fazer o quê**". Ela define as funções da organização e, para cada uma, o conjunto de permissões que concede. O acesso exige a permissão `roles.manage` — entre as funções integradas, apenas o Proprietário a possui; sem ela, a tela mostra "É necessário acesso de proprietário". Gerenciar funções é reservado à função Proprietário pelo nome, não apenas por uma permissão: o servidor verifica que a função de quem chama é `owner`, de modo que `roles.manage` não é mais oferecida ao criar uma função personalizada — concedê-la não teria nenhum efeito.
+Crie uma função vazia, duplique uma existente ou escolha um dos oito modelos. Ajuste as permissões, verifique os requisitos e compare antes de salvar. O modelo é um ponto de partida. Se outra pessoa alterar a função, recarregue a página e confira as mudanças.
 
-## O princípio: permissões, não rótulos
-
-As autorizações são portadas por **permissões** verificadas pelo servidor a cada chamada, nunca pelo nome de uma função. Uma função não é senão um conjunto nomeado de permissões: dar a ela um nome lisonjeiro não lhe concede nenhum direito adicional, e uma edição declarada pelo cliente jamais concede autorização.
-
-As permissões do catálogo, e seu rótulo no console:
-
-| Permissão | Rótulo |
+| Modelo | Permissões iniciais |
 | --- | --- |
-| `overview.read` | Visão geral |
-| `events.read` | Eventos e cartografia |
-| `devices.read` | Ver os dispositivos |
-| `devices.manage` | Gerenciar os dispositivos |
-| `members.read` | Ver os membros |
-| `members.manage` | Gerenciar os membros |
-| `roles.manage` | Gerenciar as funções |
-| `settings.manage` | Gerenciar as configurações |
-| `policy.manage` | Gerenciar a política (Shadow AI) |
-| `installers.manage` | Gerenciar os instaladores |
-| `content.read` | Ler os conteúdos |
-| `content.purge` | Expurgar os conteúdos retidos |
-| `audit.read` | Registro de auditoria |
-| `organizations.manage` | Gerenciar as organizações |
-| `directory.manage` | Gerenciar o diretório LDAP e o SSO |
-| `reports.aggregate` | Ler os relatórios agregados |
-| `identity.reveal` | Revelar identidades |
-| `identity.erase` | Apagar identidades e renovar os aliases |
-| `observability.manage` | Gerenciar a observabilidade (somente Enterprise) |
+| Analista de segurança | `events.read`, `conversations.read`, `cartography.read`, `devices.read`, `discovery.read`, `dlp.decisions.read`, `history.query` |
+| Responsável pela DLP | `dlp.read`, `dlp.manage`, `dlp.publish`, `dlp.decisions.read`, `devices.read`, `groups.read` |
+| Encarregado de proteção de dados | `privacy.read`, `privacy.manage`, `retention.read`, `retention.manage`, `audit.read`, `reports.aggregate`, `identity.reveal`, `events.read`, `conversations.read` |
+| Auditor | `audit.read`, `reports.aggregate`, `roles.read`, `history.query` |
+| Técnico de TI | `devices.read`, `devices.enroll`, `devices.approve`, `devices.revoke`, `devices.assign_group`, `groups.read`, `groups.manage` |
+| Responsável pela governança de IA | `devices.read`, `discovery.read`, `governance.read`, `governance.manage`, `ai.governance.approve` |
+| Responsável pela implantação | `installers.download`, `deployment_keys.read` |
+| Direção | `overview.read`, `reports.aggregate`, `reports.export` |
 
-![Milvago - O princípio: permissões, não rótulos](/img/docs/en/administration-roles-01.png)
+## Permissões independentes
 
-## Funções integradas e funções personalizadas
+Para preparar um rascunho DLP, conceda `dlp.read` e `dlp.manage`. Para publicar uma versão salva, conceda `dlp.read` e `dlp.publish`. Exportar eventos exige `events.read` e `exports.create`. Exportar relatórios exige `reports.aggregate` e `reports.export`.
 
-Quatro funções integradas existem em toda organização, portadas com a menção "integrada" e em somente leitura:
+`apikeys.create` permite criar [chaves de API](../mon-profil/cles-api.md) pessoais. Cada solicitação se limita às permissões selecionadas que o criador mantém na organização. Uma chave não pode gerenciar funções. Pacotes com credenciais de implantação exigem `installers.download` e `deployment_keys.read`.
 
-- **Proprietário** (`owner`): todas as permissões do catálogo.
-- **Administrador** (`admin`): as permissões de operação — visão geral, eventos, dispositivos (ver e gerenciar), membros (ver e gerenciar), configurações, política, instaladores, conteúdos (leitura) e relatórios agregados — sem `roles.manage`, `observability.manage`, `content.purge`, `audit.read`, `organizations.manage`, `directory.manage`, `identity.reveal` nem `identity.erase`.
-- **Leitor** (`viewer`): visão geral, eventos e dispositivos em leitura, e relatórios agregados.
-- **Reporter** (`reporter`): apenas visão geral e relatórios agregados, a função integrada mais restrita. Diferente das três primeiras, `reporter` ainda não tem um nome de exibição próprio: as listas de seleção de função a mostram pelo nome bruto "reporter".
+## Funções integradas
 
-O botão "Nova função" cria uma função personalizada: um nome, e as permissões marcadas uma a uma. Na criação como na edição, nada vem pré-marcado — uma função começa sem autorização e se alarga deliberadamente. Um nome já usado é sinalizado antes de salvar.
+| Permissão | Ação | `owner` | `admin` | `viewer` | `reporter` |
+| --- | --- | :---: | :---: | :---: | :---: |
+| `ai.governance.approve` | Aprovar decisões de governança de IA | ✓ | — | — | — |
+| `apikeys.audit` | Auditar chaves API | ✓ | — | — | — |
+| `apikeys.create` | Criar chaves API pessoais | ✓ | ✓ | ✓ | ✓ |
+| `apikeys.revoke` | Revogar chaves API dos membros | ✓ | — | — | — |
+| `audit.read` | Registro de auditoria | ✓ | — | — | — |
+| `cartography.read` | Ver cartografia | ✓ | ✓ | ✓ | — |
+| `content.purge` | Expurgar os conteúdos retidos | ✓ | — | — | — |
+| `content.read` | Ler os conteúdos | ✓ | ✓ | — | — |
+| `conversations.read` | Ver conversas | ✓ | ✓ | ✓ | — |
+| `deployment_keys.read` | Ver chaves de implantação | ✓ | ✓ | — | — |
+| `deployment_keys.revoke` | Revogar chaves de implantação | ✓ | ✓ | — | — |
+| `deployment_keys.rotate` | Renovar chaves de implantação | ✓ | ✓ | — | — |
+| `devices.approve` | Aprovar dispositivos | ✓ | ✓ | — | — |
+| `devices.assign_group` | Atribuir dispositivos a grupos | ✓ | ✓ | — | — |
+| `devices.delete` | Excluir dispositivos | ✓ | ✓ | — | — |
+| `devices.enroll` | Registrar dispositivos | ✓ | ✓ | — | — |
+| `devices.read` | Ver os dispositivos | ✓ | ✓ | ✓ | — |
+| `devices.revoke` | Revogar dispositivos | ✓ | ✓ | — | — |
+| `discovery.catalog.manage` | Gerenciar assinaturas | ✓ | ✓ | — | — |
+| `discovery.manage` | Gerenciar descoberta | ✓ | ✓ | — | — |
+| `discovery.read` | Ver descoberta | ✓ | ✓ | ✓ | — |
+| `discovery.run` | Iniciar descoberta | ✓ | ✓ | — | — |
+| `dlp.decisions.read` | Ver decisões DLP | ✓ | ✓ | ✓ | — |
+| `dlp.manage` | Preparar e simular DLP | ✓ | ✓ | — | — |
+| `dlp.publish` | Publicar DLP | ✓ | ✓ | — | — |
+| `dlp.read` | Ver DLP | ✓ | ✓ | — | — |
+| `events.read` | Ver eventos | ✓ | ✓ | ✓ | — |
+| `exports.create` | Exportar eventos | ✓ | ✓ | ✓ | — |
+| `filters.share` | Compartilhar filtros | ✓ | ✓ | ✓ | — |
+| `governance.manage` | Gerenciar governança de IA | ✓ | ✓ | — | — |
+| `governance.read` | Ver governança de IA | ✓ | ✓ | — | — |
+| `groups.manage` | Gerenciar grupos | ✓ | ✓ | — | — |
+| `groups.read` | Ver grupos | ✓ | ✓ | ✓ | — |
+| `history.query` | Consultar histórico | ✓ | ✓ | ✓ | — |
+| `identity.erase` | Apagar identidades | ✓ | — | — | — |
+| `identity.reveal` | Revelar identidades | ✓ | — | — | — |
+| `identity.rotate` | Renovar aliases | ✓ | — | — | — |
+| `installers.download` | Baixar instaladores | ✓ | ✓ | — | — |
+| `ldap.manage` | Gerenciar LDAP | ✓ | — | — | — |
+| `members.assign_role` | Atribuir funções | ✓ | ✓ | — | — |
+| `members.invite` | Convidar e importar membros | ✓ | ✓ | — | — |
+| `members.read` | Ver os membros | ✓ | ✓ | — | — |
+| `members.remove` | Remover membros | ✓ | ✓ | — | — |
+| `members.update_language` | Alterar idioma dos membros | ✓ | ✓ | — | — |
+| `observability.manage` | Gerenciar a observabilidade (somente Enterprise) | ✓ | — | — | — |
+| `organizations.manage` | Gerenciar as organizações | ✓ | — | — | — |
+| `overview.read` | Visão geral | ✓ | ✓ | ✓ | ✓ |
+| `policy.manage` | Gerenciar a política (Shadow AI) | ✓ | ✓ | — | — |
+| `policy.read` | Ver política Shadow AI | ✓ | ✓ | — | — |
+| `privacy.manage` | Gerenciar privacidade | ✓ | ✓ | — | — |
+| `privacy.read` | Ver privacidade | ✓ | ✓ | — | — |
+| `reports.aggregate` | Ler os relatórios agregados | ✓ | ✓ | ✓ | ✓ |
+| `reports.export` | Exportar relatórios | ✓ | ✓ | ✓ | ✓ |
+| `retention.manage` | Gerenciar retenção | ✓ | ✓ | — | — |
+| `retention.read` | Ver retenção | ✓ | ✓ | — | — |
+| `roles.manage` | Gerenciar as funções | ✓ | — | — | — |
+| `roles.read` | Ver funções | ✓ | ✓ | — | — |
+| `settings.manage` | Gerenciar as configurações | ✓ | ✓ | — | — |
+| `sso.manage` | Gerenciar SSO | ✓ | — | — | — |
 
-As funções integradas não se modificam; as funções personalizadas portam "Editar" e "Excluir", esta última desativada na sua própria função ("Você não pode excluir a função que ocupa atualmente.").
+## Atualização
 
-![Milvago - Funções integradas e funções personalizadas](/img/docs/en/administration-roles-02.png)
-
-## Excluir uma função ainda atribuída
-
-Uma exclusão recusada porque membros ainda ocupam a função abre um diálogo dedicado: "A função "…" não pode ser excluída enquanto estiver atribuída. Reatribua ou remova os membros abaixo e tente a exclusão novamente." Ela lista os ocupantes e oferece duas saídas, sem sair da página: **Reatribuir** cada membro a outra função, ou **Remover o acesso**. Enquanto houver membros ocupando a função, o botão "Excluir a função" permanece bloqueado ("Alguns membros ainda ocupam esta função."); sem nenhum ocupante, ele se abre.
-
-Um membro sem direito de gestão de membros vê a lista de ocupantes, mas não as ações deles, com o aviso que o remete a um gestor de membros.
-
-:::enterprise
-
-Na Enterprise, a lista de membros de uma função e as reatribuições abrangem apenas a organização atual; a função em si permanece própria de cada organização. As permissões `organizations.manage` (árvore de organizações) e `directory.manage` (diretório LDAP) só servem em multiorganizações.
-
-:::
+A migração divide as permissões anteriores uma única vez. As funções existentes mantêm a criação de chaves pessoais. Revise as funções personalizadas e as chaves ativas. Chaves sem permissões válidas são revogadas. Limite as novas funções às permissões necessárias.

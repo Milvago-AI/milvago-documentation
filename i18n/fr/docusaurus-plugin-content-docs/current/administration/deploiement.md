@@ -7,7 +7,7 @@ title: Déploiement
 
 ## Accéder au déploiement
 
-Il n’existe pas d’entrée de navigation **Déploiement**. Pour gérer une clé, cliquez sur **Administration**, puis sur **Paramètres**, et ouvrez **Clé de déploiement**. En Enterprise : **Administration** > **Organisations** > l’organisation concernée > **Clé de déploiement**. Vous devez disposer de `installers.manage` (« Gérer les installeurs »).
+Il n’existe pas d’entrée de navigation **Déploiement**. Pour gérer une clé, cliquez sur **Administration**, puis sur **Paramètres**, et ouvrez **Clé de déploiement**. En Enterprise : **Administration** > **Organisations** > l’organisation concernée > **Clé de déploiement**. Vous devez disposer de `deployment_keys.read` (« Consulter les clés de déploiement »).
 
 1. Cliquez sur **Générer une clé**, **Faire tourner** ou **Révoquer**, selon l’état affiché.
 2. Lisez l’avertissement qui précise l’effet sur les installateurs déjà distribués.
@@ -31,15 +31,15 @@ Pour un déploiement en nombre, prévoyez au maximum **30 demandes d’installat
 
 | Élément exposé | Action |
 | --- | --- |
-| Un poste déjà enrôlé | Avec `devices.manage`, révoquez ce poste dans [Postes](../fleet/postes.md). La seule rotation de la clé de déploiement laisse son identité active. |
-| Un paquet ou un fichier de configuration contenant la clé de déploiement | Avec `installers.manage`, sélectionnez l’organisation concernée. Révoquez la clé pour suspendre les nouveaux enrôlements ou faites-la tourner pour les poursuivre avec une nouvelle clé. Retirez les anciens paquets des outils de distribution et téléchargez les nouveaux avant la prochaine installation. |
+| Un poste déjà enrôlé | Avec `devices.revoke`, révoquez ce poste dans [Postes](../fleet/postes.md). La seule rotation de la clé de déploiement laisse son identité active. |
+| Un paquet ou un fichier de configuration contenant la clé de déploiement | Avec `deployment_keys.read`, `deployment_keys.revoke` et `deployment_keys.rotate`, sélectionnez l’organisation concernée. Révoquez la clé pour suspendre les nouveaux enrôlements ou faites-la tourner pour les poursuivre avec une nouvelle clé. Retirez les anciens paquets des outils de distribution et téléchargez les nouveaux avant la prochaine installation. |
 | Le poste et le fichier d’installation | Effectuez les deux opérations. Examinez les enrôlements récents et ceux en attente dans cette organisation. Révoquez séparément les postes non autorisés. |
 
 Avec `audit.read`, ouvrez le [journal d’audit](audit.md) de l’organisation concernée. Vérifiez l’action, la cible et l’heure. Ne joignez ni clé ni fichier de configuration d’installation à une demande d’assistance.
 
 ## Télécharger l'agent
 
-Confirmez l'**URL HTTPS publique** dans [Paramètres](parametres.md), puis cliquez sur **Windows ZIP**. Une seule archive contient le MSI immuable, son script PowerShell, le JSON de provisionnement de cette organisation et un `README.md` avec la commande d’installation. Le téléchargement exige `installers.manage`. Si votre compte utilise un second facteur, le ZIP exige une vérification de moins de 5 minutes : la console la redemande si besoin, puis le ZIP se télécharge automatiquement. Une clé API ne peut jamais le télécharger ; le RPM Linux ne demande pas de nouvelle vérification. Le ZIP et le JSON contiennent un jeton de déploiement : protégez-les jusqu'à leur suppression ou à la rotation ou révocation de la clé.
+Confirmez l'**URL HTTPS publique** dans [Paramètres](parametres.md), puis cliquez sur **Windows ZIP**. Une seule archive contient le MSI immuable, son script PowerShell, le JSON de provisionnement de cette organisation et un `README.md` avec la commande d’installation. Le téléchargement exige `installers.download` et `deployment_keys.read`. Si votre compte utilise un second facteur, le ZIP exige une vérification de moins de 5 minutes : la console la redemande si besoin, puis le ZIP se télécharge automatiquement. Une clé API ne peut jamais le télécharger ; le RPM Linux ne demande pas de nouvelle vérification. Le ZIP et le JSON contiennent un jeton de déploiement : protégez-les jusqu'à leur suppression ou à la rotation ou révocation de la clé.
 
 Extrayez `milvago-windows-package.zip` dans un dossier protégé. Dans ce dossier, exécutez le script en administrateur :
 
@@ -77,7 +77,7 @@ Si le Mac attend une approbation, conservez les données d’installation locale
 
 ## Remplacer un certificat de poste
 
-Cette action est disponible pour les postes approuvés qui utilisent déjà un certificat. Elle exige le droit `devices.manage` et une MFA vérifiée depuis moins de cinq minutes. Elle désactive immédiatement l’ancien certificat et conserve l’historique du poste ainsi que la clé de déploiement de l’organisation.
+Cette action est disponible pour les postes approuvés qui utilisent déjà un certificat. Elle exige les droits `devices.approve` et `devices.revoke` et une MFA vérifiée depuis moins de cinq minutes. Elle désactive immédiatement l’ancien certificat et conserve l’historique du poste ainsi que la clé de déploiement de l’organisation.
 
 Si la clé du poste est perdue ou le certificat expiré, rétablissez d’abord l’accès au stockage protégé du système. L’agent doit encore disposer de son état chiffré. Si cet état a disparu, révoquez le poste et réinscrivez-le.
 
