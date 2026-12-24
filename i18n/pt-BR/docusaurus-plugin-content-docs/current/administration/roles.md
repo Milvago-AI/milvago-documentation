@@ -5,13 +5,21 @@ title: Funções
 
 # Funções
 
-Abra **Administração → Funções** com `roles.read`. Consulte no perfil as permissões efetivas e a organização de origem. A privacidade, a edição e a licença podem limitar as ações.
+Abra **Administração → Funções** com `roles.read`. Consulte [Verificar as permissões efetivas](#check-effective-permissions) para saber o que uma pessoa pode de fato fazer. As regras de privacidade, a edição e a licença podem limitar ainda mais o acesso.
 
 Somente um proprietário com sessão interativa e segundo fator verificado há menos de cinco minutos pode criar, editar ou excluir uma função. A mesma verificação protege mudanças de proprietário. As funções integradas são fixas. Reatribua os membros antes de excluir uma função.
 
 ## Criar uma função
 
-Crie uma função vazia, duplique uma existente ou escolha um dos oito modelos. Ajuste as permissões, verifique os requisitos e compare antes de salvar. O modelo é um ponto de partida. Se outra pessoa alterar a função, recarregue a página e confira as mudanças.
+Crie uma função vazia, duplique uma existente ou escolha um dos oito modelos. Ajuste as permissões, verifique os requisitos e compare antes de salvar. O modelo é um ponto de partida.
+
+- **Usar um modelo** preenche um dos conjuntos abaixo.
+- **Duplicar** copia uma função existente, inclusive as integradas.
+- **Comparar com** mostra as diferenças em relação a outra função.
+- **Também é necessário** lista as permissões das quais uma permissão selecionada depende.
+- **Somente sessão interativa** marca uma permissão que uma chave de API nunca pode usar.
+
+Se outra pessoa alterar a função, recarregue a página e confira as mudanças.
 
 | Modelo | Permissões iniciais |
 | --- | --- |
@@ -23,6 +31,17 @@ Crie uma função vazia, duplique uma existente ou escolha um dos oito modelos. 
 | Responsável pela governança de IA | `devices.read`, `discovery.read`, `governance.read`, `governance.manage`, `ai.governance.approve` |
 | Responsável pela implantação | `installers.download`, `deployment_keys.read` |
 | Direção | `overview.read`, `reports.aggregate`, `reports.export` |
+
+## Verificar as permissões efetivas {/* #check-effective-permissions */}
+
+A função sozinha não diz tudo: na Enterprise, ela pode vir de uma organização pai.
+
+- Para você, abra **Meu perfil** e selecione **Permissões efetivas**.
+- Para outra pessoa, abra **Administração → Membros** e selecione **Permissões efetivas** na linha dela. Você precisa de `roles.read`, e a pessoa deve pertencer à organização atual.
+
+O painel mostra a função, a organização indicada em **Herdado de**, quando for o caso, e as permissões. **MFA** marca uma permissão que também exige um segundo fator verificado recentemente.
+
+![Milvago - Permissões efetivas](/img/docs/pt-BR/administration-roles-03.png)
 
 ## Permissões independentes
 

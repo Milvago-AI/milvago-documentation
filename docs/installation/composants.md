@@ -7,7 +7,7 @@ title: Components
 
 ## Installation path
 
-1. Deploy the Milvago server, then open the console with an administrator account.
+1. Deploy the Milvago server with [Docker](docker.md) for Community or the [Enterprise procedure](enterprise.md), then open the console with an administrator account.
 2. In **Administration → Settings**, confirm the public HTTPS URL. For a [hybrid pilot](../avance/connexion-hybride.md), also check the separate enrollment and service addresses before installing the agent.
 3. Open **Fleet → Devices** and select **Download agent** to obtain the package for your edition.
 4. Install that package on the device, then distribute the browser-specific extension through your enterprise policy.
@@ -41,7 +41,12 @@ The Enterprise factory catalog covers **nine providers**. Model controls and usa
 
 ## macOS
 
-The Community and Enterprise consoles offer **macOS ZIP** when the administrator has staged a verified release for that edition. The ZIP includes the installer and the organization’s provisioning file. Native installation, enrollment and Safari support still await qualification for production.
+When the administrator has staged a verified release for the edition, the console offers two downloads:
+
+- **Download the macOS installer (.pkg)** installs the agent files only. The Mac is not enrolled.
+- **macOS enrollment ZIP** contains the same package and `milvago-provision.json`, which enrolls the Mac in your organization. It requires a second factor. Keep this file private.
+
+Native installation, enrollment and Safari support still await qualification for production.
 
 Open an approved Mac in **Fleet → Devices** to check the agent version sent in its latest heartbeat. When the device qualifies for an update campaign, its details also show the offered version. For each browser, the extensions section shows the last version observed in the past 24 hours and when it was observed. A closed browser can stop reporting. Open the browser with the extension enabled to obtain a fresh observation.
 
@@ -60,7 +65,7 @@ Updates are distributed by the Docker image containing the MSI and its manifest:
 
 ## Console
 
-The console ships with the backend (AGPL-3.0). For Docker setup, see [Docker installation](docker.md).
+The console ships with the backend (AGPL-3.0). For Community, see [Docker installation](docker.md). For Enterprise, see [Enterprise installation](enterprise.md).
 
 By default in Community: one organization, no model controls, no built-in masking patterns and no usage sensitivity. Observing the name of the model that answered is open in both editions (inventory); the control decision remains limited to the covered providers. Role and member management, the LDAP directory and SSO sign-in depend in Community on a **license**: as long as none is accepted, the instance stays in restricted mode — 5 devices, a single administrator account, none of these three features. See [Settings > License](../administration/parametres.md#license).
 

@@ -28,6 +28,8 @@ Uma conta local pode alterar nome e sobrenome e salvar o perfil. Para uma conta 
 
 A lista **Idioma do console** está disponível para todos os tipos de conta: Français, English, Español e Português (Brasil). Com **Padrão**, o console segue primeiro uma escolha explícita já salva neste navegador e depois o idioma preferido do navegador; se nenhum dos quatro idiomas for solicitado, ele será exibido em inglês. Clique em **Salvar meu perfil** para aplicar a escolha à conta e à sessão atual.
 
+Para ver o que sua função permite, selecione **Permissões efetivas**: consulte [Funções](../administration/roles.md#check-effective-permissions).
+
 ## Segurança e acesso
 
 O bloco **Segurança e acesso** lista, uma linha por item, seu endereço de e-mail, sua senha e seu segundo fator. Cada botão **Alterar**, **Adicionar um dispositivo** ou **Remover** abre uma página segura de login do Milvago na mesma guia e depois volta a **Meu perfil**, onde uma mensagem confirma a alteração.
@@ -43,6 +45,8 @@ A linha **Segundo fator** lista seus dispositivos, cada um com seu nome e a data
 - Sem nenhum dispositivo, **Configurar meu segundo fator** orienta você a escanear um QR code com um aplicativo autenticador (Microsoft Authenticator, Google Authenticator, FreeOTP…) e depois a informar o código exibido.
 - **Adicionar um dispositivo** configura outro aplicativo, por exemplo em um segundo celular; no login, você escolhe qual dispositivo exibe o código.
 - **Remover** pede antes uma confirmação e depois um código de um dos seus dispositivos. Se você fez login há mais de alguns minutos, sua senha também é solicitada novamente. Sem nenhum dispositivo restante, seu login pede apenas a senha, a menos que sua organização exija um segundo fator: nesse caso, você configura um novo dispositivo no próximo login.
+
+Alterar sua senha, ou adicionar ou remover um dispositivo, também encerra a confiança dada aos seus navegadores: o próximo login pede um código novamente. Consulte [Entrar](connexion.md).
 
 Quando o segundo fator não pode ser verificado, a linha informa isso e não oferece nenhuma ação.
 

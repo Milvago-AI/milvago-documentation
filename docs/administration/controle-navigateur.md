@@ -33,7 +33,12 @@ Under the same conditions, and as long as the policy has not been received, text
 2. If items are masked, the "Confidential information" notice shows the masked text with **Confirm and paste**. **Cancel** inserts nothing.
 3. The inspected text is inserted in the message box, then sent like any draft.
 
-A paste can reach 192 KiB. Above that, the "Paste refused" notice asks to paste in several parts. A clipboard without plain text is refused with a request to paste the content as plain text. Only one paste is checked at a time.
+The size limit depends on the policy:
+
+- without a dedicated [Data Loss Prevention](data-loss-prevention.md) policy, a paste can reach 192 KiB;
+- with one, the whole paste must fit a single inspection of 32 KiB in UTF-8, so that a rule spanning the text is not missed.
+
+Above the limit, the "Paste refused" notice asks to paste in several parts. A clipboard without plain text is refused with a request to paste the content as plain text. Only one paste is checked at a time.
 
 Limit: text that the page itself writes through the browser clipboard API is not intercepted.
 
@@ -48,6 +53,12 @@ Limit: text that the page itself writes through the browser clipboard API is not
 - **Redirect**: the page goes to the **redirect destination**. The destination must be an HTTPS URL without credentials, port, query or fragment. A destination that is itself blocked or redirected is treated as a block.
 - **Tabs already open** on a service that becomes blocked or redirected switch to the notice or to the destination at the next policy refresh, without being reloaded.
 - **Back to normal**: when the service is allowed again, or moves from Block to Redirect, the tabs showing the notice return to the service or follow the redirect. This return records no new visit.
+
+:::enterprise
+
+An [AI platform blocked by address](controle-acces-ia.md#block-an-ai-platform) does not show the Milvago notice: Chrome displays its own error page and Firefox a blank page.
+
+:::
 
 Each blocked or redirected visit is recorded as a navigation with the reason "Service blocked by policy" or "Service redirected by policy" (see [Conversations](../monitoring/conversations.md)).
 

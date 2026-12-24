@@ -5,13 +5,21 @@ title: Roles
 
 # Roles
 
-Abra **Administración → Roles** con `roles.read`. En su perfil, consulte los permisos efectivos y la organización de origen. La privacidad, la edición y la licencia pueden limitar las acciones.
+Abra **Administración → Roles** con `roles.read`. Consulte [Comprobar los permisos efectivos](#check-effective-permissions) para saber lo que una persona puede hacer realmente. La privacidad, la edición y la licencia pueden limitar además el acceso.
 
 Solo un propietario con sesión interactiva y segundo factor verificado hace menos de cinco minutos puede crear, editar o eliminar un rol. El mismo control protege los cambios de propietario. Los roles integrados son fijos. Reasigne a los miembros antes de eliminar un rol.
 
 ## Crear un rol
 
-Cree un rol vacío, duplique uno existente o elija una de las ocho plantillas. Ajuste los permisos, compruebe los requisitos y compare el resultado antes de guardar. Puede modificar la plantilla. Si otra persona cambia el rol, vuelva a cargar la página y revise los cambios.
+Cree un rol vacío, duplique uno existente o elija una de las ocho plantillas. Ajuste los permisos, compruebe los requisitos y compare el resultado antes de guardar. Una plantilla es un punto de partida.
+
+- **Usar una plantilla** rellena uno de los conjuntos siguientes.
+- **Duplicar** copia un rol existente, incluidos los integrados.
+- **Comparar con** muestra las diferencias con otro rol.
+- **También se requiere** enumera los permisos de los que depende un permiso seleccionado.
+- **Solo sesión interactiva** marca un permiso que una clave API nunca puede usar.
+
+Si otra persona cambia el rol, vuelva a cargar la página y revise los cambios.
 
 | Plantilla | Permisos iniciales |
 | --- | --- |
@@ -23,6 +31,17 @@ Cree un rol vacío, duplique uno existente o elija una de las ocho plantillas. A
 | Responsable de gobernanza de IA | `devices.read`, `discovery.read`, `governance.read`, `governance.manage`, `ai.governance.approve` |
 | Responsable de despliegue | `installers.download`, `deployment_keys.read` |
 | Dirección | `overview.read`, `reports.aggregate`, `reports.export` |
+
+## Comprobar los permisos efectivos {/* #check-effective-permissions */}
+
+El rol por sí solo no lo dice todo: en Enterprise puede provenir de una organización padre.
+
+- Para usted, abra **Mi perfil** y seleccione **Permisos efectivos**.
+- Para otra persona, abra **Administración → Miembros** y seleccione **Permisos efectivos** en su fila. Necesita `roles.read`, y la persona debe pertenecer a la organización actual.
+
+El panel muestra el rol, la organización de origen (**Heredado de**) cuando corresponde, y los permisos. **MFA** marca un permiso que además requiere un segundo factor verificado recientemente.
+
+![Milvago - Permisos efectivos](/img/docs/es/administration-roles-03.png)
 
 ## Permisos independientes
 

@@ -5,7 +5,7 @@ title: Cartografía
 
 # Cartografía de las solicitudes
 
-La cartografía permite entender qué personas y aplicaciones utilizan cada servicio de IA y qué modelos se observan. Abra **Supervisión > Cartografía** con el permiso events.read. Los lectores limitados a agregados utilizan Informes.
+La cartografía permite entender qué personas y aplicaciones utilizan cada servicio de IA y qué modelos se observan. Abra **Supervisión > Cartografía** con el permiso `cartography.read`. Los lectores limitados a agregados utilizan Informes.
 
 ## Explorar un servicio
 
@@ -30,6 +30,6 @@ Una cuenta del sistema operativo es informativa, no una persona verificada. La e
 
 ## Informes y exportaciones
 
-Abra **Informes y exportaciones** para el informe de síntesis y la exportación JSON/CSV. Se aplican el período, la selección y las exclusiones actuales. Revelar identidades requiere los permisos y la verificación correspondientes.
+Abra **Informes y exportaciones** para el [informe de síntesis](rapport-synthese.md) y la exportación JSON/CSV. Este menú requiere `events.read` y `exports.create`. Se aplican el período, la selección y las exclusiones actuales. Revelar identidades requiere los permisos y la verificación correspondientes.
 
 Si ninguna solicitud coincide, se muestra un estado vacío explícito. Enterprise también muestra la sensibilidad detectada; Community no muestra ese indicador.

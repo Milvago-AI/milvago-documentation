@@ -26,7 +26,29 @@ The section shows one block per provider — **Google Workspace** and **Microsof
 
 :::enterprise
 
-A provider is offered on the sign-in page of every organization of the instance. Only an owner of the root organization can configure it; anyone else who opens the section reads "Single sign-on applies to every organization of this instance: only an owner of the root organization can configure it."
+Each organization configures its own providers, which serve only its own sign-in. You must be a direct member of the organization, with a role there that carries `sso.manage`. A role inherited from a parent organization is not enough: the section then reads "Only a member of this organization holding the directory permission in it can configure its single sign-on."
+
+:::
+
+:::enterprise
+
+## Verify your e-mail domains {/* #verify-your-e-mail-domains */}
+
+In Enterprise, what a person types on the [sign-in page](../mon-profil/connexion.md) leads them to their organization. The **Domains** card proves that an e-mail domain belongs to yours. Verify the domain before entering it as the **Google Workspace domain** or the Microsoft **Invitation domain**; otherwise saving the provider is refused with "Verify this domain first: publish its DNS record, then check it under Domains."
+
+1. In **Domains**, enter the **Domain**, for example `example.com`, and select **Add the domain**.
+2. Copy the **TXT record to publish**: its name is `_milvago-challenge.example.com` and its value starts with `milvago-verification=`.
+3. Create this TXT record at your DNS provider and wait for it to propagate.
+4. Select **Check the record**. The state changes from **Waiting for the DNS record** to **Verified**.
+
+![Milvago - E-mail domains, one verified and one waiting for its DNS record](/img/docs/en/avance-sso-02.png)
+
+- An organization can declare up to 20 domains. Adding and removing one require a second factor verified moments ago, and an API key can do neither.
+- "The DNS record was not found yet." means that the record is missing or has not propagated. Check its exact name and value, then try again.
+- "This domain cannot be verified for this organization." means that the domain is unavailable to you, for example because another organization has already verified it.
+- After **Remove the domain**, its addresses are no longer directed to this organization.
+
+The audit log records `sso.domain_add`, `sso.domain_verify` and `sso.domain_remove`.
 
 :::
 

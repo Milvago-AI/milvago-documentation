@@ -9,7 +9,7 @@ title: Shadow AI
 
 ## Open the page
 
-Open **Administration → Shadow AI** with `policy.manage`. Choose a topic, edit the relevant fields and click **Save changes**. Switching topics keeps the policy draft; saving applies all changes in that draft. Platform discovery has its own save action.
+Open **Administration → Shadow AI** with `policy.read`; changes require `policy.manage`. Choose a topic, edit the relevant fields and click **Save changes**. Switching topics keeps the policy draft; saving applies all changes in that draft. Platform discovery has its own save action.
 
 This screen manages enrollment, collection and AI service access. Protected phrases, uploads, masking and replacements are configured in [Data Loss Prevention](data-loss-prevention.md).
 
@@ -17,7 +17,18 @@ Saved policies are signed and revised. Installations receive the new revision at
 
 ## The sections
 
-Protection, local masking and reusable detectors are now managed in [Data Loss Prevention](data-loss-prevention.md). Use its Rules, Detectors, Dictionaries, Laboratory and Deployment tabs. Shadow AI keeps enrollment, collection, access controls and platform discovery.
+| Group | Topic | Purpose |
+| --- | --- | --- |
+| **Data & protection** | **Enrollment & collection** | Which devices may report, and what is collected |
+| | **Usage sensitivity** (Enterprise) | Which detected data marks a usage as sensitive |
+| | **AI platforms** | Platforms named in Discovery and, in Enterprise, platform blocking |
+| | **AI governance** | [Authorizations by device](ai-governance.md); requires `governance.read` |
+| **AI access** | **Websites** | Observe, block or redirect the covered services |
+| | **Installed applications** (Enterprise) | Observe or filter native AI applications |
+| | **Browser extensions** (Enterprise) | [Block AI browser extensions](extensions-navigateur.md) |
+| | **Model controls** (Enterprise) | Allow or deny models |
+
+To choose between these controls, see [Control access to AI](controle-acces-ia.md).
 
 ## Enrollment & collection
 
@@ -53,7 +64,7 @@ The section description carries the edition limit: "Community connects the exten
 
 The **Purge** button next to **Retain request and response text** opens a dialog to choose a cutoff date and confirm permanent deletion of older retained text. It is available with the right to purge content (`content.purge`, owner by default) and requires a recently verified second factor. Event metadata is kept.
 
-## Services
+## Websites
 
 "The catalog and allowed domains come from the server. An enabled service does not imply exhaustive interface coverage." Each covered service carries:
 
@@ -83,18 +94,32 @@ System-level confinement (WFP on Windows, SELinux on Linux) only covers register
 :::
 
 
-## DLP rules
+## Usage sensitivity {/* #usage-sensitivity */}
 
-Protection, local masking and reusable detectors are now managed in [Data Loss Prevention](data-loss-prevention.md). Use its Rules, Detectors, Dictionaries, Laboratory and Deployment tabs. Shadow AI keeps enrollment, collection, access controls and platform discovery.
+:::enterprise
+
+Choose which detected categories mark an event as sensitive in Conversations, the Cartography and exports.
+
+1. Under **Browser usage sensitivity**, check the categories for AI websites.
+2. Under **Local application sensitivity**, check those for installed applications.
+3. To use **Medical data**, enter your words under **Medical terms**: one term per line, at most 100, 60 characters each. An empty list detects nothing.
+4. Select **Save changes**.
+
+![Milvago - Usage sensitivity](/img/docs/en/administration-shadow-ai-07.png)
+
+This setting only classifies: it neither blocks nor masks anything. To protect the data, use [Data Loss Prevention](data-loss-prevention.md). The change applies to events received afterwards; earlier events keep their classification. A group or a device can have its own choice.
+
+:::
 
 ## AI platforms
 
 In Community, a short message below the presence notice explains: “With Milvago Enterprise, you can block access to these AI platform URLs.”
 
-This section is set **at the organization level**: Discovery is read there, and the platforms it is allowed to name are chosen there. It carries two distinct settings:
+This section is set **at the organization level**: Discovery is read there, and the platforms it is allowed to name are chosen there. It carries these distinct settings:
 
-- **Discover candidate domains** — "When enabled, request bodies are inspected locally in memory to detect structural signals. They are not retained by discovery." The switch writes to the privacy settings: it requires `settings.manage`, a fresh MFA and a written reason of at least 8 characters, kept in the audit log. Off by default, the Discovery screen stays empty with the notice that refers here.
+- **Discover candidate domains** — "When enabled, request bodies are inspected locally in memory to detect structural signals. They are not retained by discovery." The switch writes to the privacy settings: it requires `privacy.manage`, a fresh MFA and a written reason of at least 8 characters, kept in the audit log. Off by default, the Discovery screen stays empty with the notice that refers here.
 - **The list of known platforms** — grouped by category (General assistants, Coding assistants, Multi-model aggregators…), with search and the count "Platforms: N · hidden from Discovery: N". Unchecking a platform **hides it from Discovery**: "Presence only: these platforms are reported as reached, and nothing is read from their pages. Hiding one keeps recording the visits and removes it from Discovery, so showing it again brings its history back." Hiding does not traverse the signed catalog: it is a reading choice, not a detection change, and it produces no new policy revision.
+- **Block** (Enterprise) — prevents a listed platform from opening in the browsers of the organization's devices. It takes effect without **Save changes**. See [Block an AI platform](controle-acces-ia.md#block-an-ai-platform).
 
 A platform the edition already captures never appears in the list: the server only sends what this edition does not capture fully, and a captured platform cannot reach Discovery.
 

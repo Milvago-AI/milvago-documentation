@@ -28,6 +28,8 @@ Una cuenta local puede modificar su nombre y apellido y guardar el perfil. Para 
 
 La lista **Idioma de la consola** está disponible para todos los tipos de cuenta: Français, English, Español y Português (Brasil). Con **Predeterminado**, la consola sigue primero una elección explícita ya guardada en este navegador y luego el idioma preferido del navegador; si no se solicita ninguno de los cuatro idiomas, se muestra en inglés. Haga clic en **Guardar mi perfil** para aplicar la elección a la cuenta y a la sesión actual.
 
+Para ver lo que permite su rol, seleccione **Permisos efectivos**: véase [Roles](../administration/roles.md#check-effective-permissions).
+
 ## Seguridad y acceso
 
 El bloque **Seguridad y acceso** enumera, una fila por elemento, su dirección de correo, su contraseña y su segundo factor. Cada botón **Cambiar**, **Añadir un dispositivo** o **Eliminar** abre una página segura de inicio de sesión de Milvago en la misma pestaña y luego vuelve a **Mi perfil**, donde un mensaje confirma el cambio.
@@ -43,6 +45,8 @@ La fila **Segundo factor** enumera sus dispositivos, cada uno con su nombre y la
 - Sin ningún dispositivo, **Configurar mi segundo factor** le guía para escanear un código QR con una aplicación de autenticación (Microsoft Authenticator, Google Authenticator, FreeOTP…) y luego introducir el código que muestra.
 - **Añadir un dispositivo** configura otra aplicación, por ejemplo en un segundo teléfono; al iniciar sesión, usted elige qué dispositivo muestra el código.
 - **Eliminar** pide primero una confirmación y luego un código de uno de sus dispositivos. Si inició sesión hace más de unos minutos, también se vuelve a pedir su contraseña. Sin ningún dispositivo restante, su inicio de sesión solo pide la contraseña, salvo que su organización exija un segundo factor: en ese caso configura un nuevo dispositivo en su próximo inicio de sesión.
+
+Cambiar la contraseña, o añadir o eliminar un dispositivo, también pone fin a la confianza concedida a sus navegadores: el siguiente inicio de sesión vuelve a pedir un código. Véase [Iniciar sesión](connexion.md).
 
 Cuando no se puede comprobar el segundo factor, la fila lo indica y no ofrece ninguna acción.
 

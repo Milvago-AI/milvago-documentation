@@ -11,7 +11,7 @@ Milvago uses NIST AI RMF as a governance reference. Its inventory, authorization
 
 ## Declare a business use or AI system
 
-In the same view, open **Declared AI uses and systems**. With `policy.manage`, choose **Declare a use**, or open an existing row. A panel on the right lets you enter its name, responsible owner, business purpose and organization, group or device scope.
+In the same view, open **Declared AI uses and systems**. Reading requires `governance.read`. To choose **Declare a use** or edit an existing row, you need `governance.manage`. A panel on the right lets you enter its name, responsible owner, business purpose and organization, group or device scope.
 
 You can link application identifiers from the inventory and declare providers and models, with up to 16 values per list. Select data categories, describe potential impacts and safeguards, and set a review date. Describe categories rather than copying actual records or conversations. The risk level is your organization's manual assessment; **Not assessed** records an assessment that remains to be done.
 
@@ -21,7 +21,7 @@ Choose **Save registry** with a reason and recent MFA. The registry has its own 
 
 ## Publish a rule
 
-With `policy.manage`, add a rule, enter the application identifier shown in the inventory, then choose **Presence** or **Execution**. A rule about execution requires an observed execution; a package name or container image alone is insufficient.
+With `governance.manage`, add a rule, enter the application identifier shown in the inventory, then choose **Presence** or **Execution**. A rule about execution requires an observed execution; a package name or container image alone is insufficient.
 
 Choose the organization, a group or a device. For groups and devices, use the selection list. Choose **Permit** or **Prohibit**, name a responsible owner, describe the purpose and conditions, and set a review date. An optional validity date ends the rule automatically. Enter a reason and publish with recent MFA. Saving the collection settings does not publish these authorizations.
 

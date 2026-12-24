@@ -5,26 +5,42 @@ title: Data Loss Prevention
 
 # Data Loss Prevention
 
-Open **Administration → Data Loss Prevention** with `policy.manage`. Manage prompt protection in **Rules**, reusable **Detectors**, **Dictionaries**, **Laboratory** and **Deployment**. Shadow AI keeps enrollment, collection, service access and discovery.
+Open **Administration → Data Loss Prevention** with `dlp.read`. Preparing changes requires `dlp.manage`; putting them into force requires `dlp.publish`. Manage prompt protection in **Rules**, reusable **Detectors**, **Dictionaries**, **Laboratory** and **Deployment**. Shadow AI keeps enrollment, collection, service access and discovery.
 
 New organizations start with data inspection and DLP decision journaling enabled. Enterprise also enables native application inspection by default. No protection rule is activated automatically. Existing saved choices and legacy inspection settings are preserved on upgrade. These options do not enable prompt retention. In Deployment, the Device column shows the device name when your permissions and privacy settings allow it; alias and aggregate views keep their restrictions.
 
-Use **Disable** in the rule list to stop evaluating a rule while preserving its name, condition, scope and consequence. **Activate** enables a disabled rule directly from the list, subject to the usual server checks. Open the rule to adjust it or choose Simulation before testing. To remove a rule permanently, open it and choose **Delete rule**. Historical attribution remains available after disabling or deleting a rule.
+Use **Disable** in the rule list to stop evaluating a rule while preserving its name, condition, scope and consequence. **Activate** enables a disabled rule directly from the list. Both buttons update the draft: publish it to change what devices apply. Open the rule to adjust it or choose Simulation before testing. To remove a rule permanently, open it and choose **Delete rule**. Historical attribution remains available after disabling or deleting a rule.
 
 ## Create and apply a rule
 
-The Rules table shows each rule's application, mode, consequence and priority. Search by name, mode or action. Click **New rule** or a rule's name to open its editor on the right. Saving publishes that object with the current policy; closing an edited form asks whether to discard your changes.
+The Rules table shows each rule's application, mode, consequence and priority. Search by name, mode or action. Click **New rule** or a rule's name to open its editor on the right. Saving adds that object to the draft of the policy; closing an edited form asks whether to discard your changes.
 
 1. Name the rule and start in **Simulation**.
 2. Under **Applies to**, choose the current **Organization**, **Device groups** or **Devices**. Open the target dropdown and search inside it; tick one or more groups or devices. Selections remain checked while searching or changing pages. The rule matches any selected target and executes once. An empty selection is invalid. Available names respect your access rights. On a group or device policy page, that policy already limits its application.
 3. Define the **Condition**: text, a detector or an upload. Combine conditions with AND, OR, NOT or XOR. XOR means exactly one branch is true, even with more than two branches.
 4. Define the **Scope** using the AI usage choices below.
 5. Choose a **Consequence** compatible with the condition: log the match, warn and require confirmation, block, mask precise matches or replace a detected literal.
-6. Save, test in **Laboratory**, then check **Deployment** before activating broadly.
+6. Select **Save changes**. The console shows "Draft saved. Publish to apply it."
+7. Test the saved draft in **Laboratory**. Select **Publish draft** while the rule is still in Simulation, then check **Deployment**.
+8. Set the rule to **Active**, save, and publish again.
 
 Selected groups and devices appear as removable tags below the dropdown. Removing the last tag leaves an invalid empty selection; it never selects the entire organization.
 
-The three icons at the top right select visual, language or side-by-side editing. Side by side is the default. Invalid language remains visible and prevents saving. A concurrent policy change refuses the save: keep your draft and reconcile it with the current revision.
+The three icons at the top right select visual, language or side-by-side editing. Side by side is the default. Invalid language remains visible and prevents saving.
+
+## Save a draft, then publish it
+
+Saving never changes what devices apply. The policy in force stays unchanged until someone publishes the draft.
+
+1. Edit rules, detectors, dictionaries or the options above the list, then save with `dlp.manage`. The server checks the policy and stores one draft for this organization, group or device.
+2. Review the draft. Everyone with `dlp.read` on this scope sees it.
+3. With `dlp.publish`, select **Publish draft**. The button is unavailable while you have unsaved edits. Publishing creates a new policy revision, which devices receive at their next synchronization.
+
+You can therefore let one person prepare rules and another put them into force. The audit log records each step as `dlp.draft` and `dlp.publish`.
+
+If someone publishes another version while your draft is waiting, **Review changes against the active policy** appears. Open it, compare the active policy with the draft, then select **Save** to base your draft on the current revision before publishing. Publishing the result replaces the active policy with your draft: copy into it any change you want to keep. If the server answers "Someone saved a newer version. Refresh the page, then make your change again.", another person saved first: reload the page.
+
+![Milvago - A saved DLP draft waiting to be published](/img/docs/en/administration-data-loss-prevention-01.png)
 
 ## Choose where people use AI
 
@@ -91,7 +107,7 @@ Inherited mandatory rules appear separately with their source organization and o
 
 Publishing checks combined policies, target capabilities and native inspection consent. A change exceeding the engine's limits is refused in full. Validation is bounded to 1,024 organizations and 4,096 scopes per change; exceeding this limit refuses the change rather than applying part of it. Native inspection is never silently enabled in an opted-out scope. Enable it explicitly or restrict the parent rule to browsers. Moving a device does not remove the contribution. Incompatible controls remain closed and are reported separately from applied protection.
 
-The Enterprise laboratory evaluates the saved effective policy, including mandatory rules. Save local changes before testing.
+The Enterprise laboratory evaluates your saved draft together with the mandatory rules, or the policy in force when there is no draft. Save your changes before testing. A draft that switches this scope to inheritance, or exceeds 128 rules once combined with the mandatory ones, cannot be tested before publication.
 
 ## How simultaneous rules behave
 
@@ -107,7 +123,7 @@ Deployment separates engine readiness from actual control of transmission. Saved
 
 Transcript and telemetry observations after transmission are labelled **Detected after transmission**: they cannot prevent the original send. Antigravity protection requires a supported [Windows App or CLI deployment](antigravity.md) with current transmission control. Discovering an installation is not evidence of capture or protection. Supported text surfaces are inspected; uploaded file bytes, images, OCR and document extraction are outside this inspection.
 
-With dedicated DLP enabled, a paste must fit one complete local inspection of 32 KiB in UTF-8. Longer pastes are refused so a condition spanning the text cannot be missed between fragments. An opaque upload route without a verified transfer-specific authorization is blocked; confirming a file picker alone does not qualify every subsequent upload transport.
+When a dedicated DLP policy applies, a paste must fit one complete local inspection of 32 KiB in UTF-8. Longer pastes are refused so a condition spanning the text cannot be missed between fragments. An opaque upload route without a verified transfer-specific authorization is blocked; confirming a file picker alone does not qualify every subsequent upload transport.
 
 For contextual DLP, the final request must expose one complete text group exactly matching the authorized submission. Changes to whitespace, fragments, independently approved pasted chips, compressed or otherwise unreadable prompts, and paste-to-attachment transfers without verified content and upload context are refused. A supported service does not mean every transfer format is qualified. In aggregate Deployment views, a status count appears only when it covers the configured minimum number of distinct devices.
 
@@ -123,12 +139,15 @@ API keys use the same permissions as the console:
 
 | Operation | REST |
 | --- | --- |
-| Read/save organization policy | `GET` / `PUT /api/dlp/settings` |
-| Read/save a group or device policy | `GET` / `PUT /api/groups/{id}/dlp` or `/api/devices/{id}/dlp` |
+| Read the organization policy in force | `GET /api/dlp/settings` |
+| Read a group or device policy in force | `GET /api/groups/{id}/dlp` or `GET /api/devices/{id}/dlp` |
+| Read/save a draft | `GET` / `PUT /api/dlp/draft`, `/api/groups/{id}/dlp/draft` or `/api/devices/{id}/dlp/draft` |
+| Publish a draft | `POST` on the same draft address followed by `/publish`, with its `version` |
+| Save and publish in one call | `PUT` on the policy address |
 | Compile/evaluate | `POST /api/dlp/compile`, `POST /api/dlp/evaluate` |
 | Deployment/decisions | `GET /api/dlp/status`, `GET /api/dlp/decisions` |
 
-Saving requires `policy.manage` and the current `revision`. Decisions require `events.read` and individual visibility. The policy domain is `endpoint`.
+Reading requires `dlp.read`. Saving a draft, compiling and evaluating require `dlp.manage`. Publishing, including a direct `PUT` on the policy address, requires `dlp.publish`. Drafts carry a `version` and the policy a `revision`: an outdated value returns HTTP 409. Decisions require `dlp.decisions.read` and individual visibility. The policy domain is `endpoint`.
 
 Enterprise MCP exposes `dlp_settings`, `dlp_group_policy`, `dlp_device_policy`, `dlp_status`, `dlp_decisions`, `dlp_compile` and `dlp_evaluate`. These tools read or compute without saving or activating a policy. API/MCP evaluation sends the supplied sample to the Milvago server. This integration manages endpoint protection; it does not filter Milvago REST responses or unrelated MCP results. Organization isolation and content/identity permissions continue to apply. See [API keys and MCP](../mon-profil/cles-api.md).
 

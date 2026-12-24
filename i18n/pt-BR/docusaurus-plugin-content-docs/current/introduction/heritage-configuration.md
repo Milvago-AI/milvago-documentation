@@ -11,23 +11,25 @@ A configuração Shadow AI do Milvago lê-se em três andares: **organização �
 
 ## O princípio: seções, não blocos
 
-A configuração não é um bloco único, mas uma **lista de seções**: registro, coleta, serviços, proteções, mascaramento local, sensibilidade dos usos, controle de modelos, extensões do navegador (Enterprise), exploração. A herança regula-se **seção por seção**:
+A configuração não é um bloco único, mas uma **lista de seções**: inscrição, coleta, sites e, na Enterprise, aplicativos instalados, conversas no WSL, extensões do navegador e controles de modelos. A herança é definida **seção por seção**:
 
 - uma seção **definida** em um nível aplica-se a tudo o que está abaixo;
 - uma seção **deixada em herança** segue o andar superior;
 - um andar inferior pode reescrever uma seção precisa sem copiar as outras.
 
-Um grupo que quer mudar apenas "Proteções" define, portanto, unicamente essa seção: serviços, mascaramento e o resto continuam seguindo a organização.
+Um grupo que quer mudar apenas **Sites** define, portanto, unicamente essa seção: a coleta e o resto continuam seguindo a organização.
+
+A [Data Loss Prevention](../administration/data-loss-prevention.md) segue outra regra: um grupo ou um dispositivo herda a política DLP **inteira** ou a substitui. As regras obrigatórias definidas por uma organização pai na Enterprise continuam em vigor nos dois casos.
 
 ## O que cada nível pode definir
 
 | Nível | Seções possíveis | Tela de edição |
 | --- | --- | --- |
-| **Organização** | todas, incluindo Registro e Exploração | Administração → Shadow AI |
-| **Grupo de dispositivos** | coleta, serviços, proteções, mascaramento local, sensibilidade dos usos, controle de modelos, extensões do navegador (Enterprise) | Parque → Grupos |
+| **Organização** | todas, incluindo Inscrição | Administração → Shadow AI |
+| **Grupo de dispositivos** | coleta, sites; na Enterprise, aplicativos instalados, conversas no WSL, extensões do navegador, controles de modelos | Parque → Grupos |
 | **Dispositivo** | as mesmas seções de uso do grupo | ficha do dispositivo → Política do dispositivo |
 
-Duas seções permanecem por natureza na organização: **Registro** (quem pode se juntar, segundo qual rede) e **Exploração** (atualizações do agente). Um grupo ou um dispositivo não pode nem sobrescrevê-las nem enfraquecê-las — são decisões de parque, não de uso.
+Estes ajustes permanecem por natureza na organização: **Inscrição** (quem pode se juntar, a partir de qual rede), **Plataformas de IA** (nomes mostrados na Descoberta e bloqueio de plataformas) e atualizações assinadas do agente. Um grupo ou um dispositivo não pode nem sobrescrevê-los nem enfraquecê-los — são decisões de parque, não de uso.
 
 Um dispositivo pertence a um único grupo por vez: não há prioridade a arbitrar entre vários grupos. Retirá-lo de um grupo o faz voltar à política da organização.
 
@@ -51,18 +53,19 @@ Na Enterprise, a cadeia conta com um andar a mais **acima** da organização: a 
 
 Duas regras completam o conjunto:
 
-- a **sensibilidade dos usos** só existe no editor se a edição servir essa capacidade — a seção desaparece em vez de aparecer inutilizável;
+- o login único, o diretório LDAP e os domínios de e-mail verificados não são herdados: cada organização configura os seus;
 - a profundidade da árvore de organizações é delimitada: uma ascendência profunda demais é recusada em vez de lida indefinidamente.
 
 :::
 
 ## Quem pode escrever o quê
 
-| Edição | Direito exigido |
+| Política | Direito exigido |
 | --- | --- |
 | Política da organização | `policy.manage` |
 | Política de um grupo | `policy.manage` |
 | Política de um dispositivo | `policy.manage` |
+| Política DLP, em qualquer nível | `dlp.manage` para preparar um rascunho, `dlp.publish` para publicá-lo |
 
 O direito por si só nem sempre basta: as configurações que expõem conteúdo — ativar a coleta de texto, relaxar uma proteção de privacidade — exigem uma **autenticação MFA recente**, qualquer que seja o nível de onde a modificação parte.
 

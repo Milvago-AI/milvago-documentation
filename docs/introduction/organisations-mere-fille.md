@@ -80,6 +80,10 @@ An organization can "**Enforce this configuration on child organizations**" for 
 
 ![Milvago - Observability exports](/img/docs/en/introduction-organisations-mere-fille-03.png)
 
+## What each organization keeps
+
+Single sign-on, the LDAP directory and verified e-mail domains belong to one organization. A child does not inherit them, and a role inherited from the parent does not allow changing them: a direct member of the organization configures them with `sso.manage` or `ldap.manage`. See [SSO](../avance/sso.md).
+
 ## Settings reserved to the root
 
 Two instance settings can only be changed from the root organization, by an owner: the **public agent URL** (the one carried by the installers) and the **default language** of the console. A child organization reads them but does not change them.

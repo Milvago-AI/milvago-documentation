@@ -75,7 +75,7 @@ Le bouton « **Télécharger l'agent** » ouvre un dialogue de téléchargement 
 
 Le dialogue propose **Windows ZIP** (un téléchargement réunissant le MSI, le script d’installation et le JSON de provisionnement de cette organisation) et **Linux RPM** (service systemd pour tout le poste). Si votre compte utilise un second facteur, le ZIP Windows n'est fourni que si ce facteur a été vérifié dans les 5 dernières minutes ; sinon, la console le redemande, puis le téléchargement reprend automatiquement. Un compte sans second facteur télécharge directement, et une clé API ne peut jamais télécharger le ZIP. Le RPM Linux ne demande pas de nouvelle vérification et porte encore la clé de déploiement. Après installation, le poste s’inscrit une seule fois et conserve son état dans un cache chiffré. La version téléchargée est indiquée sous la tuile.
 
-**macOS ZIP** exige une session personnelle et une vérification du second facteur datant de moins de cinq minutes. Lorsqu’une version vérifiée est disponible pour cette édition, le ZIP contient l’installeur (`.pkg`) et le fichier `milvago-provision.json` de l’organisation courante. Gardez le ZIP et le JSON confidentiels. Si la console indique qu’aucune version vérifiée n’est disponible, contactez l’administrateur du serveur.
+Pour macOS, la fenêtre propose deux téléchargements. **Télécharger l’installateur macOS (.pkg)** installe les fichiers de l’agent mais n’inscrit pas le Mac. **ZIP d’enrôlement macOS** exige une session personnelle et une vérification du second facteur datant de moins de cinq minutes. Lorsqu’une version vérifiée est disponible pour cette édition, le ZIP contient l’installeur (`.pkg`) et le fichier `milvago-provision.json` de l’organisation courante. Gardez le ZIP et le JSON confidentiels. Si la console indique qu’aucune version vérifiée n’est disponible, contactez l’administrateur du serveur. L’installation native et l’enrôlement sous macOS ne sont pas encore qualifiés pour la production : réservez-les à l’évaluation.
 
 Le MSI inclus dans chaque ZIP Windows est identique pour toutes les organisations ; le JSON de provisionnement est propre à cette organisation. Protégez le ZIP et le JSON. La rotation de la clé invalide les anciens fichiers de provisionnement Windows et les RPM Linux, sans toucher aux postes déjà inscrits.
 
@@ -104,7 +104,7 @@ Les actions de la fiche dépendent de l'état : « Approuver » sur un poste en 
 | **Utilisateur connecté** | compte OS au moment du signalement, ou « Non signalé » |
 | **Domaine déclaré** | domaine de machine déclaré à l'inscription et son type (Active Directory, Entra ID, realm Linux), ou absent si le poste n'en a déclaré aucun — cas des agents antérieurs à la version 0.5.45 |
 | **Groupe** | étiquette d'affectation, détaillée ci-dessous |
-| **Collecteurs natifs** | Enterprise uniquement : état de chaque collecteur d'inventaire, version, dernier succès, arborescences ignorées et modifications de configuration gérée détectées |
+| **Collecteurs natifs** | Enterprise uniquement : état de chaque collecteur, version, dernier succès, arborescences de stockage ignorées et modifications de configuration gérée ; voir [Collecteurs natifs](#native-collectors) |
 | **Extensions navigateur** | présence vivante de l'extension par navigateur, détaillée ci-dessous |
 | **État** | En attente / Actif / Révoqué |
 | **Dernier contact** | horodatage |
@@ -112,6 +112,26 @@ Les actions de la fiche dépendent de l'état : « Approuver » sur un poste en 
 #### Le groupe d'un poste
 
 La ligne Groupe se lit en deux temps. Fermée, elle montre l'affectation courante — l'étiquette du groupe, cliquable vers sa fiche, ou « Aucun groupe » — suivie du lien « Ouvrir le groupe ». Un clic sur l'étiquette transforme la ligne en liste de choix : une étiquette par groupe de l'organisation, plus « Aucun groupe » pour détacher le poste. Cliquer le groupe déjà porté referme la ligne sans rien enregistrer.
+
+#### Collecteurs natifs {/* #native-collectors */}
+
+:::enterprise
+
+Chaque application native a son propre état. Une application installée n'est pas forcément collectée.
+
+| État | Que faire |
+| --- | --- |
+| « Redémarrer Claude Code ou Codex pour appliquer la nouvelle configuration » | Quittez l'application et rouvrez-la |
+| « En attente de la télémétrie de l’outil » | Envoyez une nouvelle demande dans l'application, puis attendez la prochaine synchronisation |
+| « Texte collecté » | Rien : les métadonnées et le texte arrivent |
+| « Métadonnées seulement, aucun texte collecté » | Attendu quand la conservation du texte est désactivée ; sinon vérifiez la [politique de collecte](../administration/shadow-ai.md) |
+| « Capture des conversations suspendue : cette version de l’application n’a pas été validée… » | Mettez à jour l'agent et le catalogue de détection une fois cette version prise en charge |
+| « Capture des conversations indisponible : le stockage local des conversations n’est pas accessible. » | Vérifiez que l'application est installée normalement et que l'utilisateur l'a ouverte au moins une fois |
+| « Certaines conversations n’ont pas pu être collectées : leur format ou leur taille n’est pas pris en charge… » | Consultez le nombre d'arborescences de stockage ignorées, puis mettez à jour l'agent |
+| « Capture des conversations désactivée par la politique ou indisponible parce que son autorisation est absente ou invalide. » | Vérifiez la collecte et **Applications installées** dans la politique effective |
+| « Télémétrie de Codex remplacée par la configuration de l’utilisateur… » | Retirez la section `[otel]` du fichier `~/.codex/config.toml` de l'utilisateur, puis redémarrez Codex |
+
+:::
 
 #### Les extensions navigateur
 
@@ -165,7 +185,7 @@ La révocation conserve l’historique du poste. Vous pouvez garder la clé de d
 Trois actions différentes, à ne pas confondre :
 
 - **Approuver** : donner accès. Réservée au poste en attente ; le poste passe à l'état actif et commence à transmettre.
-- **Révoquer** : couper l'accès en conservant l'historique. La confirmation l'énonce : le poste « perdra son accès à l'envoi d'événements et aux nouvelles politiques. Un nouvel enrôlement sera nécessaire pour rétablir son accès. »
+- **Révoquer** : couper l'accès en conservant l'historique. La confirmation l'énonce : le poste « perdra son accès à l'envoi d'événements et aux nouvelles politiques. La révocation est définitive : pour inscrire de nouveau ce poste, supprimez-le puis réinstallez-y le paquet de l’organisation. »
 - **Supprimer** : aller plus loin que la révocation, définitivement. La confirmation porte le texte complet : « La suppression retire l'identité du poste : il perd immédiatement le droit d'envoyer, comme s'il était révoqué, et son agent abandonne sa file locale. Elle est définitive et va plus loin qu'une révocation : le poste disparaît de la console avec ses événements, sa dérogation de politique et ses observations locales. La révocation, elle, coupe l'envoi en conservant l'historique. » Supprimer un poste exige un second facteur vérifié à l'instant et n'est jamais accessible à une clé API, car la suppression efface tout son historique — événements et texte des requêtes et réponses conservé compris. Tant que le poste porte encore du texte conservé, sa suppression exige aussi le droit de purger les contenus (`content.purge`, réservé au propriétaire par défaut) ; sinon le serveur refuse avec « Ce poste porte encore du texte de prompt conservé : le supprimer exige le droit de purger les contenus. »
 
 ![Milvago - Approuver, révoquer, supprimer](/img/docs/fr/fleet-postes-08.png)

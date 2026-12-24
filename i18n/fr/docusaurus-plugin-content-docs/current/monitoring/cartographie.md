@@ -5,7 +5,7 @@ title: Cartographie
 
 # Cartographie des requêtes
 
-La cartographie permet de comprendre quelles personnes et applications utilisent chaque service IA, et quels modèles sont observés. Ouvrez **Supervision > Cartographie** avec le droit events.read. Les lecteurs limités aux agrégats passent par Rapports.
+La cartographie permet de comprendre quelles personnes et applications utilisent chaque service IA, et quels modèles sont observés. Ouvrez **Supervision > Cartographie** avec le droit `cartography.read`. Les lecteurs limités aux agrégats passent par Rapports.
 
 ## Explorer un service
 
@@ -30,6 +30,6 @@ Un compte OS est une indication, pas une personne vérifiée. L'explication de l
 
 ## Rapports et exports
 
-Ouvrez **Rapports et exports** pour le rapport de synthèse et l'export JSON/CSV. Ils reprennent la période, la sélection et les exclusions courantes. Les identités révélées exigent les droits et la vérification correspondants.
+Ouvrez **Rapports et exports** pour le [rapport de synthèse](rapport-synthese.md) et l'export JSON/CSV. Ce menu exige `events.read` et `exports.create`. Ils reprennent la période, la sélection et les exclusions courantes. Les identités révélées exigent les droits et la vérification correspondants.
 
 Si aucune requête ne correspond, la page affiche un état vide explicite. Enterprise expose aussi la sensibilité détectée ; Community n'affiche pas cet indicateur.

@@ -7,14 +7,14 @@ title: Confidentialité
 
 ## Accéder à l’écran
 
-Dans la barre latérale, cliquez sur **Administration**, puis sur **Confidentialité**. Vous devez disposer de `settings.manage` pour modifier les réglages ; avec le seul droit d’effacement d’identité, seul le renouvellement des alias est accessible.
+Dans la barre latérale, cliquez sur **Administration**, puis sur **Confidentialité**. Il vous faut `privacy.read` pour consulter les réglages et `privacy.manage` pour les modifier. Le renouvellement des alias exige `identity.rotate`.
 
 1. Modifiez les réglages concernés.
 2. Saisissez un motif d’au moins 8 caractères.
 3. Cliquez sur **Enregistrer** et validez la vérification MFA si elle est demandée.
 4. De retour dans la console, vérifiez que les nouvelles valeurs sont affichées ; elles sont appliquées sans ressaisir les champs.
 
-L'écran Confidentialité répond à la question « **jusqu'où la plateforme identifie-t-elle les personnes** ». Il règle la pseudonymisation par défaut, l'agrégation des rapports, la conservation des liens d'identité et les partages vers l'éditeur. L'accès exige la permission `settings.manage` (« Gérer les paramètres ») ; un compte qui ne porte que le droit d'effacer une identité voit ici la seule rotation d'alias.
+L'écran Confidentialité répond à la question « **jusqu'où la plateforme identifie-t-elle les personnes** ». Il règle la pseudonymisation par défaut, l'agrégation des rapports, la conservation des liens d'identité et les partages vers l'éditeur. L'accès exige `privacy.read` (« Consulter la confidentialité ») ou `identity.rotate` (« Renouveler les alias ») ; les modifications exigent `privacy.manage` (« Gérer la confidentialité »).
 
 Toute modification exige un **motif écrit** d'au moins 8 caractères — « Ce motif est conservé dans le journal d'audit. » — et une **authentification multifacteur récente** : si elle manque, le serveur refuse et la console redirige vers la vérification, puis applique la modification au retour sans la faire ressaisir.
 
@@ -43,15 +43,15 @@ L’association entre la personne et ses événements expire indépendamment de 
 
 Un alias permet de relier les événements d’une même personne sans montrer son nom. La rotation change les alias de **l’organisation actuellement sélectionnée**, par exemple après la diffusion d’un export pseudonymisé. Elle ne se propage pas aux organisations filles et ne supprime pas les événements.
 
-La **rotation des alias** recalcule les pseudonymes de toutes les personnes et révoque les levées d'identité actives. Elle exige le droit d'effacement d'identité, un motif écrit, et porte son propre avertissement : « Recalculer les alias et révoquer les levées actives. La rotation ne garantit pas l'anonymat ; les données déjà exportées et les corrélations restent possibles. » La confirmation lit « Alias recalculés : N. Levées actives révoquées. »
+La **rotation des alias** recalcule les pseudonymes de toutes les personnes et révoque les levées d'identité actives. Elle exige `identity.rotate`, un motif écrit, un second facteur récent, et porte son propre avertissement : « Recalculer les alias et révoquer les levées actives. La rotation ne garantit pas l'anonymat ; les données déjà exportées et les corrélations restent possibles. » La confirmation affiche « Alias recalculés : N. Levées actives révoquées. »
 
 ## La levée d'identité, ailleurs dans la console
 
-La rotation n'est qu'un côté de l'équilibre : une identité se **lève** depuis le détail d'une conversation (15 minutes, motif obligatoire, lecture auditée) et se **recompose** seule à l'échéance des liens d'identité. Voir [Conversations](../monitoring/conversations.md).
+La rotation n'est qu'un côté de l'équilibre : une personne disposant de `identity.reveal` peut afficher une identité pendant 15 minutes depuis le détail d'un événement. Le motif est obligatoire et l'action est auditée. Une fois le lien d'identité expiré, l'identité ne peut plus être révélée. Voir [Révéler une identité](../monitoring/conversations.md#reveal-an-identity).
 
 ## Les partages éditeur
 
-Tout compte disposant de `settings.manage` voit le panneau **Partages éditeur**. Il permet de choisir séparément :
+Le panneau **Partages éditeur** est visible avec `privacy.read` et modifiable avec `privacy.manage`. Chaque choix est distinct :
 
 - **Importer automatiquement le catalogue éditeur** — importe le catalogue signé si une connexion est configurée. Ce choix n’apparaît que pour l’organisation racine et vaut pour toute l’instance. Il n’envoie pas de télémétrie à lui seul.
 - **Partager la santé des détecteurs** — consentement propre à l’organisation, qui partage leur état agrégé par fournisseur et révision, sans texte des conversations.
