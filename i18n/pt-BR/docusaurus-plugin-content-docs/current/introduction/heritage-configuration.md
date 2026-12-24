@@ -11,7 +11,7 @@ A configuração Shadow AI do Milvago lê-se em três andares: **organização �
 
 ## O princípio: seções, não blocos
 
-A configuração não é um bloco único, mas uma **lista de seções**: inscrição, coleta, sites e, na Enterprise, aplicativos instalados, conversas no WSL, extensões do navegador e controles de modelos. A herança regula-se **seção por seção**:
+A configuração não é um bloco único, mas uma **lista de seções**: inscrição, coleta, sites e, na Enterprise, aplicativos instalados, conversas no WSL, extensões do navegador e controles de modelos. A herança é definida **seção por seção**:
 
 - uma seção **definida** em um nível aplica-se a tudo o que está abaixo;
 - uma seção **deixada em herança** segue o andar superior;
@@ -29,7 +29,7 @@ A [Data Loss Prevention](../administration/data-loss-prevention.md) segue outra 
 | **Grupo de dispositivos** | coleta, sites; na Enterprise, aplicativos instalados, conversas no WSL, extensões do navegador, controles de modelos | Parque → Grupos |
 | **Dispositivo** | as mesmas seções de uso do grupo | ficha do dispositivo → Política do dispositivo |
 
-Estes ajustes permanecem por natureza na organização: **Inscrição** (quem pode se juntar, segundo qual rede), **Plataformas de IA** (nomes mostrados na Descoberta e bloqueio de plataformas) e atualizações assinadas do agente. Um grupo ou um dispositivo não pode nem sobrescrevê-los nem enfraquecê-los — são decisões de parque, não de uso.
+Estes ajustes permanecem por natureza na organização: **Inscrição** (quem pode se juntar, a partir de qual rede), **Plataformas de IA** (nomes mostrados na Descoberta e bloqueio de plataformas) e atualizações assinadas do agente. Um grupo ou um dispositivo não pode nem sobrescrevê-los nem enfraquecê-los — são decisões de parque, não de uso.
 
 Um dispositivo pertence a um único grupo por vez: não há prioridade a arbitrar entre vários grupos. Retirá-lo de um grupo o faz voltar à política da organização.
 

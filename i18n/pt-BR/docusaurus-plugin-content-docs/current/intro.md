@@ -163,7 +163,7 @@ description: Controle dos usos de IA · Shadow AI · Documentação do produto
 
 <li><a href="/pt-BR/docs/administration/ai-governance">Autorizações de IA e NIST</a></li>
 
-<li><a href="/pt-BR/docs/administration/extensions-navigateur">Bloquear extensões IA do navegador</a> <span className="mv-edition-tag">Enterprise</span></li>
+<li><a href="/pt-BR/docs/administration/extensions-navigateur">Bloquear extensões de IA do navegador</a> <span className="mv-edition-tag">Enterprise</span></li>
 
 <li><a href="/pt-BR/docs/administration/discovery-setup">Configuração do Discovery</a></li>
 

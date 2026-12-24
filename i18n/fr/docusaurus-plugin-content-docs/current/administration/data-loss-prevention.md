@@ -21,7 +21,7 @@ Le tableau des règles présente leur application, mode, conséquence et priorit
 4. Définissez le **Périmètre** à partir des usages ci-dessous.
 5. Choisissez une **Conséquence** compatible avec la condition : journaliser la correspondance, avertir et demander confirmation, bloquer, masquer des correspondances précises ou remplacer un terme détecté.
 6. Sélectionnez **Enregistrer les modifications**. La console affiche « Brouillon enregistré. Publiez-le pour l’appliquer. »
-7. Sélectionnez **Publier le brouillon** tant que la règle est encore en Simulation, testez-la dans le **Laboratoire**, puis vérifiez le **Déploiement**.
+7. Testez le brouillon enregistré dans le **Laboratoire**. Sélectionnez **Publier le brouillon** tant que la règle est encore en Simulation, puis vérifiez le **Déploiement**.
 8. Passez la règle en **Actif**, enregistrez, puis publiez de nouveau.
 
 Les groupes et postes sélectionnés apparaissent sous la liste sous forme de tags retirables. Retirer le dernier tag laisse une sélection vide invalide ; cela ne sélectionne jamais toute l’organisation.
@@ -37,7 +37,7 @@ Enregistrer ne change jamais ce que les postes appliquent. La politique en vigue
 
 Vous pouvez donc confier la préparation des règles à une personne et leur mise en vigueur à une autre. Le journal d'audit enregistre chaque étape sous `dlp.draft` et `dlp.publish`.
 
-Si quelqu'un publie une autre version pendant que votre brouillon attend, **Revoir les changements sur la politique active** apparaît. Ouvrez-le, comparez la politique active au brouillon, puis sélectionnez **Enregistrer** pour fonder votre brouillon sur la révision courante avant de publier. La publication du résultat remplace la politique active par votre brouillon : recopiez-y tout changement que vous voulez conserver. Si le serveur répond « Reload the policy and draft. », une autre personne a enregistré avant vous : rechargez la page.
+Si quelqu'un publie une autre version pendant que votre brouillon attend, **Revoir les changements sur la politique active** apparaît. Ouvrez-le, comparez la politique active au brouillon, puis sélectionnez **Enregistrer** pour fonder votre brouillon sur la révision courante avant de publier. La publication du résultat remplace la politique active par votre brouillon : recopiez-y tout changement que vous voulez conserver. Si le serveur répond « Une version plus récente a été enregistrée. Actualisez la page, puis refaites votre modification. », une autre personne a enregistré avant vous : rechargez la page.
 
 ![Milvago - Un brouillon DLP enregistré en attente de publication](/img/docs/fr/administration-data-loss-prevention-01.png)
 
@@ -106,7 +106,7 @@ Les règles obligatoires héritées figurent séparément avec leur organisation
 
 La publication vérifie les politiques combinées, les capacités des cibles et l’autorisation d’inspection native. Un dépassement des limites du moteur refuse toute la modification. Le contrôle est borné à 1 024 organisations et 4 096 périmètres par modification ; au-delà, la modification est refusée sans application partielle. L’inspection native n’est jamais activée silencieusement dans un périmètre qui l’avait refusée : activez-la explicitement ou limitez la règle parentale aux navigateurs. Changer un poste de groupe ne retire pas la contribution. Un contrôle incompatible reste fermé et se distingue d’une protection appliquée.
 
-Le laboratoire Enterprise évalue la politique effective en vigueur, avec les règles obligatoires. Publiez une nouvelle règle en Simulation avant de l'y tester ; un brouillon seulement enregistré ne fait pas partie de la politique en vigueur.
+Le laboratoire Enterprise évalue votre brouillon enregistré avec les règles obligatoires, ou la politique en vigueur s'il n'y a pas de brouillon. Enregistrez vos modifications avant de tester. Un brouillon qui fait passer ce périmètre en héritage, ou qui dépasse 128 règles une fois combiné aux règles obligatoires, ne peut pas être testé avant publication.
 
 ## Exécuter toutes les règles
 

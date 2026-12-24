@@ -20,6 +20,7 @@ Saved policies are signed and revised. Installations receive the new revision at
 | Group | Topic | Purpose |
 | --- | --- | --- |
 | **Data & protection** | **Enrollment & collection** | Which devices may report, and what is collected |
+| | **Usage sensitivity** (Enterprise) | Which detected data marks a usage as sensitive |
 | | **AI platforms** | Platforms named in Discovery and, in Enterprise, platform blocking |
 | | **AI governance** | [Authorizations by device](ai-governance.md); requires `governance.read` |
 | **AI access** | **Websites** | Observe, block or redirect the covered services |
@@ -92,6 +93,23 @@ System-level confinement (WFP on Windows, SELinux on Linux) only covers register
 
 :::
 
+
+## Usage sensitivity {/* #usage-sensitivity */}
+
+:::enterprise
+
+Choose which detected categories mark an event as sensitive in Conversations, the Cartography and exports.
+
+1. Under **Browser usage sensitivity**, check the categories for AI websites.
+2. Under **Local application sensitivity**, check those for installed applications.
+3. To use **Medical data**, enter your words under **Medical terms**: one term per line, at most 100, 60 characters each. An empty list detects nothing.
+4. Select **Save changes**.
+
+![Milvago - Usage sensitivity](/img/docs/en/administration-shadow-ai-07.png)
+
+This setting only classifies: it neither blocks nor masks anything. To protect the data, use [Data Loss Prevention](data-loss-prevention.md). The change applies to events received afterwards; earlier events keep their classification. A group or a device can have its own choice.
+
+:::
 
 ## AI platforms
 

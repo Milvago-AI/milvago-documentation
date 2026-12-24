@@ -149,7 +149,7 @@ The reason and the access are recorded in the audit log. Rotating the aliases en
 
 :::enterprise
 
-The filter and the column of **usage sensitivity** are reserved for Enterprise: Community never displays them, in the log as in the map. In Enterprise, a sensitive event carries an amber badge, and masked contents carry the labels of the masking rules that detected them.
+The filter and the column of **usage sensitivity** are reserved for Enterprise: Community never displays them, in the log as in the map. In Enterprise, a sensitive event carries an amber badge, and masked contents carry the labels of the masking rules that detected them. Choose the categories in [Shadow AI](../administration/shadow-ai.md#usage-sensitivity).
 
 :::
 

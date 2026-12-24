@@ -19,11 +19,11 @@ A coluna **Evidências** distingue presença web e classificação do candidato.
 
 ## Revisar um candidato
 
-Em uma instância editável, **Marcar candidato publicado como promovido** só aparece para domínios presentes no catálogo publicado. A publicação continua necessária antes da promoção. **Ignorar** e **Reconsiderar** atualizam a classificação e a lista. `state:ignored` encontra candidatos ignorados. A demo somente leitura não mostra botões de alteração.
+Em uma instância editável, **Marcar o candidato publicado como promovido** só aparece para domínios presentes no catálogo publicado. A publicação continua necessária antes da promoção. **Ignorar** e **Reconsiderar** atualizam a classificação e a lista. `state:ignored` encontra candidatos ignorados. A demo somente leitura não mostra botões de alteração.
 
 A classificação do candidato é uma decisão de revisão. Não ativa coleta de conversas nem regra de bloqueio.
 
-Para coletar futuros candidatos, abra **Administração > Shadow AI > Plataformas de IA**, ative **Descobrir domínios candidatos**, informe um motivo com pelo menos oito caracteres e salve com MFA recente. Também exige `privacy.manage`. Um resultado vazio não comprova que a descoberta esteja desativada: o link informa a configuração salva e abre seus ajustes sem alterá-los.
+Para coletar futuros candidatos, abra **Administração > Shadow AI > Plataformas de IA**, ative **Descobrir domínios candidatos**, informe um motivo com pelo menos oito caracteres e salve com MFA recente. Também exige `privacy.manage`. Um resultado vazio não comprova que a descoberta esteja desativada: o link exibido no estado vazio informa a configuração salva e abre essa configuração sem alterá-la.
 
 ## Dispositivos por trás de um serviço
 

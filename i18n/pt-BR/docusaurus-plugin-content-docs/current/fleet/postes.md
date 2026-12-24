@@ -54,7 +54,7 @@ Colunas da tabela:
 | **Usuário** | conta do SO conectada, ou "—" enquanto nada foi sinalizado |
 | **Grupo** | etiqueta clicável para o grupo, ou "—" |
 | **Plataforma** | sistema do dispositivo, com a versão do agente em detalhe |
-| **Estado** | badge **Em espera**, **Ativo** ou **Revogado** |
+| **Estado** | badge **Pendente**, **Ativo** ou **Revogado** |
 | **Última conexão** | horário do último sinal |
 | **Ações** | "Aprovar" (dispositivo em espera) e "Revogar" (dispositivo não revogado) para quem tem o direito; "—" senão |
 
@@ -104,9 +104,9 @@ As ações da ficha dependem do estado: "Aprovar" em um dispositivo em espera, "
 | **Usuário conectado** | conta do SO no momento do sinal, ou "Não sinalizado" |
 | **Domínio declarado** | domínio de máquina declarado na inscrição e seu tipo (Active Directory, Entra ID, realm Linux), ou ausente se o dispositivo não declarou nenhum — caso dos agentes anteriores à versão 0.5.45 |
 | **Grupo** | etiqueta de afetação, detalhada abaixo |
-| **Coletores nativos** | apenas Enterprise: estado de cada coletor, versão, último sucesso, árvores de armazenamento ignoradas e mudanças de configuração gerida; veja [Coletores nativos](#native-collectors) |
+| **Coletores nativos** | apenas Enterprise: estado de cada coletor, versão, último sucesso, árvores de armazenamento ignoradas e mudanças de configuração gerenciada; veja [Coletores nativos](#native-collectors) |
 | **Extensões do navegador** | presença viva da extensão por navegador, detalhada abaixo |
-| **Estado** | Em espera / Ativo / Revogado |
+| **Estado** | Pendente / Ativo / Revogado |
 | **Última conexão** | horário |
 
 #### O grupo de um dispositivo
@@ -185,7 +185,7 @@ A revogação mantém o histórico do dispositivo. Você pode manter a chave de 
 Três ações diferentes, a não confundir:
 
 - **Aprovar**: dar acesso. Reservada ao dispositivo em espera; o dispositivo passa ao estado ativo e começa a transmitir.
-- **Revogar**: cortar o acesso conservando o histórico. A confirmação o enuncia: o dispositivo "perderá o acesso ao envio de eventos e às novas políticas. A revogação é permanente: para registrar este dispositivo novamente, exclua-o e reinstale nele o pacote da organização."
+- **Revogar**: corta o acesso e mantém o histórico. A confirmação informa que o dispositivo "perderá o acesso ao envio de eventos e às novas políticas. A revogação é definitiva: para inscrever este dispositivo novamente, exclua-o e reinstale nele o pacote da organização."
 - **Excluir**: ir mais longe que a revogação, definitivamente. A confirmação porta o texto completo: "A exclusão remove a identidade do dispositivo: ele perde imediatamente o direito de reportar, exatamente como se estivesse revogado, e seu agente descarta a fila local. É permanente e vai além da revogação: o dispositivo desaparece do console junto com seus eventos, sua exceção de política e suas observações locais. A revogação interrompe os envios, mas preserva o histórico." Excluir um dispositivo exige um segundo fator verificado há instantes e nunca está disponível para uma chave de API, porque a exclusão apaga todo o histórico dele — eventos e o texto retido das solicitações e respostas incluído. Enquanto o dispositivo ainda tiver texto retido, excluí-lo também exige o direito de purgar conteúdos (`content.purge`, reservado ao proprietário por padrão); caso contrário, o servidor recusa com "Este dispositivo ainda tem texto de prompt retido: excluí-lo exige o direito de purgar conteúdos."
 
 ![Milvago - Aprovar, revogar, excluir](/img/docs/en/fleet-postes-08.png)

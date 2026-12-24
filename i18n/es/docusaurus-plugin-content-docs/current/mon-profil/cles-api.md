@@ -54,7 +54,7 @@ Con `apikeys.revoke`, seleccione **Revocar** y confirme para detener una clave d
 Bajo la tabla de claves, la tarjeta « Servidor MCP » solo aparece en Enterprise: « Para conectar un modelo de lenguaje a Milvago. Lee el mismo ámbito que la consola: con los derechos de quien inicia sesión, o los de una de las claves de arriba. » Da los tres elementos de configuración:
 
 - **Punto de entrada** — `<URL de su consola>/mcp`, a declarar como servidor MCP remoto por HTTP; « El punto de entrada solo acepta POST. »
-- **Iniciar sesión con su cuenta** — el identificador de cliente público `milvago-mcp-client`, para un cliente que lo reclame; « La mayoría de los clientes solo necesitan la dirección de arriba: abren una página de inicio de sesión, le piden su consentimiento y el modelo lee después con sus propios derechos, en su propia organización. » El intercambio está protegido por PKCE.
+- **Inicie sesión con su cuenta** — el identificador de cliente público `milvago-mcp-client`, para un cliente que lo reclame; « La mayoría de los clientes solo necesitan la dirección de arriba: abren una página de inicio de sesión, le piden su consentimiento y el modelo lee después con sus propios derechos, en su propia organización. » El intercambio está protegido por PKCE.
 - **Encabezado de autenticación** — `Authorization: Bearer <clave de API>`: « Obligatorio en todos los métodos, incluido el descubrimiento: sin credencial el servidor no responde nada. Una cookie de sesión se rechaza, nunca se acepta en su lugar. »
 
 Se sirven dos revisiones del protocolo — la del producto y la revisión publicada — y el aviso lo dice para que un cliente que empieza por « initialize » sepa cuál recibe.

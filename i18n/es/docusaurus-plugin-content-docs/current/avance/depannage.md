@@ -41,7 +41,7 @@ Compare el registro TXT publicado con el que se muestra, nombre y valor incluido
 
 ### El dispositivo sigue pendiente
 
-Apruébelo en **Parque → Dispositivos**, o revise el modo de aprobación en [Shadow AI](../administration/shadow-ai.md#aprobación-de-los-dispositivos). Mientras tanto no informa nada y el acceso a la IA permanece cerrado en él.
+Apruébelo en **Parque → Dispositivos**, o revise el modo de aprobación en [Shadow AI](../administration/shadow-ai.md#aprobación-de-los-dispositivos). Mientras tanto no informa de nada y el acceso a la IA permanece cerrado en él.
 
 ### El dispositivo ya no se ve
 

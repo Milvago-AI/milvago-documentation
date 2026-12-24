@@ -25,7 +25,7 @@ O Mailpit fica desativado no perfil instalado. Ele está disponível somente pel
 
 Em cada execução, o instalador interrompe um serviço Mailpit de desenvolvimento que já esteja em execução sem excluir suas mensagens capturadas. Ele remove somente a configuração SMTP de fábrica (`mail:1025` com `no-reply@milvago.test`) e preserva as configurações SMTP definidas por um operador.
 
-Os contêineres gateway e development-mail são executados como `65532:65532`, com todos os recursos do Linux removidos; gateway adiciona somente o recurso necessário para associar sua porta. Use uma conta dedicada de instalação, autorizada a usar `sudo`, mas que não pertença ao grupo `docker`. Mantenha o proprietário de cada volume específico do serviço que possui o volume. Esta instalação não promete Docker rootless. O Docker `userns-remap` ainda não está ativado nem qualificado: teste a sondagem de disponibilidade na rede do host e a propriedade dos volumes antes de ativá-lo.
+Os contêineres gateway e development-mail são executados como `65532:65532`, com todas as capabilities do Linux removidas; gateway adiciona somente a capability necessária para vincular sua porta. Use uma conta dedicada de instalação, autorizada a usar `sudo`, mas que não pertença ao grupo `docker`. Mantenha o proprietário de cada volume específico do serviço que possui o volume. Esta instalação não promete Docker rootless. O Docker `userns-remap` ainda não está ativado nem qualificado: teste a sondagem de disponibilidade na rede do host e a propriedade dos volumes antes de ativá-lo.
 
 ### Backups e recuperação
 
@@ -39,7 +39,7 @@ Um volume Docker persistente sobrevive à substituição do contêiner; ele não
 curl -fsSL https://get.milvago.ai | bash
 ```
 
-Não é necessário conta no GitHub, token ou login em registro. Esse endereço fornece o instalador publicado mais recente; cada instalador fixa uma versão exata do servidor e o resumo da imagem.
+Não é necessário conta no GitHub, token ou login em um registro de contêineres. Esse endereço fornece o instalador publicado mais recente; cada instalador fixa uma versão exata do servidor e o digest da imagem.
 
 O instalador verifica os utilitários necessários, entre eles `tar`, `gzip` e os certificados de autoridades. Ele pode instalar pré-requisitos ausentes por meio de `apt-get`, `dnf` ou `yum` e instalar o Docker Engine e o Compose em distribuições compatíveis. Ele pode pedir sua senha do `sudo`. Isso não garante compatibilidade com todas as distribuições ou versões do Linux.
 
@@ -98,8 +98,8 @@ Em uma execução posterior, o instalador preserva a URL configurada. Ele para s
 Quando a instalação terminar:
 
 1. Abra a URL exibida pelo instalador.
-2. Consulte `MILVAGO_SETUP_TOKEN` no arquivo privado `.env` no caminho indicado pelo instalador. Uma instalação nova normalmente usa `$HOME/milvago-community`. Se o script estiver em uma cópia existente do repositório do Milvago, poderá usar esse diretório. O caminho absoluto informado em `MILVAGO_DIR` tem prioridade.
-3. Insira o token de configuração do Milvago no assistente do navegador e crie a conta de administrador.
+2. Consulte `MILVAGO_SETUP_TOKEN` no arquivo privado `.env` no caminho indicado pelo instalador. Uma instalação nova normalmente usa `$HOME/milvago-community`. Quando executado a partir de uma cópia existente do repositório do Milvago, o instalador pode usar esse diretório. O caminho absoluto informado em `MILVAGO_DIR` tem prioridade.
+3. Insira esse token de configuração no assistente do navegador e conclua a configuração, incluindo a criação da conta de administrador. É um token de configuração do Milvago, não um token do GitHub.
 4. Consulte [Instalar os componentes](composants.md) para registrar o primeiro dispositivo.
 
 Mantenha o arquivo `.env` privado. Ele contém os segredos da instância.
@@ -118,7 +118,7 @@ sha256sum --check SHA256SUMS
 bash install-private.sh
 ```
 
-Execute o instalador somente se ambas as verificações de checksum indicarem `OK`. O nome `install-private.sh` é histórico; não exige credenciais do GitHub.
+Execute o instalador somente se ambas as verificações de checksum indicarem `OK`. O nome `install-private.sh` é histórico; esses downloads não exigem credenciais do GitHub.
 
 ## Atualizar uma instalação existente
 

@@ -34,7 +34,7 @@ Cada organização configura seus próprios provedores, que atendem somente o lo
 
 ## Verificar seus domínios de e-mail {/* #verify-your-e-mail-domains */}
 
-Na Enterprise, o que a pessoa digita na [página de login](../mon-profil/connexion.md) a leva à sua organização. O cartão **Domínios** comprova que um domínio de e-mail pertence à sua organização. Verifique o domínio antes de informá-lo como **Domínio do Google Workspace** ou como o **Domínio dos convites** da Microsoft; caso contrário, salvar o provedor é recusado com "Verify this domain first: publish its DNS record, then check it under Domains."
+Na Enterprise, o que a pessoa digita na [página de login](../mon-profil/connexion.md) a leva à sua organização. O cartão **Domínios** comprova que um domínio de e-mail pertence à sua organização. Verifique o domínio antes de informá-lo como **Domínio do Google Workspace** ou como o **Domínio dos convites** da Microsoft; caso contrário, salvar o provedor é recusado com "Verifique primeiro este domínio: publique o registro DNS e depois confira-o em Domínios."
 
 1. Em **Domínios**, informe o **Domínio**, por exemplo `example.com`, e selecione **Adicionar o domínio**.
 2. Copie o **Registro TXT a publicar**: o nome é `_milvago-challenge.example.com` e o valor começa com `milvago-verification=`.
@@ -44,8 +44,8 @@ Na Enterprise, o que a pessoa digita na [página de login](../mon-profil/connexi
 ![Milvago - Domínios de e-mail, um verificado e um aguardando o registro DNS](/img/docs/pt-BR/avance-sso-02.png)
 
 - Uma organização pode declarar até 20 domínios. Adicionar e remover um domínio exigem um segundo fator verificado há instantes, e uma chave de API não pode fazer nenhum dos dois.
-- "The DNS record was not found yet." significa que o registro está ausente ou não se propagou. Confira o nome e o valor exatos e tente novamente.
-- "This domain cannot be verified for this organization." significa que o domínio não está disponível para você, por exemplo porque outra organização já o verificou.
+- "O registro DNS ainda não foi encontrado." significa que o registro está ausente ou não se propagou. Confira o nome e o valor exatos e tente novamente.
+- "Este domínio não pode ser verificado para esta organização." significa que o domínio não está disponível para você, por exemplo porque outra organização já o verificou.
 - Depois de **Remover o domínio**, os endereços dele deixam de ser direcionados a esta organização.
 
 O log de auditoria registra `sso.domain_add`, `sso.domain_verify` e `sso.domain_remove`.

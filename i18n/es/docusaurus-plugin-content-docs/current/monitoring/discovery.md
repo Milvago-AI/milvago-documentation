@@ -19,7 +19,7 @@ La columna **Pruebas** distingue presencia web y clasificación del candidato. D
 
 ## Revisar un candidato
 
-En una instancia editable, **Marcar candidato publicado como promovido** solo aparece para dominios del catálogo publicado. La publicación sigue siendo necesaria antes de promover. **Ignorar** y **Reconsiderar** actualizan la clasificación y la lista. `state:ignored` encuentra candidatos ignorados. La demo de solo lectura no muestra botones de modificación.
+En una instancia editable, **Marcar el candidato publicado como promovido** solo aparece para dominios del catálogo publicado. La publicación sigue siendo necesaria antes de promover. **Ignorar** y **Reconsiderar** actualizan la clasificación y la lista. `state:ignored` encuentra candidatos ignorados. La demo de solo lectura no muestra botones de modificación.
 
 La clasificación del candidato es una decisión de revisión. No activa recopilación de conversaciones ni reglas de bloqueo.
 

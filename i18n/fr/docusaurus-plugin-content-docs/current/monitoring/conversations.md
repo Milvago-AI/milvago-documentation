@@ -14,7 +14,7 @@ Dans Enterprise, cet écran affiche les conversations web. Les échanges des app
 
 ## Accéder à l’écran
 
-Dans la barre latérale, cliquez sur **Supervision**, puis sur **Conversations**. Il faut `conversations.read` et une organisation qui n’est pas en consultation agrégée seule.
+Dans la barre latérale, cliquez sur **Supervision**, puis sur **Conversations**. Cet écran exige `conversations.read` et n’est pas accessible aux lecteurs limités aux agrégats.
 
 1. Utilisez la recherche compacte, la période et **Ajouter un filtre**, décrits ci-dessous.
 2. Ouvrez une ligne pour lire le fil et charger les messages précédents si nécessaire. Chargez ou enregistrez un périmètre depuis **Vues**.
@@ -76,7 +76,7 @@ Chaque ligne est une conversation, et la ligne entière l'ouvre — avec un vrai
 | **Personne** | voir la règle d'attribution ci-dessous |
 | **Dernière activité** | avec l'heure de début de l'échange |
 | **Messages** | prompts + réponses échangés |
-| **Fichiers joints** | badge ambre « Avec fichier » — un document parti avec la conversation |
+| **Pièces jointes** | badge ambre « Avec fichier » — un document parti avec la conversation |
 | **Action** | badge rouge « N bloqués », badge ambre « N redirigés », sinon statut observé |
 | **Sensibilité** | Enterprise uniquement (voir plus bas) |
 
@@ -149,7 +149,7 @@ Le motif et l'accès sont enregistrés dans le journal d'audit. La rotation des 
 
 :::enterprise
 
-Le filtre et la colonne de **sensibilité des usages** sont réservés à Enterprise : Community ne les affiche jamais, sur le journal comme sur la carte. En Enterprise, un événement sensible porte un badge ambre, et les contenus masqués portent les libellés des règles de masquage qui les ont détectés.
+Le filtre et la colonne de **sensibilité des usages** sont réservés à Enterprise : Community ne les affiche jamais, sur le journal comme sur la carte. En Enterprise, un événement sensible porte un badge ambre, et les contenus masqués portent les libellés des règles de masquage qui les ont détectés. Choisissez les catégories dans [Shadow AI](../administration/shadow-ai.md#usage-sensitivity).
 
 :::
 

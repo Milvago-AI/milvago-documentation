@@ -11,7 +11,7 @@ Milvago Enterprise ne se télécharge pas depuis l'adresse publique de Community
 
 ## 1. Préparer le serveur
 
-- Un serveur Linux avec Docker, dimensionné selon le [Prérequis technique](../introduction/hardware-requirements.md).
+- Un serveur Linux avec Docker, dimensionné selon les [prérequis techniques](../introduction/hardware-requirements.md).
 - Un compte non root dédié à l'installation.
 - L'adresse HTTPS définitive de la console, par exemple `https://milvago.example.com`, avec son enregistrement DNS et son certificat.
 - Un reverse proxy HTTPS devant Milvago. Conservez l'en-tête `Host` et envoyez `X-Forwarded-Proto: https`.
@@ -34,7 +34,7 @@ Ne mettez pas les identifiants dans des tickets, des e-mails ou des fichiers ver
 L'installation comporte deux phases.
 
 1. La **préparation** contrôle la version et prépare le stockage, l'identité et la configuration privée. La console reste fermée aux utilisateurs.
-2. Le **démarrage** n'ouvre le trafic qu'après la réussite des contrôles du stockage, de l'identité, de la sauvegarde et de disponibilité.
+2. Le **démarrage** n'ouvre le trafic qu'après la réussite des contrôles du stockage, de l'identité, de la sauvegarde et de la disponibilité.
 
 Si un contrôle échoue, laissez le trafic fermé, corrigez la cause affichée et relancez la même phase. Ne supprimez pas les volumes de la base de données et ne contournez pas le contrôle.
 

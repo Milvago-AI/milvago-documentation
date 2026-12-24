@@ -11,7 +11,7 @@ O Milvago usa NIST AI RMF como referência. Inventário, decisões e datas de re
 
 ## Declarar um uso de negócio ou sistema de IA
 
-Na mesma tela, abra **Usos e sistemas de IA declarados**. A leitura exige `governance.read`. Para escolher **Declarar um uso** ou editar uma linha existente, você precisa de `governance.manage` e `policy.manage`. O painel à direita permite informar nome, responsável, objetivo de negócio e escopo: organização, grupo ou dispositivo.
+Na mesma tela, abra **Usos e sistemas de IA declarados**. A leitura exige `governance.read`. Para escolher **Declarar um uso** ou editar uma linha existente, você precisa de `governance.manage`. O painel à direita permite informar nome, responsável, objetivo de negócio e escopo: organização, grupo ou dispositivo.
 
 Você pode vincular identificadores das aplicações do inventário e declarar fornecedores e modelos, com até 16 valores por lista. Selecione categorias de dados, descreva possíveis impactos e medidas de proteção, e defina uma data de revisão. Descreva categorias sem copiar dados reais nem conversas. O nível de risco é uma avaliação manual da organização; **Não avaliado** indica uma avaliação pendente.
 
@@ -21,7 +21,7 @@ Escolha **Salvar registro** com justificativa e MFA recente. O registro possui s
 
 ## Publicar uma regra
 
-Com `governance.manage`, adicione uma regra, informe o identificador do programa no inventário e escolha **Presença** ou **Execução**. Uma regra de execução exige execução observada; o nome de um pacote ou imagem não basta.
+Com `governance.manage`, adicione uma regra, informe o identificador do aplicativo exibido no inventário e escolha **Presença** ou **Execução**. Uma regra de execução exige execução observada; o nome de um pacote ou imagem não basta.
 
 Escolha organização, grupo ou dispositivo; nos dois últimos casos, use a lista de seleção. Escolha **Permitir** ou **Proibir**, informe responsável, objetivo, condições e data de revisão. Você pode definir um fim de validade. Informe um motivo e publique com MFA recente. Salvar fontes de coleta não publica estas autorizações.
 

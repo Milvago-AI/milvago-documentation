@@ -97,7 +97,7 @@ Le texte dépasse la limite d'inspection ou le presse-papiers ne contient pas de
 
 ### L'envoi est refusé alors qu'aucune règle ne correspond
 
-La protection refuse le texte qu'elle ne peut pas contrôler. Vérifiez que l'agent fonctionne, puis rechargez la page, en particulier après une mise à jour de l'extension.
+La protection refuse tout texte qu'elle ne peut pas contrôler. Vérifiez que l'agent fonctionne, puis rechargez la page, en particulier après une mise à jour de l'extension.
 
 ## Serveur
 

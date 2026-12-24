@@ -34,7 +34,7 @@ Chaque organisation configure ses propres fournisseurs, qui ne servent qu'à sa 
 
 ## Vérifier vos domaines de messagerie {/* #verify-your-e-mail-domains */}
 
-En Enterprise, ce qu'une personne saisit sur la [page de connexion](../mon-profil/connexion.md) la conduit vers son organisation. La carte **Domaines** prouve qu'un domaine de messagerie appartient à la vôtre. Vérifiez le domaine avant de le saisir comme **Domaine Google Workspace** ou comme **Domaine des invitations** Microsoft ; sinon l'enregistrement du fournisseur est refusé avec « Verify this domain first: publish its DNS record, then check it under Domains. »
+En Enterprise, ce qu'une personne saisit sur la [page de connexion](../mon-profil/connexion.md) la conduit vers son organisation. La carte **Domaines** prouve qu'un domaine de messagerie appartient à la vôtre. Vérifiez le domaine avant de le saisir comme **Domaine Google Workspace** ou comme **Domaine des invitations** Microsoft ; sinon l'enregistrement du fournisseur est refusé avec « Vérifiez d’abord ce domaine : publiez son enregistrement DNS, puis contrôlez-le dans Domaines. »
 
 1. Dans **Domaines**, saisissez le **Domaine**, par exemple `example.com`, et sélectionnez **Ajouter le domaine**.
 2. Copiez l'**Enregistrement TXT à publier** : son nom est `_milvago-challenge.example.com` et sa valeur commence par `milvago-verification=`.
@@ -44,8 +44,8 @@ En Enterprise, ce qu'une personne saisit sur la [page de connexion](../mon-profi
 ![Milvago - Domaines de messagerie, l'un vérifié et l'autre en attente de son enregistrement DNS](/img/docs/fr/avance-sso-02.png)
 
 - Une organisation peut déclarer jusqu'à 20 domaines. En ajouter et en retirer exige un second facteur vérifié à l'instant, et une clé API ne peut faire ni l'un ni l'autre.
-- « The DNS record was not found yet. » signifie que l'enregistrement manque ou ne s'est pas propagé. Vérifiez son nom et sa valeur exacts, puis réessayez.
-- « This domain cannot be verified for this organization. » signifie que le domaine ne vous est pas disponible, par exemple parce qu'une autre organisation l'a déjà vérifié.
+- « L’enregistrement DNS est introuvable pour le moment. » signifie que l'enregistrement manque ou ne s'est pas propagé. Vérifiez son nom et sa valeur exacts, puis réessayez.
+- « Ce domaine ne peut pas être vérifié pour cette organisation. » signifie que le domaine ne vous est pas disponible, par exemple parce qu'une autre organisation l'a déjà vérifié.
 - Après **Retirer le domaine**, ses adresses ne sont plus dirigées vers cette organisation.
 
 Le journal d'audit enregistre `sso.domain_add`, `sso.domain_verify` et `sso.domain_remove`.

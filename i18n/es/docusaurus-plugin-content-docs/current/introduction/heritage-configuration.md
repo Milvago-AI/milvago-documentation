@@ -11,7 +11,7 @@ La configuración Shadow AI de Milvago se lee en tres niveles: **organización �
 
 ## El principio: secciones, no bloques
 
-La configuración no es un bloque único sino una **lista de secciones**: registro (enrollment), recolección, sitios web y, en Enterprise, aplicaciones instaladas, conversaciones en WSL, extensiones del navegador y control de modelos. La herencia se regula **sección por sección**:
+La configuración no es un bloque único sino una **lista de secciones**: inscripción, recolección, sitios web y, en Enterprise, aplicaciones instaladas, conversaciones en WSL, extensiones del navegador y control de modelos. La herencia se regula **sección por sección**:
 
 - una sección **definida** en un nivel se aplica a todo lo que está debajo;
 - una sección **dejada en herencia** sigue el nivel superior;
@@ -25,11 +25,11 @@ Un grupo que solo quiere cambiar **Sitios web** define únicamente esa sección:
 
 | Nivel | Secciones posibles | Pantalla de edición |
 | --- | --- | --- |
-| **Organización** | todas, incluida Registro (enrollment) | Administración → Shadow AI |
+| **Organización** | todas, incluida Inscripción | Administración → Shadow AI |
 | **Grupo de dispositivos** | recolección, sitios web; en Enterprise, aplicaciones instaladas, conversaciones en WSL, extensiones del navegador, control de modelos | Parque → Grupos |
 | **Dispositivo** | las mismas secciones de uso que el grupo | ficha del dispositivo → Política del dispositivo |
 
-Estos ajustes quedan por naturaleza en la organización: **Registro (enrollment)** (quién puede unirse, según qué red), **Plataformas de IA** (nombres mostrados en Descubrimiento y bloqueo de plataformas) y las actualizaciones firmadas del agente. Un grupo o un dispositivo no puede ni sobrescribirlos ni debilitarlos — son decisiones de parque, no de uso.
+Estos ajustes quedan por naturaleza en la organización: **Inscripción** (quién puede unirse, según qué red), **Plataformas de IA** (nombres mostrados en Descubrimiento y bloqueo de plataformas) y las actualizaciones firmadas del agente. Un grupo o un dispositivo no puede ni sobrescribirlos ni debilitarlos — son decisiones de parque, no de uso.
 
 Un dispositivo pertenece a un solo grupo a la vez: no hay prioridad que arbitrar entre varios grupos. Retirarlo de un grupo lo devuelve a la política de la organización.
 

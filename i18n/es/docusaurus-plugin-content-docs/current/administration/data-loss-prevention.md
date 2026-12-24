@@ -21,7 +21,7 @@ La tabla presenta aplicación, modo, consecuencia y prioridad. Busque por nombre
 4. Defina el **Ámbito** mediante los usos indicados abajo.
 5. Elija una **Consecuencia** compatible con la condición: registrar la coincidencia, advertir y solicitar confirmación, bloquear, ocultar coincidencias precisas o sustituir un término detectado.
 6. Seleccione **Guardar cambios**. La consola muestra « Borrador guardado. Publíquelo para aplicarlo. »
-7. Seleccione **Publicar borrador** mientras la regla sigue en Simulación, pruébela en **Laboratorio** y compruebe **Despliegue**.
+7. Pruebe el borrador guardado en **Laboratorio**. Seleccione **Publicar borrador** mientras la regla sigue en Simulación y compruebe **Despliegue**.
 8. Ponga la regla en **Activo**, guarde y publique de nuevo.
 
 Los grupos y dispositivos seleccionados aparecen como etiquetas eliminables debajo de la lista. Quitar la última etiqueta deja una selección vacía inválida; nunca selecciona toda la organización.
@@ -38,7 +38,7 @@ Guardar nunca cambia lo que aplican los dispositivos. La política en vigor no v
 
 Así puede encargar a una persona que prepare las reglas y a otra que las ponga en vigor. El registro de auditoría anota cada paso como `dlp.draft` y `dlp.publish`.
 
-Si alguien publica otra versión mientras su borrador está en espera, aparece **Revisar los cambios con la política activa**. Ábralo, compare la política activa con el borrador y seleccione **Guardar** para basar su borrador en la revisión actual antes de publicar. Publicar el resultado sustituye la política activa por su borrador: copie en él los cambios que quiera conservar. Si el servidor responde « Reload the policy and draft. », otra persona guardó antes: vuelva a cargar la página.
+Si alguien publica otra versión mientras su borrador está en espera, aparece **Revisar los cambios con la política activa**. Ábralo, compare la política activa con el borrador y seleccione **Guardar** para basar su borrador en la revisión actual antes de publicar. Publicar el resultado sustituye la política activa por su borrador: copie en él los cambios que quiera conservar. Si el servidor responde « Se ha guardado una versión más reciente. Actualice la página y repita el cambio. », otra persona guardó antes: vuelva a cargar la página.
 
 ![Milvago - Un borrador DLP guardado en espera de publicación](/img/docs/es/administration-data-loss-prevention-01.png)
 
@@ -103,7 +103,7 @@ Las reglas obligatorias heredadas aparecen separadas con su organización de ori
 
 Publicar verifica las políticas combinadas, las capacidades y el consentimiento de inspección nativa. Si se supera un límite del motor, se rechaza toda la modificación. La validación admite hasta 1.024 organizaciones y 4.096 ámbitos por cambio; no hay aplicación parcial al superar ese límite. Nunca se activa silenciosamente la inspección nativa en un ámbito que la rechazó: actívela explícitamente o limite la regla a navegadores. Mover un dispositivo no elimina la contribución. Los controles incompatibles permanecen cerrados y se distinguen de una protección aplicada.
 
-El laboratorio Enterprise evalúa la política efectiva en vigor, incluidas las reglas obligatorias. Publique una regla nueva en Simulación antes de probarla allí; un borrador solo guardado no forma parte de la política en vigor.
+El laboratorio Enterprise evalúa su borrador guardado junto con las reglas obligatorias, o la política vigente si no hay borrador. Guarde los cambios antes de probar. Un borrador que pasa este ámbito a herencia, o que supera 128 reglas al combinarse con las obligatorias, no se puede probar antes de publicarlo.
 
 ## Reglas simultáneas
 

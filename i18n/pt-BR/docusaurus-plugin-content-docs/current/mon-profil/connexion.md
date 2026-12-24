@@ -34,7 +34,7 @@ A opção não é oferecida em uma instância de demonstração.
 
 ## Se você não conseguir entrar
 
-- **Você esqueceu a senha**: selecione **Esqueceu sua senha?** na página da senha. O e-mail só chega se o administrador tiver configurado um servidor de e-mail. As senhas SSO e LDAP são alteradas no provedor delas.
+- **Você esqueceu a senha**: selecione **Esqueceu sua senha?** na página da senha. O e-mail só chega se o administrador tiver configurado um servidor de e-mail. As senhas SSO e LDAP são alteradas no respectivo provedor.
 - **Você perdeu o autenticador**: use outro dispositivo registrado ou entre em contato com o administrador.
 - **O código é recusado**: confira se o celular ajusta a hora automaticamente.
 - **O acesso é recusado depois do Google ou da Microsoft** (`membership_required`): um administrador precisa convidar você primeiro em [Membros](../administration/membres.md).

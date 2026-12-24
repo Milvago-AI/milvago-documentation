@@ -50,7 +50,7 @@ O MCP Enterprise expõe leituras limitadas com prefixo `discovery_`, além de `d
 | Ler cobertura NIST | `discovery.read`; `GET /api/ai-governance/framework`. |
 | Ler autorização efetiva | `discovery.read`, `devices.read` e visibilidade individual; `GET /api/ai-governance/effective?device_id=…&application_id=…`. |
 | Ler política e histórico | `governance.read` e visibilidade individual; `GET /api/ai-governance/policy`, `GET /api/ai-governance/history`. |
-| Validar rascunho YAML/JSON | `governance.manage`; `POST /api/ai-governance/validate` com `source`, sem salvar. |
+| Validar rascunho YAML/JSON | `governance.manage`; `POST /api/ai-governance/validate` com `source`, sem salvar nem publicar. |
 | Publicar política | `governance.manage`; `PUT /api/ai-governance/policy` com `revision`, `document` e `reason`; sessão interativa, visibilidade individual e MFA recente. |
 | Ler exceções | `governance.read` ou `ai.governance.approve`, `devices.read` e visibilidade individual; `GET /api/ai-governance/exceptions?device_id=…`. |
 | Aprovar ou revogar exceção | `ai.governance.approve`, `devices.read` e visibilidade individual; `POST /api/ai-governance/exceptions` ou `POST /api/ai-governance/exceptions/{id}/revoke`; sessão interativa, motivo e MFA recente. Aprovar exige `device_id`, `rule_id`, `revision` atual e `expires_at`. |
@@ -65,4 +65,4 @@ A leitura de `GET /api/ai-governance/systems` exige `governance.read` e visibili
 
 `POST /api/ai-governance/systems/validate` aceita uma string YAML ou JSON em `source`, com `governance.manage`. Valida o formato sem salvar. O registro aceita 128 declarações, 16 valores por lista e um documento total de 256 KiB. Grupos e dispositivos são verificados dentro da organização ao salvar.
 
-O MCP Enterprise oferece a ferramenta de leitura `ai_governance_systems`, com `governance.read` e os mesmos controles de visibilidade. Nenhuma operação MCP altera o registro. As alterações preservam as revisões das políticas de autorização e as exceções dos dispositivos.
+O MCP Enterprise oferece a ferramenta de leitura `ai_governance_systems`, com `governance.read` e os mesmos controles de visibilidade. Nenhuma operação MCP altera o registro. Alterações no registro não modificam as revisões das políticas de autorização nem as exceções dos dispositivos.

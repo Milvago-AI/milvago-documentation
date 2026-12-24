@@ -127,7 +127,7 @@ Chaque application native a son propre état. Une application installée n'est p
 | « Métadonnées seulement, aucun texte collecté » | Attendu quand la conservation du texte est désactivée ; sinon vérifiez la [politique de collecte](../administration/shadow-ai.md) |
 | « Capture des conversations suspendue : cette version de l’application n’a pas été validée… » | Mettez à jour l'agent et le catalogue de détection une fois cette version prise en charge |
 | « Capture des conversations indisponible : le stockage local des conversations n’est pas accessible. » | Vérifiez que l'application est installée normalement et que l'utilisateur l'a ouverte au moins une fois |
-| « Certaines conversations n’ont pas pu être collectées : leur format ou leur taille n’est pas pris en charge… » | Consultez le nombre d'arbres de stockage ignorés, puis mettez à jour l'agent |
+| « Certaines conversations n’ont pas pu être collectées : leur format ou leur taille n’est pas pris en charge… » | Consultez le nombre d'arborescences de stockage ignorées, puis mettez à jour l'agent |
 | « Capture des conversations désactivée par la politique ou indisponible parce que son autorisation est absente ou invalide. » | Vérifiez la collecte et **Applications installées** dans la politique effective |
 | « Télémétrie de Codex remplacée par la configuration de l’utilisateur… » | Retirez la section `[otel]` du fichier `~/.codex/config.toml` de l'utilisateur, puis redémarrez Codex |
 

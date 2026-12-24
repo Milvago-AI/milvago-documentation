@@ -21,7 +21,7 @@ The Rules table shows each rule's application, mode, consequence and priority. S
 4. Define the **Scope** using the AI usage choices below.
 5. Choose a **Consequence** compatible with the condition: log the match, warn and require confirmation, block, mask precise matches or replace a detected literal.
 6. Select **Save changes**. The console shows "Draft saved. Publish to apply it."
-7. Select **Publish draft** while the rule is still in Simulation, test it in **Laboratory**, then check **Deployment**.
+7. Test the saved draft in **Laboratory**. Select **Publish draft** while the rule is still in Simulation, then check **Deployment**.
 8. Set the rule to **Active**, save, and publish again.
 
 Selected groups and devices appear as removable tags below the dropdown. Removing the last tag leaves an invalid empty selection; it never selects the entire organization.
@@ -38,7 +38,7 @@ Saving never changes what devices apply. The policy in force stays unchanged unt
 
 You can therefore let one person prepare rules and another put them into force. The audit log records each step as `dlp.draft` and `dlp.publish`.
 
-If someone publishes another version while your draft is waiting, **Review changes against the active policy** appears. Open it, compare the active policy with the draft, then select **Save** to base your draft on the current revision before publishing. Publishing the result replaces the active policy with your draft: copy into it any change you want to keep. If the server answers "Reload the policy and draft.", another person saved first: reload the page.
+If someone publishes another version while your draft is waiting, **Review changes against the active policy** appears. Open it, compare the active policy with the draft, then select **Save** to base your draft on the current revision before publishing. Publishing the result replaces the active policy with your draft: copy into it any change you want to keep. If the server answers "Someone saved a newer version. Refresh the page, then make your change again.", another person saved first: reload the page.
 
 ![Milvago - A saved DLP draft waiting to be published](/img/docs/en/administration-data-loss-prevention-01.png)
 
@@ -107,7 +107,7 @@ Inherited mandatory rules appear separately with their source organization and o
 
 Publishing checks combined policies, target capabilities and native inspection consent. A change exceeding the engine's limits is refused in full. Validation is bounded to 1,024 organizations and 4,096 scopes per change; exceeding this limit refuses the change rather than applying part of it. Native inspection is never silently enabled in an opted-out scope. Enable it explicitly or restrict the parent rule to browsers. Moving a device does not remove the contribution. Incompatible controls remain closed and are reported separately from applied protection.
 
-The Enterprise laboratory evaluates the effective policy in force, including mandatory rules. Publish a new rule in Simulation before testing it there; a draft that is only saved is not part of the policy in force.
+The Enterprise laboratory evaluates your saved draft together with the mandatory rules, or the policy in force when there is no draft. Save your changes before testing. A draft that switches this scope to inheritance, or exceeds 128 rules once combined with the mandatory ones, cannot be tested before publication.
 
 ## How simultaneous rules behave
 

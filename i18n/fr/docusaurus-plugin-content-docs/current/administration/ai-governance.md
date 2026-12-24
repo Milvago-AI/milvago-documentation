@@ -11,7 +11,7 @@ Milvago s’appuie sur NIST AI RMF comme référentiel de gouvernance. L’inven
 
 ## Déclarer un usage métier ou un système IA
 
-Dans la même vue, ouvrez **Usages et systèmes IA déclarés**. La lecture nécessite `governance.read`. Pour choisir **Déclarer un usage** ou modifier une ligne existante, il vous faut `governance.manage` et `policy.manage`. Le panneau à droite permet d’indiquer son nom, son responsable, son objectif métier et sa portée : organisation, groupe ou poste.
+Dans la même vue, ouvrez **Usages et systèmes IA déclarés**. La lecture nécessite `governance.read`. Pour choisir **Déclarer un usage** ou modifier une ligne existante, il vous faut `governance.manage`. Le panneau à droite permet d’indiquer son nom, son responsable, son objectif métier et sa portée : organisation, groupe ou poste.
 
 Vous pouvez relier les identifiants des applications de l’inventaire et déclarer les fournisseurs et modèles, jusqu’à 16 valeurs par liste. Sélectionnez les catégories de données, décrivez les impacts possibles et les mesures de protection, puis fixez une date de réexamen. Décrivez des catégories plutôt que de copier des données réelles ou des conversations. Le niveau de risque est une évaluation manuelle de votre organisation ; **Non évalué** signale une évaluation restant à faire.
 
@@ -39,7 +39,7 @@ Ce mode cible Claude Desktop, Claude Code, Codex et Antigravity App, CLI et IDE 
 
 Sous Windows et Linux, le poste doit disposer d’un catalogue installé par l’administrateur pour ses versions exactes d’applications et son système. Windows utilise AppLocker avec le service Identité de l’application actif. Linux utilise fapolicyd et une intégration approuvée par l’administrateur avec sa politique existante. Un catalogue absent, une version non qualifiée ou un mécanisme indisponible produit un statut indisponible ; sélectionner le mode Blocage ne suffit pas. Les politiques GPO, MDM ou de contrôle d’applications existantes exigent une intégration administrateur. Milvago n’y fusionne pas automatiquement d’autorisations générales.
 
-Ouvrez l’autorisation de l’application sur le poste pour consulter **Blocage des exécutables**. **Appliqué aux identités qualifiées** confirme le mécanisme système déclaré pour ces identités. Les états **En attente**, **Partiel**, **Indisponible**, **Intégration administrateur requise**, **Conflit de politiques** et une confirmation périmée ne prouvent pas une protection complète actuelle. Le statut est déclaré par le poste, sans attestation distante.
+Ouvrez l’autorisation de l’application sur le poste pour consulter **Blocage des exécutables**. **Appliqué aux identités qualifiées** confirme le mécanisme système déclaré pour ces identités. Les états **En attente de confirmation du poste**, **Partiel**, **Indisponible**, **Intégration administrateur requise**, **Conflit de politiques** et une confirmation périmée ne prouvent pas une protection complète actuelle. Le statut est déclaré par le poste, sans attestation distante.
 
 Sous macOS, la rubrique **Versions de référence du catalogue** peut apparaître quand le Mac indique avoir conservé une règle. Sur le même système et la même architecture, cette règle peut aussi viser d’autres versions signées par la même équipe avec le même identifiant de signature. La liste ne confirme ni la version installée ni un refus de lancement. Avant de vous fier à la règle, vérifiez le lancement sur un Mac de test géré.
 

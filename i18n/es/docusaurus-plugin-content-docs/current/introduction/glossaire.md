@@ -33,7 +33,7 @@ description: Los términos usados en la consola y la documentación de Milvago.
 | **Plataforma conocida** | Plataforma de IA reconocida por su dirección; Milvago registra la visita, no el contenido. |
 | **MCP** | Model Context Protocol, que permite a un asistente de IA consultar Milvago en modo de solo lectura (Enterprise). |
 | **Aplicación nativa** | Programa de IA instalado en el dispositivo, a diferencia de un sitio web. |
-| **Organización padre** | Organización situada por encima de otra en Enterprise. |
+| **Organización principal** | Organización situada por encima de otra en Enterprise. |
 | **Archivo de aprovisionamiento** | Archivo que vincula un paquete de instalación con su organización. Manténgalo privado. |
 | **Retención** | Tiempo durante el que se conservan los datos antes de su eliminación. |
 | **Revisión** | Número que aumenta cada vez que se publica una política. |

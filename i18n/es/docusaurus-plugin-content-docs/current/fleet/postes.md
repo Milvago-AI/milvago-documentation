@@ -54,7 +54,7 @@ Columnas de la tabla:
 | **Usuario** | cuenta OS conectada, o « — » mientras nada se haya señalado |
 | **Grupo** | etiqueta pulsable hacia el grupo, o « — » |
 | **Plataforma** | sistema del dispositivo, con la versión del agente en detalle |
-| **Estado** | badge **En espera**, **Activo** o **Revocado** |
+| **Estado** | badge **Pendiente**, **Activo** o **Revocado** |
 | **Última conexión** | marca de tiempo del último señalamiento |
 | **Acciones** | « Aprobar » (dispositivo en espera) y « Revocar » (dispositivo no revocado) para quien tenga el derecho; « — » si no |
 
@@ -106,7 +106,7 @@ Las acciones de la ficha dependen del estado: « Aprobar » sobre un dispositivo
 | **Grupo** | etiqueta de asignación, detallada abajo |
 | **Recolectores nativos** | Enterprise únicamente: estado de cada recolector, versión, último éxito, árboles de almacenamiento omitidos y cambios de la configuración gestionada; véase [Recolectores nativos](#native-collectors) |
 | **Extensiones del navegador** | presencia viva de la extensión por navegador, detallada abajo |
-| **Estado** | En espera / Activo / Revocado |
+| **Estado** | Pendiente / Activo / Revocado |
 | **Última conexión** | marca de tiempo |
 
 #### El grupo de un dispositivo
@@ -135,7 +135,7 @@ Cada aplicación nativa tiene su propio estado. Que una aplicación esté instal
 
 #### Las extensiones de navegador
 
-Un navegador se presenta **activo** solo si su extensión ha hablado con el agente recientemente; todo contacto más antiguo se fecha (« Silenciosa desde » con la fecha) en lugar de presentarse como presente. La regla separa dos situaciones que la columna Usuario no puede distinguir: una extensión desactivada por el usuario, y un dispositivo que sencillamente no usa herramientas de IA. A falta de todo señalamiento, la línea lee « Ninguna extensión señalada ».
+Un navegador se presenta **activo** solo si su extensión ha hablado con el agente recientemente; todo contacto más antiguo se fecha (« Sin señal desde » con la fecha) en lugar de presentarse como presente. La regla separa dos situaciones que la columna Usuario no puede distinguir: una extensión desactivada por el usuario, y un dispositivo que sencillamente no usa herramientas de IA. A falta de todo señalamiento, la línea lee « Ninguna extensión señalada ».
 
 **Si falta su navegador**, abra el perfil que usa para trabajar. En la lista de extensiones del navegador, compruebe que Milvago esté instalado y habilitado. Si falta la extensión o el navegador muestra un error, indique al administrador el nombre del navegador, la versión y la hora de la comprobación. No adjunte paquetes de instalación, claves ni contenido de conversaciones.
 
@@ -145,7 +145,7 @@ Un navegador se presenta **activo** solo si su extensión ha hablado con el agen
 
 **Shadow AI** conserva la recolección y el acceso a servicios, con herencia por sección. Abra **Data Loss Prevention** desde esta política para editar la excepción DLP del dispositivo. DLP hereda la política completa de la organización o del grupo aplicable; adoptar una excepción local reemplaza esa política DLP heredada. Consulte [Data Loss Prevention](../administration/data-loss-prevention.md).
 
-En Enterprise, **Sitios web**, **Aplicaciones instaladas**, **Extensiones del navegador** y **Control de modelos** son secciones independientes. Seleccione la sección y su casilla de herencia. Cambiar de sección conserva el borrador; guardar o descartar afecta a todos sus cambios de política. En pantallas pequeñas, use el selector de sección.
+En Enterprise, **Sitios web**, **Aplicaciones instaladas**, **Extensiones del navegador** y **Controles de modelos** son secciones independientes. Seleccione la sección y su casilla de herencia. Cambiar de sección conserva el borrador; guardar o descartar afecta a todos sus cambios de política. En pantallas pequeñas, use el selector de sección.
 
 El encabezado de sección muestra el alcance (« Excepción del dispositivo ») y la revisión actual. Cada guardado produce una nueva revisión, distribuida a los dispositivos en su próxima sincronización; la aplicación efectiva se observa en Monitoring.
 

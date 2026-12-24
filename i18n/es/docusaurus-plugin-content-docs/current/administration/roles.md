@@ -39,7 +39,7 @@ El rol por sí solo no lo dice todo: en Enterprise puede provenir de una organiz
 - Para usted, abra **Mi perfil** y seleccione **Permisos efectivos**.
 - Para otra persona, abra **Administración → Miembros** y seleccione **Permisos efectivos** en su fila. Necesita `roles.read`, y la persona debe pertenecer a la organización actual.
 
-El panel muestra el rol, la organización de la que está **Heredado de** cuando corresponde, y los permisos. **MFA** marca un permiso que además requiere un segundo factor verificado recientemente.
+El panel muestra el rol, la organización de origen (**Heredado de**) cuando corresponde, y los permisos. **MFA** marca un permiso que además requiere un segundo factor verificado recientemente.
 
 ![Milvago - Permisos efectivos](/img/docs/es/administration-roles-03.png)
 

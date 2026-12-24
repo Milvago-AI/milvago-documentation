@@ -61,7 +61,7 @@ Un approbateur délégué n’a pas besoin de `governance.manage`. Avec `ai.gove
 
 ## Registre des systèmes IA déclarés
 
-La lecture de `GET /api/ai-governance/systems` nécessite `governance.read` et la visibilité individuelle. Le résultat contient `revision` et `document`, dont la version 1 comporte une liste `systems`. Avec `governance.manage`, enregistrez le document complet par `PUT` sur le même endpoint, avec sa `revision` actuelle et un `reason` : une session interactive et un MFA récent sont requis. Les clés API ne peuvent pas modifier le registre.
+La lecture de `GET /api/ai-governance/systems` nécessite `governance.read` et la visibilité individuelle. Le résultat contient `revision` et `document`, dont la version 1 comporte une liste `systems`. Avec `governance.manage`, enregistrez le document complet par `PUT` sur le même endpoint, avec sa `revision` actuelle et un `reason` : une session interactive et une MFA récente sont requises. Les clés API ne peuvent pas modifier le registre.
 
 `POST /api/ai-governance/systems/validate` accepte une chaîne YAML ou JSON dans `source`, avec `governance.manage`. Il valide le format sans enregistrer. Le registre accepte 128 déclarations, 16 valeurs par liste et un document de 256 Kio au total. Les groupes et postes sont vérifiés dans l’organisation lors de l’enregistrement.
 

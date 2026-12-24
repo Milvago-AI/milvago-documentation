@@ -25,7 +25,7 @@ Ver estas configurações exige `policy.read`; alterá-las exige `policy.manage`
 1. Abra **Administração → Shadow AI** e depois **Sites**. Para um grupo ou um dispositivo, abra a política dele em **Parque**.
 2. Encontre o serviço e escolha o comportamento: **Observar**, **Bloquear** ou **Redirecionar**.
 3. Para um redirecionamento, informe o endereço HTTPS para onde as pessoas devem ir.
-4. Selecione **Salvar alterações**. Os dispositivos aplicam a nova revisão na próxima sincronização.
+4. Selecione **Salvar as alterações**. Os dispositivos aplicam a nova revisão na próxima sincronização.
 
 [No navegador](controle-navigateur.md#serviços-bloqueados-ou-redirecionados) descreve o que as pessoas veem em seguida.
 
@@ -37,7 +37,7 @@ A lista **Plataformas de IA** contém plataformas conhecidas que o Milvago recon
 
 1. Abra **Administração → Shadow AI** e depois **Plataformas de IA**.
 2. Pesquise por um nome ou um domínio.
-3. Marque **Bloquear** na linha da plataforma. A alteração vale imediatamente, sem **Salvar alterações**, e os dispositivos a recebem na próxima sincronização.
+3. Marque **Bloquear** na linha da plataforma. A alteração vale imediatamente, sem **Salvar as alterações**, e os dispositivos a recebem na próxima sincronização.
 4. Confira o selo **Bloqueada** e o contador acima da lista.
 
 ![Milvago - Plataformas de IA e a opção Bloquear](/img/docs/pt-BR/administration-acces-ia-01.png)
@@ -59,7 +59,7 @@ O bloqueio vale para a organização: um grupo ou um dispositivo não pode ter e
 1. Abra **Administração → Shadow AI** e depois **Aplicativos instalados**. Para um grupo ou um dispositivo, abra a política dele em **Parque**.
 2. Marque o aplicativo: Claude Code, Claude Desktop, Claude Desktop Agent, Codex ou Antigravity App, CLI ou IDE.
 3. Escolha o **Comportamento**: **Observar** coleta a atividade autorizada; **Bloquear** solicita a filtragem das comunicações.
-4. Selecione **Salvar alterações** e confira o estado informado pelo dispositivo.
+4. Selecione **Salvar as alterações** e confira o estado informado pelo dispositivo.
 
 ![Milvago - Aplicativos instalados](/img/docs/pt-BR/administration-acces-ia-02.png)
 

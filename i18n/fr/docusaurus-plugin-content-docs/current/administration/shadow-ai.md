@@ -20,6 +20,7 @@ Les politiques enregistrées sont signées et révisées. Les installations reç
 | Groupe | Rubrique | Rôle |
 | --- | --- | --- |
 | **Données et protection** | **Enrôlement & collecte** | Quels postes peuvent transmettre, et ce qui est collecté |
+| | **Sensibilité des usages** (Enterprise) | Quelles données détectées rendent un usage sensible |
 | | **Plateformes IA** | Plateformes nommées dans Découverte et, en Enterprise, blocage de plateformes |
 | | **Gouvernance IA** | [Autorisations par poste](ai-governance.md) ; exige `governance.read` |
 | **Accès aux outils IA** | **Sites web** | Observer, bloquer ou rediriger les services couverts |
@@ -92,6 +93,23 @@ Le confinement au niveau système (WFP sous Windows, SELinux sous Linux) ne couv
 
 :::
 
+
+## Sensibilité des usages {/* #usage-sensitivity */}
+
+:::enterprise
+
+Choisissez les catégories détectées qui rendent un événement sensible dans Conversations, la Cartographie et les exports.
+
+1. Sous **Sensibilité des usages navigateur**, cochez les catégories pour les sites d'IA.
+2. Sous **Sensibilité des applications locales**, cochez celles pour les applications installées.
+3. Pour utiliser **Données médicales**, saisissez vos mots sous **Termes médicaux** : un terme par ligne, 100 au maximum, 60 caractères chacun. Une liste vide ne détecte rien.
+4. Sélectionnez **Enregistrer les changements**.
+
+![Milvago - Sensibilité des usages](/img/docs/fr/administration-shadow-ai-07.png)
+
+Ce réglage ne fait que classer : il ne bloque et ne masque rien. Pour protéger les données, utilisez la [Data Loss Prevention](data-loss-prevention.md). Le changement vaut pour les événements reçus ensuite ; les événements antérieurs gardent leur classement. Un groupe ou un poste peut avoir son propre choix.
+
+:::
 
 ## Plateformes IA
 

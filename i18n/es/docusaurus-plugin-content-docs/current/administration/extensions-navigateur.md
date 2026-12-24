@@ -9,7 +9,7 @@ tags: [Enterprise]
 En **Administración → Shadow AI → Extensiones del navegador**, el bloque **Extensiones del navegador** permite a un administrador desactivar las extensiones oficiales de Claude y ChatGPT indicadas. El acceso requiere `policy.manage`.
 
 1. Active **Bloquear Claude in Chrome**, **Bloquear ChatGPT en el navegador**, o ambos.
-2. Seleccione **Guardar cambios**.
+2. Seleccione **Guardar los cambios**.
 3. Espere a que el dispositivo aprobado se sincronice y a que su navegador actualice las políticas de equipo. Reinicie el navegador si es necesario.
 4. Consulte **Seguimiento de equipos**. Un informe fallido u obsoleto debe investigarse antes de considerar protegido el dispositivo.
 

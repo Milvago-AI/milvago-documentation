@@ -11,7 +11,7 @@ Milvago uses NIST AI RMF as a governance reference. Its inventory, authorization
 
 ## Declare a business use or AI system
 
-In the same view, open **Declared AI uses and systems**. Reading requires `governance.read`. To choose **Declare a use** or edit an existing row, you need `governance.manage` and `policy.manage`. A panel on the right lets you enter its name, responsible owner, business purpose and organization, group or device scope.
+In the same view, open **Declared AI uses and systems**. Reading requires `governance.read`. To choose **Declare a use** or edit an existing row, you need `governance.manage`. A panel on the right lets you enter its name, responsible owner, business purpose and organization, group or device scope.
 
 You can link application identifiers from the inventory and declare providers and models, with up to 16 values per list. Select data categories, describe potential impacts and safeguards, and set a review date. Describe categories rather than copying actual records or conversations. The risk level is your organization's manual assessment; **Not assessed** records an assessment that remains to be done.
 

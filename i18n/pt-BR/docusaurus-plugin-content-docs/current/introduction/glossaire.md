@@ -12,10 +12,10 @@ description: Os termos usados no console e na documentação do Milvago.
 | **Somente relatórios agregados** | Configuração que remove o acesso aos usos individuais e mantém apenas números agrupados. |
 | **Alias** | Pseudônimo que relaciona os eventos de uma pessoa sem mostrar o nome dela. |
 | **Aprovação** | Decisão que autoriza um dispositivo registrado a reportar. |
-| **Log de auditoria** | Registro das ações administrativas e das leituras sensíveis. |
+| **Registro de auditoria** | Registro das ações administrativas e das leituras sensíveis. |
 | **Domínio candidato** | Site que parece um serviço de IA e aguarda análise. |
 | **Coletor** | Componente do agente que observa um aplicativo nativo ou sua atividade. |
-| **Consequência** | O que uma regra DLP faz quando sua condição corresponde: registrar, alertar, bloquear, ocultar ou substituir. |
+| **Consequência** | O que uma regra DLP faz quando sua condição corresponde: registrar, alertar, bloquear, mascarar ou substituir. |
 | **Serviço coberto** | Serviço de IA cujo uso o Milvago consegue analisar, além de uma simples visita. |
 | **Chave de implantação** | Chave da organização usada para registrar novos dispositivos. |
 | **Catálogo de detecção** | Dados assinados que descrevem os serviços de IA e como reconhecê-los. |
@@ -33,7 +33,7 @@ description: Os termos usados no console e na documentação do Milvago.
 | **Plataforma conhecida** | Plataforma de IA reconhecida pelo endereço; o Milvago registra a visita, não o conteúdo. |
 | **MCP** | Model Context Protocol, que permite a um assistente de IA consultar o Milvago em modo somente leitura (Enterprise). |
 | **Aplicativo nativo** | Programa de IA instalado no dispositivo, em oposição a um site. |
-| **Organização pai** | Organização situada acima de outra na Enterprise. |
+| **Organização principal** | Organização situada acima de outra na Enterprise. |
 | **Arquivo de provisionamento** | Arquivo que vincula um pacote de instalação à sua organização. Mantenha-o privado. |
 | **Retenção** | Tempo durante o qual os dados são mantidos antes da exclusão. |
 | **Revisão** | Número que aumenta a cada publicação de uma política. |

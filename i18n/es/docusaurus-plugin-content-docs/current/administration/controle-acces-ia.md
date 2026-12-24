@@ -18,14 +18,14 @@ Milvago ofrece varios controles de acceso. Cada uno detiene algo distinto y ning
 | Permitir solo algunos modelos | [Controles de modelos](shadow-ai.md#control-de-modelos) | Enterprise |
 | Dejar usar un servicio pero proteger los datos | [Data Loss Prevention](data-loss-prevention.md) | Community y Enterprise |
 
-Ver estos ajustes requiere `policy.read`; cambiarlos requiere `policy.manage`. Empiece observando: [Discovery](../monitoring/discovery.md) y [Cartografía](../monitoring/cartographie.md) muestran a qué afectaría un bloqueo.
+Ver estos ajustes requiere `policy.read`; cambiarlos requiere `policy.manage`. Empiece observando: [Descubrimiento](../monitoring/discovery.md) y [Cartografía](../monitoring/cartographie.md) muestran a qué afectaría un bloqueo.
 
 ## Bloquear o redirigir un sitio web {/* #block-or-redirect-a-website */}
 
 1. Abra **Administración → Shadow AI** y luego **Sitios web**. Para un grupo o un dispositivo, abra su política desde **Parque**.
 2. Busque el servicio y elija su comportamiento: **Observar**, **Bloquear** o **Redirigir**.
 3. Para una redirección, introduzca la dirección HTTPS a la que deben ir las personas.
-4. Seleccione **Guardar cambios**. Los dispositivos aplican la nueva revisión en su siguiente sincronización.
+4. Seleccione **Guardar los cambios**. Los dispositivos aplican la nueva revisión en su siguiente sincronización.
 
 [En el navegador](controle-navigateur.md#servicios-bloqueados-o-redirigidos) describe lo que ven entonces las personas.
 
@@ -37,8 +37,8 @@ La lista **Plataformas de IA** contiene plataformas conocidas que Milvago recono
 
 1. Abra **Administración → Shadow AI** y luego **Plataformas de IA**.
 2. Busque un nombre o un dominio.
-3. Marque **Bloquear** en la fila de la plataforma. El cambio surte efecto de inmediato, sin **Guardar cambios**, y los dispositivos lo reciben en su siguiente sincronización.
-4. Compruebe la etiqueta **Bloqueado** y el contador situado sobre la lista.
+3. Marque **Bloquear** en la fila de la plataforma. El cambio surte efecto de inmediato, sin **Guardar los cambios**, y los dispositivos lo reciben en su siguiente sincronización.
+4. Compruebe la etiqueta **Bloqueada** y el contador situado sobre la lista.
 
 ![Milvago - Plataformas de IA y su opción Bloquear](/img/docs/es/administration-acces-ia-01.png)
 
@@ -59,7 +59,7 @@ El bloqueo se aplica a la organización: un grupo o un dispositivo no puede tene
 1. Abra **Administración → Shadow AI** y luego **Aplicaciones instaladas**. Para un grupo o un dispositivo, abra su política desde **Parque**.
 2. Marque la aplicación: Claude Code, Claude Desktop, Claude Desktop Agent, Codex, o Antigravity App, CLI o IDE.
 3. Elija su **Comportamiento**: **Observar** recopila la actividad autorizada; **Bloquear** solicita el filtrado de sus comunicaciones.
-4. Seleccione **Guardar cambios** y compruebe el estado que comunica el dispositivo.
+4. Seleccione **Guardar los cambios** y compruebe el estado que comunica el dispositivo.
 
 ![Milvago - Aplicaciones instaladas](/img/docs/es/administration-acces-ia-02.png)
 

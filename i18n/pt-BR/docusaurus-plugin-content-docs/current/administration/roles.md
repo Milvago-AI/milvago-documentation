@@ -5,7 +5,7 @@ title: Funções
 
 # Funções
 
-Abra **Administração → Funções** com `roles.read`. Consulte [Verificar as permissões efetivas](#check-effective-permissions) para saber o que uma pessoa pode de fato fazer. A privacidade, a edição e a licença podem limitar ainda mais o acesso.
+Abra **Administração → Funções** com `roles.read`. Consulte [Verificar as permissões efetivas](#check-effective-permissions) para saber o que uma pessoa pode de fato fazer. As regras de privacidade, a edição e a licença podem limitar ainda mais o acesso.
 
 Somente um proprietário com sessão interativa e segundo fator verificado há menos de cinco minutos pode criar, editar ou excluir uma função. A mesma verificação protege mudanças de proprietário. As funções integradas são fixas. Reatribua os membros antes de excluir uma função.
 

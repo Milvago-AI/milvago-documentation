@@ -14,7 +14,7 @@ En la barra lateral, haga clic en **Administración** > **Privacidad**. Necesita
 3. Haga clic en **Guardar** y complete la verificación MFA si se solicita.
 4. Al volver a la consola, compruebe que se muestran los nuevos valores; se aplican sin volver a introducir los campos.
 
-La pantalla Privacidad responde a la pregunta « **hasta dónde identifica la plataforma a las personas** ». Configura la seudonimización predeterminada, la agregación de los informes, la conservación de los vínculos de identidad y los envíos al editor. El acceso exige `privacy.read` (« Ver los ajustes de privacidad ») o `identity.rotate` (« Renovar los alias »); los cambios exigen `privacy.manage` (« Gestionar la privacidad »).
+La pantalla Privacidad responde a la pregunta « **hasta dónde identifica la plataforma a las personas** ». Configura la seudonimización predeterminada, la agregación de los informes, la conservación de los vínculos de identidad y los envíos al editor. El acceso exige `privacy.read` (« Ver privacidad ») o `identity.rotate` (« Renovar alias »); los cambios exigen `privacy.manage` (« Gestionar privacidad »).
 
 Toda modificación exige un **motivo escrito** de al menos 8 caracteres — « Este motivo se conserva en el registro de auditoría. » — y una **autenticación multifacto reciente**: si falta, el servidor la rechaza y la consola redirige a la verificación, luego aplica la modificación al volver sin hacerla reintroducir.
 
@@ -43,7 +43,7 @@ El vínculo entre la persona y sus eventos caduca independientemente de la conse
 
 Un alias vincula los eventos de una misma persona sin mostrar su nombre. La rotación cambia los alias de **la organización seleccionada**, por ejemplo después de compartir una exportación seudonimizada. No se propaga a las organizaciones filiales ni elimina los eventos.
 
-La **rotación de los alias** recalcula los seudónimos de todas las personas y revoca los levantamientos de identidad activos. Exige `identity.rotate`, un motivo escrito y un segundo factor reciente, y porta su propia advertencia: « Recalcular los alias y revocar las revelaciones activas. La rotación no garantiza el anonimato; los datos ya exportados y las correlaciones siguen siendo posibles. » La confirmación lee « Alias recalculados: N. Revelaciones activas revocadas. »
+La **rotación de los alias** recalcula los seudónimos de todas las personas y revoca las revelaciones de identidad activas. Exige `identity.rotate`, un motivo escrito y un segundo factor reciente, y lleva su propia advertencia: « Recalcular los alias y revocar las revelaciones activas. La rotación no garantiza el anonimato; los datos ya exportados y las correlaciones siguen siendo posibles. » La confirmación indica « Alias recalculados: N. Revelaciones activas revocadas. »
 
 ## El levantamiento de identidad, en otras partes de la consola
 

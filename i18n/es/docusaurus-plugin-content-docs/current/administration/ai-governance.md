@@ -11,7 +11,7 @@ Milvago usa NIST AI RMF como referencia. El inventario, las decisiones y las fec
 
 ## Declarar un uso empresarial o sistema de IA
 
-En la misma vista, abra **Usos y sistemas de IA declarados**. La lectura requiere `governance.read`. Para seleccionar **Declarar un uso** o editar una fila existente, necesita `governance.manage` y `policy.manage`. El panel derecho permite indicar el nombre, responsable, objetivo empresarial y ámbito: organización, grupo o dispositivo.
+En la misma vista, abra **Usos y sistemas de IA declarados**. La lectura requiere `governance.read`. Para seleccionar **Declarar un uso** o editar una fila existente, necesita `governance.manage`. El panel derecho permite indicar el nombre, responsable, objetivo empresarial y ámbito: organización, grupo o dispositivo.
 
 Puede vincular identificadores de aplicaciones del inventario y declarar proveedores y modelos, con hasta 16 valores por lista. Seleccione categorías de datos, describa impactos posibles y medidas de protección, y establezca una fecha de revisión. Describa categorías sin copiar datos reales ni conversaciones. El nivel de riesgo es una evaluación manual de su organización; **Sin evaluar** indica que la evaluación está pendiente.
 

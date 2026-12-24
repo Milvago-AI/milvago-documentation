@@ -5,7 +5,7 @@ title: Data Loss Prevention
 
 # Data Loss Prevention
 
-Abra **Administração → Data Loss Prevention** com `dlp.read`. Preparar alterações exige `dlp.manage`; colocá-las em vigor exige `dlp.publish`. Gerencie **Regras**, **Detectores**, **Dicionários**, **Laboratório** e **Implantação**. Shadow AI mantém inscrição, coleta, acesso a serviços e descoberta.
+Abra **Administração → Data Loss Prevention** com `dlp.read`. Preparar alterações exige `dlp.manage`; colocá-las em vigor exige `dlp.publish`. Gerencie a proteção de prompts em **Regras**, **Detectores** reutilizáveis, **Dicionários**, **Laboratório** e **Implantação**. Shadow AI mantém inscrição, coleta, acesso a serviços e descoberta.
 
 Novas organizações começam com a inspeção de dados e o registro de decisões DLP ativados. A edição Enterprise também ativa a inspeção de aplicações nativas por padrão. Nenhuma regra de proteção é ativada automaticamente. As escolhas salvas e as configurações anteriores de inspeção são preservadas na atualização. Essas opções não ativam a retenção de prompts. Em Implantação, a coluna Dispositivo mostra o nome quando as permissões e as configurações de privacidade permitem; as visualizações com aliases e agregadas mantêm suas restrições.
 
@@ -13,7 +13,7 @@ Use **Desativar** na lista de regras para interromper sua avaliação preservand
 
 ## Criar e aplicar uma regra
 
-A tabela apresenta aplicação, modo, consequência e prioridade. Pesquise por nome, modo ou ação. **Nova regra** ou o nome de uma regra abre o formulário à direita. Salvar adiciona o objeto ao rascunho da política; fechar um formulário alterado pede confirmação antes de descartar alterações.
+A tabela de regras mostra a aplicação, o modo, a consequência e a prioridade de cada regra. Pesquise por nome, modo ou ação. Clique em **Nova regra** ou no nome de uma regra para abrir o editor à direita. Salvar adiciona o objeto ao rascunho da política; fechar um formulário alterado pede confirmação antes de descartar alterações.
 
 1. Dê um nome e comece em **Simulação**.
 2. Em **Aplica-se a**, escolha a **Organização** atual, **Grupos de dispositivos** ou **Dispositivos**. Abra a lista suspensa com pesquisa integrada e marque um ou mais destinos. A seleção é mantida ao pesquisar e mudar de página. A regra corresponde a qualquer destino selecionado e executa uma única vez. Uma seleção vazia é inválida. Os nomes respeitam suas permissões. Uma política de grupo/dispositivo já limita sua aplicação.
@@ -21,12 +21,12 @@ A tabela apresenta aplicação, modo, consequência e prioridade. Pesquise por n
 4. Defina o **Escopo** pelos usos abaixo.
 5. Escolha uma **Consequência** compatível com a condição: registrar a correspondência, alertar e solicitar confirmação, bloquear, ocultar correspondências precisas ou substituir um termo detectado.
 6. Selecione **Salvar alterações**. O console mostra "Rascunho salvo. Publique para aplicar."
-7. Selecione **Publicar rascunho** enquanto a regra ainda está em Simulação, teste-a no **Laboratório** e confira **Implantação**.
+7. Teste o rascunho salvo no **Laboratório**. Selecione **Publicar rascunho** enquanto a regra ainda está em Simulação e confira **Implantação**.
 8. Defina a regra como **Ativo**, salve e publique novamente.
 
 Os grupos e dispositivos selecionados aparecem como tags removíveis abaixo da lista. Remover a última tag deixa uma seleção vazia inválida; nunca seleciona toda a organização.
 
-Os três ícones no alto à direita selecionam visual, linguagem ou lado a lado, o padrão. Linguagem inválida continua visível e impede salvar.
+Os três ícones no alto à direita selecionam a edição visual, em linguagem ou lado a lado. Lado a lado é o padrão. Linguagem inválida continua visível e impede salvar.
 
 ## Salvar um rascunho e depois publicá-lo
 
@@ -38,7 +38,7 @@ Salvar nunca muda o que os dispositivos aplicam. A política em vigor permanece 
 
 Assim, uma pessoa pode preparar as regras e outra colocá-las em vigor. O log de auditoria registra cada etapa como `dlp.draft` e `dlp.publish`.
 
-Se alguém publicar outra versão enquanto seu rascunho aguarda, **Revisar alterações com a política ativa** aparece. Abra, compare a política ativa com o rascunho e selecione **Salvar** para basear o rascunho na revisão atual antes de publicar. Publicar o resultado substitui a política ativa pelo seu rascunho: copie para ele toda alteração que quiser manter. Se o servidor responder "Reload the policy and draft.", outra pessoa salvou primeiro: recarregue a página.
+Se alguém publicar outra versão enquanto seu rascunho aguarda, **Revisar alterações com a política ativa** aparece. Abra, compare a política ativa com o rascunho e selecione **Salvar** para basear o rascunho na revisão atual antes de publicar. Publicar o resultado substitui a política ativa pelo seu rascunho: copie para ele toda alteração que quiser manter. Se o servidor responder "Uma versão mais recente foi salva. Atualize a página e refaça sua alteração.", outra pessoa salvou primeiro: recarregue a página.
 
 ![Milvago - Um rascunho DLP salvo aguardando publicação](/img/docs/pt-BR/administration-data-loss-prevention-01.png)
 
@@ -92,7 +92,7 @@ Antes de ativar um contexto personalizado, atualize os agentes de destino e conf
 - **Registrar a correspondência** permite o envio e registra a regra se o registro DLP estiver ativado. Não exibe mensagens nem pede confirmação. Use para acompanhar uma condição específica sem tratar cada envio permitido como alerta.
 - **Alertar e solicitar confirmação** exibe sua mensagem e aguarda confirmação explícita antes do envio. Cancelar não autoriza a transmissão. Outro texto ou política exige nova verificação. Requer escopo limitado a navegadores web compatíveis e agente e extensão atualizados.
 - **Bloquear** impede o envio; a mensagem pode explicar o motivo.
-- **Ocultar** substitui correspondências precisas de um detector exigido pela condição pelo rótulo escolhido. Não oculta janelas nem modifica arquivos. A aproximação de dicionários e heurísticas amplas de código fonte ou terminologia médica não permitem ocultação precisa.
+- **Mascarar** substitui correspondências precisas de um detector exigido pela condição pelo rótulo escolhido. Não oculta janelas nem modifica arquivos. A aproximação de dicionários e heurísticas amplas de código fonte ou terminologia médica não permitem ocultação precisa.
 - **Substituir** oferece termos literais exigidos pela condição, com as mesmas opções de maiúsculas e palavra inteira. Digite a substituição. Uma condição apenas sobre anexo não identifica texto para substituir.
 
 Com AND, uma correspondência positiva obrigatória pode fornecer um alvo de transformação. OR e XOR oferecem apenas alvos exigidos em todas as alternativas; NOT não identifica texto para transformar. O editor de linguagem aplica as mesmas verificações. Regras avançadas existentes continuam visíveis para revisão.
@@ -107,7 +107,7 @@ Regras obrigatórias herdadas aparecem separadas com sua organização de origem
 
 Publicar verifica políticas combinadas, capacidades e consentimento de inspeção nativa. Ultrapassar limites do motor recusa toda a alteração. A validação permite até 1.024 organizações e 4.096 escopos por mudança; ultrapassar esse limite não gera aplicação parcial. A inspeção nativa nunca é ativada silenciosamente em um escopo que a recusou: ative-a explicitamente ou limite a regra aos navegadores. Mover um dispositivo não remove a contribuição. Controles incompatíveis permanecem fechados e se distinguem de proteção aplicada.
 
-O laboratório Enterprise avalia a política efetiva em vigor, incluindo as regras obrigatórias. Publique uma nova regra em Simulação antes de testá-la ali; um rascunho apenas salvo não faz parte da política em vigor.
+O laboratório Enterprise avalia seu rascunho salvo junto com as regras obrigatórias, ou a política em vigor quando não há rascunho. Salve as alterações antes de testar. Um rascunho que passa este escopo para herança, ou que ultrapassa 128 regras ao ser combinado com as obrigatórias, não pode ser testado antes da publicação.
 
 ## Regras simultâneas
 
@@ -117,11 +117,11 @@ Todas as regras habilitadas avaliam o texto original. Uma correspondência não 
 
 O laboratório executa no navegador sem enviar o exemplo ao Milvago. Informe serviço e navegador ou aplicativo local, além dos identificadores de destino ao testar regras de grupo/dispositivo. Compare a decisão real com a prévia das regras simuladas como ativas. Alterar texto ou contexto limpa o resultado anterior.
 
-Inspeção, registro de decisões e retenção de texto são independentes. **Inspecionar conteúdo de aplicativos nativos** exige ativação explícita Enterprise. Migrar não solicita texto nativo anteriormente proibido. Coleta e permissões de leitura continuam regulando prompts retidos.
+Inspeção, registro de decisões e retenção de texto são independentes. **Inspecionar conteúdo dos aplicativos nativos** exige ativação explícita Enterprise. Migrar não solicita texto nativo anteriormente proibido. Coleta e permissões de leitura continuam regulando prompts retidos.
 
 A implantação separa disponibilidade do motor e controle de transmissão. Salvo, pendente, aplicado, atualização necessária e indisponível são estados distintos. Motor aplicado não comprova que um envio pode ser impedido. Regras ativas para componentes nativos incompatíveis ou não qualificados são recusadas; mantenha simulação até haver suporte. Agentes antigos preservam proteções migradas compatíveis ou fecham o serviço afetado se não puderem aplicar uma política ativa alterada.
 
-Observações de transcrições/telemetria após o envio mostram **Detectado após transmissão** e não impedem o envio inicial. A proteção do Antigravity exige uma [implantação Windows App ou CLI compatível](antigravity.md), com controle de transmissão atualizado. Descobrir uma instalação não comprova captura nem proteção. A inspeção cobre superfícies de texto compatíveis; bytes de arquivos, imagens, OCR e extração documental ficam fora dela.
+Observações de transcrições/telemetria após o envio mostram **Detectado após a transmissão** e não impedem o envio inicial. A proteção do Antigravity exige uma [implantação Windows App ou CLI compatível](antigravity.md), com controle de transmissão atualizado. Descobrir uma instalação não comprova captura nem proteção. A inspeção cobre superfícies de texto compatíveis; bytes de arquivos, imagens, OCR e extração documental ficam fora dela.
 
 Quando se aplica uma política DLP dedicada, uma colagem deve caber em uma inspeção local completa de 32 KiB em UTF-8. Colagens maiores são recusadas para não perder condições distribuídas entre fragmentos. Uma rota de upload opaca sem autorização verificável específica do transporte é bloqueada; confirmar a seleção de um arquivo não valida todos os transportes posteriores.
 

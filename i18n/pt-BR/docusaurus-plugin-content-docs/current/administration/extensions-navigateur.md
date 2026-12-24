@@ -1,15 +1,15 @@
 ---
 sidebar_position: 9
-title: Bloquear extensões IA do navegador
+title: Bloquear extensões de IA do navegador
 tags: [Enterprise]
 ---
 
-# Bloquear extensões IA do navegador
+# Bloquear extensões de IA do navegador
 
-Em **Administração → Shadow AI → Extensões do navegador**, o bloco **Extensões do navegador** permite ao administrador desativar as extensões oficiais visadas do Claude e do ChatGPT. O acesso exige `policy.manage`.
+Em **Administração → Shadow AI → Extensões do navegador**, o bloco **Extensões do navegador** permite ao administrador desativar as extensões oficiais do Claude e do ChatGPT cobertas por este controle. O acesso exige `policy.manage`.
 
 1. Ative **Bloquear Claude in Chrome**, **Bloquear ChatGPT no navegador**, ou ambos.
-2. Selecione **Salvar alterações**.
+2. Selecione **Salvar as alterações**.
 3. Aguarde a sincronização do dispositivo aprovado e, depois, a atualização das políticas da máquina pelo navegador. Reinicie o navegador se necessário.
 4. Consulte **Acompanhamento dos dispositivos**. Um relatório com falha ou desatualizado deve ser investigado antes de considerar o dispositivo protegido.
 
@@ -21,7 +21,7 @@ A tabela mostra a extensão e o navegador, o estado e **O que fazer**. **Verific
 
 Os **Detalhes técnicos** contêm a revisão informada, a revisão esperada e o código de diagnóstico. A falta de relatório aparece como **Não informado**, e não como revisão zero. São revisões de configuração, não versões de extensão. O acompanhamento é atualizado a cada 30 segundos e trata apenas de configurações salvas. Os relatórios agregados mostram contagens sem nomes de dispositivos nem detalhes técnicos.
 
-O acompanhamento dos dispositivos é paginado: use **Próximo** e **Anterior** para examinar outros dispositivos da organização, grupo ou dispositivo selecionado. As contagens agregadas abrangem todo o escopo selecionado, e não apenas a página exibida.
+O acompanhamento dos dispositivos é paginado: use **Avançar** e **Anterior** para examinar outros dispositivos da organização, grupo ou dispositivo selecionado. As contagens agregadas abrangem todo o escopo selecionado, e não apenas a página exibida.
 
 ## Alvos exatos e navegadores cobertos
 
@@ -54,7 +54,7 @@ O serviço privilegiado **Milvago Native Collector** aplica a política assinada
 
 Para desbloquear, desative o controle correspondente e salve no escopo efetivo. O Milvago restaura as entradas anteriores sem sobrescrever alterações posteriores do administrador. Uma restrição externa por GPO, MDM ou nuvem do navegador pode continuar valendo. No Linux, documentos `ExtensionSettings` conflitantes são informados em vez de substituídos silenciosamente.
 
-Para remover o coletor nativo Enterprise no Linux, execute `sudo python3 uninstall-native.py` a partir do pacote antes de remover os arquivos. Isso também interrompe a coleta nativa e restaura as entradas de política do navegador do coletor; conflitos não resolvidos impedem a remoção silenciosa. Para alterar apenas o bloqueio de extensões, use os controles. A remoção no Windows faz a compensação pelo instalador.
+Para remover o coletor nativo Enterprise no Linux, execute `sudo python3 uninstall-native.py` a partir do pacote antes de remover os arquivos. Isso também interrompe a coleta nativa e restaura as entradas de política do navegador do coletor; conflitos não resolvidos impedem a remoção silenciosa. Para alterar apenas o bloqueio de extensões, use os controles. No Windows, o instalador faz essa restauração durante a remoção.
 
 Uma conta de administrador ou root pode alterar políticas da máquina ou parar serviços. Estes controles não garantem proteção contra uma conta dessas, identidades de extensão desconhecidas ou distribuições de navegador não qualificadas.
 

@@ -43,7 +43,7 @@ L’association entre la personne et ses événements expire indépendamment de 
 
 Un alias permet de relier les événements d’une même personne sans montrer son nom. La rotation change les alias de **l’organisation actuellement sélectionnée**, par exemple après la diffusion d’un export pseudonymisé. Elle ne se propage pas aux organisations filles et ne supprime pas les événements.
 
-La **rotation des alias** recalcule les pseudonymes de toutes les personnes et révoque les levées d'identité actives. Elle exige `identity.rotate`, un motif écrit, un second facteur récent, et porte son propre avertissement : « Recalculer les alias et révoquer les levées actives. La rotation ne garantit pas l'anonymat ; les données déjà exportées et les corrélations restent possibles. » La confirmation lit « Alias recalculés : N. Levées actives révoquées. »
+La **rotation des alias** recalcule les pseudonymes de toutes les personnes et révoque les levées d'identité actives. Elle exige `identity.rotate`, un motif écrit, un second facteur récent, et porte son propre avertissement : « Recalculer les alias et révoquer les levées actives. La rotation ne garantit pas l'anonymat ; les données déjà exportées et les corrélations restent possibles. » La confirmation affiche « Alias recalculés : N. Levées actives révoquées. »
 
 ## La levée d'identité, ailleurs dans la console
 

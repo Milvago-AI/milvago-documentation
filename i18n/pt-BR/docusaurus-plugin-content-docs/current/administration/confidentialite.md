@@ -43,7 +43,7 @@ O vínculo entre a pessoa e seus eventos expira independentemente da retenção 
 
 Um alias relaciona os eventos da mesma pessoa sem mostrar seu nome. A rotação altera os aliases da **organização selecionada**, por exemplo após o compartilhamento de uma exportação pseudonimizada. Ela não se propaga às organizações filhas nem exclui os eventos.
 
-A **rotação de aliases** recalcula os pseudônimos de todas as pessoas e revoga as revelações de identidade ativas. Ela exige `identity.rotate`, um motivo escrito e um segundo fator recente, e porta o próprio aviso dela: "Recalcular os aliases e revogar as revelações ativas. A rotação não garante o anonimato; os dados já exportados e as correlações continuam possíveis." A confirmação lê "Aliases recalculados: N. Revelações ativas revogadas."
+A **rotação de aliases** recalcula os pseudônimos de todas as pessoas e revoga as revelações de identidade ativas. Ela exige `identity.rotate`, um motivo escrito e um segundo fator recente, e traz seu próprio aviso: "Recalcular os aliases e revogar as revelações ativas. A rotação não garante o anonimato; os dados já exportados e as correlações continuam possíveis." A confirmação exibe "Aliases recalculados: N. Revelações ativas revogadas."
 
 ## O levantamento de identidade, em outras partes do console
 

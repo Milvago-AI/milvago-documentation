@@ -34,7 +34,7 @@ Cada organización configura sus propios proveedores, que solo sirven para su in
 
 ## Verificar sus dominios de correo {/* #verify-your-e-mail-domains */}
 
-En Enterprise, lo que una persona escribe en la [página de inicio de sesión](../mon-profil/connexion.md) la lleva a su organización. La tarjeta **Dominios** demuestra que un dominio de correo pertenece a la suya. Verifique el dominio antes de introducirlo como **Dominio de Google Workspace** o **Dominio de las invitaciones (opcional)** de Microsoft; si no, al guardar el proveedor se rechaza con « Verify this domain first: publish its DNS record, then check it under Domains. »
+En Enterprise, lo que una persona escribe en la [página de inicio de sesión](../mon-profil/connexion.md) la lleva a su organización. La tarjeta **Dominios** demuestra que un dominio de correo pertenece a la suya. Verifique el dominio antes de introducirlo como **Dominio de Google Workspace** o **Dominio de las invitaciones (opcional)** de Microsoft; si no, se rechaza el guardado del proveedor con « Verifique primero este dominio: publique su registro DNS y compruébelo en Dominios. »
 
 1. En **Dominios**, introduzca el **Dominio**, por ejemplo `example.com`, y seleccione **Añadir el dominio**.
 2. Copie el **Registro TXT que publicar**: su nombre es `_milvago-challenge.example.com` y su valor empieza por `milvago-verification=`.
@@ -44,8 +44,8 @@ En Enterprise, lo que una persona escribe en la [página de inicio de sesión](.
 ![Milvago - Dominios de correo, uno verificado y otro a la espera de su registro DNS](/img/docs/es/avance-sso-02.png)
 
 - Una organización puede declarar hasta 20 dominios. Añadir y quitar uno requieren un segundo factor verificado hace unos instantes, y una clave API no puede hacer ninguna de las dos cosas.
-- « The DNS record was not found yet. » significa que el registro falta o no se ha propagado. Compruebe su nombre y valor exactos y vuelva a intentarlo.
-- « This domain cannot be verified for this organization. » significa que el dominio no está disponible para usted, por ejemplo porque otra organización ya lo ha verificado.
+- « Aún no se ha encontrado el registro DNS. » significa que el registro falta o no se ha propagado. Compruebe su nombre y valor exactos y vuelva a intentarlo.
+- « Este dominio no se puede verificar para esta organización. » significa que el dominio no está disponible para usted, por ejemplo porque otra organización ya lo ha verificado.
 - Tras **Quitar el dominio**, sus direcciones dejan de dirigirse a esta organización.
 
 El registro de auditoría anota `sso.domain_add`, `sso.domain_verify` y `sso.domain_remove`.

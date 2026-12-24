@@ -9,7 +9,7 @@ title: Shadow AI
 
 ## Acessar a tela
 
-Abra **Administração → Shadow AI** com `policy.read`; as alterações exigem `policy.manage`. Escolha uma seção, altere os campos e clique em **Salvar alterações**. Mudar de seção conserva o rascunho; salvar aplica todas as suas mudanças. A descoberta de plataformas tem sua própria ação de salvamento.
+Abra **Administração → Shadow AI** com `policy.read`; as alterações exigem `policy.manage`. Escolha uma seção, altere os campos e clique em **Salvar as alterações**. Mudar de seção conserva o rascunho; salvar aplica todas as suas mudanças. A descoberta de plataformas tem sua própria ação de salvamento.
 
 Esta tela administra inscrição, coleta e acesso a serviços de IA. Expressões protegidas, arquivos, mascaramento, substituição são configurados em [Data Loss Prevention](data-loss-prevention.md).
 
@@ -20,6 +20,7 @@ Políticas salvas são assinadas e versionadas. As instalações recebem a nova 
 | Grupo | Tópico | Finalidade |
 | --- | --- | --- |
 | **Dados e proteção** | **Inscrição e coleta** | Quais dispositivos podem reportar e o que é coletado |
+| | **Sensibilidade dos usos** (Enterprise) | Quais dados detectados marcam um uso como sensível |
 | | **Plataformas de IA** | Plataformas nomeadas na Descoberta e, na Enterprise, bloqueio de plataformas |
 | | **Governança de IA** | [Autorizações por dispositivo](ai-governance.md); exige `governance.read` |
 | **Acesso às ferramentas de IA** | **Sites** | Observar, bloquear ou redirecionar os serviços cobertos |
@@ -93,15 +94,32 @@ O confinamento em nível de sistema (WFP no Windows, SELinux no Linux) cobre ape
 :::
 
 
+## Sensibilidade dos usos {/* #usage-sensitivity */}
+
+:::enterprise
+
+Escolha as categorias detectadas que marcam um evento como sensível em Conversas, na Cartografia e nas exportações.
+
+1. Em **Sensibilidade dos usos no navegador**, marque as categorias para os sites de IA.
+2. Em **Sensibilidade das aplicações locais**, marque as dos aplicativos instalados.
+3. Para usar **Dados médicos**, informe suas palavras em **Termos médicos**: um termo por linha, no máximo 100, com 60 caracteres cada. Uma lista vazia não detecta nada.
+4. Selecione **Salvar as alterações**.
+
+![Milvago - Sensibilidade dos usos](/img/docs/pt-BR/administration-shadow-ai-07.png)
+
+Esta configuração apenas classifica: não bloqueia nem mascara nada. Para proteger os dados, use [Data Loss Prevention](data-loss-prevention.md). A alteração vale para os eventos recebidos depois; os anteriores mantêm a classificação. Um grupo ou um dispositivo pode ter sua própria escolha.
+
+:::
+
 ## Plataformas de IA
 
 No Community, uma breve mensagem abaixo da explicação da detecção de presença informa: “Com o Milvago Enterprise, você pode bloquear o acesso às URLs dessas plataformas de IA.”
 
-Esta seção se configura **no nível da organização**: a Descoberta se lê aí, as plataformas que ela tem o direito de nomear se escolhem aí. Ela porta estes ajustes distintos:
+Esta seção se configura **no nível da organização**: é nele que a Descoberta é consultada e que se escolhem as plataformas que ela pode nomear. Ela reúne estes ajustes distintos:
 
-- **Descobrir domínios candidatos** — "Quando ativada, a descoberta inspeciona localmente a estrutura das solicitações em memória, sem armazená-las." O interruptor escreve nas configurações de privacidade: ele exige `privacy.manage`, um MFA recente e um motivo escrito de no mínimo 8 caracteres, conservado no registro de auditoria. Desativado por padrão, a tela Descoberta permanece vazia com o aviso que remete para cá.
+- **Descobrir domínios candidatos** — "Quando ativada, a descoberta inspeciona localmente a estrutura das solicitações em memória, sem armazená-las." O interruptor grava nas configurações de privacidade: ele exige `privacy.manage`, um MFA recente e um motivo escrito de no mínimo 8 caracteres, conservado no registro de auditoria. Por padrão, fica desativado e a tela Descoberta permanece vazia com o aviso que remete para cá.
 - **A lista de plataformas conhecidas** — agrupadas por categoria (Assistentes gerais, Assistentes de programação, Agregadores de múltiplos modelos…), com busca e a contagem "Plataformas: N · ocultas da Descoberta: N". Desmarcar uma plataforma a **oculta da Descoberta**: "Apenas presença: estas plataformas são reportadas como acessadas, e nada é lido de suas páginas. Ocultar uma mantém o registro das visitas e a remove de Descoberta; exibi-la novamente traz o histórico de volta." O ocultamento não atravessa o catálogo assinado: é uma escolha de leitura, não uma mudança de detecção, e ele não produz nenhuma nova revisão de política.
-- **Bloquear** (Enterprise) — impede que uma plataforma listada abra nos navegadores dos dispositivos da organização. Vale sem **Salvar alterações**. Veja [Bloquear uma plataforma de IA](controle-acces-ia.md#block-an-ai-platform).
+- **Bloquear** (Enterprise) — impede que uma plataforma listada abra nos navegadores dos dispositivos da organização. Vale sem **Salvar as alterações**. Veja [Bloquear uma plataforma de IA](controle-acces-ia.md#block-an-ai-platform).
 
 Uma plataforma que a edição já captura jamais aparece na lista: o servidor envia apenas o que esta edição não captura por inteiro, e uma plataforma capturada não pode alcançar a Descoberta.
 

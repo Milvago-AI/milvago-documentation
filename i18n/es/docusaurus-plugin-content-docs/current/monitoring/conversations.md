@@ -25,7 +25,7 @@ La línea de información bajo el título define el grano de la lectura: una con
 La barra compacta reúne la búsqueda en metadatos, el período, **Añadir filtro** y **Vistas**, encima de los resultados.
 
 - Escriba una búsqueda en los metadatos y pulse Intro o el botón de flecha. No busca en el texto almacenado de prompts o respuestas.
-- Abra **Período** para elegir 24 h, 7 d o 30 d. **Personalizado** muestra las dos fechas y horas; el final no debe preceder al inicio.
+- Abra **Periodo** para elegir 24 h, 7 d o 30 d. **Personalizado** muestra las dos fechas y horas; el final no debe preceder al inicio.
 - Use **Añadir filtro**, elija un criterio, escriba su regex y pulse **Aplicar**. **Dispositivo** busca el nombre del equipo; **Persona** usa su identificador seudónimo.
 - Los criterios activos aparecen debajo de la barra. Pulse uno para editarlo o su botón de eliminación para quitar solo ese valor. Los valores múltiples procedentes de la cartografía siguen separados. **Restablecer** borra los criterios y vuelve a las últimas 24 horas.
 - **DLP y criterios técnicos** contiene el identificador de regla DLP, modo, consecuencia y resultado. La sensibilidad de uso está disponible en Enterprise.
@@ -149,7 +149,7 @@ El motivo y el acceso quedan registrados en el registro de auditoría. Rotar los
 
 :::enterprise
 
-El filtro y la columna de **sensibilidad de los usos** están reservados a Enterprise: Community nunca los muestra, en el registro como en la tarjeta. En Enterprise, un evento sensible lleva un badge ámbar, y los contenidos enmascarados llevan las etiquetas de las reglas de enmascaramiento que los detectaron.
+El filtro y la columna de **sensibilidad de los usos** están reservados a Enterprise: Community nunca los muestra, ni en el registro ni en la cartografía. En Enterprise, un evento sensible lleva un badge ámbar, y los contenidos enmascarados llevan las etiquetas de las reglas de enmascaramiento que los detectaron. Elija las categorías en [Shadow AI](../administration/shadow-ai.md#usage-sensitivity).
 
 :::
 

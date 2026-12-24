@@ -5,7 +5,7 @@ title: Cartografia
 
 # Cartografia das solicitações
 
-A cartografia ajuda a entender quais pessoas e aplicativos usam cada serviço de IA e quais modelos são observados. Abra **Supervisão > Cartografia** com a permissão `cartography.read`. Leitores limitados a agregados utilizam Relatórios.
+A cartografia ajuda a entender quais pessoas e aplicativos usam cada serviço de IA e quais modelos são observados. Abra **Monitoramento > Cartografia** com a permissão `cartography.read`. Leitores limitados a agregados utilizam Relatórios.
 
 ## Explorar um serviço
 
