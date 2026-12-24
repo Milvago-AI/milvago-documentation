@@ -49,6 +49,8 @@ Each row is a conversation, and the whole row opens it — with a real button in
 | **Action** | red badge "N blocked", amber badge "N redirected", otherwise observed status |
 | **Sensitivity** | Enterprise only (see below) |
 
+For a browser exchange, the model and reasoning effort can arrive after the first message. If the device was offline, refresh the list once it reconnects. A missing value may mean the browser did not provide that information. Check the conversation again before exporting it.
+
 ![Milvago - The table](/img/docs/en/monitoring-conversations-03.png)
 
 ### The person attribution rule
@@ -83,6 +85,8 @@ Opening a conversation unfolds a full-screen dialog: summary of the exchange (pe
 ### The detail of a record
 
 The detail concerns only one direction — a send **or** a response — and its title names it. It gathers: timestamp, person, device, source (browser or local application), service and model, action, refusal reason where applicable, platform, character count, detected categories, attachments, applied policy revision, URL, conversation and correlation identifiers.
+
+Data loss prevention (DLP) acts on messages sent to the AI service. Retaining an assistant's reply is a separate setting. Privacy settings from earlier policies can mask the stored copy.
 
 The stored text, if any, is displayed with the notice **"This content read has been audited."**: every consultation of a stored text is traced. Without an explicit reading right, the screen shows a box saying so instead of an empty frame.
 

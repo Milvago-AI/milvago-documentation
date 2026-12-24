@@ -19,9 +19,10 @@ The diagram arrows show **who opens the connection**. Responses use the same cha
 
 | Initiator → destination | Protocol and port | Use and configuration |
 | --- | --- | --- |
-| Agent → instance entry point | HTTPS, usually TCP **443** | Signed policies, events, heartbeat, catalog, and updates. The port comes from the provisioning URL. |
+| Agent with a legacy profile → instance | HTTPS, usually TCP **443** | Signed policies, events, heartbeat, catalog, and updates. The port comes from the provisioning URL. |
+| Hybrid agent → enrollment and service addresses | TLS 1.3, configured HTTPS ports | The server authenticates itself at enrollment. The service requires mTLS with a device certificate. See [Verify the hybrid agent connection](../avance/connexion-hybride.md). |
 | Console browser → instance entry point | HTTPS, usually TCP **443** | React console and API on the same origin; no separate Node.js server. |
-| Reverse proxy / Ingress / Gateway API → Go server | HTTP, TCP **4020** by default | Listens on `LISTEN_ADDR=:4020`. TLS termination must be configured upstream; the binary builds an `http.Server` and calls `Serve` on a `net.Listen` listener, not an integrated TLS server. |
+| Reverse proxy / Ingress / Gateway API → Go server | HTTP, TCP **4020** by default | The proxy terminates HTTPS for the console and public API before forwarding to `LISTEN_ADDR=:4020`. Keep this port private. Forward hybrid traffic separately without terminating TLS. |
 | Go server → PostgreSQL | PostgreSQL, TCP **5432** in Compose | `DATABASE_URL` and `MIGRATION_DATABASE_URL` connections, on a private network. |
 | Console browser → Keycloak | HTTPS, usually TCP **443** in production | Sign-in, MFA, and OIDC redirects through the issuer's public URL. Server-only access to Keycloak is insufficient. |
 | Go server → Keycloak | HTTP **8080** in Compose; otherwise the port of the chosen URL | OIDC discovery, public keys, code exchange, and identity administration. `OIDC_INTERNAL_URL` can route these calls over the private network while retaining the public issuer. |
@@ -114,7 +115,8 @@ For `/v2/events`, the agent first writes the event to its encrypted local store.
 
 | Channel | Direction | Content |
 | --- | --- | --- |
-| `/v3/policy` | extension → agent → server | **projected** policy: services, collection, model controls; keywords and exceptions do not leave it |
+| `/v5/policy` | hybrid agent → server | Signed policy or proof confirming the cached document |
+| `/v4/policy`, `/v3/policy` | legacy agent → server | Policy for earlier profiles |
 | `/v2/events` | agent → server | Shadow AI events, in batches, acknowledged |
 | `/v2/heartbeat` | agent → server | OS user of the active session (information, never an authority), extensions seen |
 | `/v1/inventory` | agent → server | detected AI applications (Enterprise) |

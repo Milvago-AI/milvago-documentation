@@ -88,7 +88,7 @@ On a later run, the installer preserves the configured URL. It stops if a suppli
 When installation finishes:
 
 1. Open the URL printed by the installer.
-2. Retrieve the `MILVAGO_SETUP_TOKEN` value from the `.env` file at the displayed path. The default installation directory is `$HOME/milvago-community`; `MILVAGO_DIR` can override it.
+2. Read `MILVAGO_SETUP_TOKEN` from the private `.env` file at the path printed by the installer. A fresh installation normally uses `$HOME/milvago-community`. When run from an existing Milvago checkout, the installer can use that directory. An absolute path in `MILVAGO_DIR` takes precedence.
 3. Enter this setup token in the browser wizard and complete the configuration, including creation of the administrator account. This is a Milvago setup token, not a GitHub token.
 4. Follow [Install the components](composants.md) to enroll your first device.
 

@@ -58,3 +58,23 @@ Cualquier cuenta con `settings.manage` ve el panel **Datos compartidos con el ed
 Las vistas previas y los estados están reservados al propietario de la instancia.
 
 Consulte [Conectar al servicio del editor](../avance/service-editeur.md) para la configuración del servidor.
+
+## Antes de activar la bóveda de las organizaciones
+
+Haga una copia de seguridad de la base de datos y pruebe la restauración en un entorno aislado. Detenga los servicios de versiones anteriores que pueden escribir en la base de datos. Use el gestor de secretos para proporcionar el mismo valor de `MILVAGO_VAULT_KEY` al servicio de migración y a todos los procesos del servidor. Genere 32 bytes aleatorios, codifíquelos en Base64 y guarde una copia por separado. Nunca reutilice una clave de despliegue o de contenido.
+
+Reserve la clave de envoltura para la bóveda. Use claves distintas para las firmas, los informes históricos y el registro de recuperación. Antes de retirar una clave de contenido anterior, compruebe el plazo de conservación de los datos privados de detección y pruebe la copia de seguridad más antigua que todavía necesite. El contador de rotación por sí solo no confirma que se puedan leer todos los datos conservados sin esa clave.
+
+Después de la activación, el servidor no arranca si falta la clave de protección o es incorrecta. En ese caso, restaure el secreto original y compruebe los permisos de acceso antes de reiniciar los servicios. Conserve las claves antiguas para la migración y la restauración de copias anteriores.
+
+## Renovar la clave de cifrado del contenido
+
+El panel **Clave de cifrado del contenido** aparece si el servidor usa la bóveda por organización y tienes el permiso `settings.manage`. Comprueba la organización seleccionada y la versión de la clave. La rotación conserva la clave de despliegue, los alias y los equipos inscritos.
+
+1. Comprueba que puedes restaurar la base de datos y la copia separada de la clave de envoltura.
+2. Introduce un motivo de al menos ocho caracteres. Pulsa **Renovar la clave de contenido**. El servidor exige una verificación MFA de hace menos de cinco minutos y registra el motivo en el historial de auditoría.
+3. Actualiza el panel. El servidor usa la nueva clave de inmediato para las escrituras y vuelve a cifrar los valores existentes por lotes. El contador indica cuántos valores han cambiado en esta rotación. Espera a que termine el proceso antes de renovar otra vez.
+
+En Community y Enterprise, si los datos privados de descubrimiento todavía usan una clave anterior, vuelve a ejecutar el servicio de migración del servidor con la misma clave de envoltura y las claves de contenido originales. El servicio continúa después del último lote confirmado. Conserva los permisos de la cuenta de la aplicación en la base de datos. Tras el siguiente ciclo de mantenimiento, actualiza el panel y comprueba que el proceso haya terminado. Si redujiste el plazo de conservación, comprueba que la purga programada haya procesado las observaciones antiguas antes de retirar una clave.
+
+Si no hay avances durante diez minutos, consulta los registros de mantenimiento y de la base de datos. Conserva las claves anteriores. Para restaurar los datos necesitas la base de datos, su clave de envoltura y las claves de contenido antiguas que se hayan usado. Si pierdes la clave de envoltura, una nueva no permitirá recuperar el contenido.

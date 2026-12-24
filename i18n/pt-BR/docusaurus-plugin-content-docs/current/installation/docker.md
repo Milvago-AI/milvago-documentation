@@ -59,7 +59,14 @@ O modo localhost padrão está disponível a partir da versão `1.0.2` do instal
 
 Em uma execução posterior, o instalador preserva a URL configurada. Ele para se uma URL fornecida, inclusive uma mudança entre modo local e público, entrar em conflito com ela; altere-a em **Administração > Configurações**.
 
-Ao terminar, abra a URL informada. Recupere `MILVAGO_SETUP_TOKEN` no arquivo `.env` cujo caminho é exibido pelo instalador; o padrão é `$HOME/milvago-community/.env`. Insira esse token no assistente do navegador, conclua a configuração inicial do administrador e consulte [Componentes](./composants.md). Mantenha o arquivo `.env` privado: ele contém os segredos da instância.
+## Concluir a configuração
+
+1. Abra a URL exibida pelo instalador.
+2. Consulte `MILVAGO_SETUP_TOKEN` no arquivo privado `.env` no caminho indicado pelo instalador. Uma instalação nova normalmente usa `$HOME/milvago-community`. Se o script estiver em uma cópia existente do repositório do Milvago, poderá usar esse diretório. O caminho absoluto informado em `MILVAGO_DIR` tem prioridade.
+3. Insira o token de configuração do Milvago no assistente do navegador e crie a conta de administrador.
+4. Consulte [Instalar os componentes](composants.md) para registrar o primeiro dispositivo.
+
+Mantenha o arquivo `.env` privado. Ele contém os segredos da instância.
 
 ## Instalar uma versão fixada
 

@@ -50,6 +50,28 @@ Para la API, instale Metrics Server. Para las exportaciones, añada Prometheus y
 
 `prometheus-adapter.example.yaml` es un fragmento que debe integrarse en la configuración del adaptador, no un recurso Kubernetes que se aplique directamente. Su filtro de frescura utiliza `milvago_export_snapshot_timestamp_seconds` para descartar observaciones de 45 segundos o más, incluso si Prometheus conserva una muestra antigua. Compruebe las métricas y las condiciones de los HPA antes de confiar en su ajuste de capacidad.
 
+### Carga de firma de políticas híbridas
+
+Si está probando el canal híbrido, recopile las métricas de `/metrics` de la API con el token de supervisión definido en `MILVAGO_METRICS_TOKEN`. Compare los incrementos de estos contadores durante el mismo intervalo en cada réplica.
+
+- `milvago_policy_document_total` cuenta las respuestas con la política completa. `milvago_policy_proof_only_total` cuenta las actualizaciones en las que el agente puede reutilizar la política firmada.
+- `milvago_signing_queued_total` cuenta las solicitudes que esperaron una firma de política o de catálogo. `milvago_signing_refused_total` cuenta los rechazos porque la cola estaba llena, venció la espera o el cliente canceló la solicitud mientras esperaba.
+- `milvago_agent_public_rejections_total` cuenta las solicitudes de los agentes rechazadas en la API pública en modo estricto. Si aumenta tras un despliegue, compruebe el perfil instalado y las dos direcciones dedicadas a los agentes.
+
+Cada proceso de la API firma hasta dos documentos de larga duración a la vez. Las pruebas de corta duración no pasan por la cola. Consulte `milvago_signing_waiting` para ver las solicitudes en espera y `milvago_signing_reserved_bytes` para ver el volumen reservado. La cola admite hasta 62 solicitudes o 2,25 MiB, según el límite que se alcance primero. Cada catálogo reserva 384 KiB. Una solicitud de política sin huella anterior puede esperar catorce segundos y las demás cinco segundos. Si aumentan a la vez los rechazos y las respuestas HTTP 503, escalone las instalaciones y compruebe los límites de CPU. Mantenga activada la verificación de firmas.
+
+Con documentos de 96 KiB, el límite de bytes permite mantener 24 solicitudes en espera. Vigile ambas métricas cuando cambie el tamaño de las políticas.
+
+#### Alertas de Prometheus
+
+Añada el archivo `deploy/monitoring/hybrid.rules.yml` del repositorio del servidor a `rule_files` en Prometheus. Ejecute `promtool check rules deploy/monitoring/hybrid.rules.yml` antes de recargar la configuración. Use la etiqueta de destino `milvago_hybrid="true"` solo en las instancias de API que deban ofrecer el canal híbrido. Compruebe las reglas en Prometheus y el envío de notificaciones en Alertmanager.
+
+Las reglas detectan una cola con carga sostenida, rechazos de firma repetidos y errores de migración de la bóveda. Si falla una migración, compruebe los registros de mantenimiento y los tiempos de espera de la base de datos antes de retirar una clave. Supervise también el proceso que ejecuta la migración.
+
+`milvago_channel_renew_before_seconds` indica el primer plazo de renovación en segundos Unix. Tiene en cuenta el tiempo que necesita la autoridad para emitir un nuevo certificado de dispositivo. Programe la renovación al recibir el aviso de 14 días. Las últimas 24 horas y cualquier retraso son críticos. Si falta la métrica durante tres minutos en un destino etiquetado, revise la recopilación, el token y la configuración del canal. Supervise por separado los destinos que desaparezcan del descubrimiento de servicios.
+
+Pruebe la ruta de notificación con un destino de prueba aislado y un receptor dedicado. Mantenga el destino configurado y retire temporalmente la métrica de renovación de los datos de prueba. Tras tres minutos y los intervalos de evaluación y agrupación configurados, confirme que el receptor recibe `MilvagoHybridChannelMissing` con gravedad `critical` para la instancia correcta. Restablezca la métrica. Si se envían avisos de recuperación, confirme que llega el estado `resolved` para la misma instancia. Los reintentos de entrega pueden generar duplicados. Agrúpelos por alerta e instancia.
+
 ## Prever las conexiones PostgreSQL
 
 Los tamaños de pool propuestos en los secretos de despliegue son de **10 conexiones por API**, **4 por pod de exportación** y **4 para el mantenimiento**. Son configurables: calcule el presupuesto a partir de sus valores efectivos.

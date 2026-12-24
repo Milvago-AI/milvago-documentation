@@ -19,9 +19,10 @@ Les flèches du schéma indiquent **qui ouvre la connexion**. Les réponses util
 
 | Initiateur → destination | Protocole et port | Usage et configuration |
 | --- | --- | --- |
-| Agent → entrée de l'instance | HTTPS, généralement TCP **443** | Politiques signées, événements, heartbeat, catalogue et mises à jour. Le port vient de l'URL de provisionnement. |
+| Agent au profil historique → instance | HTTPS, généralement TCP **443** | Politiques signées, événements, heartbeat, catalogue et mises à jour. Le port vient de l'URL de provisionnement. |
+| Agent hybride → adresses d’enrôlement et de service | TLS 1.3, ports HTTPS configurés | Le serveur s’authentifie à l’enrôlement. Le service exige le mTLS avec un certificat par poste. Voir [Vérifier la connexion hybride de l’agent](../avance/connexion-hybride.md). |
 | Navigateur de la console → entrée de l'instance | HTTPS, généralement TCP **443** | Console React et API sur la même origine ; pas de serveur Node.js séparé. |
-| Reverse proxy / Ingress / Gateway API → serveur Go | HTTP, TCP **4020** par défaut | Écoute `LISTEN_ADDR=:4020`. La terminaison TLS est à configurer en amont ; le binaire construit un `http.Server` et appelle `Serve` sur une écoute `net.Listen`, pas un serveur TLS intégré. |
+| Reverse proxy / Ingress / Gateway API → serveur Go | HTTP, TCP **4020** par défaut | Le proxy termine la connexion HTTPS de la console et de l’API publique avant de transmettre les requêtes à `LISTEN_ADDR=:4020`. Gardez ce port privé. Acheminez le trafic hybride séparément sans interrompre TLS. |
 | Serveur Go → PostgreSQL | PostgreSQL, TCP **5432** dans Compose | Connexions `DATABASE_URL` et `MIGRATION_DATABASE_URL`, sur réseau privé. |
 | Navigateur de la console → Keycloak | HTTPS, généralement TCP **443** en production | Connexion, MFA et redirections OIDC via l'URL publique de l'émetteur. L'accès serveur seul à Keycloak ne suffit pas. |
 | Serveur Go → Keycloak | HTTP **8080** dans Compose ; sinon port de l'URL choisie | Découverte OIDC, clés publiques, échange de code et administration d'identité. `OIDC_INTERNAL_URL` peut router ces appels sur le réseau privé en conservant l'émetteur public. |
@@ -113,7 +114,8 @@ La console (React) est servie par le même binaire ; **aucune ressource externe*
 
 | Canal | Sens | Contenu |
 | --- | --- | --- |
-| `/v3/policy` | extension → agent → serveur | politique **projetée** : services, collection, contrôle des modèles ; les mots-clés et exceptions n'en sortent pas |
+| `/v5/policy` | agent hybride → serveur | Politique signée ou preuve confirmant le document en cache |
+| `/v4/policy`, `/v3/policy` | agent au profil historique → serveur | Politique pour les profils antérieurs |
 | `/v2/events` | agent → serveur | événements Shadow AI, par lots, acquittés |
 | `/v2/heartbeat` | agent → serveur | utilisateur OS de la session active (information, jamais une autorité), extensions vues |
 | `/v1/inventory` | agent → serveur | applications IA détectées (Enterprise) |

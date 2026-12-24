@@ -9,7 +9,7 @@ title: Dispositivos
 
 Na barra lateral, clique em **Parque > Dispositivos**. Requer `devices.read` e não está disponível para consulta somente agregada.
 
-1. Com `installers.manage`, clique em **Baixar agente**, escolha o ZIP do Windows ou o RPM do Linux, instale-o, volte e atualize. Com `devices.manage`, aprove um dispositivo pendente quando aplicável.
+1. Com `installers.manage`, clique em **Baixar agente**, escolha o pacote para o sistema operacional, instale-o, volte e atualize. Com `devices.manage`, aprove um dispositivo pendente quando aplicável.
 2. Abra um dispositivo e escolha Detalhes, política ou, no Enterprise com `events.read`, ferramentas locais. Altere o grupo pela etiqueta; a revisão é aplicada na próxima sincronização.
 3. Aprovar, revogar e excluir exigem `devices.manage` e confirmação; a exclusão em massa informa falhas por dispositivo.
 
@@ -60,7 +60,7 @@ Colunas da tabela:
 
 Duas telas vazias distintas, que não dizem a mesma coisa:
 
-- nenhum dispositivo de todo: "**Pronto para o seu primeiro dispositivo**" — "Baixe o ZIP do Windows ou o RPM do Linux. O dispositivo aparece automaticamente após a instalação e a conexão.";
+- nenhum dispositivo de todo: "**Pronto para o seu primeiro dispositivo**" — "Baixe o agente para o seu sistema. O dispositivo registrado aparece na frota após se conectar.";
 - nenhum dispositivo correspondendo aos filtros: "**Nenhum dispositivo corresponde**" — "Ajuste os critérios de busca."
 
 ## Baixar o agente
@@ -74,6 +74,8 @@ O botão "**Baixar o agente**" abre um diálogo de download apenas: ele não cri
    - aprovação segundo a rede — "A aprovação depende da rede": "Um dispositivo instalado a partir de uma rede autorizada reporta imediatamente; os demais ficam pendentes de aprovação."
 
 O diálogo oferece **Windows ZIP** (um download com o MSI, o script de instalação e o JSON de provisionamento desta organização) e **Linux RPM** (serviço systemd para todo o dispositivo). Se sua conta usar um segundo fator, o ZIP do Windows só é entregue se esse fator tiver sido verificado nos últimos 5 minutos; caso contrário, o console o solicita novamente e o download é retomado automaticamente. Uma conta sem segundo fator baixa diretamente, e uma chave de API nunca pode baixar o ZIP. O RPM Linux não pede nova verificação e ainda contém a chave de implantação. Após a instalação, o dispositivo se registra uma única vez e mantém o estado em um cache criptografado. A versão baixada aparece abaixo do cartão.
+
+**macOS ZIP** exige uma sessão pessoal e um segundo fator verificado nos últimos cinco minutos. Quando há uma versão verificada para esta edição, o ZIP contém o instalador (`.pkg`) e o arquivo `milvago-provision.json` da organização atual. Mantenha o ZIP e o JSON privados. Se o console indicar que não há uma versão verificada, entre em contato com o administrador do servidor.
 
 O MSI incluído em cada ZIP do Windows é idêntico para todas as organizações; o JSON é específico desta organização. Proteja o ZIP e o JSON. Girar a chave invalida os arquivos de provisionamento Windows e RPM Linux anteriores, sem afetar os dispositivos registrados.
 
@@ -103,7 +105,7 @@ As ações da ficha dependem do estado: "Aprovar" em um dispositivo em espera, "
 | **Domínio declarado** | domínio de máquina declarado na inscrição e seu tipo (Active Directory, Entra ID, realm Linux), ou ausente se o dispositivo não declarou nenhum — caso dos agentes anteriores à versão 0.5.45 |
 | **Grupo** | etiqueta de afetação, detalhada abaixo |
 | **Coletores nativos** | apenas Enterprise: estado de cada coletor de inventário, versão, último sucesso, árvores ignoradas e modificações de configuração gerida detectadas |
-| **Extensões de navegador** | presença viva da extensão por navegador, detalhada abaixo |
+| **Extensões do navegador** | presença viva da extensão por navegador, detalhada abaixo |
 | **Estado** | Em espera / Ativo / Revogado |
 | **Última conexão** | horário |
 
@@ -114,6 +116,10 @@ A linha Grupo lê-se em dois tempos. Fechada, ela mostra a afetação corrente �
 #### As extensões de navegador
 
 Um navegador é apresentado **ativo** apenas se sua extensão falou com o agente recentemente; todo contato mais antigo é datado ("Silencioso desde" com a data) em vez de apresentado como presente. A regra separa duas situações que a coluna Usuário não pode distinguir: uma extensão desativada pelo usuário, e um dispositivo que simplesmente não usa ferramentas de IA. À falta de todo sinal, a linha lê "Nenhuma extensão sinalizada".
+
+**Se o seu navegador não aparecer**, abra o perfil que usa para trabalhar. Na lista de extensões do navegador, confira se o Milvago está instalado e ativado. Se a extensão estiver ausente ou o navegador indicar um erro, informe ao administrador o nome do navegador, a versão e o horário da verificação. Não envie pacotes de instalação, chaves nem conteúdo de conversas.
+
+**Para administradores**, após a próxima sincronização, compare a **Última conexão** do dispositivo com o último contato da extensão. Se apenas um navegador estiver sem atividade, confira o perfil gerenciado e a edição da extensão. Se o dispositivo parou de se comunicar, verifique a aprovação e, se for o caso, a [conexão híbrida](../avance/connexion-hybride.md). Um contato recente por si só não confirma qual política o navegador aplicou.
 
 ### Política do dispositivo
 
@@ -143,6 +149,18 @@ Duas regras de leitura, assumidas pela própria tela:
 À falta de observação, a tela o enuncia: "Nenhuma ferramenta local sinalizada", e as observações do módulo de inventário aparecerão aqui.
 
 :::
+
+## Retirar um dispositivo Linux de forma permanente
+
+Após a desinstalação do RPM, o dispositivo continua registrado no servidor. Antes de retirá-lo de forma permanente, confira a identidade do dispositivo e a organização.
+
+1. Com a permissão `devices.manage`, selecione **Revogar** e confirme. Verifique se o estado é **Revogado**. Essa identidade não poderá ser aprovada novamente.
+2. Desinstale o agente se ele ainda estiver no dispositivo. Se o dispositivo estiver offline, revogue o acesso no servidor agora e conclua a desinstalação quando ele estiver disponível.
+3. Com a permissão `audit.read`, confira no [registro de auditoria](../administration/audit.md) se a entrada `device.revoked` corresponde ao dispositivo e ao administrador que realizou a operação.
+
+Quando o dispositivo volta a ficar online, ele ainda pode estabelecer uma conexão TLS. Se o agente continuar em execução, o servidor rejeitará as solicitações de políticas com o código HTTP 401. Verifique o status do dispositivo e o registro de auditoria antes de investigar um problema de rede. A revogação não desinstala o agente nem apaga os dados locais.
+
+A revogação mantém o histórico do dispositivo. Você pode manter a chave de implantação da organização. Uma atualização de rotina do RPM no mesmo dispositivo dispensa a revogação.
 
 ## Aprovar, revogar, excluir
 

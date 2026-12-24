@@ -23,7 +23,17 @@ La clave de despliegue autoriza la inscripción de un dispositivo. En Windows se
 - **Generar una clave** o **Rotar**: descargue después un nuevo ZIP de Windows. Los archivos anteriores y los RPM de Linux dejan de inscribir dispositivos. Los ya inscritos no cambian.
 - **Revocar**: ningún dispositivo nuevo puede inscribirse hasta generar una nueva clave. Los ya inscritos no cambian.
 
-![Milvago - La clave de despliegue](/img/docs/fr/administration-deploiement-01.png)
+Para un despliegue masivo, planifique un máximo de **30 solicitudes de instalación por minuto y por clave de despliegue** en `POST /v2/install`. Cada reintento cuenta. Si el servidor devuelve el código HTTP 429, espere al minuto siguiente y vuelva a intentarlo con los mismos datos de aprovisionamiento. El límite de dispositivos de la licencia sigue vigente.
+
+## En caso de pérdida de un dispositivo o un archivo de instalación
+
+| Elemento expuesto | Acción |
+| --- | --- |
+| Un dispositivo ya registrado | Con `devices.manage`, revoque ese dispositivo en [Dispositivos](../fleet/postes.md). La rotación de la clave de despliegue por sí sola deja activa su identidad. |
+| Un paquete o archivo de aprovisionamiento que contiene la clave de despliegue | Con `installers.manage`, seleccione la organización afectada. Revoque la clave para suspender los registros nuevos o rótela para continuar con una clave nueva. Retire los paquetes anteriores de las herramientas de distribución y descargue los nuevos antes de la siguiente instalación. |
+| El dispositivo y el archivo de instalación | Realice ambas operaciones. Revise los registros recientes y pendientes de esa organización. Revoque los dispositivos no autorizados por separado. |
+
+Con `audit.read`, abra el [registro de auditoría](audit.md) de la organización afectada. Compruebe la acción, el objetivo y la hora. No adjunte claves ni archivos de aprovisionamiento a las solicitudes de soporte.
 
 ## Descargar el agente
 
@@ -52,3 +62,38 @@ En Enterprise multiorganización, cada organización porta **su propia** clave d
 Las imágenes Docker Enterprise incluyen el MSI inmutable, su script de despliegue correspondiente a la versión y un manifiesto de actualización firmado. El servidor entrega los mismos bytes MSI a todas las organizaciones.
 
 :::
+
+## Preparar un Mac para la autenticación TLS mutua
+
+La autenticación TLS mutua desde la primera instalación sigue en fase de validación en macOS. Conserve el paquete actual en producción. Si el paquete de prueba exige esta autenticación, compruebe que el Mac puede acceder a las dos direcciones HTTPS, la de registro y la del servicio del agente.
+
+Cada Mac necesita su propio secreto aleatorio de 32 bytes en el llavero Sistema, con el servicio `ai.milvago.device-key.v1` y la cuenta `community` o `commercial` para Enterprise. Limite el acceso al instalador y al servicio autorizados. Nunca guarde la clave de despliegue de la organización en esta entrada.
+
+En un Mac nuevo, un paquete de prueba con configuración automática solo crea el secreto local si falta la entrada. Al reparar o reanudar la instalación, el agente debe poder leer el secreto original. Si el llavero está bloqueado o se deniega el acceso, compruebe los permisos del agente firmado antes de volver a intentarlo. No elimine ni sustituya esta entrada. Si ha perdido el secreto, siga el procedimiento de sustitución del certificado del dispositivo que se describe a continuación.
+
+Si el Mac está pendiente de aprobación, conserve los datos locales de instalación. Apruebe el Mac en **Dispositivos** y vuelva a ejecutar el mismo paquete en ese Mac.
+
+## Sustituir el certificado de un dispositivo
+
+Esta acción está disponible para dispositivos aprobados que ya usan un certificado. Requiere el permiso `devices.manage` y una MFA verificada en los últimos cinco minutos. Desactiva de inmediato el certificado anterior y conserva el historial del dispositivo y la clave de despliegue de la organización.
+
+Si se pierde la clave o caduca el certificado, restablezca primero el acceso al almacén protegido del sistema. El agente debe conservar su estado cifrado. Si se perdió el estado, revoque el dispositivo y vuelva a registrarlo.
+
+1. En el dispositivo, ejecute el agente con `request-recovery <directorio-de-estado>`. Mantenga la clave privada en el dispositivo. Transmita únicamente la solicitud JSON pública por un canal autenticado.
+2. En los detalles del dispositivo, seleccione **Sustituir el certificado**. Compruebe el origen y el contenido de la solicitud directamente con el responsable del dispositivo. Pegue la solicitud, indique el motivo, confirme y envíe. Si se requiere MFA, vuelva a enviar la solicitud después de la verificación.
+3. Seleccione **Descargar certificado**. En los diez minutos siguientes a la aprobación, pase el JSON descargado al agente del mismo dispositivo por la entrada estándar con `finish-recovery <directorio-de-estado>`. Deje tiempo para que el agente active el certificado antes de que venza el plazo.
+
+| ¿Qué ha ocurrido? | Cómo proceder |
+| --- | --- |
+| Se perdió la solicitud o el archivo descargado | Vuelva a ejecutar `request-recovery` en el mismo dispositivo para obtener la misma solicitud mientras tenga acceso a su clave protegida. Si perdió la respuesta, pida al administrador el archivo auténtico. La renovación automática se suspende mientras el agente espera la respuesta. |
+| Se interrumpió la conexión durante la activación | Conserve el estado local y restablezca la conexión mTLS. El agente reintenta la activación pendiente. En el [registro de auditoría](audit.md), busque `device.certificate.recover` y luego `device.certificate.activate` para el mismo dispositivo. Compruebe que el dispositivo vuelve a sincronizar la política. |
+| La aprobación caducó antes de la activación | Verifique de nuevo la solicitud con el responsable del dispositivo. Pida una nueva aprobación de la misma solicitud e importe solo la última respuesta. |
+| Error `409 device_state_conflict` al aprobar | Antes de volver a intentarlo, compruebe la organización, el estado de aprobación del dispositivo y el certificado actual. Es posible que una activación anterior haya tenido éxito. No modifique el JSON ni cambie la clave de despliegue de la organización para resolver este conflicto. |
+
+Para descartar la solicitud local, ejecute `discard-recovery-request <directorio-de-estado>`. Este comando conserva las decisiones del servidor y cualquier activación ya preparada. Si pierde la clave de recuperación, restablezca el almacén protegido, descarte la solicitud inutilizable y comience de nuevo. Nunca apruebe una solicitud descartada.
+
+## Reparar un dispositivo que utiliza TLS mutuo
+
+Para confirmar una reparación, el agente presenta el certificado del dispositivo y la clave de despliegue actual de su organización. Si el dispositivo sigue registrado, conserva su identidad. Un dispositivo revocado permanece bloqueado. Si se ha eliminado el dispositivo, la reparación no vuelve a registrarlo automáticamente. Confirme la eliminación con el administrador antes de volver a registrarlo.
+
+La rotación de la clave de despliegue invalida los archivos de instalación anteriores y conserva los certificados de los dispositivos. Si la reparación sigue pendiente, compruebe que dispone del archivo de aprovisionamiento más reciente, que el certificado es válido y que el agente puede conectarse al servidor mediante TLS mutuo.

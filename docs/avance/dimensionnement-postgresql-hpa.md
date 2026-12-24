@@ -50,6 +50,28 @@ For the API, install Metrics Server. For exports, add Prometheus and an external
 
 `prometheus-adapter.example.yaml` is a fragment to incorporate into the adapter configuration, not a Kubernetes resource to apply directly. Its freshness filter uses `milvago_export_snapshot_timestamp_seconds` to discard observations that are 45 seconds old or older, even if Prometheus retains an earlier sample. Check the metrics and HPA conditions before relying on their capacity adjustment.
 
+### Hybrid policy signing load
+
+For installations testing the hybrid channel, scrape the API’s `/metrics` endpoint with the monitoring token configured through `MILVAGO_METRICS_TOKEN`. Compare the increases in these counters over the same interval on each replica.
+
+- `milvago_policy_document_total` counts full policy responses. `milvago_policy_proof_only_total` counts refreshes where the agent can reuse its signed policy.
+- `milvago_signing_queued_total` counts requests that waited for a policy or catalog signature. `milvago_signing_refused_total` counts requests turned away because the queue was full, the wait expired or the client canceled while waiting.
+- `milvago_agent_public_rejections_total` counts agent requests rejected on the public API in strict mode. If it rises after a rollout, check the installed agent profile and the addresses of both dedicated listeners.
+
+Each API process signs up to two long-lived documents at a time. Short proofs bypass the queue. Check `milvago_signing_waiting` for the current number of requests in the queue and `milvago_signing_reserved_bytes` for their combined reservation. The queue holds up to 62 requests or 2.25 MiB, whichever limit is reached first. Each catalog reserves 384 KiB. A policy request without a previous digest can wait up to fourteen seconds. Other requests can wait up to five seconds. If refusals and HTTP 503 responses rise together, stagger installations and check CPU throttling. Keep signature verification enabled.
+
+For a queue of 96 KiB documents, the byte limit allows 24 waiting requests. Watch both metrics when changing policy size.
+
+#### Prometheus alerts
+
+Load `deploy/monitoring/hybrid.rules.yml` from the server repository through Prometheus `rule_files`. Run `promtool check rules deploy/monitoring/hybrid.rules.yml` before reloading. Set the target label `milvago_hybrid="true"` only on API instances expected to serve the hybrid channel. Verify the rules in Prometheus and check notification routing in Alertmanager.
+
+The rules flag a sustained backlog, repeated signing refusals and vault migration errors. For a vault error, check the maintenance logs and database timeouts before retiring any key. Monitor the process running the migration as well as the API.
+
+`milvago_channel_renew_before_seconds` is the earliest renewal deadline as a Unix timestamp. It accounts for the time the issuing authority needs to issue a new device certificate. Plan renewal when the 14-day warning appears. Treat the last 24 hours and any overdue deadline as critical. If the metric disappears for three minutes on a marked target, check the scrape, token and channel configuration. A target removed from discovery needs separate monitoring.
+
+Test the notification route on an isolated target with a dedicated receiver. Keep the target configured and temporarily omit the renewal metric from its test data. After three minutes and the configured evaluation and grouping delays, confirm receipt of `MilvagoHybridChannelMissing` with severity `critical` and the correct instance. Restore the metric. If the receiver sends recovery notices, check that it reports `resolved` for the same instance. A failed delivery can cause retries, so group duplicates by alert and instance.
+
 ## Planning PostgreSQL connections
 
 The pool sizes proposed in the deployment secrets are **10 connections per API**, **4 per export pod**, and **4 for maintenance**. They are configurable: calculate the budget from your actual values.

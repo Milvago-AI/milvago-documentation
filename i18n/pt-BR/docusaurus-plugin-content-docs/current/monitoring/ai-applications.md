@@ -52,4 +52,4 @@ Uma contagem apenas obrigava a reabrir cada máquina para saber em qual intervir
 
 ![Milvago - Postos afetados](/img/docs/en/monitoring-ai-applications-03.png)
 
-O que esta página não diz: ela não deduz um uso de uma presença. Uma ferramenta sinalizada, e depois suprimida do dispositivo, desaparece da lista no sinal seguinte — seu histórico permanece nas conversas.
+Um relatório pode abranger apenas parte do inventário. Quando o servidor aceita um relatório, ele retira do inventário desse dispositivo as observações com mais de 48 horas. Um aplicativo recém-desinstalado pode continuar visível. Se o dispositivo estiver offline, verifique a data do último relatório antes de interpretar a lista.

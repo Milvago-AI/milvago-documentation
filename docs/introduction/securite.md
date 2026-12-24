@@ -9,6 +9,10 @@ Milvago's safeguards fall into four layers: **policy integrity**, **local harden
 
 ![Milvago - Security mechanisms](/img/docs/en/introduction-securite-01.png)
 
+## Protecting the agent connection
+
+The [hybrid pilot](../avance/connexion-hybride.md) uses TLS 1.3 for enrollment and mutual TLS for subsequent exchanges. One active deployment key can enroll multiple devices in the same organization. Each device then uses a separate certificate. If a device is lost, tell your administrator which device to revoke. If an installation package is exposed, report the organization and package version without forwarding the file.
+
 ## Signed and ephemeral policies
 
 Everything that drives a device is **signed server-side and verified agent-side**:
@@ -30,7 +34,7 @@ Everything that drives a device is **signed server-side and verified agent-side*
 - **Row-Level Security**: in Enterprise, each organization only accesses its own rows at the database level — not an application-level filter; isolation is proven by the test suite.
 - **RBAC by live permissions**: routes require permissions verified on every call; an edition declared by the client grants nothing.
 - **Privacy locks**: machine names, conversation reading, candidate domain discovery — each route requires a valid session, **fresh MFA** and a **written reason**; a privacy change carries its reason and its revision.
-- **Non-purgeable audit log**: 730-day retention enforced by a database trigger — no code path, not even a compromised role, can shorten the trace of actions.
+- The [audit log](../administration/audit.md) preserves entries for 730 to 1095 days per active organization. Check the configured period before planning a review.
 - **Hashed API keys** (SHA-256, 256 bits from `crypto/rand`) with bounded authority (`keyOnly` for the MCP server, read-only); expirations and revocations verified on every call.
 - **Sealed content**: all stored text and all durable secrets go through **AES-256-GCM** encryption whose envelope carries its own version, bound to the ciphertext — a relabeled envelope cannot open the bytes with another key; two distinct key roots separate cheap rotation (sessions) from re-sealing (content).
 - **Defensive ingestion**: strict JSON documents (unknown fields rejected), size bounds, OS user sanitization (never the service account), Origin/CSRF validation on the console side, rate limits per device and per route.

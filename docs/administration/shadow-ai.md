@@ -53,9 +53,13 @@ This section exists only at the organization level: neither a group nor a device
 
 ### Browser collection
 
-- **Enable collection** — the usage in the browser. Turning it off stops new collection.
+- **Enable collection** — the usage in the browser. Devices stop collecting when they receive the updated policy.
 - **Retain request and response text** — "Off by default. Enabling requires a second factor verified moments ago, never an API key. Reading requires a separate permission." The console then redirects to the second-factor verification and replays the change on return. Text retention is bounded by "Text retention (days)", from 1 to 30. Turning content off stops new collection and removes queued text at the next policy refresh; it does not delete the metadata already received.
 - **Retain submitted file names** — "Names only, never contents." They are collected where a file actually enters the composer — selection, drop, paste; a file added through a path the page does not expose stays invisible.
+
+If you turn off browser collection while a device is offline, its first upload after reconnecting can still contain text or file names allowed by its previous policy. If collection is still paused, the server rejects that batch. The agent then removes the text and file names from its queue. When you enable collection again, the agent can send the remaining event metadata under the same enrollment. Resuming collection does not restore the discarded text or file names.
+
+To pause DLP reporting as well, open **Data Loss Prevention**, clear **Report DLP decisions**, then select **Save policy**. See [Agent configuration](../avance/agent-configuration.md) for queue limits.
 
 The section description carries the edition limit: "Community connects the extension to the open Rust bridge. Local application conversations remain an Enterprise capability."
 
@@ -76,7 +80,11 @@ The Community package builds only the ChatGPT and Claude adapters: its factory c
 
 ### Model controls
 
-When the edition qualifies model controls, the Services section gains a "Model controls" block: "Service restrictions take precedence. These rules refine allowed or denied models for each platform." Each platform, per channel (Browser or Local application), carries a rule — "No restriction", "Allow all except listed", "Deny all except listed" — and, where applicable, a list of exact model identifiers: one identifier per line, 100 maximum, never approximated. "Unverifiable Unknown or Auto models are blocked while a restriction is active."
+When the edition qualifies model controls, the Services section gains a "Model controls" block: "Service restrictions take precedence. These rules refine allowed or denied models for each platform." Each platform, per channel (Browser or Local application), carries a rule — "No restriction", "Allow all except listed", "Deny all except listed" — and, where applicable, a list of up to 100 model identifiers, one per line. "Unverifiable Unknown or Auto models are blocked while a restriction is active."
+
+In the updated Enterprise extension for managed Chrome and Firefox, denying `example-pro` also blocks `EXAMPLE-PRO`, `example-pro-latest`, `example-pro-0613` and `example-pro-2026-12-21`. A suffix made of digits and hyphens must contain at least one digit. Add `example-pro-mini` separately to block it. An allowlist requires an exact match, including case.
+
+For Gemini in a managed Chromium browser or Firefox, enter `gemini-auto` exactly to let users choose automatic routing with an allowlist, or to block that choice with a denylist. This identifier lets Gemini choose the underlying model. To require a specific model, list only the model identifiers you approve in the allowlist. An unlisted automatic choice is blocked while either restriction is active.
 
 An "Applied device status" table lists, per device and platform, the state (Needs update, Pending, Applied, Unavailable), the expected revision and any reason: "Saved rules remain distinct from revisions actually applied." The device appears there under its real name for a reader holding `devices.read` outside aggregate-only reporting; other readers see the device alias. In aggregate-only reporting, the table only counts devices per platform, channel and state, without naming a device. Observing the name of the model that answered remains open to both editions; the decision to allow or deny a model is Enterprise.
 

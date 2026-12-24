@@ -53,9 +53,13 @@ Esta sección solo existe al nivel de la organización: ni un grupo, ni un dispo
 
 ### Recolección en el navegador
 
-- **Activar la recolección** — los usos en el navegador. La desactivación detiene las nuevas recolecciones.
+- **Activar la recolección** — los usos en el navegador. Los dispositivos dejan de recopilar datos cuando reciben la política actualizada.
 - **Conservar el texto de las solicitudes y las respuestas** — « Desactivado por defecto. Activarlo requiere un segundo factor verificado hace un momento, nunca una clave de API. Leerlo requiere un permiso aparte. » La consola redirige entonces a la verificación del segundo factor y repite el cambio al volver. La conservación de los textos está acotada por « Conservación del texto (días) », de 1 a 30. Desactivar el contenido detiene las nuevas recolecciones y elimina los textos en cola en la próxima actualización de la política; no borra los metadatos ya recibidos.
 - **Conservar los nombres de los archivos enviados** — « Solo nombres, nunca contenidos. » Se recogen allí donde un archivo entra realmente en el redactor — selección, arrastre, pegado; un archivo añadido por una vía que la página no expone permanece invisible.
+
+Si desactiva la recolección del navegador mientras un dispositivo está sin conexión, el primer envío al reconectarse aún puede contener texto o nombres de archivos permitidos por la política anterior. Si la recolección sigue en pausa, el servidor rechaza ese lote. El agente elimina entonces el texto y los nombres de archivos de la cola. Al reactivar la recolección, el agente puede enviar los metadatos pendientes con la misma inscripción. La reactivación de la recolección no restaura el texto ni los nombres eliminados.
+
+Para suspender también el envío de eventos DLP, abra **Data Loss Prevention**, desmarque **Registrar decisiones DLP** y seleccione **Guardar política**. Consulte los límites de la cola en [Configuración del agente](../avance/agent-configuration.md).
 
 La descripción de la sección porta el límite de edición: « Community conecta la extensión al puente Rust abierto. Las conversaciones de aplicaciones locales siguen siendo una capacidad Enterprise. »
 
@@ -76,7 +80,11 @@ El paquete Community solo construye los adaptadores ChatGPT y Claude: su catálo
 
 ### Control de modelos
 
-Cuando la edición califica el control de modelos, la sección Servicios gana un bloque « Controles de modelos »: « Las restricciones de servicio tienen prioridad. Estas reglas afinan los modelos autorizados o denegados en cada plataforma. » Cada plataforma, por canal (Navegador o Aplicación local), porta una regla — « Ninguna restricción », « Permitir todos salvo los indicados », « Denegar todos salvo los indicados » — y, en su caso, una lista de identificadores exactos de modelos: un identificador por línea, 100 como máximo, sin aproximación. « Los modelos Unknown o Auto no verificables se bloquean mientras haya una restricción activa. »
+Cuando la edición califica el control de modelos, la sección Servicios gana un bloque « Controles de modelos »: « Las restricciones de servicio tienen prioridad. Estas reglas afinan los modelos autorizados o denegados en cada plataforma. » Cada plataforma, por canal (Navegador o Aplicación local), porta una regla — « Ninguna restricción », « Permitir todos salvo los indicados », « Denegar todos salvo los indicados » — y, en su caso, una lista de hasta 100 identificadores de modelos, uno por línea. « Los modelos Unknown o Auto no verificables se bloquean mientras haya una restricción activa. »
+
+Con la extensión Enterprise actualizada para Chrome y Firefox administrados, denegar `example-pro` también bloquea `EXAMPLE-PRO`, `example-pro-latest`, `example-pro-0613` y `example-pro-2026-12-21`. Un sufijo compuesto por dígitos y guiones debe contener al menos un dígito. Para bloquear `example-pro-mini`, añádalo por separado. La lista de modelos permitidos exige una coincidencia exacta y distingue entre mayúsculas y minúsculas.
+
+Para Gemini en un navegador Chromium o Firefox administrado, escriba exactamente `gemini-auto` en la lista de modelos permitidos para autorizar la selección automática, o en la lista de modelos denegados para bloquearla. Este identificador permite que Gemini elija el modelo que responde. Para exigir un modelo concreto, incluya únicamente los identificadores aprobados en la lista de modelos permitidos. Si la selección automática no figura en la lista, queda bloqueada mientras la restricción esté activa.
 
 Una tabla « Estado aplicado en los dispositivos » recuenta, por dispositivo y plataforma, el estado (Requiere actualización, Pendiente, Aplicada, No disponible), la revisión esperada y la razón eventual: « Las reglas guardadas siguen siendo distintas de las revisiones realmente aplicadas. » El dispositivo aparece allí con su nombre real para quien porte `devices.read` fuera de la consulta solo agregada; los demás lectores ven el alias del dispositivo. En consulta solo agregada, la tabla solo cuenta los dispositivos por plataforma, canal y estado, sin designar ningún dispositivo. La observación del nombre del modelo que respondió sigue abierta a ambas ediciones; la decisión de autorizar o denegar un modelo es Enterprise.
 

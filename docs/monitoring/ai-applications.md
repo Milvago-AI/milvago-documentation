@@ -52,4 +52,4 @@ A count alone would force reopening every machine to know which one to act on. T
 
 ![Milvago - Found on](/img/docs/en/monitoring-ai-applications-03.png)
 
-What this page does not say: it does not infer usage from a presence. A tool reported, then removed from the device, disappears from the list at the next report — its history remains in the conversations.
+A report can cover only part of a device’s inventory. When the server accepts a report, it removes observations for that device that are more than 48 hours old. A recently removed application can therefore remain visible. If the device is offline, check when it last reported before drawing conclusions.

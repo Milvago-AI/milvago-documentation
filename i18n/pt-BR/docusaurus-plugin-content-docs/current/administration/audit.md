@@ -18,12 +18,24 @@ O acesso exige a permissão `audit.read` — entre as funções integradas, apen
 
 ## A tabela
 
-Cada linha porta cinco colunas: **Data**, **Autor**, **Ação** (código pontuado, tal como `directory.update` ou `member.role`), **Alvo** (identificador técnico, em fonte monoespaçada) e **Motivo** — o motivo escrito que autorizou uma modificação de privacidade ou uma revelação de identidade, vazio para qualquer outra ação. Vazia, a tela lê "Nenhuma ação registrada"; o botão "Atualizar" recarrega a lista.
+Selecione a organização afetada e atualize o registro. Ele exibe até 200 ações, da mais recente para a mais antiga. Compare **Data**, **Autor**, **Ação** e **Alvo**. A coluna **Motivo** mostra a justificativa por escrito quando houver, por exemplo, ao substituir um certificado. Uma ação mais antiga pode sair da lista e continuar armazenada.
+
+| Ação | O que confirma |
+| --- | --- |
+| `deployment_key.rotate` | Criação ou substituição da chave de implantação |
+| `deployment_key.revoke` | Revogação da chave de implantação |
+| `device.revoked` | Revogação do dispositivo |
+| `device.certificate.stage` | Certificado preparado para registro ou renovação. Verifique a ativação no mesmo dispositivo. |
+| `device.certificate.recover` | Certificado de substituição emitido. Verifique se o dispositivo volta a se conectar. |
+| `device.certificate.activate` | Certificado do dispositivo ativado no servidor. Verifique a próxima sincronização da política. |
+| `privacy.content_key.rotated` | Ativação da nova chave de criptografia do conteúdo |
+| `vault.discovery.rewrapped` | Migração de um lote de dados privados de descoberta |
+| `vault.migration.complete` | Migração do cofre concluída para a versão da chave indicada em **Alvo** |
 
 ![Milvago - A tabela](/img/docs/en/administration-audit-01.png)
 
-## Somente anexação, por construção
+## Retenção do registro
 
-A linha sob o título o diz: "Registro do servidor somente-anexação." Não é uma política de interface, é um gatilho no banco: toda modificação ou exclusão de uma linha de auditoria é recusada pelo próprio PostgreSQL, portanto ineludível mesmo por uma função runtime comprometida. Um administrador não pode encurtar o rastro das próprias ações dele.
+O banco de dados impede a edição das entradas existentes. Em uma organização ativa, a limpeza agendada remove apenas as entradas cujo prazo de retenção terminou. No Enterprise, ao excluir uma organização, o registro dela também é excluído.
 
-A **retenção** segue o mesmo princípio: o piso de 730 dias está gravado no gatilho, não em um ajuste. As purgas automáticas só tocam linhas mais velhas que esse piso — a retenção não é configurável, e esse é o objetivo.
+Consulte `audit_retention_days` na resposta de `GET /api/settings`. O padrão é de 730 dias. Com `settings.manage`, a API de configurações aceita de 730 a 1095 dias. Para reduzir o prazo, é preciso ter uma sessão de usuário e uma verificação multifator recente.

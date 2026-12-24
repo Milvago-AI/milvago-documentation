@@ -50,6 +50,8 @@ Chaque ligne est une conversation, et la ligne entière l'ouvre — avec un vrai
 | **Action** | badge rouge « N bloqués », badge ambre « N redirigés », sinon statut observé |
 | **Sensibilité** | Enterprise uniquement (voir plus bas) |
 
+Pour un échange dans le navigateur, le modèle et l’effort de raisonnement peuvent apparaître après le premier message. Si le poste était hors ligne, actualisez la liste après sa reconnexion. Si une valeur manque encore, il est possible que le navigateur ne l’ait pas fournie. Vérifiez à nouveau la conversation avant de l’exporter.
+
 ![Milvago - Le tableau](/img/docs/fr/monitoring-conversations-03.png)
 
 ### La règle d'attribution des personnes
@@ -84,6 +86,8 @@ Ouvrir une conversation déplie un dialogue plein écran : résumé de l'échang
 ### Le détail d'un enregistrement
 
 Le détail ne concerne qu'un sens — un envoi **ou** une réponse — et son titre le nomme. Il réunit : horodatage, personne, poste, source (navigateur ou application locale), service et modèle, action, motif de refus le cas échéant, plateforme, nombre de caractères, catégories détectées, fichiers joints, révision de politique appliquée, URL, identifiants de conversation et de corrélation.
+
+La prévention des pertes de données (DLP) porte sur les messages envoyés au service d’IA. La conservation des réponses de l’assistant se règle séparément. Les paramètres de confidentialité de politiques antérieures peuvent masquer le texte de la copie conservée.
 
 Le texte conservé, s'il existe, s'affiche avec l'avis **« Cette lecture de contenu a été auditée. »** : toute consultation d'un texte stocké est tracée. Sans droit de lecture explicite, l'écran montre un encadré qui le dit au lieu d'un cadre vide.
 

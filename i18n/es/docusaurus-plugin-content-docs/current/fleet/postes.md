@@ -9,7 +9,7 @@ title: Dispositivos
 
 En la barra lateral, haga clic en **Parque > Dispositivos**. Requiere `devices.read` y no está disponible en consulta solo agregada.
 
-1. Con `installers.manage`, haga clic en **Descargar agente**, elija el ZIP de Windows o el RPM de Linux, instálelo, vuelva y actualice. Con `devices.manage`, apruebe un dispositivo pendiente cuando corresponda.
+1. Con `installers.manage`, haga clic en **Descargar agente**, elija el paquete para el sistema operativo, instálelo, vuelva y actualice. Con `devices.manage`, apruebe un dispositivo pendiente cuando corresponda.
 2. Abra un dispositivo y elija Detalles, política o, en Enterprise con `events.read`, herramientas locales. Cambie el grupo desde su etiqueta; la revisión se aplica en la próxima sincronización.
 3. Aprobar, revocar y eliminar requieren `devices.manage` y confirmación; la eliminación masiva informa los fallos por dispositivo.
 
@@ -60,7 +60,7 @@ Columnas de la tabla:
 
 Dos pantallas vacías distintas, que no dicen lo mismo:
 
-- ningún dispositivo en absoluto: « **Listo para su primer dispositivo** » — « Descargue el ZIP de Windows con el MSI, el script y el archivo de aprovisionamiento, o el RPM de Linux. El dispositivo aparece automáticamente tras la instalación y la conexión. »;
+- ningún dispositivo en absoluto: « **Listo para su primer dispositivo** » — « Descargue el agente para su sistema. El equipo inscrito aparece en el inventario cuando se conecta. »;
 - ningún dispositivo correspondiente a los filtros: « **Ningún dispositivo coincide** » — « Ajuste los criterios de búsqueda. »
 
 ## Descargar el agente
@@ -74,6 +74,8 @@ El botón « **Descargar el agente** » abre un diálogo de descarga solamente: 
    - aprobación según la red — « La aprobación depende de la red »: « Un dispositivo instalado desde una red autorizada informa de inmediato; los demás quedan pendientes de aprobación. »
 
 El diálogo ofrece **Windows ZIP** (una descarga con el MSI, el script de instalación y el JSON de aprovisionamiento de esta organización) y **Linux RPM** (servicio systemd para todo el equipo). Si su cuenta utiliza un segundo factor, el ZIP de Windows solo se entrega si ese factor se verificó en los últimos 5 minutos; de lo contrario, la consola lo vuelve a pedir y la descarga se reanuda automáticamente. Una cuenta sin segundo factor descarga directamente, y una clave API nunca puede descargar el ZIP. El RPM de Linux no pide una nueva verificación y aún contiene la clave de despliegue. Tras la instalación, el equipo se inscribe una sola vez y conserva su estado en una caché cifrada. La versión descargada aparece bajo la tarjeta.
+
+**macOS ZIP** requiere una sesión personal y un segundo factor verificado en los últimos cinco minutos. Cuando hay una versión verificada para esta edición, el ZIP contiene el instalador (`.pkg`) y el archivo `milvago-provision.json` de la organización actual. Mantenga el ZIP y el JSON privados. Si la consola indica que no hay una versión verificada, contacte con el administrador del servidor.
 
 El MSI incluido en cada ZIP de Windows es idéntico para todas las organizaciones; el JSON es específico de esta organización. Proteja el ZIP y el JSON. Rotar la clave invalida los archivos de aprovisionamiento Windows y RPM Linux anteriores, sin afectar a los equipos inscritos.
 
@@ -103,7 +105,7 @@ Las acciones de la ficha dependen del estado: « Aprobar » sobre un dispositivo
 | **Dominio declarado** | dominio de máquina declarado en la inscripción y su tipo (Active Directory, Entra ID, realm Linux), o ausente si el dispositivo no declaró ninguno — caso de los agentes anteriores a la versión 0.5.45 |
 | **Grupo** | etiqueta de asignación, detallada abajo |
 | **Colectores nativos** | Enterprise únicamente: estado de cada colector de inventario, versión, último éxito, árboles ignorados y modificaciones de la configuración gestionada detectadas |
-| **Extensiones de navegador** | presencia viva de la extensión por navegador, detallada abajo |
+| **Extensiones del navegador** | presencia viva de la extensión por navegador, detallada abajo |
 | **Estado** | En espera / Activo / Revocado |
 | **Última conexión** | marca de tiempo |
 
@@ -114,6 +116,10 @@ La línea Grupo se lee en dos tiempos. Cerrada, muestra la asignación actual �
 #### Las extensiones de navegador
 
 Un navegador se presenta **activo** solo si su extensión ha hablado con el agente recientemente; todo contacto más antiguo se fecha (« Silenciosa desde » con la fecha) en lugar de presentarse como presente. La regla separa dos situaciones que la columna Usuario no puede distinguir: una extensión desactivada por el usuario, y un dispositivo que sencillamente no usa herramientas de IA. A falta de todo señalamiento, la línea lee « Ninguna extensión señalada ».
+
+**Si falta su navegador**, abra el perfil que usa para trabajar. En la lista de extensiones del navegador, compruebe que Milvago esté instalado y habilitado. Si falta la extensión o el navegador muestra un error, indique al administrador el nombre del navegador, la versión y la hora de la comprobación. No adjunte paquetes de instalación, claves ni contenido de conversaciones.
+
+**Para administradores**, tras la siguiente sincronización, compare la **Última conexión** del dispositivo con el último contacto de la extensión. Si solo falta actividad en un navegador, revise su perfil administrado y la edición de la extensión. Si el dispositivo ha dejado de comunicarse, compruebe su aprobación y, si corresponde, la [conexión híbrida](../avance/connexion-hybride.md). Un contacto reciente por sí solo no confirma qué política aplicó el navegador.
 
 ### Política del dispositivo
 
@@ -143,6 +149,18 @@ Dos reglas de lectura, asumidas por la pantalla misma:
 A falta de observación, la pantalla lo enuncia: « Ninguna herramienta local señalada », y las observaciones del módulo de inventario aparecerán aquí.
 
 :::
+
+## Retirar definitivamente un dispositivo Linux
+
+Al desinstalar el RPM, el dispositivo sigue registrado en el servidor. Antes de retirarlo definitivamente, compruebe su identidad y su organización.
+
+1. Con el permiso `devices.manage`, seleccione **Revocar** y confirme. Compruebe que el estado sea **Revocado**. Esta identidad no se podrá volver a aprobar.
+2. Desinstale el agente si sigue instalado. Si el dispositivo está sin conexión, revóquelo ahora en el servidor y complete la desinstalación cuando vuelva a estar disponible.
+3. Con el permiso `audit.read`, compruebe en el [registro de auditoría](../administration/audit.md) que la entrada `device.revoked` corresponda al dispositivo y al administrador que realizó la operación.
+
+Cuando el dispositivo vuelve a estar en línea, aún puede establecer una conexión TLS. Si el agente sigue en ejecución, el servidor rechaza sus solicitudes de políticas con el código HTTP 401. Compruebe el estado del dispositivo y el registro de auditoría antes de investigar un problema de red. La revocación no desinstala el agente ni borra los datos locales.
+
+La revocación conserva el historial del dispositivo. Puede mantener la clave de despliegue de la organización. Una actualización habitual del RPM en el mismo dispositivo no requiere revocación.
 
 ## Aprobar, revocar, eliminar
 

@@ -9,6 +9,10 @@ Les garde-fous de Milvago se répartissent en quatre couches : **l'intégrité d
 
 ![Milvago - Mécanismes de sécurité](/img/docs/fr/introduction-securite-01.png)
 
+## Protection de la connexion de l’agent
+
+Le [pilote hybride](../avance/connexion-hybride.md) utilise TLS 1.3 pour l’enrôlement et le TLS mutuel pour les échanges suivants. Une clé de déploiement active permet d’enrôler plusieurs postes de la même organisation. Chaque poste utilise ensuite un certificat distinct. En cas de perte, indiquez à votre administrateur le poste à révoquer. Si un paquet d’installation a été divulgué, signalez l’organisation et la version du paquet sans transférer le fichier.
+
 ## Politiques signées et éphémères
 
 Tout ce qui pilote un poste est **signé côté serveur et vérifié côté agent** :
@@ -30,7 +34,7 @@ Tout ce qui pilote un poste est **signé côté serveur et vérifié côté agen
 - **Row-Level Security** : en Enterprise, chaque organisation n'accède qu'à ses lignes au niveau de la base — pas un filtrage applicatif ; l'isolation est prouvée par la suite de tests.
 - **RBAC par permissions vivantes** : les routes exigent des permissions vérifiées à chaque appel ; l'édition déclarée par le client n'accorde rien.
 - **Verrous de confidentialité** : noms de machines, lecture de conversation, découverte des domaines candidats — chaque route exige session valide, **MFA fraîche** et **motif écrit** ; le changement de confidentialité porte son motif et sa révision.
-- **Journal d'audit non purgable** : rétention de 730 jours appliquée par un déclencheur en base — aucun chemin de code, ni un rôle compromis, ne peut raccourcir la trace des actions.
+- Le [journal d’audit](../administration/audit.md) conserve les entrées de chaque organisation active pendant 730 à 1095 jours. Vérifiez la durée configurée avant de planifier un contrôle.
 - **Clés API hachées** (SHA-256, 256 bits de `crypto/rand`) et à autorité bornée (`keyOnly` pour le serveur MCP, lecture seule) ; expirations et révocations vérifiées à chaque appel.
 - **Contenu scellé** : tout texte conservé et tout secret durable passent par un chiffrement **AES-256-GCM** dont l'enveloppe porte sa propre version, liée au chiffré — une enveloppe réétiquetée ne peut pas ouvrir les octets avec une autre clé ; deux racines de clés distinctes séparent la rotation bon marché (sessions) du re-scellement (contenu).
 - **Ingestion défensive** : documents JSON stricts (champs inconnus refusés), bornes de taille, sanitisation de l'utilisateur OS (jamais le compte de service), validation Origin/CSRF côté console, limites de débit par poste et par route.

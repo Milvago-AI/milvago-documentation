@@ -49,6 +49,8 @@ Cada línea es una conversación, y la línea entera la abre — con un botón r
 | **Acción** | badge rojo « N bloqueados », badge ámbar « N redirigidos », si no, estado observado |
 | **Sensibilidad** | Enterprise únicamente (véase más abajo) |
 
+En un intercambio desde el navegador, el modelo y el esfuerzo de razonamiento pueden aparecer después del primer mensaje. Si el dispositivo estaba sin conexión, actualice la lista cuando vuelva a conectarse. Si aún falta un dato, es posible que el navegador no lo haya proporcionado. Revise la conversación antes de exportarla.
+
 ![Milvago - La tabla](/img/docs/en/monitoring-conversations-03.png)
 
 ### La regla de atribución de las personas
@@ -83,6 +85,8 @@ Abrir una conversación despliega un diálogo a pantalla completa: resumen del i
 ### El detalle de un registro
 
 El detalle solo concierne a un sentido — un envío **o** una respuesta — y su título lo nombra. Reúne: marca de tiempo, persona, dispositivo, fuente (navegador o aplicación local), servicio y modelo, acción, motivo de rechazo si lo hubiera, plataforma, número de caracteres, categorías detectadas, archivos adjuntos, revisión de política aplicada, URL, identificadores de conversación y de correlación.
+
+La prevención de pérdida de datos (DLP) controla los mensajes enviados al servicio de IA. La conservación de las respuestas del asistente se configura por separado. Las opciones de confidencialidad de políticas anteriores pueden enmascarar el texto de la copia almacenada.
 
 El texto conservado, si existe, se muestra con el aviso **« Esta lectura de contenido ha sido auditada. »**: toda consulta de un texto almacenado es trazada. Sin derecho de lectura explícito, la pantalla muestra un recuadro que lo dice en lugar de un marco vacío.
 

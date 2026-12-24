@@ -9,6 +9,10 @@ Las salvaguardas de Milvago se reparten en cuatro capas: **la integridad de las 
 
 ![Milvago - Mecanismos de seguridad](/img/docs/en/introduction-securite-01.png)
 
+## Protección de la conexión del agente
+
+La [prueba piloto híbrida](../avance/connexion-hybride.md) usa TLS 1.3 para el registro y TLS mutuo para los intercambios posteriores. Una clave de despliegue activa permite registrar varios dispositivos de la misma organización. Después, cada dispositivo usa un certificado distinto. Si pierde un dispositivo, indique al administrador cuál debe revocar. Si se ha divulgado un paquete de instalación, comunique la organización y la versión del paquete sin reenviar el archivo.
+
 ## Políticas firmadas y efímeras
 
 Todo lo que pilota un dispositivo está **firmado del lado del servidor y verificado del lado del agente**:
@@ -30,7 +34,7 @@ Todo lo que pilota un dispositivo está **firmado del lado del servidor y verifi
 - **Row-Level Security**: en Enterprise, cada organización solo accede a sus filas a nivel de base de datos — no un filtrado aplicativo; el aislamiento está probado por la suite de pruebas.
 - **RBAC por permisos vivos**: las rutas exigen permisos verificados en cada llamada; la edición declarada por el cliente no otorga nada.
 - **Bloqueos de confidencialidad**: nombres de máquinas, lectura de conversación, descubrimiento de los dominios candidatos — cada ruta exige sesión válida, **MFA reciente** y **motivo escrito**; el cambio de confidencialidad lleva su motivo y su revisión.
-- **Registro de auditoría no purgable**: retención de 730 días aplicada por un desencadenador en la base — ningún camino de código, ni un rol comprometido, puede acortar la traza de las acciones.
+- El [registro de auditoría](../administration/audit.md) conserva las entradas de cada organización activa entre 730 y 1095 días. Compruebe el plazo configurado antes de planificar una revisión.
 - **Claves API con hash** (SHA-256, 256 bits de `crypto/rand`) y de autoridad acotada (`keyOnly` para el servidor MCP, solo lectura); expiraciones y revocaciones verificadas en cada llamada.
 - **Contenido sellado**: todo texto conservado y todo secreto durable pasan por un cifrado **AES-256-GCM** cuyo sobre lleva su propia versión, ligada al cifrado — un sobre reetiquetado no puede abrir los bytes con otra clave; dos raíces de claves distintas separan la rotación barata (sesiones) del re-sellado (contenido).
 - **Ingestión defensiva**: documentos JSON estrictos (campos desconocidos rechazados), límites de tamaño, sanitización del usuario OS (nunca la cuenta de servicio), validación Origin/CSRF del lado de la consola, límites de tasa por dispositivo y por ruta.

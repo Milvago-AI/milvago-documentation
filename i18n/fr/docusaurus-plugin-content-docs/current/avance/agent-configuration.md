@@ -5,6 +5,8 @@ title: Configuration de l'agent
 
 # Configuration de l'agent (Windows / Linux)
 
+Cette page concerne les installations Windows et Linux. Pour la disponibilité sur macOS et Safari, consultez [Installation des composants](../installation/composants.md#macos).
+
 L'agent se configure par un fichier **TOML**, `milvago.toml`, écrit par l'installateur et édité par l'administrateur. Il est **réglé en quelques secondes, sans redémarrer le service** : le fichier est relu au plus une fois toutes les 5 secondes.
 
 ![Milvago - Configuration de l'agent (Windows / Linux)](/img/docs/fr/fleet-postes-03.png)
@@ -15,6 +17,8 @@ L'agent se configure par un fichier **TOML**, `milvago.toml`, écrit par l'insta
 2. Modifiez le fichier `milvago.toml` à ce chemin, sans changer ses droits d’accès.
 3. Enregistrez le fichier : ne redémarrez pas le service.
 4. Attendez au plus cinq secondes, puis vérifiez `agent.log` dans le répertoire voisin `logs` pour confirmer l’application de la configuration ou lire l’erreur.
+
+Utilisez un fichier de configuration régulier UTF-8 de **64 Kio** au maximum. Les liens symboliques sont refusés. Un fichier illisible ou invalide applique les valeurs par défaut documentées et inscrit la raison dans le journal.
 
 ## Où se trouve le fichier
 
@@ -83,6 +87,10 @@ Cette file principale réunit les événements historiques et Shadow AI. Elle ne
 
 Quand l'un des plafonds est atteint, l'agent refuse le nouvel événement et ne l'acquitte pas. Une réduction de plafond ne supprime pas les événements déjà en file : leur livraison continue jusqu'à ce que la file revienne sous la nouvelle limite.
 
+Si un poste est hors ligne lorsque vous désactivez puis réactivez la conservation, la nouvelle autorisation s’applique aux nouveaux événements. Au prochain rafraîchissement de la politique, l’agent retire de la file le texte des requêtes et des réponses ainsi que les noms de fichiers enregistrés sous la révision précédente. Les métadonnées des événements peuvent encore être transmises si la collecte est activée.
+
+Les événements de navigation et les entrées du journal DLP ont des autorisations d’envoi distinctes. Si vous suspendez un des deux, ses entrées restent en attente et l’autre peut continuer à transmettre. L’envoi reprend après vérification d’une politique qui l’autorise. Suspendre la collecte du navigateur met aussi en attente les informations reçues après l’événement, comme le modèle utilisé ou l’identifiant de conversation.
+
 Pour augmenter la file à 20000 événements et 16 Mio, et garder des journaux de 20 Mio avec 10 archives, fusionnez les valeurs suivantes dans les sections existantes ; ne dupliquez ni `[queue]` ni `[logging]` :
 
 ```toml
@@ -120,6 +128,30 @@ Les valeurs impossibles (niveau inconnu, taille hors bornes, rétention > 20) ne
 **`allow_private_ca` ne désactive jamais la vérification.** Le nom de serveur et la validité du certificat restent vérifiés, le magasin de certificats Windows n'est pas touché, la confiance du navigateur non plus. Une autorité déclarée mais illisible est une **erreur qui bloque l'appel** — jamais un repli silencieux vers une connexion non vérifiée. Un fichier présent sur le disque mais non demandé (`allow_private_ca = false`) est ignoré.
 
 `system_store` élargit la confiance autrement : activé, l'agent fait aussi confiance à chaque autorité que les administrateurs de la machine ont installée dans le magasin système — par exemple une autorité d'inspection TLS déployée par stratégie de groupe — en plus des autorités publiques. Il reste **désactivé par défaut** : cet élargissement de la confiance à toute autorité installée par un administrateur de la machine ne revient qu'à un administrateur d'en décider. La vérification n'est jamais désactivée, quel que soit ce réglage.
+
+L’agent charge l’autorité déclarée lors de la lecture de la configuration. Le remplacement du fichier PEM prend effet pour les nouveaux clients à la prochaine actualisation, sous cinq secondes. Les connexions TLS déjà ouvertes conservent leur configuration de confiance.
+
+Un proxy qui termine la connexion TLS peut lire les identifiants de l’appareil et les événements collectés, y compris les prompts et réponses conservés. Si ces données doivent rester confidentielles vis-à-vis du proxy, excluez de l’inspection HTTPS le nom d’hôte du serveur utilisé par l’agent et vérifiez le trajet avec votre équipe réseau. L’ajout d’une autorité de certification n’active ni le TLS mutuel ni un échange de clés post-quantique.
+
+**Les paquets à profil hybride strict sont en cours de validation.** Pour ces paquets, `system_store` et `allow_private_ca` ne changent pas la racine de confiance du canal de l’agent. Excluez de l’inspection TLS les deux adresses HTTPS, celle de l’enrôlement et celle du fonctionnement courant. Si un proxy est nécessaire, vérifiez qu’il autorise CONNECT vers les deux destinations. Consultez [Vérifier la connexion hybride de l’agent](connexion-hybride.md).
+
+Si le poste refuse le certificat racine du canal hybride, vérifiez d’abord son horloge. Demandez à l’administrateur qui a préparé le paquet de vérifier que le certificat racine est en cours de validité, autosigné avec ML-DSA-87 et autorisé à signer des certificats (`keyCertSign`). Si la racine a changé, obtenez un paquet signé pour la nouvelle autorité avant de réessayer. Conservez la clé du poste et son état chiffré.
+
+Quand plusieurs postes demandent simultanément une politique signée, le serveur peut répondre `503 policy_pending`. L’agent hybride réessaie automatiquement jusqu’à cinq fois dans le délai initial. Si le problème persiste, vérifiez la file de signature et échelonnez les nouvelles installations. Une panne temporaire ne prolonge pas la validité de la politique en cache. Un refus d’autorisation invalide ce cache.
+
+Avant de réinstaller un poste déjà authentifié par certificat, vérifiez que le serveur et l’agent prennent tous deux en charge **Ed25519 et ML-DSA-87** pour les confirmations de réinstallation. L’agent hybride conserve son identité si la confirmation manque, est invalide ou concerne une autre demande. Conservez l’état chiffré et la clé du poste. Vérifiez que le paquet provient de la même organisation et que sa clé de déploiement est toujours active.
+
+La clé de déploiement de l’organisation reste distincte de la clé du poste. Sous Windows, conservez l’état protégé de l’agent sur le poste d’origine. Sous Linux, chaque service utilisant le TLS mutuel doit accéder via systemd au même secret aléatoire de 32 octets propre à ce poste. Vérifiez le nom du secret (`milvago-community-device-key` ou `milvago-commercial-device-key` pour Enterprise) et le mode `0400` du fichier. Ne copiez jamais ce secret sur un autre poste.
+
+Après une installation Linux depuis l’archive, vérifiez `milvago-browser.service` en Community ou `milvago-commercial.service` en Enterprise. L’administrateur doit fournir séparément le secret chiffré. Vérifiez son nom dans l’unité de l’agent et son accessibilité pour le compte de service. Le démarrage du service ne suffit pas à confirmer le fonctionnement du TLS mutuel. Vérifiez que le poste a contacté le serveur avec son certificat.
+
+Pour une installation Linux par **RPM**, vérifiez `milvago-community.service` en Community ou `milvago-commercial.service` en Enterprise. Exécutez `systemctl is-active` suivi du nom de l’unité après la mise à niveau, puis après le redémarrage. Vérifiez le dernier contact du poste et la révision de la politique dans la console.
+
+Si le filtre de modèles Enterprise est installé sur Rocky Linux 9, vérifiez aussi `milvago-model-filter.service`. Même si le service est actif, utilisez `ss -xl` pour confirmer que `filter-commercial.sock` et `filter-review.sock` sont en écoute sous `/run/milvago-filter/`. Si l’un des deux manque, consultez le journal du service et les refus SELinux. Laissez SELinux en mode strict. Vérifiez l’application de la politique dans le navigateur avec un cas de test autorisé avant de considérer le poste comme protégé.
+
+Si le TLS mutuel cesse de fonctionner après un redémarrage, vérifiez que chaque service charge toujours le secret d’origine du poste via `LoadCredentialEncrypted=` et que le fichier fourni appartient au compte du service. Un nouveau secret ne peut pas déchiffrer la clé privée existante. En cas de perte du secret, conservez l’état chiffré et suivez la [procédure de remplacement du certificat](../administration/deploiement.md). Exécutez les deux commandes de récupération sous le même compte de service, avec accès au même secret de remplacement.
+
+En Enterprise, si l’agent signale `native proof exceeds transport budget`, réduisez la taille de la politique appliquée au poste et publiez une nouvelle révision. La limite de 512 Kio inclut la politique encodée, son profil signé et la place réservée à la preuve du catalogue. L’agent refuse la nouvelle révision. La politique précédente conserve sa durée de validité initiale.
 
 ## `[network]` — proxy sortant et écoute locale
 
@@ -171,9 +203,17 @@ C'est alors l'outil de déploiement qui possède les versions : détectez le pro
 
 ## Auto-mise à jour (Linux, installation par archive)
 
-Pour une installation faite avec l'archive et `install-browser.sh` — pas le RPM —, l'auto-mise à jour de l'agent est appliquée par un **applicateur de mise à jour racine** (`<service>-updater.service`), démarré par `<service>-updater.path` dès que l'agent dépose une demande de mise à jour. Cet applicateur ne fait confiance qu'à `/etc/<nom>/release.json` — écrit par l'installateur à partir du fichier de provisionnement (clé publique de mise à jour et origine du serveur). L'agent lui-même reste sans privilège : il ne peut ni remplacer son propre binaire ni modifier cette ancre.
+Pour les installations par archive, `install-browser.sh` crée un service de mise à jour privilégié. Quand l’agent demande une mise à jour, systemd lance `milvago-browser-updater.service` en Community ou `milvago-commercial-updater.service` en Enterprise. Le gestionnaire de paquets prend en charge les mises à jour des **RPM**.
 
-Une installation faite avec une version d'`install-browser.sh` antérieure à ce changement ne se met pas à jour elle-même : réinstallez une fois avec le nouveau script pour créer ces unités systemd. Les installations faites par le paquet **RPM** continuent d'être mises à jour par le gestionnaire de paquets, sans changement.
+L’installateur enregistre l’adresse du serveur et la clé publique de mise à jour dans `release.json` et la clé publique de politique de l’organisation dans `organization.pub`. Les deux fichiers appartiennent à root dans `/etc/milvago-browser` ou `/etc/milvago-commercial`. L’agent sans privilèges ne peut pas les modifier. Pour le mTLS, vérifiez que l’agent et le service de mise à jour chargent le même secret chiffré de l’appareil avec `LoadCredentialEncrypted=`.
+
+En mode hybride strict, le service de mise à jour vérifie le rôle de l’exécutable Linux, son édition, sa version, les identités des extensions et les clés de confiance intégrées avant le remplacement. Si ce contrôle échoue, conservez la version actuelle et vérifiez que l’archive correspond au déploiement. Si les unités ou les fichiers de confiance manquent sur une ancienne installation, utilisez l’installateur de confiance actuel de l’organisation et préservez l’état et le secret de l’appareil. Ne reconstituez jamais ces fichiers à partir de données que l’agent peut modifier.
+
+Si le téléchargement est interrompu, l’agent continue de fonctionner avec sa version actuelle. L’événement d’audit `update.download` indique que le serveur a autorisé le téléchargement. Pour confirmer l’installation, vérifiez la version signalée par l’appareil après le redémarrage du service. Le service de mise à jour autorise une tentative par heure au maximum. Rétablissez la connexion et conservez l’enrôlement. Si l’appareil signale toujours l’ancienne version après la tentative suivante, consultez le journal avec `journalctl -u` suivi du nom de l’unité indiqué ci-dessus.
+
+Si systemd refuse le redémarrage pendant la mise à jour du binaire, le programme de mise à jour Linux tente de restaurer l’exécutable précédent. La politique de redémarrage du service s’applique ensuite. Vérifiez l’état du service, les journaux et la version déclarée avant de réessayer. Si l’agent s’arrête après que systemd a accepté le redémarrage, le retour arrière automatique n’est pas garanti. Conservez l’enrôlement et contactez votre administrateur si le service reste indisponible.
+
+Lors de la désinstallation d’un RPM qui inclut le nouveau script de nettoyage, vérifiez les manifestes des navigateurs. Le script supprime les manifestes inchangés qui appartiennent au paquet. Il conserve les fichiers modifiés, les liens et les manifestes d’une autre installation. Avant de retirer un fichier restant, vérifiez quelle installation l’utilise.
 
 ## Dérive des stratégies navigateur (Windows)
 

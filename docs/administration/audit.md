@@ -18,12 +18,24 @@ Access requires the `audit.read` permission — among the built-in roles, only t
 
 ## The table
 
-Every row carries five columns: **Date**, **Actor**, **Action** (dotted code, such as `directory.update` or `member.role`), **Target** (technical identifier, in monospace font), and **Reason** — the written reason that authorized a privacy change or an identity reveal, empty for every other action. When empty, the screen reads "No actions logged"; the "Refresh" button reloads the list.
+Select the affected organization and refresh the log. It shows up to 200 actions, most recent first. Compare **Date**, **Actor**, **Action** and **Target**. **Reason** appears when the action includes a written explanation, such as a certificate replacement. An older action can fall outside this list while still being retained.
+
+| Action | What it confirms |
+| --- | --- |
+| `deployment_key.rotate` | Deployment key created or replaced |
+| `deployment_key.revoke` | Deployment key revoked |
+| `device.revoked` | Device revoked |
+| `device.certificate.stage` | Certificate prepared for enrollment or renewal. Check for activation on the same device. |
+| `device.certificate.recover` | Replacement certificate issued. Confirm that the device reconnects. |
+| `device.certificate.activate` | Device certificate activated on the server. Check the next policy synchronization. |
+| `privacy.content_key.rotated` | New content key activated |
+| `vault.discovery.rewrapped` | A batch of private discovery data migrated |
+| `vault.migration.complete` | Vault migration finished for the key version in **Target** |
 
 ![Milvago - The table](/img/docs/en/administration-audit-01.png)
 
-## Append-only, by construction
+## Audit retention
 
-The line under the title says it: "Append-only server log." It is not an interface policy, it is a database trigger: any change or deletion of an audit row is refused by PostgreSQL itself, hence unavoidable even by a compromised runtime role. An administrator cannot shorten the trace of their own actions.
+The database prevents edits to existing entries. For an active organization, scheduled cleanup removes entries only after the configured retention period. In Enterprise, deleting an organization also removes its log.
 
-**Retention** follows the same principle: the 730-day floor is engraved in the trigger, not in a setting. The automatic purges only touch rows older than that floor — retention is not configurable, and that is the purpose.
+To check the retention period, read `audit_retention_days` in `GET /api/settings`. The default is 730 days. The settings API accepts 730 to 1095 days with `settings.manage`. Shortening retention requires a signed-in person and recent MFA.

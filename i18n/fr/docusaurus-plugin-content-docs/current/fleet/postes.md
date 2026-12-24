@@ -13,7 +13,7 @@ La ligne d'information sous le titre fixe le périmètre de l'agent, selon l'éd
 
 Dans la barre latérale, cliquez sur **Parc**, puis sur **Postes**. Il faut `devices.read` et une organisation qui n’est pas en consultation agrégée seule.
 
-1. Avec `installers.manage`, cliquez sur **Télécharger l’agent**, choisissez **Windows ZIP** ou **Linux RPM**, puis installez le paquet sur le poste. Revenez dans **Parc > Postes**, cliquez sur **Actualiser** et approuvez le poste s’il est en attente : il devient actif, ou reste en attente selon la règle d’enrôlement.
+1. Avec `installers.manage`, cliquez sur **Télécharger l’agent**, choisissez le paquet correspondant au système du poste, puis installez le paquet sur le poste. Revenez dans **Parc > Postes**, cliquez sur **Actualiser** et approuvez le poste s’il est en attente : il devient actif, ou reste en attente selon la règle d’enrôlement.
 2. Cliquez sur le nom d’un poste pour ouvrir sa fiche, puis sur **Informations**, **Politique du poste** ou, en Enterprise avec `events.read`, **Outils locaux**. Pour changer de groupe, cliquez sur l’étiquette de groupe (ou **Aucun groupe**) puis sur le groupe cible; la nouvelle révision est appliquée à la prochaine synchronisation.
 3. Avec `devices.manage`, cliquez sur **Approuver**, **Révoquer** ou **Supprimer**, puis confirmez. Pour supprimer plusieurs postes, cochez-les dans la liste puis cliquez sur **Supprimer (N)** et confirmez; les éventuels échecs sont indiqués poste par poste.
 
@@ -60,7 +60,7 @@ Colonnes du tableau :
 
 Deux écrans vides distincts, qui ne disent pas la même chose :
 
-- aucun poste du tout : « **Votre premier poste vous attend** » — « Téléchargez le ZIP Windows contenant le MSI, son script et le fichier de provisionnement, ou le RPM Linux. Le poste apparaît automatiquement après installation et connexion. » ;
+- aucun poste du tout : « **Votre premier poste vous attend** » — « Téléchargez l’agent correspondant à votre système. Le poste inscrit apparaît dans le parc après sa connexion. » ;
 - aucun poste correspondant aux filtres : « **Aucun poste ne correspond** » — « Modifiez les critères de recherche. »
 
 ## Télécharger l'agent
@@ -74,6 +74,8 @@ Le bouton « **Télécharger l'agent** » ouvre un dialogue de téléchargement 
    - approbation selon le réseau — « Un poste installé depuis un réseau autorisé transmet immédiatement ; les autres restent en attente d'approbation. »
 
 Le dialogue propose **Windows ZIP** (un téléchargement réunissant le MSI, le script d’installation et le JSON de provisionnement de cette organisation) et **Linux RPM** (service systemd pour tout le poste). Si votre compte utilise un second facteur, le ZIP Windows n'est fourni que si ce facteur a été vérifié dans les 5 dernières minutes ; sinon, la console le redemande, puis le téléchargement reprend automatiquement. Un compte sans second facteur télécharge directement, et une clé API ne peut jamais télécharger le ZIP. Le RPM Linux ne demande pas de nouvelle vérification et porte encore la clé de déploiement. Après installation, le poste s’inscrit une seule fois et conserve son état dans un cache chiffré. La version téléchargée est indiquée sous la tuile.
+
+**macOS ZIP** exige une session personnelle et une vérification du second facteur datant de moins de cinq minutes. Lorsqu’une version vérifiée est disponible pour cette édition, le ZIP contient l’installeur (`.pkg`) et le fichier `milvago-provision.json` de l’organisation courante. Gardez le ZIP et le JSON confidentiels. Si la console indique qu’aucune version vérifiée n’est disponible, contactez l’administrateur du serveur.
 
 Le MSI inclus dans chaque ZIP Windows est identique pour toutes les organisations ; le JSON de provisionnement est propre à cette organisation. Protégez le ZIP et le JSON. La rotation de la clé invalide les anciens fichiers de provisionnement Windows et les RPM Linux, sans toucher aux postes déjà inscrits.
 
@@ -115,6 +117,10 @@ La ligne Groupe se lit en deux temps. Fermée, elle montre l'affectation courant
 
 Un navigateur est présenté **actif** seulement si son extension a parlé à l'agent récemment ; tout contact plus ancien est daté (« Silencieuse depuis » avec la date) plutôt que présenté comme présent. La règle sépare deux situations que la colonne Utilisateur ne peut pas distinguer : une extension désactivée par l'utilisateur, et un poste qui ne sert simplement pas d'outils d'IA. À défaut de tout signalement, la ligne lit « Aucune extension signalée ».
 
+**Si votre navigateur manque à la liste**, ouvrez votre profil professionnel. Dans la liste des extensions du navigateur, vérifiez que Milvago est installé et activé. Si l’extension manque ou si le navigateur signale une erreur, indiquez à votre administrateur le nom du navigateur, sa version et l’heure du contrôle. Ne joignez ni paquet d’installation, ni clé, ni contenu de conversation.
+
+**Pour les administrateurs**, après la prochaine synchronisation, comparez le **Dernier contact** du poste à celui de l’extension. Si un seul navigateur reste silencieux, vérifiez son profil géré et l’édition de l’extension. Si le poste lui-même ne communique plus, vérifiez son approbation et, le cas échéant, la [connexion hybride](../avance/connexion-hybride.md). Un contact récent ne suffit pas à confirmer la politique appliquée par le navigateur.
+
 ### Politique du poste
 
 L'onglet porte la **dérogation du poste** à la politique de l'organisation — ou à celle de son groupe. L'éditeur est le même que celui de [Shadow AI](../administration/shadow-ai.md), restreint aux sections qu'un poste peut écraser : **Enrôlement & collecte**, **Services**, **Protections**, **Masquage local**, et en Enterprise **Sensibilité des usages**. Les sections laissées en héritage suivent le groupe s'il existe, sinon l'organisation — la case « Hériter » nomme l'écran dont la section est héritée.
@@ -143,6 +149,18 @@ Deux règles de lecture, assumées par l'écran lui-même :
 À défaut d'observation, l'écran l'énonce : « Aucun outil local signalé », et les observations du module d'inventaire apparaîtront ici.
 
 :::
+
+## Retirer définitivement un poste Linux
+
+La désinstallation du RPM laisse le poste inscrit sur le serveur. Avant son retrait définitif, vérifiez l’identité du poste et son organisation.
+
+1. Avec le droit `devices.manage`, sélectionnez **Révoquer** et confirmez. Vérifiez que le poste porte la mention **Révoqué**. Cette identité ne pourra plus être approuvée.
+2. Désinstallez l’agent s’il est encore présent. Si le poste est hors ligne, révoquez-le dès maintenant sur le serveur et terminez la désinstallation quand il sera accessible.
+3. Avec le droit `audit.read`, vérifiez dans le [journal d’audit](../administration/audit.md) que l’entrée `device.revoked` correspond au poste et à l’administrateur qui a effectué l’opération.
+
+Quand le poste revient en ligne, il peut encore établir une connexion TLS. Si l’agent fonctionne toujours, le serveur refuse ses demandes de politique avec le code HTTP 401. Vérifiez le statut du poste et le journal d’audit avant de rechercher un problème réseau. La révocation ne désinstalle pas l’agent et n’efface pas les données locales.
+
+La révocation conserve l’historique du poste. Vous pouvez garder la clé de déploiement de l’organisation. Une mise à niveau habituelle du RPM sur le même poste ne nécessite aucune révocation.
 
 ## Approuver, révoquer, supprimer
 

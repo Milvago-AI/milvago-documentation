@@ -58,3 +58,23 @@ Any account with `settings.manage` sees the **Publisher sharing** panel. It lets
 Previews and statuses are reserved for the instance owner.
 
 See [Connect to the publisher service](../avance/service-editeur.md) for server configuration.
+
+## Before enabling the organization vault
+
+Back up the database and test recovery in an isolated environment. Stop older services that can write to the database. Use your secret manager to provide the same `MILVAGO_VAULT_KEY` to the migration service and all server processes. Generate 32 random bytes, encode them in Base64 and keep a separate backup. Never reuse a deployment key or an existing content key.
+
+Keep the wrapping key separate from the keys used for signing, historical reports and the recovery journal. Before retiring a legacy content key, check the retention period for private discovery data and test the oldest backup you still need. The rotation counter alone does not confirm that all retained data can be read without that key.
+
+After activation, the server refuses to start if the wrapping key is missing or incorrect. If this happens, restore the original secret and check access to it before restarting the services. Keep legacy keys available during migration and for older backups.
+
+## Rotate the content encryption key
+
+The **Content encryption key** panel appears when the server uses the organization vault and you have `settings.manage`. Check the selected organization and the current key version. Rotation preserves your deployment key, aliases and enrolled devices.
+
+1. Check that the database backup and a separate backup of the wrapping key are recoverable.
+2. Enter a reason of at least eight characters. Select **Rotate content key**. The server requires MFA verified within five minutes and records the reason in the audit log.
+3. Refresh the panel. New writes use the new key immediately. The server re-encrypts existing values in batches. The counter shows values changed during this rotation. You can rotate again once processing finishes.
+
+In both Community and Enterprise, if private discovery data still uses an earlier key, run the server migration service again with the same vault key and the original content keys. The service resumes from the last committed batch. Leave the application account’s database permissions unchanged. Refresh the panel after the next maintenance cycle and check that processing has finished. If you shortened retention, check that the scheduled purge has processed older observations before you retire any key.
+
+If progress stalls for ten minutes, check the maintenance and database logs. Keep the previous keys. Recovery requires the matching database, wrapping key and any legacy content keys. Replacing a lost wrapping key with a new one cannot recover the contents.

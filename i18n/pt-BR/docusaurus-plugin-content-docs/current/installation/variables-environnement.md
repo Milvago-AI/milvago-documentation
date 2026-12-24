@@ -58,6 +58,11 @@ Toda a configuração do servidor passa pelo ambiente: o console nunca lê uma d
 | --- | --- |
 | `MILVAGO_INSTALLER_DIRECTORY` | diretório dos MSI e manifestos servidos aos dispositivos; as atualizações se servem ao lado dos instaladores |
 | `MILVAGO_UPDATE_PUBLIC_KEY` | chave de verificação dos manifestos de atualização (32 bytes base64), separada da chave de assinatura das políticas |
+| `MILVAGO_HYBRID_CONFIG` | Caminho absoluto do arquivo privado de configuração do canal híbrido da API. Restrinja a leitura à conta de serviço. Use apenas em testes isolados até validar cada plataforma de destino. |
+| `MILVAGO_AGENT_CHANNEL_MODE` | Com `MILVAGO_HYBRID_CONFIG`, o modo padrão é `strict`. A API pública recusa as solicitações dos agentes com o código HTTP 403. Use o endereço de registro híbrido e depois o de TLS mútuo. Defina `strict` explicitamente para impedir a inicialização se faltar a configuração. Use `migration` somente enquanto os agentes antigos precisarem da API pública. Os dois modos exigem o arquivo. Se omitir as duas variáveis, o serviço anterior continuará ativo. |
+| `MILVAGO_PUBLISHER_V2` | Chaves públicas Ed25519 e SLH-DSA para verificar os pacotes assinados. Obrigatórias quando a API híbrida distribui instaladores. Use o mesmo valor de confiança no servidor e na compilação do agente. |
+| `MILVAGO_PREVIOUS_UPDATE_PUBLIC_KEY` | Chave pública de atualização anterior, somente durante uma transição planejada. Exige a chave ativa e as chaves independentes do editor. |
+| `MILVAGO_VAULT_KEY` | Chave de encapsulamento do cofre compartilhada pelos processos do servidor, 32 bytes aleatórios em Base64. Consulte [Antes de ativar o cofre](../administration/confidentialite.md). |
 | `MILVAGO_SETUP_TOKEN` | token de uso único com no mínimo 32 caracteres que abre o assistente de [primeira instalação](premiere-installation.md) enquanto `BOOTSTRAP_EMAIL` está vazia; o servidor guarda apenas sua impressão SHA-256, nunca registrada em log |
 | `MILVAGO_SHADOW_METRICS` | fecha `GET /api/shadow/metrics` na instância se `0`/`false`/`off`/`no`; aberto por padrão |
 | `MILVAGO_MCP` | fecha o servidor MCP Enterprise se `0`/`false`/`off`/`no`; servido por padrão (a ausência da variável é o estado normal) |
@@ -69,9 +74,26 @@ Toda a configuração do servidor passa pelo ambiente: o console nunca lê uma d
 | `MILVAGO_OTEL_HTTP_HOSTS` | hosts HTTP OTLP autorizados, separados por vírgulas; cada entrada é validada estritamente (host apenas, sem usuário, caminho, requisição nem fragmento) |
 | `MILVAGO_EXPORT_CA_FILE` | arquivo PEM (≤ 1 MB) de autoridades raiz para os destinos de exportação; deve conter pelo menos um certificado explorável |
 
+## Trocar a chave de atualização em um ambiente de teste híbrido
+
+Mantenha as chaves do editor durante a operação. Informe a nova chave pública em `MILVAGO_UPDATE_PUBLIC_KEY` e a chave pública ainda reconhecida pelos agentes antigos em `MILVAGO_PREVIOUS_UPDATE_PUBLIC_KEY`. A chave anterior permite apenas anunciar a nova chave até o vencimento do anúncio assinado. Novas versões exigem a assinatura da chave ativa. Os dois documentos também exigem as assinaturas do editor.
+
+Verifique se um dispositivo piloto aceita a nova versão. Remova a chave anterior quando todos os dispositivos tiverem adotado a nova chave. Um dispositivo que perdeu a transição precisa de um pacote de confiança com a chave atual. A chave de implantação da organização permanece a mesma. Mantenha offline as chaves privadas de atualização e do editor.
+
+No macOS, o instalador com privilégios também verifica a chave de atualização na configuração local protegida. Prepare um novo pacote de confiança se essa chave mudar. O servidor exige um manifesto dos componentes assinado para cada arquitetura de Mac. Se a prova estiver ausente ou for incompatível, a atualização será bloqueada.
+
 ## Funcionalidades do Keycloak a desativar
 
 "O Milvago desativa no Keycloak as funcionalidades que não usa e que um cliente que se registra sozinho poderia ativar para obter tokens sem endereço de redirecionamento: `KC_FEATURES_DISABLED=device-flow,ciba,token-exchange-standard`. Um provedor de identidade existente que atenda ao Milvago deve aplicar o mesmo ajuste."
+
+## Verificar o login após atualizar o Keycloak
+
+Com o [Keycloak 26.8.2](https://www.keycloak.org/docs/26.8.2/upgrading/), uma conta existente com segundo fator pode receber o erro HTTP 503 depois que o usuário digita a senha correta. Se o Keycloak registrar o erro HTTP 401 na API de administração, verifique o cliente de serviço antes de alterar as credenciais do usuário.
+
+1. No console de administração do Keycloak, selecione o domínio afetado. Abra **Clients**, selecione `milvago-management` ou o cliente de serviço definido por `OIDC_ADMIN_CLIENT_ID` e abra **Client scopes**.
+2. Confirme que o cliente é confidencial, usa uma conta de serviço e tem o login interativo desativado. Atribua o escopo integrado `kc-admin-api` como padrão apenas a esse cliente. Preserve as configurações de `milvago-console` e os padrões do domínio.
+3. Repita a verificação em cada domínio de organização afetado. Se o Enterprise criar domínios separados, use o instalador da mesma versão para atualizar `milvago-provisioner` em `master`. Mantenha apenas a função `create-realm`.
+4. Assim que o serviço obtiver um novo token, faça login em um navegador sem cookie de dispositivo confiável. Valide o segundo fator, abra o registro de auditoria, saia e entre novamente. Verifique os eventos `session.login` e `session.logout`. Mantenha o segundo fator ativado durante todo o procedimento.
 
 ## As recusas de inicialização são salvaguardas
 

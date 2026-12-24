@@ -8,7 +8,7 @@ title: Components
 ## Installation path
 
 1. Deploy the Milvago server, then open the console with an administrator account.
-2. In **Administration → Settings**, set and confirm the public HTTPS URL that agents will carry.
+2. In **Administration → Settings**, confirm the public HTTPS URL. For a [hybrid pilot](../avance/connexion-hybride.md), also check the separate enrollment and service addresses before installing the agent.
 3. Open **Fleet → Devices** and select **Download agent** to obtain the package for your edition.
 4. Install that package on the device, then distribute the browser-specific extension through your enterprise policy.
 5. Return to **Fleet → Devices**: approve the device if it is pending and check its last contact and browser extensions.
@@ -38,6 +38,14 @@ In both editions, **known platforms** report presence on a reached platform, nev
 The Enterprise factory catalog covers **nine providers**. Model controls and usage sensitivity are also reserved for Enterprise.
 
 :::
+
+## macOS
+
+The Community and Enterprise consoles offer **macOS ZIP** when the administrator has staged a verified release for that edition. The ZIP includes the installer and the organization’s provisioning file. Native installation, enrollment and Safari support still await qualification for production.
+
+Open an approved Mac in **Fleet → Devices** to check the agent version sent in its latest heartbeat. When the device qualifies for an update campaign, its details also show the offered version. For each browser, the extensions section shows the last version observed in the past 24 hours and when it was observed. A closed browser can stop reporting. Open the browser with the extension enabled to obtain a fresh observation.
+
+Installing a browser extension or configuring an HTTP proxy on a Mac does not establish Milvago protection. Use the operating-system and browser combinations listed in [Technical architecture](../introduction/architecture.md#supported-browsers) when planning a deployment.
 
 ## Windows agent
 

@@ -52,4 +52,4 @@ Un compte seul obligeait à rouvrir chaque machine pour savoir laquelle interven
 
 ![Milvago - Postes concernés](/img/docs/fr/monitoring-ai-applications-03.png)
 
-Ce que cette page ne dit pas : elle ne déduit pas d'usage d'une présence. Un outil signalé, puis supprimé du poste, disparaît de la liste au signalement suivant — son historique reste dans les conversations.
+Un rapport peut ne couvrir qu’une partie de l’inventaire. Quand le serveur accepte un rapport, il retire de l’inventaire de ce poste les observations de plus de 48 heures. Une application récemment désinstallée peut donc rester visible. Si le poste est hors ligne, vérifiez la date de son dernier rapport avant d’interpréter la liste.

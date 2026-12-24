@@ -13,6 +13,7 @@ This section gathers what concerns operators and integration, after the discover
 - [Demo instance](demo-instance.md) — `MILVAGO_DEMO_READONLY` and `MILVAGO_DEMO_MCP_KEY`, the stack, the four read-only layers.
 - [Connect to the publisher service](service-editeur.md) — `MILVAGO_PUBLISHER_*` variables and choices available in the console.
 - [Agent configuration](agent-configuration.md) — the `milvago.toml` file under Windows and Linux, parameter by parameter.
+- [Verify the hybrid agent connection](connexion-hybride.md) — enrollment, mutual TLS and troubleshooting.
 - [SSO (Google / Microsoft Entra ID)](sso.md) — Keycloak identity brokering, linking at first login, domain or tenant restriction.
 
 ![Milvago - Content](/img/docs/en/avance-index-01.png)

@@ -55,9 +55,13 @@ Cette section n'existe qu'au niveau de l'organisation : ni un groupe, ni un post
 
 ### Collecte navigateur
 
-- **Activer la collecte** — les usages dans le navigateur. La désactivation arrête les nouvelles collectes.
+- **Activer la collecte** — les usages dans le navigateur. Les postes cessent de collecter dès qu’ils reçoivent la politique mise à jour.
 - **Conserver le texte des requêtes et réponses** — « Désactivé par défaut. L'activation exige un second facteur vérifié à l'instant, jamais une clé d'API. La lecture nécessite une autorisation distincte. » La console redirige alors vers la vérification du second facteur et rejoue le changement au retour. La conservation des textes est bornée par « Conservation des textes (jours) », de 1 à 30. Désactiver le contenu arrête les nouvelles collectes et retire les textes en attente au prochain rafraîchissement de politique ; il ne supprime pas les métadonnées déjà reçues.
 - **Conserver les noms des fichiers transmis** — « Les noms seuls, jamais le contenu. » Ils sont relevés là où un fichier entre réellement dans le composeur — sélection, dépôt, collage ; un fichier ajouté par un chemin que la page n'expose pas reste invisible.
+
+Si vous désactivez la collecte navigateur pendant qu’un poste est hors ligne, son premier envoi à la reconnexion peut encore contenir du texte ou des noms de fichiers autorisés par l’ancienne politique. Si la collecte est toujours suspendue, le serveur refuse ce lot. L’agent efface alors le texte et les noms de fichiers de sa file d’attente. À la réactivation de la collecte, il peut transmettre les métadonnées restantes avec le même enrôlement. La reprise de la collecte ne restaure ni le texte ni les noms effacés.
+
+Pour suspendre aussi la transmission des événements DLP, ouvrez **Data Loss Prevention**, décochez **Journaliser les décisions DLP**, puis cliquez sur **Enregistrer la politique**. Les limites de la file sont décrites dans [Configuration de l’agent](../avance/agent-configuration.md).
 
 La description de section porte la limite d'édition : « Community associe l'extension au pont Rust ouvert. Les conversations d'applications locales restent une capacité Enterprise. »
 
@@ -78,7 +82,11 @@ Le paquet Community ne construit que les adaptateurs ChatGPT et Claude : son cat
 
 ### Contrôle des modèles
 
-Quand l'édition qualifie le contrôle des modèles, la section Services gagne un bloc « Contrôle des modèles » : « Les restrictions de services sont prioritaires. Ces règles précisent les modèles autorisés ou refusés par plateforme. » Chaque plateforme, par canal (Navigateur ou Application locale), porte une règle — « Sans restriction », « Tout autoriser sauf la liste », « Tout interdire sauf la liste » — et, le cas échéant, une liste d'identifiants exacts de modèles : un identifiant par ligne, 100 maximum, non approchés. « Les modèles Unknown ou Auto non vérifiables sont bloqués tant qu'une restriction est active. »
+Quand l'édition qualifie le contrôle des modèles, la section Services gagne un bloc « Contrôle des modèles » : « Les restrictions de services sont prioritaires. Ces règles précisent les modèles autorisés ou refusés par plateforme. » Chaque plateforme, par canal (Navigateur ou Application locale), porte une règle — « Sans restriction », « Tout autoriser sauf la liste », « Tout interdire sauf la liste » — et, le cas échéant, une liste de 100 identifiants de modèles au maximum, à raison d’un par ligne. « Les modèles Unknown ou Auto non vérifiables sont bloqués tant qu'une restriction est active. »
+
+Avec l’extension Enterprise mise à jour pour Chrome et Firefox administrés, interdire `example-pro` bloque aussi `EXAMPLE-PRO`, `example-pro-latest`, `example-pro-0613` et `example-pro-2026-12-21`. Un suffixe composé de chiffres et de tirets doit contenir au moins un chiffre. Pour bloquer `example-pro-mini`, ajoutez-le séparément. La liste des modèles autorisés exige une correspondance exacte, majuscules et minuscules comprises.
+
+Pour Gemini dans un navigateur Chromium administré ou dans Firefox administré, saisissez exactement `gemini-auto` dans la liste des modèles autorisés pour permettre le choix automatique, ou dans la liste des modèles interdits pour le bloquer. Avec cet identifiant, Gemini choisit le modèle qui répond. Pour imposer un modèle précis, inscrivez uniquement les identifiants approuvés dans la liste des modèles autorisés. Si le choix automatique ne figure pas dans la liste, il est bloqué tant que la restriction est active.
 
 Un tableau « État appliqué par poste » recense, par poste et plateforme, l'état (À mettre à jour, En attente, Appliqué, Indisponible), la révision attendue et la raison éventuelle : « Les règles enregistrées restent distinctes des révisions effectivement appliquées. » Le poste y apparaît sous son nom réel pour qui porte `devices.read` hors consultation agrégée seule ; les autres lecteurs voient l'alias du poste. En consultation agrégée seule, le tableau ne compte que les postes par plateforme, canal et état, sans désigner de poste. L'observation du nom du modèle ayant répondu reste ouverte aux deux éditions ; la décision d'autoriser ou refuser un modèle est Enterprise.
 

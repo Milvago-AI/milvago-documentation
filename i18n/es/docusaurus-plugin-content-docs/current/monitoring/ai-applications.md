@@ -52,4 +52,4 @@ Un recuento solo obligaba a reabrir cada máquina para saber en cuál intervenir
 
 ![Milvago - Equipos afectados](/img/docs/en/monitoring-ai-applications-03.png)
 
-Lo que esta página no dice: no deduce un uso de una presencia. Una herramienta señalada, luego suprimida del dispositivo, desaparece de la lista en el señalamiento siguiente — su historial queda en las conversaciones.
+Un informe puede cubrir solo una parte del inventario. Cuando el servidor acepta un informe, retira del inventario de ese dispositivo las observaciones de más de 48 horas. Una aplicación recién desinstalada puede seguir visible. Si el dispositivo está desconectado, consulte la fecha de su último informe antes de interpretar la lista.

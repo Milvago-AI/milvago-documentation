@@ -53,9 +53,13 @@ Esta seção só existe no nível da organização: nem um grupo, nem um disposi
 
 ### Coleta no navegador
 
-- **Ativar a coleta** — os usos no navegador. Desativá-la interrompe as novas coletas.
+- **Ativar a coleta** — os usos no navegador. Os dispositivos param de coletar dados quando recebem a política atualizada.
 - **Reter o texto das solicitações e das respostas** — "Desativado por padrão. Ativar exige um segundo fator verificado há instantes, nunca uma chave de API. Ler exige uma permissão separada." O console então redireciona para a verificação do segundo fator e reaplica a alteração ao retornar. A retenção dos textos é limitada por "Retenção do texto (dias)", de 1 a 30. Desativar o conteúdo interrompe as novas coletas e remove o texto em fila na próxima atualização da política; ele não apaga os metadados já recebidos.
 - **Reter os nomes dos arquivos enviados** — "Apenas nomes, nunca conteúdos." Eles são coletados onde um arquivo realmente entra no compositor — seleção, arraste, colagem; um arquivo adicionado por um caminho que a página não expõe permanece invisível.
+
+Se você desativar a coleta do navegador enquanto um dispositivo estiver offline, o primeiro envio após a reconexão ainda poderá conter texto ou nomes de arquivos permitidos pela política anterior. Se a coleta ainda estiver suspensa, o servidor rejeita esse lote. O agente então remove o texto e os nomes dos arquivos da fila. Quando você reativa a coleta, o agente pode enviar os metadados pendentes sem precisar de um novo registro do dispositivo. Retomar a coleta não restaura o texto nem os nomes removidos.
+
+Para suspender também o envio de eventos de DLP, abra **Data Loss Prevention**, desmarque **Registrar decisões DLP** e selecione **Salvar política**. Consulte os limites da fila em [Configuração do agente](../avance/agent-configuration.md).
 
 A descrição da seção carrega o limite da edição: "O Community conecta a extensão à ponte Rust aberta. As conversas de aplicações locais continuam sendo um recurso Enterprise."
 
@@ -76,7 +80,11 @@ O pacote Community constrói apenas os adaptadores ChatGPT e Claude: o catálogo
 
 ### Controles de modelos
 
-Quando a edição qualifica os controles de modelos, a seção Serviços ganha um bloco "Controles de modelos": "As restrições de serviço têm prioridade. Estas regras refinam os modelos permitidos ou negados em cada plataforma." Cada plataforma, por canal (Navegador ou Aplicação local), porta uma regra — "Nenhuma restrição", "Permitir todos, exceto os listados", "Negar todos, exceto os listados" — e, quando for o caso, uma lista de identificadores exatos de modelos: um identificador por linha, no máximo 100, jamais aproximados. "Os modelos Unknown ou Auto não verificáveis são bloqueados enquanto houver uma restrição ativa."
+Quando a edição qualifica os controles de modelos, a seção Serviços ganha um bloco "Controles de modelos": "As restrições de serviço têm prioridade. Estas regras refinam os modelos permitidos ou negados em cada plataforma." Cada plataforma, por canal (Navegador ou Aplicação local), porta uma regra — "Nenhuma restrição", "Permitir todos, exceto os listados", "Negar todos, exceto os listados" — e, quando for o caso, uma lista de até 100 identificadores de modelos, um por linha. "Os modelos Unknown ou Auto não verificáveis são bloqueados enquanto houver uma restrição ativa."
+
+Com a extensão Enterprise atualizada para Chrome e Firefox gerenciados, bloquear `example-pro` também bloqueia `EXAMPLE-PRO`, `example-pro-latest`, `example-pro-0613` e `example-pro-2026-12-21`. Um sufixo formado por dígitos e hífens deve conter pelo menos um dígito. Para bloquear `example-pro-mini`, adicione-o separadamente. A lista de modelos permitidos exige uma correspondência exata, inclusive quanto a maiúsculas e minúsculas.
+
+Para o Gemini em um navegador Chromium ou Firefox gerenciado, digite exatamente `gemini-auto` na lista de modelos permitidos para autorizar a seleção automática ou na lista de modelos bloqueados para impedi-la. Com esse identificador, o Gemini escolhe o modelo que responde. Para exigir um modelo específico, inclua apenas os identificadores aprovados na lista de modelos permitidos. Se a seleção automática não estiver na lista, ela será bloqueada enquanto a restrição estiver ativa.
 
 Uma tabela "Status aplicado nos dispositivos" recenseia, por dispositivo e plataforma, o estado (Requer atualização, Pendente, Aplicada, Indisponível), a revisão esperada e o motivo eventual: "As regras salvas continuam distintas das revisões efetivamente aplicadas." O dispositivo aparece ali com o nome real para quem possui `devices.read` fora da consulta somente agregada; os demais leitores veem o alias do dispositivo. Em consulta somente agregada, a tabela conta apenas os dispositivos por plataforma, canal e estado, sem designar um dispositivo. A observação do nome do modelo que respondeu permanece aberta às duas edições; a decisão de autorizar ou negar um modelo é Enterprise.
 

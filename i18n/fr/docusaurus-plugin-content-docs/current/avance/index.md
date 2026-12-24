@@ -13,6 +13,7 @@ Cette section rassemble ce qui concerne les opérateurs et l'intégration, aprè
 - [Instance de démonstration](demo-instance.md) — `MILVAGO_DEMO_READONLY` et `MILVAGO_DEMO_MCP_KEY`, la pile, les quatre couches de lecture seule.
 - [Connexion au service éditeur](service-editeur.md) — variables `MILVAGO_PUBLISHER_*` et choix disponibles dans la console.
 - [Configuration de l'agent](agent-configuration.md) — le fichier `milvago.toml` sous Windows et Linux, paramètre par paramètre.
+- [Vérifier la connexion hybride de l’agent](connexion-hybride.md) — enrôlement, TLS mutuel et diagnostic.
 - [SSO (Google / Microsoft Entra ID)](sso.md) — courtage d'identité Keycloak, rattachement au premier login, restriction au domaine ou au tenant.
 
 ![Milvago - Contenu](/img/docs/fr/avance-index-01.png)

@@ -18,7 +18,9 @@ This page presents the components and resources to plan for when deploying Milva
 | Access | DNS names and HTTPS for Milvago and the identity provider |
 | Temporary storage | Writable directory for preparing installers and updates |
 
-Deployment files reference **PostgreSQL 18.4** and **Keycloak 26.7.4**. Check version compatibility when changing these components. For an ARM64 host, first verify that an image compatible with that architecture is available.
+The Community and local Enterprise Compose files specify **PostgreSQL 19.0** and **Keycloak 26.8.2-4**. Check the versions in your release and image availability for your processor, especially on ARM64.
+
+If you already use PostgreSQL 18, plan a [major version upgrade](https://www.postgresql.org/docs/19/upgrading.html) for the application and identity databases. Test the backups and restore procedure separately before switching images. Never start PostgreSQL 19 directly on a PostgreSQL 18 data directory.
 
 Milvago does not host a language model: **no GPU or AI accelerator is required**. The console is integrated into the server and requires no Node.js service in production. Target systems for Enterprise exports, such as an OTLP collector or SIEM, must be sized separately.
 

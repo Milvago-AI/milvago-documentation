@@ -5,6 +5,8 @@ title: Agent configuration
 
 # Agent configuration (Windows / Linux)
 
+This page applies to Windows and Linux installations. For macOS and Safari availability, see [Installing the components](../installation/composants.md#macos).
+
 The agent is configured by a **TOML** file, `milvago.toml`, written by the installer and edited by the administrator. It is **applied within a few seconds, without restarting the service**: the file is re-read at most once every 5 seconds.
 
 ![Milvago - Agent configuration (Windows / Linux)](/img/docs/en/fleet-postes-03.png)
@@ -15,6 +17,8 @@ The agent is configured by a **TOML** file, `milvago.toml`, written by the insta
 2. Edit the `milvago.toml` file at that path, without changing its access permissions.
 3. Save the file; do not restart the service.
 4. Wait no more than five seconds, then check `agent.log` in the adjacent `logs` directory to confirm the configuration was applied or read the error.
+
+Use a regular UTF-8 configuration file of at most **64 KiB**. Symbolic links are refused. An unreadable or invalid file uses the documented defaults and records the reason in the log.
 
 ## Where the file lives
 
@@ -83,6 +87,10 @@ This main queue combines legacy and Shadow AI events. It does not limit total ag
 
 When either limit is reached, the agent refuses the new event and does not acknowledge it. Reducing a limit does not delete existing queued events: delivery continues until the queue returns below the new limit.
 
+If a device is offline when you turn retention off and back on, the new permission applies to new events. At its next policy refresh, the agent removes queued request text, response text and file names recorded under the earlier revision. Event metadata can still be delivered if collection is enabled.
+
+Ordinary browser events and DLP journal entries have separate delivery permissions. If you pause one, its queued entries wait while the other can still be sent. Delivery resumes after the agent verifies a policy that permits it. Pausing browser collection also holds later updates to an event, such as the model used or the conversation ID.
+
 To raise the queue to 20,000 events and 16 MiB, and retain logs of 20 MiB with 10 archives, merge these values into the existing sections; do not duplicate either `[queue]` or `[logging]`:
 
 ```toml
@@ -120,6 +128,30 @@ Impossible values (unknown level, size out of bounds, retention > 20) are neithe
 **`allow_private_ca` never disables verification.** The server name and the certificate validity remain checked, the Windows certificate store is not touched, neither is the browser trust. A declared but unreadable authority is an **error that blocks the call** — never a silent fallback to an unverified connection. A file present on disk but not requested (`allow_private_ca = false`) is ignored.
 
 `system_store` widens trust a different way: once on, the agent also trusts every authority the machine's administrators installed in the system store — for instance a TLS-inspection authority deployed by group policy — in addition to the public roots. It stays **off by default**: widening trust to whatever a machine administrator installed is only theirs to decide. Verification itself is never disabled, whatever this setting is.
+
+The agent loads the declared authority when it reads the configuration. Replacing the PEM file takes effect for newly created clients at the next refresh, within five seconds. Existing TLS connections keep their current trust configuration.
+
+A proxy that terminates TLS can read device credentials and the event data you collect, including retained prompts and responses. If your organization requires those data to stay private from the proxy, exclude the agent’s server hostname from HTTPS inspection and check the route with your network team. Adding a certificate authority does not enable mutual TLS or post-quantum key exchange.
+
+**Packages with a strict hybrid profile are still being validated.** For these packages, `system_store` and `allow_private_ca` cannot change the trusted root for the agent channel. Exclude both HTTPS addresses from TLS inspection, one for enrollment and one for normal operation. If a proxy is required, check that it allows CONNECT to both destinations. See [Verify the hybrid agent connection](connexion-hybride.md).
+
+If a device rejects the hybrid channel’s root certificate, check the device clock first. Ask the administrator who prepared the package to verify that the root certificate is valid, self-signed with ML-DSA-87 and authorized to sign certificates (`keyCertSign`). If the root has changed, obtain a signed package for the new authority before retrying. Keep the device key and encrypted state.
+
+When many devices request a signed policy at once, the server may return `503 policy_pending`. The hybrid agent retries automatically, up to five times within the original time limit. If this persists, check the signing queue and stagger new installations. A temporary failure does not extend the validity of a cached policy. A refusal of authorization invalidates the device’s policy cache.
+
+Before reinstalling a device that already uses a certificate, check that the server and agent both support **Ed25519 and ML-DSA-87** for reinstallation confirmations. The hybrid agent keeps its identity if the confirmation is missing, invalid or intended for a different request. Keep the encrypted state and device key. Check that the installer belongs to the same organization and that its deployment key is still active.
+
+The organization’s deployment key stays separate from the device key. On Windows, preserve the agent’s protected state on the original device. On Linux, each service using mutual TLS needs access to the same 32-byte random secret for that device through systemd. Check the credential name (`milvago-community-device-key` or `milvago-commercial-device-key` for Enterprise) and file mode `0400`. Never copy the secret to another device.
+
+For Linux installations from the archive, check `milvago-browser.service` in Community or `milvago-commercial.service` in Enterprise. The administrator must provision the encrypted credential separately. Check its name in the agent unit and its availability to the service account. A running service alone does not confirm that mutual TLS is working. Verify that the device has checked in with its certificate.
+
+For a **Linux RPM** installation, check `milvago-community.service` in Community or `milvago-commercial.service` in Enterprise. Run `systemctl is-active` with the unit name after the upgrade and again after reboot. Check the device’s last contact and policy revision in the console.
+
+If the Enterprise model filter is installed on Rocky Linux 9, check `milvago-model-filter.service` too. Even when the service is active, use `ss -xl` to confirm that `filter-commercial.sock` and `filter-review.sock` are listening under `/run/milvago-filter/`. If either is missing, check the service log and SELinux denials. Keep SELinux in enforcing mode. Verify the policy in the browser with an approved test case before assuming protection is active.
+
+If mutual TLS stops working after a restart, check that each service still loads the original device secret through `LoadCredentialEncrypted=` and that the service account owns the supplied file. A new secret cannot unlock the existing private key. If the original is lost, keep the encrypted state and follow the [certificate replacement procedure](../administration/deploiement.md). Run both recovery commands under the same service account with access to the same replacement secret.
+
+In Enterprise, if the agent reports `native proof exceeds transport budget`, reduce the size of the policy applied to the device and publish a new revision. The 512 KiB limit includes the encoded policy, its signed profile and the space reserved for the catalog proof. The agent rejects the new revision. The previous policy keeps its original validity period.
 
 ## `[network]` — outbound proxy and local listening
 
@@ -171,9 +203,17 @@ The deployment tool then owns versions: detect the product by its **UpgradeCode*
 
 ## Self-update (Linux, archive installation)
 
-For an installation made with the archive and `install-browser.sh` — not the RPM — the agent's self-update is applied by a **root update applier** (`<service>-updater.service`), started by `<service>-updater.path` as soon as the agent files an update request. That applier trusts only `/etc/<name>/release.json` — written by the installer from the provisioning file (update public key and server origin). The agent itself stays unprivileged: it can neither replace its own binary nor change that anchor.
+For installations from the archive, `install-browser.sh` creates a privileged update service. When the agent requests an update, systemd starts `milvago-browser-updater.service` in Community or `milvago-commercial-updater.service` in Enterprise. The package manager handles **RPM** updates.
 
-An installation made with a version of `install-browser.sh` older than this change does not update itself: reinstall once with the new script to create these systemd units. Installations made from the **RPM** package keep being updated by the package manager, unchanged.
+The installer stores the server address and update public key in `release.json` and the organization’s public policy key in `organization.pub`. Both files belong to root in `/etc/milvago-browser` or `/etc/milvago-commercial`. The unprivileged agent cannot change them. For mutual TLS, check that the agent and the update service both load the same encrypted device credential through `LoadCredentialEncrypted=`.
+
+In strict hybrid mode, the update service checks the Linux executable’s role, edition, version, browser identities and embedded trust settings before replacement. If the check fails, keep the current version and verify that the archive belongs to this deployment. If an older installation lacks the units or trust files, use the current trusted organization installer and preserve the device state and secret. Never rebuild these files from agent-writable data.
+
+If a download stops early, the running agent keeps its current version. An `update.download` audit event records authorization to download the file. To confirm installation, check the version the device reports after the service restarts. The update service allows at most one attempt per hour. Restore connectivity and leave the device enrolled. If it still reports the old version after the next attempt, check the update service log with `journalctl -u` followed by the unit name above.
+
+If systemd rejects the restart during a binary update, the Linux updater attempts to restore the previous executable. The regular service restart policy then applies. Check the service status, logs and reported version before retrying. If the agent exits after systemd has accepted the restart, automatic rollback is not guaranteed. Keep the enrollment and contact your administrator if the service stays down.
+
+When removing an RPM that includes the updated cleanup script, check the browser registrations. The script removes an unchanged manifest belonging to the package. It leaves modified files, links and registrations from another installation in place. Check which installation uses a remaining file before removing it.
 
 ## Browser policy drift (Windows)
 

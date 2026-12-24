@@ -9,7 +9,7 @@ title: Devices
 
 In the sidebar, click **Fleet**, then **Devices**. It requires `devices.read` and is unavailable to aggregate-only readers.
 
-1. With `installers.manage`, click **Download agent**, choose Windows ZIP or Linux RPM, install it, return here and click **Refresh**. Approve a pending device with `devices.manage` to make it active when the enrollment rule permits it.
+1. With `installers.manage`, click **Download agent**, choose the package for your operating system, install it, return here and click **Refresh**. Approve a pending device with `devices.manage` to make it active when the enrollment rule permits it.
 2. Open a device name, then choose **Details**, **Device policy**, or, in Enterprise with `events.read`, **Local tools**. To change its group, click the group tag (or **No group**) and select the target; the revision applies at the next sync.
 3. **Approve**, **Revoke**, and **Delete** require `devices.manage` and confirmation. Select several rows then **Delete (N)** for bulk deletion; failures are reported per device.
 
@@ -60,7 +60,7 @@ Table columns:
 
 Two distinct empty screens, which do not say the same thing:
 
-- no device at all: "**Your first device awaits you**" — "Download the Windows ZIP containing the MSI, script and provisioning file, or the Linux RPM. The device appears automatically after installation and connection.";
+- no device at all: "**Your first device awaits you**" — "Download the agent for your operating system. An enrolled device appears in the fleet after it connects.";
 - no device matching the filters: "**No device matches**" — "Change the search criteria."
 
 ## Download the agent
@@ -74,6 +74,8 @@ The "**Download the agent**" button opens a download-only dialog: it creates not
    - approval by network — "Approval depends on the network": "A device installed from an allowed network reports immediately; the others stay pending approval."
 
 The dialog offers **Windows ZIP** (one download containing the MSI, installation script and this organization's provisioning JSON) and **Linux RPM** (systemd service for the whole device). If your account uses a second factor, the Windows ZIP is only served when that factor was verified in the last 5 minutes; otherwise the console asks for it again, then the download resumes automatically. An account without a second factor downloads directly, and an API key can never download the ZIP. The Linux RPM asks for no new verification and still carries the deployment key. After installation, the device enrolls once and keeps its state in an encrypted cache. The downloaded version is shown under the tile.
+
+**macOS ZIP** requires a personal session and a second factor verified within the last five minutes. When a verified release is available for this edition, the ZIP contains the installer (`.pkg`) and `milvago-provision.json` for the current organization. Keep both the ZIP and the JSON private. If the console reports that no verified release is available, contact the server administrator.
 
 The MSI inside each Windows ZIP is identical for every organization; the provisioning JSON is specific to this organization. Protect the ZIP and JSON. Rotating the deployment key invalidates earlier Windows provisioning files and Linux RPMs, while enrolled devices remain active.
 
@@ -115,6 +117,10 @@ The Group line reads in two steps. Closed, it shows the current assignment — t
 
 A browser is presented as **active** only if its extension talked to the agent recently; any older contact is dated ("Silent since" with the date) rather than presented as present. The rule separates two situations the User column cannot distinguish: an extension disabled by the user, and a device that simply does not use AI tools. Failing any report, the line reads "No extension reported".
 
+**If your browser is missing**, open the profile you use for work. In the browser’s extensions list, check that Milvago is present and enabled. If it is missing or the browser reports an error, tell your administrator the browser name, version and time of the check. Keep the installation package, keys and conversation content out of the report.
+
+**For administrators**, compare **Last seen** with the extension’s last contact after the next synchronization. If only one browser is silent, check its managed profile and extension edition. If the device itself has stopped reporting, check its approval status and the [hybrid connection](../avance/connexion-hybride.md) if applicable. Recent contact alone cannot confirm which policy the browser applied.
+
 ### Device policy
 
 The tab carries the **device override** of the organization policy — or of its group's. The editor is the same as [Shadow AI](../administration/shadow-ai.md), restricted to the sections a device can override: **Enrollment & collection**, **Services**, **Protections**, **Local masking**, and in Enterprise **Usage sensitivity**. The sections left in inheritance follow the group if there is one, otherwise the organization — the "Inherit" checkbox names the screen the section is inherited from.
@@ -143,6 +149,18 @@ Two reading rules, owned by the screen itself:
 Failing any observation, the screen states it: "No local tool reported", and the observations of the inventory module will appear here.
 
 :::
+
+## Retire a Linux device
+
+Uninstalling the RPM leaves the device registered on the server. To retire it permanently, check the device identity and organization before you act.
+
+1. With `devices.manage`, select **Revoke** and confirm. Check that the device shows **Revoked**. This identity cannot be approved again.
+2. Remove the agent from the device if it is still installed. If the device is offline, revoke it on the server now and complete local removal when it is available.
+3. With `audit.read`, check the `device.revoked` entry in the [audit log](../administration/audit.md) for the device and the administrator who performed the action.
+
+When the device comes back online, it can still establish a TLS connection. If the agent is still running, the server rejects its policy requests with HTTP 401. Check the device status and the audit log before investigating the network. Revocation does not uninstall the agent or erase local data.
+
+Revocation keeps the device history. You can leave the organization’s deployment key in place. A routine RPM upgrade on the same device does not require revocation.
 
 ## Approve, revoke, delete
 

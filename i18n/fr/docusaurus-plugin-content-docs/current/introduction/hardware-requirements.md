@@ -18,7 +18,9 @@ Cette page présente les composants et les ressources à prévoir pour déployer
 | Accès | Noms DNS et HTTPS pour Milvago et le fournisseur d'identité |
 | Stockage temporaire | Répertoire inscriptible pour la préparation des installateurs et des mises à jour |
 
-Les fichiers de déploiement référencent **PostgreSQL 18.4** et **Keycloak 26.7.4**. Vérifiez la compatibilité des versions lors d'une évolution de ces composants. Pour un hôte ARM64, vérifiez au préalable la disponibilité d'une image compatible avec cette architecture.
+Les fichiers Compose de Community et de l’installation locale Enterprise indiquent **PostgreSQL 19.0** et **Keycloak 26.8.2-4**. Vérifiez les versions de votre distribution et la disponibilité des images pour votre processeur, en particulier sur ARM64.
+
+Si vous utilisez déjà PostgreSQL 18, prévoyez une [mise à niveau majeure](https://www.postgresql.org/docs/19/upgrading.html) pour les bases de l’application et du service d’identité. Testez les sauvegardes et la restauration dans un environnement séparé avant de changer d’image. Ne démarrez jamais PostgreSQL 19 directement sur le répertoire de données de PostgreSQL 18.
 
 Milvago n'héberge pas de modèle de langage : **aucun GPU ni accélérateur IA n'est nécessaire**. La console est intégrée au serveur et ne nécessite pas de service Node.js en production. Les systèmes destinataires des exports Enterprise, tels qu'un collecteur OTLP ou un SIEM, se dimensionnent séparément.
 

@@ -58,3 +58,23 @@ Tout compte disposant de `settings.manage` voit le panneau **Partages éditeur**
 Les aperçus et les états sont réservés au propriétaire de l’instance.
 
 Voir [Connexion au service éditeur](../avance/service-editeur.md) pour la configuration serveur.
+
+## Avant d’activer le coffre des organisations
+
+Sauvegardez la base et testez sa restauration dans un environnement isolé. Arrêtez les anciennes versions des services qui peuvent écrire dans la base. Utilisez votre gestionnaire de secrets pour fournir la même valeur de `MILVAGO_VAULT_KEY` au service de migration et à tous les processus serveur. Générez 32 octets aléatoires, encodez-les en Base64 et conservez une sauvegarde séparée. Ne réutilisez jamais une clé de déploiement ou une clé de contenu existante.
+
+Réservez la clé d’enveloppement au coffre. Utilisez des clés distinctes pour les signatures, les rapports historiques et le journal de reprise. Avant de retirer une ancienne clé de contenu, vérifiez la durée de conservation des données privées de découverte et testez la plus ancienne sauvegarde encore utile. Le compteur de rotation ne suffit pas à confirmer que toutes les données conservées restent lisibles sans cette clé.
+
+Après activation, le serveur refuse de démarrer si la clé d’enveloppement manque ou est incorrecte. Dans ce cas, restaurez le secret d’origine et vérifiez les droits d’accès avant de redémarrer les services. Conservez les anciennes clés pour la migration et la restauration des sauvegardes antérieures.
+
+## Renouveler la clé de chiffrement des contenus
+
+Le panneau **Clé de chiffrement des contenus** apparaît si le serveur utilise le coffre par organisation et si vous disposez de `settings.manage`. Vérifiez l’organisation sélectionnée et la version de la clé. Le renouvellement conserve la clé de déploiement, les alias et les postes inscrits.
+
+1. Vérifiez que vous pouvez restaurer la base de données et la clé d’enveloppement sauvegardée séparément.
+2. Saisissez un motif d’au moins huit caractères. Cliquez sur **Renouveler la clé de contenu**. Le serveur exige une vérification MFA datant de moins de cinq minutes et enregistre le motif dans le journal d’audit.
+3. Actualisez le panneau. Le serveur utilise immédiatement la nouvelle clé pour les écritures et rechiffre les valeurs existantes par lots. Le compteur indique le nombre de valeurs modifiées pendant cette rotation. Attendez la fin du traitement avant tout nouveau renouvellement.
+
+Dans Community et Enterprise, si des données privées de découverte utilisent encore une ancienne clé, relancez le service de migration du serveur avec la même clé d’enveloppement et les clés de contenu d’origine. Le service reprend après le dernier lot validé. Conservez les permissions du compte de l’application sur la base de données. Après le prochain cycle de maintenance, actualisez le panneau et vérifiez que le traitement est terminé. Si vous avez réduit la durée de conservation, vérifiez que la purge planifiée a traité les anciennes observations avant de retirer une clé.
+
+Après dix minutes sans progression, consultez les journaux de maintenance et de base de données. Conservez les anciennes clés. La restauration exige la base, sa clé d’enveloppement et les éventuelles clés de contenu historiques. Une nouvelle clé d’enveloppement ne permet pas de récupérer les contenus en cas de perte.

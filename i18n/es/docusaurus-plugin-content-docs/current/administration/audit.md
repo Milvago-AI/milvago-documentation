@@ -18,12 +18,24 @@ El acceso exige el permiso `audit.read` — entre los roles integrados, solo lo 
 
 ## La tabla
 
-Cada línea porta cinco columnas: **Fecha**, **Autor**, **Acción** (código apuntado, tal como `directory.update` o `member.role`), **Objetivo** (identificador técnico, en fuente monospace) y **Motivo** — el motivo escrito que autorizó una modificación de la confidencialidad o una revelación de identidad, vacío para cualquier otra acción. En vacío, la pantalla lee « Ninguna acción registrada »; el botón « Actualizar » recarga la lista.
+Seleccione la organización afectada y actualice el registro. Se muestran hasta 200 acciones, empezando por la más reciente. Compare **Fecha**, **Autor**, **Acción** y **Objetivo**. La columna **Motivo** muestra la justificación escrita cuando existe, por ejemplo, al sustituir un certificado. Una acción anterior puede dejar de aparecer en esta lista aunque se siga conservando.
+
+| Acción | Qué confirma |
+| --- | --- |
+| `deployment_key.rotate` | Creación o sustitución de la clave de despliegue |
+| `deployment_key.revoke` | Revocación de la clave de despliegue |
+| `device.revoked` | Revocación del dispositivo |
+| `device.certificate.stage` | Certificado preparado para el registro o la renovación. Compruebe su activación en el mismo dispositivo. |
+| `device.certificate.recover` | Certificado de reemplazo emitido. Compruebe que el dispositivo vuelva a conectarse. |
+| `device.certificate.activate` | Certificado del dispositivo activado en el servidor. Compruebe la siguiente sincronización de la política. |
+| `privacy.content_key.rotated` | Activación de la nueva clave de cifrado del contenido |
+| `vault.discovery.rewrapped` | Migración de un lote de datos privados de descubrimiento |
+| `vault.migration.complete` | Migración de la bóveda terminada para la versión de la clave que figura en **Objetivo** |
 
 ![Milvago - La tabla](/img/docs/en/administration-audit-01.png)
 
-## Solo adición, por construcción
+## Conservación del registro
 
-La línea bajo el título lo dice: « Registro del servidor de solo adición. » No es una política de interfaz, es un desencadenador en la base: toda modificación o eliminación de una línea de auditoría es rechazada por el propio PostgreSQL, por lo tanto ineludible incluso por un rol runtime comprometido. Un administrador no puede acortar la traza de sus propias acciones.
+La base de datos impide modificar las entradas existentes. En una organización activa, la limpieza programada solo elimina las entradas cuyo plazo de conservación ya ha vencido. En Enterprise, al eliminar una organización también se elimina su registro.
 
-La **retención** sigue el mismo principio: el piso de 730 días está grabado en el desencadenador, no en un ajuste. Las purgas automáticas solo tocan líneas más viejas que ese piso — la retención no es configurable, y ese es el objetivo.
+Consulte `audit_retention_days` en la respuesta de `GET /api/settings`. El valor predeterminado es de 730 días. Con `settings.manage`, la API de configuración admite de 730 a 1095 días. Para reducir el plazo se requiere una sesión de usuario y una verificación multifactor reciente.

@@ -8,7 +8,7 @@ title: Componentes
 ## Recorrido de instalación
 
 1. Despliegue el servidor Milvago y abra la consola con una cuenta administradora.
-2. En **Administración → Ajustes**, defina y confirme la URL HTTPS pública que llevarán los agentes.
+2. En **Administración → Ajustes**, confirme la URL HTTPS pública. Para una [prueba piloto híbrida](../avance/connexion-hybride.md), compruebe también las direcciones independientes de registro y servicio antes de instalar el agente.
 3. Abra **Parque → Dispositivos** y seleccione **Descargar el agente** para obtener el paquete de su edición.
 4. Instale ese paquete en el dispositivo y distribuya la extensión específica del navegador mediante su política empresarial.
 5. Vuelva a **Parque → Dispositivos**: apruebe el dispositivo si está pendiente y compruebe su último contacto y sus extensiones de navegador.
@@ -40,6 +40,14 @@ En ambas ediciones, las **plataformas conocidas** señalan la presencia en una p
 El catálogo de fábrica Enterprise cubre **nueve proveedores**. El control de modelos y la sensibilidad de los usos también están reservados a Enterprise.
 
 :::
+
+## macOS
+
+Las consolas Community y Enterprise ofrecen **macOS ZIP** cuando el administrador ha preparado una versión verificada para su edición. El ZIP contiene el instalador y el archivo de aprovisionamiento de la organización. La instalación nativa, la inscripción y la compatibilidad con Safari siguen pendientes de validación para producción.
+
+En **Flota → Dispositivos**, abra la ficha de un Mac aprobado para consultar la versión que comunicó el agente en su último contacto. Si el dispositivo cumple los criterios de una campaña, la ficha muestra también la versión ofrecida. Para cada navegador, la sección de extensiones indica la última versión observada en las últimas 24 horas y la fecha de esa observación. Un navegador cerrado puede dejar de enviar información. Ábralo con la extensión activada para obtener una nueva observación.
+
+Instalar una extensión de navegador o configurar un proxy HTTP en un Mac no demuestra una protección Milvago. Para preparar un despliegue, utilice las combinaciones de sistema operativo y navegador indicadas en [Arquitectura técnica](../introduction/architecture.md#navegadores-compatibles).
 
 ## Agente Windows
 

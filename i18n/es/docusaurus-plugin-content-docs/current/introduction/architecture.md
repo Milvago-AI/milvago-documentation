@@ -19,9 +19,10 @@ Las flechas del diagrama indican **quién abre la conexión**. Las respuestas us
 
 | Iniciador → destino | Protocolo y puerto | Uso y configuración |
 | --- | --- | --- |
-| Agente → entrada de la instancia | HTTPS, generalmente TCP **443** | Políticas firmadas, eventos, heartbeat, catálogo y actualizaciones. El puerto procede de la URL de aprovisionamiento. |
+| Agente con perfil anterior → instancia | HTTPS, generalmente TCP **443** | Políticas firmadas, eventos, heartbeat, catálogo y actualizaciones. El puerto procede de la URL de aprovisionamiento. |
+| Agente híbrido → direcciones de registro y servicio | TLS 1.3, puertos HTTPS configurados | El servidor se autentica durante el registro. El servicio exige mTLS con un certificado por dispositivo. Consulte [Verificar la conexión híbrida del agente](../avance/connexion-hybride.md). |
 | Navegador de la consola → entrada de la instancia | HTTPS, generalmente TCP **443** | Consola React y API en el mismo origen; sin servidor Node.js independiente. |
-| Proxy inverso / Ingress / Gateway API → servidor Go | HTTP, TCP **4020** de forma predeterminada | Escucha en `LISTEN_ADDR=:4020`. La terminación TLS se debe configurar aguas arriba; el binario construye un `http.Server` y llama a `Serve` sobre una escucha `net.Listen`, no a un servidor TLS integrado. |
+| Proxy inverso / Ingress / Gateway API → servidor Go | HTTP, TCP **4020** de forma predeterminada | El proxy termina la conexión HTTPS de la consola y la API pública antes de enviar las solicitudes a `LISTEN_ADDR=:4020`. Mantenga este puerto privado. Encamine el tráfico híbrido por separado sin terminar la conexión TLS. |
 | Servidor Go → PostgreSQL | PostgreSQL, TCP **5432** en Compose | Conexiones `DATABASE_URL` y `MIGRATION_DATABASE_URL`, en red privada. |
 | Navegador de la consola → Keycloak | HTTPS, generalmente TCP **443** en producción | Inicio de sesión, MFA y redirecciones OIDC mediante la URL pública del emisor. El acceso de solo servidor a Keycloak no es suficiente. |
 | Servidor Go → Keycloak | HTTP **8080** en Compose; de otro modo, el puerto de la URL elegida | Descubrimiento OIDC, claves públicas, intercambio de código y administración de identidad. `OIDC_INTERNAL_URL` puede enrutar estas llamadas por la red privada conservando el emisor público. |
@@ -114,7 +115,8 @@ Para `/v2/events`, el agente escribe primero el evento en su almacén local cifr
 
 | Canal | Sentido | Contenido |
 | --- | --- | --- |
-| `/v3/policy` | extensión → agente → servidor | política **proyectada**: servicios, recolección, control de modelos; las palabras clave y excepciones no salen de ella |
+| `/v5/policy` | agente híbrido → servidor | Política firmada o prueba que confirma el documento en caché |
+| `/v4/policy`, `/v3/policy` | agente con perfil anterior → servidor | Política para perfiles anteriores |
 | `/v2/events` | agente → servidor | eventos Shadow AI, por lotes, confirmados |
 | `/v2/heartbeat` | agente → servidor | usuario OS de la sesión activa (informativo, nunca una autoridad), extensiones vistas |
 | `/v1/inventory` | agente → servidor | aplicaciones de IA detectadas (Enterprise) |

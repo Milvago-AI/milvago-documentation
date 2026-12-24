@@ -88,7 +88,7 @@ Lors d'une exécution ultérieure, l'installateur conserve l'URL configurée. Il
 À la fin de l'installation :
 
 1. Ouvrez l'URL affichée par l'installateur.
-2. Récupérez la valeur `MILVAGO_SETUP_TOKEN` dans le fichier `.env` au chemin indiqué. Le dossier d'installation par défaut est `$HOME/milvago-community` ; `MILVAGO_DIR` permet de le remplacer.
+2. Consultez `MILVAGO_SETUP_TOKEN` dans le fichier privé `.env` au chemin indiqué par le programme d’installation. Une nouvelle installation utilise généralement `$HOME/milvago-community`. Si le script se trouve dans une copie existante du dépôt Milvago, il peut utiliser ce dossier. Le chemin absolu indiqué dans `MILVAGO_DIR` est prioritaire.
 3. Saisissez ce jeton dans l'assistant du navigateur et terminez la configuration, dont la création du compte administrateur. Il s'agit d'un jeton de configuration Milvago, pas d'un jeton GitHub.
 4. Suivez [Installation des composants](composants.md) pour inscrire votre premier poste.
 

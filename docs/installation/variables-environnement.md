@@ -58,6 +58,11 @@ All server configuration goes through the environment: the console never reads o
 | --- | --- |
 | `MILVAGO_INSTALLER_DIRECTORY` | directory of the MSIs and manifests served to the devices; updates are served next to the installers |
 | `MILVAGO_UPDATE_PUBLIC_KEY` | verification key of the update manifests (32 bytes base64), separate from the policy signing key |
+| `MILVAGO_HYBRID_CONFIG` | Absolute path to the private hybrid channel configuration for the API. Restrict the file to the service account. Use only in an isolated test environment until each target platform has been validated. |
+| `MILVAGO_AGENT_CHANNEL_MODE` | With `MILVAGO_HYBRID_CONFIG`, the default is `strict`. Agent requests to the public API receive HTTP 403. Use the dedicated hybrid enrollment address, then the mutual TLS address. Set `strict` explicitly to prevent startup if the configuration is missing. Use `migration` only while older agents need the public API. Both modes require the file. Leaving both variables unset keeps the legacy service. |
+| `MILVAGO_PUBLISHER_V2` | Public Ed25519 and SLH-DSA verification keys for the signed packages. Required when the hybrid API serves installers. Use the same trusted value for the server and the agent build. |
+| `MILVAGO_PREVIOUS_UPDATE_PUBLIC_KEY` | Previous public release key, only during a planned transition. Requires the active release key and the independent publisher keys. |
+| `MILVAGO_VAULT_KEY` | Vault wrapping key shared by the server processes, 32 random bytes in Base64. See [Before enabling the organization vault](../administration/confidentialite.md). |
 | `MILVAGO_SETUP_TOKEN` | one-time token of at least 32 characters that opens the [first installation](premiere-installation.md) wizard while `BOOTSTRAP_EMAIL` is empty; the server keeps only its SHA-256 digest, never logged |
 | `MILVAGO_SHADOW_METRICS` | closes `GET /api/shadow/metrics` on the instance if `0`/`false`/`off`/`no`; open by default |
 | `MILVAGO_MCP` | closes the Enterprise MCP server if `0`/`false`/`off`/`no`; served by default (the absence of the variable is the normal state) |
@@ -69,9 +74,26 @@ All server configuration goes through the environment: the console never reads o
 | `MILVAGO_OTEL_HTTP_HOSTS` | allowed OTLP HTTP hosts, comma-separated; each entry is strictly validated (host only, no user, path, query or fragment) |
 | `MILVAGO_EXPORT_CA_FILE` | PEM file (≤ 1 MB) of root authorities for the export destinations; must contain at least one usable certificate |
 
+## Changing the release key in a hybrid test environment
+
+Keep the publisher keys unchanged during this operation. Set `MILVAGO_UPDATE_PUBLIC_KEY` to the new public key. Set `MILVAGO_PREVIOUS_UPDATE_PUBLIC_KEY` to the public key still trusted by older agents. The previous key can only announce the new key until the signed announcement expires. A new release must be signed with the active key. Both documents require the additional publisher signatures.
+
+Check that a pilot device accepts the new version. Remove the previous key after all devices have switched. A device that missed the transition needs a trusted package with the current key. This operation preserves the organization’s deployment key. Keep all private release and publisher keys offline.
+
+On macOS, the privileged installer also checks the release key in its protected local configuration. Plan a trusted replacement package if this key changes. The server requires a separate signed runtime manifest for each Mac architecture. A missing or mismatched proof blocks that update.
+
 ## Keycloak features to disable
 
 "Milvago disables the Keycloak features it does not use and that a self-registered client could turn on to obtain tokens without a redirect address: `KC_FEATURES_DISABLED=device-flow,ciba,token-exchange-standard`. An existing identity provider serving Milvago must apply the same setting."
+
+## Check sign-in after upgrading Keycloak
+
+With [Keycloak 26.8.2](https://www.keycloak.org/docs/26.8.2/upgrading/), an existing account with two-factor authentication may receive HTTP 503 after entering a valid password. If Keycloak reports HTTP 401 for a call to its administration API, check the service client before changing any user credentials.
+
+1. In the Keycloak administration console, select the affected realm. Open **Clients**, select `milvago-management` or the service client configured by `OIDC_ADMIN_CLIENT_ID`, then open **Client scopes**.
+2. Confirm that this is the confidential service account client with interactive sign-in disabled. Assign the built-in `kc-admin-api` scope as a default for this client only. Leave `milvago-console` and the realm defaults unchanged.
+3. Repeat this check in each affected organization realm. If Enterprise creates separate realms, use the matching installer to update `milvago-provisioner` in `master`. Keep its role limited to `create-realm`.
+4. Once the service has obtained a new token, sign in from a browser without a trusted device cookie. Enter the second factor, open the audit log, sign out, then sign in again. Check for `session.login` and `session.logout`. Keep two-factor authentication enabled throughout.
 
 ## Startup refusals are safeguards
 

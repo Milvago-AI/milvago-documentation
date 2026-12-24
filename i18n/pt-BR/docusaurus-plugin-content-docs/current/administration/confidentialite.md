@@ -58,3 +58,23 @@ Qualquer conta com `settings.manage` vê o painel **Dados compartilhados com o e
 As prévias e os estados são reservados ao proprietário da instância.
 
 Consulte [Conectar ao serviço do editor](../avance/service-editeur.md) para configurar o servidor.
+
+## Antes de ativar o cofre das organizações
+
+Faça uma cópia de segurança do banco de dados e teste a restauração em um ambiente isolado. Pare os serviços de versões anteriores que podem gravar no banco. Use o gerenciador de segredos para fornecer o mesmo valor de `MILVAGO_VAULT_KEY` ao serviço de migração e a todos os processos do servidor. Gere 32 bytes aleatórios, codifique-os em Base64 e guarde uma cópia separada. Nunca reutilize uma chave de implantação ou de conteúdo.
+
+Reserve a chave de encapsulamento para o cofre. Use chaves distintas para as assinaturas, os relatórios históricos e o registro de recuperação. Antes de retirar uma chave de conteúdo antiga, verifique o prazo de retenção dos dados privados de descoberta e teste o backup mais antigo que ainda precisa manter. O contador de rotação por si só não confirma que todos os dados retidos podem ser lidos sem essa chave.
+
+Após a ativação, o servidor não inicia se a chave de proteção estiver ausente ou incorreta. Nesse caso, restaure o segredo original e verifique as permissões de acesso antes de reiniciar os serviços. Mantenha as chaves antigas para a migração e a restauração de cópias anteriores.
+
+## Renovar a chave de criptografia do conteúdo
+
+O painel **Chave de criptografia do conteúdo** aparece quando o servidor usa o cofre por organização e você tem a permissão `settings.manage`. Confira a organização selecionada e a versão da chave. A rotação preserva a chave de implantação, os aliases e os dispositivos cadastrados.
+
+1. Verifique se é possível restaurar o banco de dados e a cópia separada da chave de encapsulamento.
+2. Informe um motivo com pelo menos oito caracteres. Clique em **Renovar a chave de conteúdo**. O servidor exige uma verificação por MFA feita há menos de cinco minutos e registra o motivo no log de auditoria.
+3. Atualize o painel. O servidor usa a nova chave imediatamente para gravações e criptografa novamente os valores existentes em lotes. O contador indica quantos valores foram alterados durante a rotação. Aguarde o fim do processo para renovar a chave novamente.
+
+No Community e no Enterprise, se os dados privados de descoberta ainda usarem uma chave anterior, execute novamente o serviço de migração do servidor com a mesma chave de encapsulamento e as chaves de conteúdo originais. O serviço retoma o processo após o último lote confirmado. Mantenha as permissões da conta da aplicação no banco de dados. Após o próximo ciclo de manutenção, atualize o painel e verifique se o processamento terminou. Se reduziu o prazo de retenção, confira se a limpeza agendada processou as observações antigas antes de retirar qualquer chave.
+
+Se não houver progresso por dez minutos, consulte os logs de manutenção e do banco de dados. Guarde as chaves anteriores. A restauração exige o banco de dados, a chave de encapsulamento correspondente e as chaves de conteúdo antigas que foram usadas. Se perder a chave de encapsulamento, uma nova não permitirá recuperar o conteúdo.

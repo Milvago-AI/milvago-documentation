@@ -8,7 +8,7 @@ title: Componentes
 ## Percurso de instalação
 
 1. Implante o servidor Milvago e abra o console com uma conta de administrador.
-2. Em **Administração → Configurações**, defina e confirme a URL HTTPS pública que os agentes usarão.
+2. Em **Administração → Configurações**, confirme a URL HTTPS pública. Para um [piloto híbrido](../avance/connexion-hybride.md), confira também os endereços separados de registro e de serviço antes de instalar o agente.
 3. Abra **Parque → Dispositivos** e selecione **Baixar o agente** para obter o pacote da sua edição.
 4. Instale esse pacote no dispositivo e distribua a extensão específica do navegador pela política empresarial.
 5. Volte a **Parque → Dispositivos**: aprove o dispositivo se ele estiver pendente e verifique o último contato e as extensões do navegador.
@@ -40,6 +40,14 @@ Nas duas edições, as **plataformas conhecidas** relatam a presença em uma pla
 O catálogo de fábrica da Enterprise cobre **nove provedores**. O controle de modelos e a sensibilidade dos usos também são reservados à Enterprise.
 
 :::
+
+## macOS
+
+Os consoles Community e Enterprise oferecem **macOS ZIP** quando o administrador disponibiliza uma versão verificada para a edição. O ZIP contém o instalador e o arquivo de provisionamento da organização. A instalação nativa, o registro e o suporte ao Safari ainda aguardam validação para produção.
+
+Em **Frota → Dispositivos**, abra os detalhes de um Mac aprovado para consultar a versão informada pelo agente no último contato. Se o dispositivo for elegível para uma campanha, os detalhes também mostram a versão oferecida. Para cada navegador, a seção de extensões indica a última versão observada nas últimas 24 horas e a data dessa observação. Um navegador fechado pode deixar de enviar informações. Abra-o com a extensão ativada para obter uma nova observação.
+
+Instalar uma extensão de navegador ou configurar um proxy HTTP em um Mac não comprova uma proteção Milvago. Para planejar uma implantação, use as combinações de sistema operacional e navegador indicadas em [Arquitetura técnica](../introduction/architecture.md#navegadores-compatíveis).
 
 ## Agente Windows
 

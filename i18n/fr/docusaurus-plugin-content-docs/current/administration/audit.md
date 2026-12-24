@@ -18,12 +18,24 @@ L'accès exige la permission `audit.read` — dans les rôles intégrés, seul l
 
 ## Le tableau
 
-Chaque ligne porte cinq colonnes : **Date**, **Auteur**, **Action** (code pointé, tel que `directory.update` ou `member.role`), **Cible** (identifiant technique, en police monospace) et **Raison** — le motif écrit qui a autorisé une modification de confidentialité ou une révélation d'identité, vide pour toute autre action. À vide, l'écran lit « Aucune action journalisée » ; le bouton « Actualiser » recharge la liste.
+Sélectionnez l’organisation concernée et actualisez le journal. Il affiche les 200 dernières actions au maximum, de la plus récente à la plus ancienne. Comparez les colonnes **Date**, **Auteur**, **Action** et **Cible**. La colonne **Raison** indique la justification écrite lorsqu’elle existe, par exemple pour un remplacement de certificat. Une action plus ancienne peut sortir de cette liste tout en restant conservée.
+
+| Action | Ce que confirme l’entrée |
+| --- | --- |
+| `deployment_key.rotate` | Création ou remplacement de la clé de déploiement |
+| `deployment_key.revoke` | Révocation de la clé de déploiement |
+| `device.revoked` | Révocation du poste |
+| `device.certificate.stage` | Certificat préparé pour l’enrôlement ou le renouvellement. Vérifiez son activation sur le même poste. |
+| `device.certificate.recover` | Certificat de remplacement émis. Vérifiez la reconnexion du poste. |
+| `device.certificate.activate` | Certificat du poste activé sur le serveur. Vérifiez la prochaine synchronisation de la politique. |
+| `privacy.content_key.rotated` | Activation de la nouvelle clé de chiffrement des contenus |
+| `vault.discovery.rewrapped` | Migration d’un lot de données privées de découverte |
+| `vault.migration.complete` | Migration du coffre terminée pour la version de clé indiquée dans **Cible** |
 
 ![Milvago - Le tableau](/img/docs/fr/administration-audit-01.png)
 
-## En ajout seul, par construction
+## Conservation du journal
 
-La ligne sous le titre le dit : « Journal serveur en ajout seul. » Ce n'est pas une politique d'interface, c'est un déclencheur en base : toute modification ou suppression d'une ligne d'audit est refusée par PostgreSQL lui-même, donc inéludable même par un rôle runtime compromis. Un administrateur ne peut pas raccourcir la trace de ses propres actions.
+La base de données empêche la modification des entrées existantes. Pour une organisation active, la purge planifiée ne retire que les entrées dont la durée de conservation est écoulée. Dans Enterprise, la suppression d’une organisation entraîne aussi celle de son journal.
 
-La **rétention** suit le même principe : le plancher de 730 jours est gravé dans le déclencheur, pas dans un réglage. Les purges automatiques ne touchent que des lignes plus vieilles que ce plancher — la rétention n'est pas configurable, et c'est le but.
+Consultez `audit_retention_days` dans la réponse de `GET /api/settings`. La durée par défaut est de 730 jours. Avec `settings.manage`, l’API de configuration accepte une durée de 730 à 1095 jours. Pour la réduire, vous devez utiliser une session personnelle avec une authentification multifacteur récente.
