@@ -5,13 +5,21 @@ title: Rôles
 
 # Rôles
 
-Ouvrez **Administration → Rôles** avec `roles.read`. Votre profil indique les droits effectifs et leur organisation d’origine. La confidentialité, l’édition et la licence peuvent limiter les actions disponibles.
+Ouvrez **Administration → Rôles** avec `roles.read`. Voir [Vérifier les droits effectifs](#check-effective-permissions) pour savoir ce qu’une personne peut réellement faire. La confidentialité, l’édition et la licence peuvent limiter les actions disponibles.
 
 Seul un propriétaire connecté à la console et ayant validé le second facteur depuis moins de cinq minutes peut créer, modifier ou supprimer un rôle. Le même contrôle protège les changements de propriétaire. Les rôles intégrés sont fixes. Réaffectez les membres avant de supprimer un rôle.
 
 ## Créer un rôle
 
-Créez un rôle vide, dupliquez un rôle ou choisissez l’un des huit modèles. Ajustez les droits, vérifiez les prérequis et comparez le résultat avant d’enregistrer. Le modèle sert de point de départ. Si une autre personne modifie le rôle, rechargez la page et vérifiez ses changements.
+Créez un rôle vide, dupliquez un rôle ou choisissez l’un des huit modèles. Ajustez les droits, vérifiez les prérequis et comparez le résultat avant d’enregistrer. Le modèle sert de point de départ.
+
+- **Partir d’un modèle** remplit le rôle avec l’un des ensembles ci-dessous.
+- **Dupliquer** copie un rôle existant, rôles intégrés compris.
+- **Comparer avec** montre les différences avec un autre rôle.
+- **Également nécessaire** liste les droits dont dépend un droit sélectionné.
+- **Session interactive requise** signale un droit qu’une clé API ne peut jamais utiliser.
+
+Si une autre personne modifie le rôle, rechargez la page et vérifiez ses changements.
 
 | Modèle | Droits initiaux |
 | --- | --- |
@@ -23,6 +31,17 @@ Créez un rôle vide, dupliquez un rôle ou choisissez l’un des huit modèles.
 | Responsable gouvernance IA | `devices.read`, `discovery.read`, `governance.read`, `governance.manage`, `ai.governance.approve` |
 | Responsable déploiement | `installers.download`, `deployment_keys.read` |
 | Direction | `overview.read`, `reports.aggregate`, `reports.export` |
+
+## Vérifier les droits effectifs {/* #check-effective-permissions */}
+
+Le rôle seul ne dit pas tout : en Enterprise, il peut venir d’une organisation mère.
+
+- Pour vous-même, ouvrez **Mon profil** et sélectionnez **Droits effectifs**.
+- Pour une autre personne, ouvrez **Administration → Membres** et sélectionnez **Droits effectifs** sur sa ligne. Il vous faut `roles.read`, et la personne doit appartenir à l’organisation courante.
+
+Le panneau affiche le rôle, l’organisation indiquée par **Hérité de** le cas échéant, et les droits. **MFA** signale un droit qui exige en plus un second facteur vérifié récemment.
+
+![Milvago - Droits effectifs](/img/docs/fr/administration-roles-03.png)
 
 ## Droits distincts
 

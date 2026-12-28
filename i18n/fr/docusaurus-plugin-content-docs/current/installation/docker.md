@@ -5,6 +5,8 @@ title: Installation Docker
 
 # Installer Milvago Community
 
+Cette page concerne Milvago Community. Pour Enterprise, voir [Installation Enterprise](enterprise.md).
+
 ## 1. Préparer le serveur
 
 Utilisez un serveur Linux avec un accès Internet, Bash, `curl` et un compte `root` ou l'autorisation d'utiliser `sudo`. La commande `curl` doit être disponible avant de lancer la commande ci-dessous.

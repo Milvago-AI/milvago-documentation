@@ -33,7 +33,12 @@ Nas mesmas condições, e enquanto a política não tiver chegado, o texto colad
 2. Se houver itens mascarados, o aviso "Informações confidenciais" mostra o texto mascarado com **Confirmar e colar**. **Cancelar** não insere nada.
 3. O texto verificado é inserido na caixa de mensagem e depois enviado como qualquer rascunho.
 
-Uma colagem pode chegar a 192 KiB. Acima disso, o aviso "Colagem recusada" pede para colar em várias partes. Uma área de transferência sem texto simples é recusada com o pedido de colar o conteúdo como texto simples. Apenas uma colagem é verificada por vez.
+O limite de tamanho depende da política:
+
+- sem uma política dedicada de [Data Loss Prevention](data-loss-prevention.md), uma colagem pode chegar a 192 KiB;
+- com uma, a colagem inteira deve caber em uma única inspeção de 32 KiB em UTF-8, para que uma regra que abranja o texto não seja perdida.
+
+Acima do limite, o aviso "Colagem recusada" pede para colar em várias partes. Uma área de transferência sem texto simples é recusada com o pedido de colar o conteúdo como texto simples. Apenas uma colagem é verificada por vez.
 
 Limite: o texto que a própria página escreve pela API da área de transferência do navegador não é interceptado.
 
@@ -48,6 +53,12 @@ Limite: o texto que a própria página escreve pela API da área de transferênc
 - **Redirecionar**: a página vai para o **destino do redirecionamento**. O destino deve ser uma URL HTTPS sem credenciais, porta, consulta nem fragmento. Um destino que também esteja bloqueado ou redirecionado é tratado como um bloqueio.
 - **Abas já abertas** em um serviço que passa a ser bloqueado ou redirecionado: mudam para o aviso ou para o destino na próxima atualização da política, sem serem recarregadas.
 - **Volta ao normal**: quando o serviço volta a ser permitido, ou passa de Bloquear para Redirecionar, as abas que mostram o aviso voltam ao serviço ou seguem o redirecionamento. Essa volta não registra nenhuma nova visita.
+
+:::enterprise
+
+Uma [plataforma de IA bloqueada pelo endereço](controle-acces-ia.md#block-an-ai-platform) não mostra o aviso do Milvago: o Chrome exibe sua própria página de erro e o Firefox, uma página em branco.
+
+:::
 
 Cada visita bloqueada ou redirecionada é registrada como uma navegação com o motivo "Serviço bloqueado pela política" ou "Serviço redirecionado pela política" (veja [Conversas](../monitoring/conversations.md)).
 

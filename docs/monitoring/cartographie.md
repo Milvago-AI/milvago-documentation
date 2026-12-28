@@ -5,7 +5,7 @@ title: Map
 
 # Request map
 
-The map helps you understand which people and applications use each AI service, and which models are observed. Access **Monitoring > Cartography** with the events.read permission. Aggregate-only readers use Reports instead.
+The map helps you understand which people and applications use each AI service, and which models are observed. Access **Monitoring > Cartography** with the `cartography.read` permission. Aggregate-only readers use Reports instead.
 
 ## Explore a service
 
@@ -30,6 +30,6 @@ An OS account is informational, not a verified person. The attribution explanati
 
 ## Reports and exports
 
-Open **Reports and exports** for the synthesis report and JSON/CSV export. They use the current period, selection and exclusions. Revealed identities require the corresponding permission and verification.
+Open **Reports and exports** for the [synthesis report](rapport-synthese.md) and JSON/CSV export. This menu requires `events.read` and `exports.create`. They use the current period, selection and exclusions. Revealed identities require the corresponding permission and verification.
 
 If no requests match, the page shows an explicit empty state. Enterprise also exposes detected sensitivity; Community does not expose that indicator.

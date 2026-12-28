@@ -43,6 +43,7 @@ Use `members.assign_role` para atribuir uma função, `members.update_language` 
 
 - **Alterar a função**: a nova função se aplica após um novo login, e as sessões atuais do membro são invalidadas. A lista de funções propostas omite "Proprietário" se você não for proprietário.
 - **Alterar o idioma**: o idioma se aplica à próxima abertura do console por este membro; "Padrão" segue o idioma do navegador dele, ou o inglês quando não é servido. As sessões dele permanecem abertas.
+- **Permissões efetivas**: mostra o que essa pessoa pode fazer na organização atual e de onde vem a função dela. Exige `roles.read`. Veja [Funções](roles.md#check-effective-permissions).
 - **Remover o acesso**: o membro perde o acesso a esta organização e suas sessões são invalidadas; a identidade dele no provedor de login é preservada. Na sua própria conta, um aviso precede a confirmação.
 
 O último proprietário de uma organização não pode ser rebaixado nem removido: seja por **Alterar a função** ou por **Remover o acesso**, o servidor recusa com "Atribua outro proprietário antes de remover ou rebaixar o último proprietário." Atribua primeiro um segundo proprietário.

@@ -13,7 +13,7 @@ Na barra lateral, clique em **Monitoramento > Relatórios**. Requer `reports.agg
 2. Clique em um nó para isolar ou retirar uma seleção.
 3. Clique em **Exportar** para baixar todas as semanas publicadas da divisão atual; sem semanas, o botão não aparece.
 
-O Reports é a vista de síntese **agregada e publicada** dos usos: semanas completas e fixas, publicadas uma vez, jamais recalculadas. Ele responde a "o que está acontecendo, semana após semana, por equipe ou por parque?" sem expor os indivíduos: os pequenos grupos e os vínculos identificantes são omitidos.
+O Reports é a visão de síntese **agregada e publicada** dos usos: semanas completas e fixas, publicadas uma vez, jamais recalculadas. Ele responde a "o que está acontecendo, semana após semana, por equipe ou por parque?" sem expor os indivíduos: os pequenos grupos e os vínculos identificantes são omitidos. Para um relatório imprimível sobre um período e filtros escolhidos por você, use o [relatório de síntese](rapport-synthese.md).
 
 Ele exige a permissão `reports.aggregate` — é a única tela do Monitoring acessível a um leitor de agregados sem leitura dos dispositivos nem das conversas.
 

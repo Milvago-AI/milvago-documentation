@@ -51,6 +51,8 @@ Open the device details and check the Claude Desktop collector status. An unqual
 
 After collection is enabled or restored, create a new Chat conversation to verify a prompt and its response. Earlier conversations and interrupted collection periods are not imported. The Code tab uses a separate telemetry path and the Claude Desktop Agent policy; a working Chat collector does not establish Code or Cowork coverage. For local Code sessions, Anthropic documents [managed OpenTelemetry settings](https://code.claude.com/docs/en/monitoring-usage#administrator-configuration). Cowork configuration in the Anthropic admin console applies only to Cowork.
 
+For the meaning of each collector status, see [Devices](../fleet/postes.md#native-collectors).
+
 ## DLP decisions
 
 A DLP badge counts events with recorded rule evidence. Open an event to read the frozen rule name, identifier and revision, mode, consequence and outcome. Prepared, observed transmission, cancellation, blocked and detected after transmission are different states. A blocked attempt may be isolated from a conversation. Filters by rule, mode, consequence and outcome also apply to saved views and exports. Older events without evidence remain unattributed; keeping decision metadata does not grant access to prompt text. See [Data Loss Prevention](../administration/data-loss-prevention.md).

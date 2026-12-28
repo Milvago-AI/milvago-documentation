@@ -31,6 +31,10 @@ Para abrir a tela de edição, selecione **Administração → Catálogo de dete
 - Um catálogo **publicado guarda seus bytes assinados**: a reedição não os reescreve.
 - O servidor permanece a autoridade: promover ou publicar algo que ele não porta responde um erro explícito, não um sucesso silencioso.
 
+## Editar entradas
+
+O editor separa **Navegador** e **Ferramentas nativas**, com busca e edição em massa. Um catálogo comporta até 128 fornecedores e 32 ferramentas nativas. As alterações vão para um rascunho: confira a prévia e depois publique. Publicar muda o que todos os dispositivos da instância detectam; portanto, teste primeiro em uma instância que não seja de produção.
+
 ## A saúde dos detectores
 
 A tela exibe o veredito do servidor por provedor **e por revisão**: serviço, estado, revisão aplicada, dispositivos, requisições vistas pelo detector de rede e pelo detector DOM. Os estados leem-se em termos de catálogo — uma regra de rede que não corresponde mais, seletores renomeados pelo site:

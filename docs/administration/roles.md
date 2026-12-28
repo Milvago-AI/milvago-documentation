@@ -5,13 +5,21 @@ title: Roles
 
 # Roles
 
-Open **Administration → Roles** with `roles.read`. In your profile, check effective permissions and the organization they come from. Privacy rules, edition and license can further limit access.
+Open **Administration → Roles** with `roles.read`. See [Check effective permissions](#check-effective-permissions) to know what a person can actually do. Privacy rules, edition and license can further limit access.
 
 Only an owner using an interactive session with MFA verified within the last five minutes can create, edit or delete a role. The same verification protects changes to owner membership. Built-in roles are fixed. Reassign members before deleting a role.
 
 ## Create a role
 
-Choose a new role, duplicate a role or select one of the eight templates. Adjust the permissions, check the prerequisites and compare the result before saving. A template is a starting point. If another person edits the role, reload and review their changes.
+Choose a new role, duplicate a role or select one of the eight templates. Adjust the permissions, check the prerequisites and compare the result before saving. A template is a starting point.
+
+- **Start from a template** fills in one of the sets below.
+- **Duplicate** copies an existing role, built-in roles included.
+- **Compare with** shows the differences with another role.
+- **Also required** lists the permissions a selected permission depends on.
+- **Interactive session only** marks a permission that an API key can never use.
+
+If another person edits the role, reload and review their changes.
 
 | Template | Initial permissions |
 | --- | --- |
@@ -23,6 +31,17 @@ Choose a new role, duplicate a role or select one of the eight templates. Adjust
 | AI governance manager | `devices.read`, `discovery.read`, `governance.read`, `governance.manage`, `ai.governance.approve` |
 | Deployment manager | `installers.download`, `deployment_keys.read` |
 | Management | `overview.read`, `reports.aggregate`, `reports.export` |
+
+## Check effective permissions {/* #check-effective-permissions */}
+
+The role alone does not say everything: in Enterprise, it can come from a parent organization.
+
+- For yourself, open **My profile** and select **Effective permissions**.
+- For another person, open **Administration → Members** and select **Effective permissions** on their row. You need `roles.read`, and the person must belong to the current organization.
+
+The panel shows the role, the organization it is **Inherited from** when applicable, and the permissions. **MFA** marks a permission that also requires a second factor verified recently.
+
+![Milvago - Effective permissions](/img/docs/en/administration-roles-03.png)
 
 ## Separate permissions
 

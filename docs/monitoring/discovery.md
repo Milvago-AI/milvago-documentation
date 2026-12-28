@@ -23,7 +23,7 @@ On a writable instance, **Mark published candidate as promoted** is offered only
 
 Candidate classification is a review decision. It does not enable conversation collection or create a blocking rule.
 
-To collect future candidates, open **Administration > Shadow AI > AI platforms**, enable **Discover candidate domains**, give a reason of at least eight characters, then save with fresh MFA. This also requires `settings.manage`. An empty search result does not establish that discovery is disabled; the link in the empty state reports the saved setting and opens this configuration without changing it.
+To collect future candidates, open **Administration > Shadow AI > AI platforms**, enable **Discover candidate domains**, give a reason of at least eight characters, then save with fresh MFA. This also requires `privacy.manage`. An empty search result does not establish that discovery is disabled; the link in the empty state reports the saved setting and opens this configuration without changing it.
 
 ## Devices behind a service
 

@@ -28,6 +28,8 @@ Un compte local peut modifier son prénom et son nom, puis enregistrer le profil
 
 La liste **Langue de la console** est disponible pour tous les types de compte : Français, English, Español et Português (Brasil). Avec le choix **Par défaut**, la console suit d'abord un choix explicite déjà mémorisé dans ce navigateur, puis la langue préférée du navigateur ; si aucune des quatre langues n'est demandée, elle s'affiche en anglais. Cliquez sur **Enregistrer mon profil** pour appliquer le choix au compte et à la session en cours.
 
+Pour voir ce que votre rôle autorise, sélectionnez **Droits effectifs** : voir [Rôles](../administration/roles.md#check-effective-permissions).
+
 ## Sécurité et accès
 
 Le bloc **Sécurité et accès** présente, une ligne chacun, votre adresse e-mail, votre mot de passe et votre second facteur. Chaque bouton **Changer**, **Ajouter un appareil** ou **Retirer** ouvre une page de connexion sécurisée de Milvago dans le même onglet, puis vous ramène à **Mon profil**, où un message confirme la modification.
@@ -43,6 +45,8 @@ La ligne **Second facteur** liste vos appareils, chacun avec son nom et sa date 
 - Sans appareil, **Configurer mon second facteur** vous guide : scanner un QR code avec une application d'authentification (Microsoft Authenticator, Google Authenticator, FreeOTP…), puis saisir le code qu'elle affiche.
 - **Ajouter un appareil** configure une autre application, par exemple sur un second téléphone ; à la connexion, vous choisissez l'appareil qui affiche le code.
 - **Retirer** demande d'abord une confirmation, puis un code de l'un de vos appareils. Si votre connexion date de plus de quelques minutes, votre mot de passe vous est aussi redemandé. Sans plus aucun appareil, votre connexion ne demande que votre mot de passe, sauf si votre organisation exige un second facteur : vous en configurez alors un nouveau à la prochaine connexion.
+
+Changer de mot de passe, ou ajouter ou retirer un appareil, met aussi fin à la confiance accordée à vos navigateurs : la prochaine connexion redemande un code. Voir [Se connecter](connexion.md).
 
 Lorsque le second facteur ne peut pas être vérifié, la ligne l'indique et ne propose aucune action.
 

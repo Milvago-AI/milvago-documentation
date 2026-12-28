@@ -12,7 +12,7 @@ En Milvago Enterprise, abra **Supervisión → Programación agéntica**. Requie
 
 ## Buscar y leer una sesión
 
-1. Use los mismos controles de búsqueda, **Período**, **Añadir filtro** y **Vistas** que en [Conversaciones](./conversations.md#búsqueda-estructurada). Por ejemplo, `app:codex|claude-code device:^LT-COM` filtra sesiones nativas por aplicación y nombre del equipo. Sin prefijo, se buscan todos los metadatos consultables. Borrar los criterios conserva el ámbito nativo y de entorno.
+1. Use los mismos controles de búsqueda, **Periodo**, **Añadir filtro** y **Vistas** que en [Conversaciones](./conversations.md#búsqueda-estructurada). Por ejemplo, `app:codex|claude-code device:^LT-COM` filtra sesiones nativas por aplicación y nombre del equipo. Sin prefijo, se buscan todos los metadatos consultables. Borrar los criterios conserva el ámbito nativo y de entorno.
 2. Seleccione una sesión en la lista izquierda. El registro muestra los últimos intercambios conservados en orden cronológico. Cargue mensajes anteriores para retroceder y use **Ver intercambios más recientes** para regresar hacia los últimos. Al abrir una sesión, se consulta su historial conservado, incluidos los intercambios fuera del período elegido.
 3. Expanda los contenidos largos. Los bloques de código conservan la sangría y muestran las líneas numeradas verticalmente. Los bloques largos ofrecen una vista previa compacta; **Ver todo el código** expande el bloque y **Contraer el código** vuelve a la vista previa. El texto no demuestra que se haya ejecutado una orden ni aplicado una modificación.
 4. Abra **Información de la sesión** para consultar persona o seudónimo, dispositivo, modelo, fechas y contadores de tokens disponibles. El botón de información de cada entrada abre su detalle. La revelación de identidad y la lectura de contenidos mantienen sus permisos y auditoría.
@@ -50,6 +50,8 @@ Puede omitirse la primera línea completada tras un nuevo punto de partida para 
 Abra el detalle del dispositivo y compruebe el estado del recopilador Claude Desktop. Una versión no cualificada requiere un catálogo de detección actualizado que admita explícitamente la versión instalada. Un almacenamiento no disponible requiere comprobar la instalación Windows compatible y su perfil de usuario; un error de formato requiere actualizar Milvago o informar del problema de compatibilidad. No active la conservación de texto para borrar un error: conservar solicitudes y respuestas requiere un permiso independiente en la política.
 
 Tras activar o restablecer la recopilación, cree una conversación Chat nueva para verificar una solicitud y su respuesta. No se importan conversaciones anteriores ni períodos de interrupción. La pestaña Code utiliza otra vía de telemetría y la política Claude Desktop Agent; un recopilador Chat operativo no demuestra cobertura de Code o Cowork. Para sesiones Code locales, Anthropic documenta los [ajustes OpenTelemetry administrados](https://code.claude.com/docs/en/monitoring-usage#administrator-configuration). La configuración Cowork en la consola Anthropic solo se aplica a Cowork.
+
+Para conocer el significado de cada estado de recolector, véase [Dispositivos](../fleet/postes.md#native-collectors).
 
 ## Decisiones DLP
 

@@ -21,7 +21,7 @@ Usa parámetros `app`, `service`, `device`, `vendor`, `type`, `environment`, `so
 
 Mantén los filtros con el cursor devuelto. Las páginas contienen 1–100 filas. Cada campo permite hasta 20 valores de 200 bytes UTF-8; `query` permite uno de 100 bytes. Se aplican validación regex y un límite de lectura de cinco segundos. La resolución de nombres falla explícitamente al superar 10000 equipos. Los límites y tiempos agotados devuelven errores, no resultados parciales. Proveedores o atribuciones ausentes siguen siendo desconocidos. Esta lectura HTTP no añade herramientas MCP.
 
-## API y MCP
+## API y MCP {/* #api-and-mcp */}
 
 Las [claves API](../mon-profil/cles-api.md) conservan solo la intersección de sus permisos y los derechos actuales de su creador. Los roles personalizados y claves existentes no se amplían automáticamente.
 
@@ -49,20 +49,20 @@ MCP Enterprise expone lecturas limitadas con prefijo `discovery_`, además de `d
 | --- | --- |
 | Leer cobertura NIST | `discovery.read`; `GET /api/ai-governance/framework`. |
 | Leer autorización efectiva | `discovery.read`, `devices.read` y visibilidad individual; `GET /api/ai-governance/effective?device_id=…&application_id=…`. |
-| Leer política e historial | `policy.manage` y visibilidad individual; `GET /api/ai-governance/policy`, `GET /api/ai-governance/history`. |
-| Validar borrador YAML/JSON | `policy.manage`; `POST /api/ai-governance/validate` con `source`, sin guardar. |
-| Publicar política | `policy.manage`; `PUT /api/ai-governance/policy` con `revision`, `document` y `reason`; sesión interactiva, visibilidad individual y MFA reciente. |
-| Leer excepciones | `policy.manage`, `devices.read` y visibilidad individual; `GET /api/ai-governance/exceptions?device_id=…`. |
+| Leer política e historial | `governance.read` y visibilidad individual; `GET /api/ai-governance/policy`, `GET /api/ai-governance/history`. |
+| Validar borrador YAML/JSON | `governance.manage`; `POST /api/ai-governance/validate` con `source`, sin guardar. |
+| Publicar política | `governance.manage`; `PUT /api/ai-governance/policy` con `revision`, `document` y `reason`; sesión interactiva, visibilidad individual y MFA reciente. |
+| Leer excepciones | `governance.read` o `ai.governance.approve`, `devices.read` y visibilidad individual; `GET /api/ai-governance/exceptions?device_id=…`. |
 | Aprobar o revocar excepción | `ai.governance.approve`, `devices.read` y visibilidad individual; `POST /api/ai-governance/exceptions` o `POST /api/ai-governance/exceptions/{id}/revoke`; sesión interactiva, motivo y MFA reciente. Aprobar requiere `device_id`, `rule_id`, `revision` actual y `expires_at`. |
 
 Enterprise MCP añade `discovery_locations`, el filtro `device_id` de `discovery_instances` y las lecturas `ai_governance_framework`, `ai_governance_policy`, `ai_governance_effective` y `ai_governance_history`. No publica reglas ni aprueba excepciones. Consulte [Autorizaciones de IA y NIST](../administration/ai-governance.md).
 
-Un aprobador delegado no necesita `policy.manage`. Con `ai.governance.approve`, `devices.read` y visibilidad individual, `GET /api/ai-governance/approval-options?device_id=…&application_id=…` devuelve solo las opciones aplicables y su revisión. La lectura de excepciones acepta `policy.manage` o `ai.governance.approve`, con `devices.read` y visibilidad individual. Aprobar no concede derechos de publicación.
+Un aprobador delegado no necesita `governance.manage`. Con `ai.governance.approve`, `devices.read` y visibilidad individual, `GET /api/ai-governance/approval-options?device_id=…&application_id=…` devuelve solo las opciones aplicables y su revisión. La lectura de excepciones acepta `governance.read` o `ai.governance.approve`, con `devices.read` y visibilidad individual. Aprobar no concede derechos de publicación.
 
 ## Registro de sistemas de IA declarados
 
-Leer `GET /api/ai-governance/systems` requiere `policy.manage` y visibilidad individual. El resultado contiene `revision` y `document`, cuya versión 1 incluye una lista `systems`. Guarde el documento completo con `PUT` en el mismo endpoint, su `revision` actual y un `reason`: se requiere sesión interactiva y MFA reciente. Las claves API no pueden editar el registro.
+Leer `GET /api/ai-governance/systems` requiere `governance.read` y visibilidad individual. El resultado contiene `revision` y `document`, cuya versión 1 incluye una lista `systems`. Guarde el documento completo con `governance.manage` y `PUT` en el mismo endpoint, con su `revision` actual y un `reason`: se requiere sesión interactiva y MFA reciente. Las claves API no pueden editar el registro.
 
-`POST /api/ai-governance/systems/validate` acepta una cadena YAML o JSON en `source`, con `policy.manage`. Valida el formato sin guardar. El registro admite 128 declaraciones, 16 valores por lista y un documento total de 256 KiB. Los grupos y dispositivos se comprueban dentro de la organización al guardar.
+`POST /api/ai-governance/systems/validate` acepta una cadena YAML o JSON en `source`, con `governance.manage`. Valida el formato sin guardar. El registro admite 128 declaraciones, 16 valores por lista y un documento total de 256 KiB. Los grupos y dispositivos se comprueban dentro de la organización al guardar.
 
-MCP Enterprise ofrece la herramienta de lectura `ai_governance_systems`, con `policy.manage` y los mismos controles de visibilidad. Ninguna operación MCP modifica el registro. Los cambios conservan las revisiones de las políticas de autorización y las excepciones de dispositivos.
+MCP Enterprise ofrece la herramienta de lectura `ai_governance_systems`, con `governance.read` y los mismos controles de visibilidad. Ninguna operación MCP modifica el registro. Los cambios conservan las revisiones de las políticas de autorización y las excepciones de dispositivos.

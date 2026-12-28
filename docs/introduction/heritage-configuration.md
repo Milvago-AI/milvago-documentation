@@ -11,23 +11,25 @@ Milvago's Shadow AI configuration is read across three layers: **organization �
 
 ## The principle: sections, not blocks
 
-The configuration is not a single block but a **list of sections**: enrollment, collection, services, protections, local masking, usage sensitivity, model controls, browser extension controls (Enterprise), operations. Inheritance is set **section by section**:
+The configuration is not a single block but a **list of sections**: enrollment, collection, websites and, in Enterprise, installed applications, conversations in WSL, browser extensions and model controls. Inheritance is set **section by section**:
 
 - a section **defined** at a level applies to everything below;
 - a section **left in inheritance** follows the layer above;
 - a lower layer can rewrite a specific section without copying the others.
 
-A group that only wants to change "Protections" therefore defines only that section: services, masking and the rest keep following the organization.
+A group that only wants to change **Websites** therefore defines only that section: collection and the rest keep following the organization.
+
+[Data Loss Prevention](../administration/data-loss-prevention.md) follows a different rule: a group or device either inherits the **whole** DLP policy or replaces it. Mandatory rules set by a parent organization in Enterprise remain in force in both cases.
 
 ## What each level can define
 
 | Level | Possible sections | Editing screen |
 | --- | --- | --- |
-| **Organization** | all, including Enrollment and Operations | Administration → Shadow AI |
-| **Device group** | collection, services, protections, local masking, usage sensitivity, model controls, browser extension controls (Enterprise) | Fleet → Groups |
+| **Organization** | all, including Enrollment | Administration → Shadow AI |
+| **Device group** | collection, websites; in Enterprise, installed applications, conversations in WSL, browser extensions, model controls | Fleet → Groups |
 | **Device** | the same usage sections as the group | device page → Device policy |
 
-Two sections remain organizational by nature: **Enrollment** (who can join, from which network) and **Operations** (agent updates). A group or a device can neither override nor weaken them — these are fleet decisions, not usage decisions.
+These settings remain organizational by nature: **Enrollment** (who can join, from which network), **AI platforms** (names shown in Discovery and platform blocking) and signed agent updates. A group or a device can neither override nor weaken them — these are fleet decisions, not usage decisions.
 
 A device belongs to only one group at a time: there is no priority to arbitrate between several groups. Removing it from a group returns it to the organization policy.
 
@@ -51,18 +53,19 @@ In Enterprise, the chain counts one more layer **above** the organization: the *
 
 Two rules complete the picture:
 
-- **usage sensitivity** only exists in the editor if the edition serves that capability — the section disappears rather than being displayed unusable;
+- single sign-on, the LDAP directory and verified e-mail domains are not inherited: each organization configures its own;
 - the depth of the organization tree is bounded: an ancestry that is too deep is refused rather than read indefinitely.
 
 :::
 
 ## Who can write what
 
-| Edition | Required right |
+| Policy | Required right |
 | --- | --- |
 | Organization policy | `policy.manage` |
 | Group policy | `policy.manage` |
 | Device policy | `policy.manage` |
+| DLP policy, at any level | `dlp.manage` to prepare a draft, `dlp.publish` to publish it |
 
 The right alone is not always enough: settings that expose content — enabling text collection, relaxing a privacy protection — require **fresh MFA authentication**, regardless of the level the change starts from.
 

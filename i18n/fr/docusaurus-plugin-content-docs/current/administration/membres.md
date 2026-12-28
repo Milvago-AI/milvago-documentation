@@ -45,6 +45,7 @@ Utilisez `members.assign_role` pour attribuer un rôle, `members.update_language
 
 - **Modifier le rôle** : le nouveau rôle s'applique après une nouvelle connexion, et les sessions actuelles du membre sont invalidées. La liste des rôles proposés omet « Propriétaire » si vous n'êtes pas propriétaire.
 - **Modifier la langue** : la langue s'applique à la prochaine ouverture de la console par ce membre ; « Par défaut » suit la langue de son navigateur, ou l'anglais si elle n'est pas servie. Ses sessions restent ouvertes.
+- **Droits effectifs** : montre ce que cette personne peut faire dans l'organisation courante et d'où vient son rôle. Il exige `roles.read`. Voir [Rôles](roles.md#check-effective-permissions).
 - **Retirer l'accès** : le membre perd l'accès à cette organisation et ses sessions sont invalidées ; son identité chez le fournisseur de connexion est conservée. Sur votre propre compte, un avertissement précède la confirmation.
 
 Le dernier propriétaire d'une organisation ne peut être ni rétrogradé ni retiré : que ce soit via **Modifier le rôle** ou **Retirer l'accès**, le serveur refuse avec « Attribuez un autre propriétaire avant de retirer ou de rétrograder le dernier propriétaire. » Attribuez d'abord un second propriétaire.

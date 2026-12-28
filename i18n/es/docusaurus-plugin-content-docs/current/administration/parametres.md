@@ -50,7 +50,7 @@ En Community, el panel también indica: «La licencia gratuita solo elimina los 
 - **Período de gracia hasta el** — visible solo durante el período de gracia que sigue a una expiración Enterprise.
 - **Identificador de instancia** — con el botón **Copiar el identificador**, para transmitir a Milvago AI y obtener una licencia.
 
-Bajo esta información, el propietario de la instancia ve un campo para pegar el texto de una nueva licencia y el botón **Guardar la licencia** — « Licencia guardada. » confirma el guardado. Para cualquier otro lector, la pantalla porta el aviso « Solo el propietario de la instancia puede cambiar la licencia. »
+Bajo esta información, el propietario de la instancia ve un campo para pegar el texto de una nueva licencia y el botón **Guardar la licencia** — « Licencia guardada. » confirma el guardado. Si el número de dispositivos no revocados alcanza o supera el límite de la nueva licencia, la importación se rechaza y se conserva la licencia actual: revoque dispositivos hasta que su número sea estrictamente inferior al nuevo límite y vuelva a intentarlo. Para cualquier otro lector, la pantalla muestra el aviso « Solo el propietario de la instancia puede cambiar la licencia. »
 
 En **Community**, el propietario de la instancia ve también, bajo ese campo, una zona **Solicitar una licencia gratuita**: una dirección de correo (precargada con la suya) y el botón **Enviar la solicitud**; « Solicitud enviada. Revise el correo de {`dirección`} y pegue a continuación la licencia recibida. » confirma el envío. La solicitud va a Milvago AI, que responde por correo con el texto a pegar aquí. Esta licencia gratuita es perpetua y levanta todos los límites del modo restringido descritos a continuación.
 
@@ -78,7 +78,7 @@ Las cuentas de directorio se importan luego en [Miembros](membres.md).
 
 :::enterprise
 
-Crear, probar, modificar o eliminar un directorio está reservado a un propietario de la organización raíz, para la organización raíz o, tras cambiar a ella, para una organización hija — el inicio de sesión de toda organización consulta cada directorio del proveedor de identidad compartido. En una organización hija, las demás personas ven en su lugar el aviso « Solo un propietario de la organización raíz puede configurar un directorio, porque el inicio de sesión de todas las organizaciones lo consulta. » o, cuando ya hay uno configurado, « El directorio de esta organización lo configura un propietario de la organización raíz, porque el inicio de sesión de todas las organizaciones lo consulta. Sus usuarios se importan en Miembros. »
+Cada organización tiene su propio inicio de sesión y su propio directorio. Solo un miembro directo de la organización cuyo rol en ella incluya `ldap.manage` puede crearlo, probarlo, modificarlo o eliminarlo; un rol heredado de una organización padre no basta. Las demás personas ven « Solo un miembro de esta organización que tenga en ella el permiso sobre el directorio puede configurar su directorio. » o, cuando ya hay uno configurado, « El directorio de esta organización lo configuran sus miembros que tienen el permiso sobre el directorio. Pida a uno de ellos que lo cambie. »
 
 :::
 
@@ -88,7 +88,7 @@ Presente bajo las mismas condiciones que **Directorio LDAP**: el permiso `sso.ma
 
 :::enterprise
 
-Los proveedores se ofrecen en la página de inicio de sesión de todas las organizaciones: solo un propietario de la organización raíz puede configurarlos. Cualquier otra persona lee « El inicio de sesión único se aplica a todas las organizaciones de esta instancia: solo un propietario de la organización raíz puede configurarlo. »
+Los proveedores pertenecen a una organización y solo se ofrecen para su inicio de sesión. Solo un miembro directo cuyo rol en esta organización incluya `sso.manage` puede configurarlos; un rol heredado de una organización padre no basta. La tarjeta **Dominios** demuestra qué dominios de correo pertenecen a la organización. Véase [Verificar sus dominios de correo](../avance/sso.md#verify-your-e-mail-domains).
 
 :::
 

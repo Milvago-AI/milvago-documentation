@@ -26,7 +26,29 @@ La sección muestra un bloque por proveedor — **Google Workspace** y **Microso
 
 :::enterprise
 
-Un proveedor se ofrece en la página de inicio de sesión de todas las organizaciones de la instancia. Solo un propietario de la organización raíz puede configurarlo; cualquier otra persona que abra la sección lee « El inicio de sesión único se aplica a todas las organizaciones de esta instancia: solo un propietario de la organización raíz puede configurarlo. »
+Cada organización configura sus propios proveedores, que solo sirven para su inicio de sesión. Debe ser miembro directo de la organización, con un rol en ella que incluya `sso.manage`. Un rol heredado de una organización padre no basta: la sección muestra entonces « Solo un miembro de esta organización que tenga en ella el permiso sobre el directorio puede configurar su inicio de sesión único. »
+
+:::
+
+:::enterprise
+
+## Verificar sus dominios de correo {/* #verify-your-e-mail-domains */}
+
+En Enterprise, lo que una persona escribe en la [página de inicio de sesión](../mon-profil/connexion.md) la lleva a su organización. La tarjeta **Dominios** demuestra que un dominio de correo pertenece a la suya. Verifique el dominio antes de introducirlo como **Dominio de Google Workspace** o **Dominio de las invitaciones (opcional)** de Microsoft; si no, se rechaza el guardado del proveedor con « Verifique primero este dominio: publique su registro DNS y compruébelo en Dominios. »
+
+1. En **Dominios**, introduzca el **Dominio**, por ejemplo `example.com`, y seleccione **Añadir el dominio**.
+2. Copie el **Registro TXT que publicar**: su nombre es `_milvago-challenge.example.com` y su valor empieza por `milvago-verification=`.
+3. Cree este registro TXT en su proveedor de DNS y espere a que se propague.
+4. Seleccione **Comprobar el registro**. El estado pasa de **Esperando el registro DNS** a **Verificado**.
+
+![Milvago - Dominios de correo, uno verificado y otro a la espera de su registro DNS](/img/docs/es/avance-sso-02.png)
+
+- Una organización puede declarar hasta 20 dominios. Añadir y quitar uno requieren un segundo factor verificado hace unos instantes, y una clave API no puede hacer ninguna de las dos cosas.
+- « Aún no se ha encontrado el registro DNS. » significa que el registro falta o no se ha propagado. Compruebe su nombre y valor exactos y vuelva a intentarlo.
+- « Este dominio no se puede verificar para esta organización. » significa que el dominio no está disponible para usted, por ejemplo porque otra organización ya lo ha verificado.
+- Tras **Quitar el dominio**, sus direcciones dejan de dirigirse a esta organización.
+
+El registro de auditoría anota `sso.domain_add`, `sso.domain_verify` y `sso.domain_remove`.
 
 :::
 

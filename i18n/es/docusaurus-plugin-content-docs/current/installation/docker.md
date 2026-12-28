@@ -3,11 +3,17 @@ sidebar_position: 2
 title: Instalación con Docker
 ---
 
-# Instalación con Docker
+# Instalar Milvago Community
 
-## Antes de empezar
+Esta página trata de Milvago Community. Para Enterprise, consulte [Instalación Enterprise](enterprise.md).
 
-Para acceso compartido, prepare un host Linux con acceso como `root` o mediante `sudo`. Instale `curl`, sincronice el reloj del host y prepare fuera de este instalador un DNS y un proxy inverso HTTPS que dirijan al puerto `4020` de la dirección IP privada del host de Milvago. El script no crea registros DNS ni certificados.
+## 1. Preparar el servidor
+
+Use un servidor Linux con acceso a Internet, Bash, `curl` y una cuenta `root` o permiso para usar `sudo`. El comando `curl` debe estar disponible antes de ejecutar el comando siguiente.
+
+Para acceso compartido, elija la dirección que usarán las personas para abrir Milvago, por ejemplo `https://milvago.example.com`. Configure su DNS y un proxy inverso HTTPS que reenvíe las solicitudes al puerto **4020** de la dirección IP privada del servidor de Milvago. Permita esa conexión en el cortafuegos del servidor. El instalador configura la URL de la aplicación; no crea registros DNS ni emite su certificado HTTPS.
+
+Asegúrese de que el reloj del servidor esté sincronizado, en particular antes de configurar la autenticación de dos factores.
 
 A partir del instalador 1.0.3, se comprueba cualquier comando Docker existente antes de instalar requisitos previos o paquetes Docker. En WSL, se rechaza un comando encontrado bajo `/mnt/` y se indica que debe activar **Docker Desktop > Settings > Resources > WSL integration** para esa distribución. Si falla `docker --version`, repare o elimine el comando existente antes de volver a intentarlo. Se conserva un comando Docker de Linux que funciona; Docker o Compose ausentes todavía pueden instalarse en distribuciones compatibles.
 
@@ -27,21 +33,37 @@ El instalador todavía no configura copias automáticas fuera del sitio ni recup
 
 Un volumen Docker persistente sobrevive a la sustitución del contenedor; no protege frente a la pérdida de su host. La recuperación física de PostgreSQL restaura todo el clúster, incluida la base de identidad cuando comparte ese clúster. Consulte la [recuperación de PostgreSQL](https://www.postgresql.org/docs/18/continuous-archiving.html). También puede revertir cambios de cuentas, sesiones y credenciales MFA. Mantenga detenido el tráfico de la aplicación hasta reconciliar las revocaciones de acceso y las decisiones de eliminación vigentes. Una comprobación de copia correcta no basta para determinar que la recuperación sea segura.
 
-## Instalar la versión publicada más reciente
-
-Ejecute el siguiente comando:
+## 2. Ejecutar el instalador
 
 ```bash
 curl -fsSL https://get.milvago.ai | bash
 ```
 
-No se necesita un inicio de sesión de GitHub, un token de GitHub ni una credencial de registro. El instalador más reciente publicado fija una versión y un resumen exactos de la imagen. También verifica la firma cosign de la imagen, los hashes SHA-256 y las firmas Ed25519 de los agentes.
+No se necesita cuenta de GitHub, token ni inicio de sesión en un registro. Esta dirección sirve el instalador publicado más reciente; cada instalador fija una versión y un resumen exactos de la imagen del servidor.
+
+El instalador comprueba las utilidades necesarias, incluidas `tar`, `gzip` y los certificados de CA. Puede instalar los requisitos que falten mediante `apt-get`, `dnf` o `yum`, e instalar Docker Engine y Compose en las distribuciones compatibles. Puede pedir su contraseña de `sudo`. Esto no garantiza la compatibilidad con todas las distribuciones o versiones de Linux.
+
+La imagen del servidor es pública. El instalador verifica su firma cosign y comprueba el SHA-256 del paquete del agente Community, los manifiestos de actualización firmados con Ed25519 y su caducidad antes de ofrecer las descargas de agentes.
 
 Cada instalador de versión generado también fija los archivos auxiliares de instalación y la clave pública de verificación de imágenes. Comprueba su contenido antes de utilizarlos. Una actualización renueva estos archivos gestionados y conserva el Compose base, el script de inicialización de PostgreSQL y la configuración privada existente. Coloque sus ajustes en otro archivo de configuración; no edite los archivos auxiliares gestionados ni sustituya su clave de verificación.
 
-El instalador pregunta `Milvago public URL [http://localhost:4020]:`. Para acceso compartido, indique la URL pública que abrirán las personas, por ejemplo `https://milvago.example.com`. Debe usar `http` o `https` y no puede incluir ruta, consulta ni fragmento. Un valor no válido detiene la instalación. Este modo público enlaza la pasarela a la red del host en el puerto `4020`; mantenga el proxy inverso HTTPS delante de ella.
+## 3. Elegir acceso local o público
 
-Deje la pregunta vacía para una instalación local. Usará `http://localhost:4020` y enlazará el puerto `4020` solo a `127.0.0.1`. Un valor explícito `http://localhost:4020` o `http://127.0.0.1:4020` selecciona el mismo modo local. El modo local no abre puertos adicionales en el host; la aplicación y el servicio de identidad siguen siendo internos.
+En la pregunta:
+
+```text
+Milvago public URL [http://localhost:4020]:
+```
+
+Para acceso compartido, introduzca la dirección pública completa:
+
+```text
+https://milvago.example.com
+```
+
+El prefijo `https://` o `http://` es obligatorio. Puede incluir un puerto, pero no ruta, consulta ni fragmento. Una URL no válida detiene el instalador con un mensaje explicativo. No añade el protocolo automáticamente. Este modo público enlaza la pasarela a la red del host en el puerto `4020`; mantenga el proxy inverso HTTPS delante de ella.
+
+Deje la pregunta vacía para una instalación local. Usa `http://localhost:4020` y enlaza el puerto `4020` solo a `127.0.0.1`. Un valor explícito `http://localhost:4020` o `http://127.0.0.1:4020` selecciona el mismo modo local. El modo local no abre puertos adicionales en el host; la aplicación y el servicio de identidad siguen siendo internos.
 
 Abra una instalación local en un navegador del propio servidor. Desde otro equipo, cree primero un túnel SSH y después abra `http://localhost:4020` localmente:
 
@@ -49,13 +71,17 @@ Abra una instalación local en un navegador del propio servidor. Desde otro equi
 ssh -L 4020:127.0.0.1:4020 usuario@servidor
 ```
 
-Para omitir esta pregunta, proporcione la URL al comando. Aún podría solicitarse `sudo` si se deben instalar paquetes:
+La pregunta se lee desde el terminal, incluso cuando el script se canaliza a Bash. Sin terminal de control y sin URL indicada, el instalador selecciona el modo local.
+
+### Proporcionar la URL directamente
+
+Para omitir la pregunta sobre la URL, proporciónela a Bash en el mismo comando:
 
 ```bash
 curl -fsSL https://get.milvago.ai | MILVAGO_PUBLIC_URL=https://milvago.example.com bash
 ```
 
-El instalador puede instalar automáticamente requisitos mediante `apt-get`, `dnf` o `yum`, y componentes de Docker en las distribuciones compatibles. No garantiza compatibilidad con todas las distribuciones o versiones de Linux. La pregunta sobre la URL se lee desde el terminal, incluso al ejecutar mediante una tubería. Sin terminal de control y sin URL indicada, selecciona el modo local.
+Sustituya la dirección de ejemplo por la suya. Se aplica la misma validación. Esto omite la pregunta sobre la URL; no suprime la autenticación `sudo` que se requiera. Sin terminal, `MILVAGO_PUBLIC_URL` es obligatoria.
 
 Para una instalación local no interactiva, establezca la variable vacía:
 
@@ -67,14 +93,16 @@ El modo localhost predeterminado está disponible a partir de la versión `1.0.2
 
 En una ejecución posterior, el instalador conserva la URL configurada. Se detiene si una URL proporcionada, incluido un cambio entre modo local y público, entra en conflicto con ella; cámbiela en **Administración > Configuración**.
 
-## Completar la configuración
+## 4. Completar la configuración
+
+Cuando termine la instalación:
 
 1. Abra la URL que muestra el instalador.
-2. Consulte `MILVAGO_SETUP_TOKEN` en el archivo privado `.env` de la ruta indicada por el instalador. Una instalación nueva suele usar `$HOME/milvago-community`. Si el script se encuentra en una copia existente del repositorio de Milvago, puede usar ese directorio. La ruta absoluta indicada en `MILVAGO_DIR` tiene prioridad.
-3. Introduzca el token de configuración de Milvago en el asistente del navegador y cree la cuenta de administrador.
-4. Consulte [Instalar los componentes](composants.md) para registrar el primer dispositivo.
+2. Consulte `MILVAGO_SETUP_TOKEN` en el archivo privado `.env` de la ruta indicada por el instalador. Una instalación nueva suele usar `$HOME/milvago-community`. Cuando se ejecuta desde una copia existente del repositorio de Milvago, el instalador puede usar ese directorio. Una ruta absoluta en `MILVAGO_DIR` tiene prioridad.
+3. Introduzca este token de configuración en el asistente del navegador y complete la configuración, incluida la creación de la cuenta de administrador. Es un token de configuración de Milvago, no un token de GitHub.
+4. Siga [Instalar los componentes](composants.md) para inscribir su primer dispositivo.
 
-Mantenga el archivo `.env` en privado. Contiene los secretos de la instancia.
+Mantenga el archivo `.env` en privado: contiene los secretos generados de la instancia.
 
 ## Instalar una versión fijada
 
@@ -131,7 +159,7 @@ Utilice `/health/live` para comprobar que el proceso de la aplicación está act
 
 ## Activar fuentes históricas opcionales
 
-Si ya utilizas consultas históricas con el diseño compacto y `compose.historical.yaml`, activa las fuentes que necesites en el archivo de entorno de ese perfil. Las cinco opciones están desactivadas de forma predeterminada y se pueden activar por separado.
+Si ya utiliza consultas históricas con el diseño compacto y `compose.historical.yaml`, active las fuentes que necesite en el archivo de entorno de ese perfil. Las cinco opciones están desactivadas de forma predeterminada y se pueden activar por separado.
 
 - `MILVAGO_HISTORICAL_HEALTH=true` para los informes de salud del detector.
 - `MILVAGO_HISTORICAL_DLP=true` para las decisiones DLP.
@@ -139,10 +167,10 @@ Si ya utilizas consultas históricas con el diseño compacto y `compose.historic
 - `MILVAGO_HISTORICAL_INVENTORY=true` para el inventario de IA.
 - `MILVAGO_HISTORICAL_CONVERSATIONS=true` para el historial de conversaciones.
 
-Usa la misma versión y el mismo archivo de entorno para la API, los trabajos de migración y todos los procesos históricos. El perfil histórico ejecuta `schema-migrate` para preparar el almacenamiento antes de que `migrate` inicialice la instancia. Espera a que ambos terminen correctamente antes de reiniciar la API, `historical-worker`, `historical-maintenance` e `identity-maintenance`. Si alguno falla, mantén cerrado el tráfico, revisa sus registros y repite la misma configuración. Conserva los volúmenes, las claves y las credenciales separadas del perfil histórico. La API conserva su cuenta restringida de PostgreSQL.
+Use la misma versión y el mismo archivo de entorno para la API, los trabajos de migración y todos los procesos históricos. El perfil histórico ejecuta `schema-migrate` para preparar el almacenamiento antes de que `migrate` inicialice la instancia. Espere a que ambos terminen correctamente antes de reiniciar la API, `historical-worker`, `historical-maintenance` e `identity-maintenance`. Si alguno falla, mantenga cerrado el tráfico, revise sus registros y repita la misma configuración. Conserve los volúmenes, las claves y las credenciales separadas del perfil histórico. La API conserva su cuenta restringida de PostgreSQL.
 
-Programa la migración de descubrimiento en una ventana de mantenimiento. La migración bloquea el registro particionado de descubrimiento en PostgreSQL mientras añade la información de admisión de los eventos.
+Programe la migración de descubrimiento en una ventana de mantenimiento. La migración bloquea el registro particionado de descubrimiento en PostgreSQL mientras añade la información de admisión de los eventos.
 
-El procesamiento histórico, su limpieza y el mantenimiento de la retención de identidades usan una conexión PostgreSQL cada uno. Incluye las tres en el presupuesto de conexiones del diseño compacto. El proceso de mantenimiento de identidades no dispone de claves para descifrar identidades ni contenido. Consulta [Consultas históricas](../administration/audit.md) para conocer el acceso a la consola.
+El procesamiento histórico, su limpieza y el mantenimiento de la retención de identidades usan una conexión PostgreSQL cada uno. Incluya las tres en el presupuesto de conexiones del diseño compacto. El proceso de mantenimiento de identidades no dispone de claves para descifrar identidades ni contenido. Consulte [Consultas históricas](../administration/audit.md) para conocer el acceso a la consola.
 
-`HISTORICAL_JOB_RESERVATION_BYTES` define el presupuesto lógico de almacenamiento reservado por cada nueva consulta histórica. El valor predeterminado es 16 MiB (`16777216`) y acepta un entero de 1 MiB a 64 GiB, dentro de los límites por actor, organización y globales ya configurados para el perfil histórico. Por ejemplo, `268435456` reserva 256 MiB por consulta. Este ajuste no asigna esa cantidad de RAM. Prevé espacio adicional para índices, WAL y copias de seguridad: la cuota lógica no mide el uso total del disco. Aumentar este valor no eleva los límites guardados del perfil y puede reducir el número de consultas admitidas simultáneamente.
+`HISTORICAL_JOB_RESERVATION_BYTES` define el presupuesto lógico de almacenamiento reservado por cada nueva consulta histórica. El valor predeterminado es 16 MiB (`16777216`) y acepta un entero de 1 MiB a 64 GiB, dentro de los límites por actor, organización y globales ya configurados para el perfil histórico. Por ejemplo, `268435456` reserva 256 MiB por consulta. Este ajuste no asigna esa cantidad de RAM. Prevea espacio adicional para índices, WAL y copias de seguridad: la cuota lógica no mide el uso total del disco. Aumentar este valor no eleva los límites guardados del perfil y puede reducir el número de consultas admitidas simultáneamente.

@@ -75,7 +75,7 @@ The "**Download the agent**" button opens a download-only dialog: it creates not
 
 The dialog offers **Windows ZIP** (one download containing the MSI, installation script and this organization's provisioning JSON) and **Linux RPM** (systemd service for the whole device). If your account uses a second factor, the Windows ZIP is only served when that factor was verified in the last 5 minutes; otherwise the console asks for it again, then the download resumes automatically. An account without a second factor downloads directly, and an API key can never download the ZIP. The Linux RPM asks for no new verification and still carries the deployment key. After installation, the device enrolls once and keeps its state in an encrypted cache. The downloaded version is shown under the tile.
 
-**macOS ZIP** requires a personal session and a second factor verified within the last five minutes. When a verified release is available for this edition, the ZIP contains the installer (`.pkg`) and `milvago-provision.json` for the current organization. Keep both the ZIP and the JSON private. If the console reports that no verified release is available, contact the server administrator.
+For macOS, the dialog offers two downloads. **Download the macOS installer (.pkg)** installs the agent files but does not enroll the Mac. **macOS enrollment ZIP** requires a personal session and a second factor verified within the last five minutes. When a verified release is available for this edition, the ZIP contains the installer (`.pkg`) and `milvago-provision.json` for the current organization. Keep both the ZIP and the JSON private. If the console reports that no verified release is available, contact the server administrator. Native macOS installation and enrollment are not yet qualified for production: use them for evaluation only.
 
 The MSI inside each Windows ZIP is identical for every organization; the provisioning JSON is specific to this organization. Protect the ZIP and JSON. Rotating the deployment key invalidates earlier Windows provisioning files and Linux RPMs, while enrolled devices remain active.
 
@@ -104,7 +104,7 @@ The page actions depend on the status: "Approve" on a pending device, "Revoke" o
 | **Logged-in user** | OS account at the time of the report, or "Not reported" |
 | **Declared domain** | machine domain declared at enrollment and its kind (Active Directory, Entra ID, Linux realm), or absent if the device declared none — the case for agents older than version 0.5.45 |
 | **Group** | assignment tag, detailed below |
-| **Native collectors** | Enterprise only: status of each inventory collector, version, last success, ignored trees and detected managed configuration changes |
+| **Native collectors** | Enterprise only: status of each collector, version, last success, skipped storage trees and managed configuration changes; see [Native collectors](#native-collectors) |
 | **Browser extensions** | live presence of the extension per browser, detailed below |
 | **Status** | Pending / Active / Revoked |
 | **Last seen** | timestamp |
@@ -112,6 +112,26 @@ The page actions depend on the status: "Approve" on a pending device, "Revoke" o
 #### A device's group
 
 The Group line reads in two steps. Closed, it shows the current assignment — the group tag, clickable to its page, or "No group" — followed by the "Open the group" link. A click on the tag turns the line into a select list: one tag per group of the organization, plus "No group" to detach the device. Clicking the group already carried closes the line without saving anything.
+
+#### Native collectors {/* #native-collectors */}
+
+:::enterprise
+
+Each native application has its own status. An application that is installed is not necessarily collected.
+
+| Status | What to do |
+| --- | --- |
+| "Restart Claude Code or Codex to apply the new configuration" | Quit the application and open it again |
+| "Awaiting telemetry from the tool" | Send a new request in the application, then wait for the next synchronization |
+| "Text collected" | Nothing: metadata and text arrive |
+| "Metadata only, no text collected" | Expected when text retention is off; otherwise check the [collection policy](../administration/shadow-ai.md) |
+| "Conversation capture suspended: this application version has not been validated…" | Update the agent and the detection catalogue once that version is supported |
+| "Conversation capture unavailable: the local conversation storage could not be accessed." | Check that the application is installed normally and that the user has opened it at least once |
+| "Some conversations could not be collected: their format or size is unsupported…" | Check the skipped storage trees count, then update the agent |
+| "Conversation capture disabled by the policy or unavailable because its authorization is missing or invalid." | Check collection and **Installed applications** in the effective policy |
+| "Codex telemetry is overridden by the user's own configuration…" | Remove the `[otel]` section from the user's `~/.codex/config.toml`, then restart Codex |
+
+:::
 
 #### The browser extensions
 
@@ -165,7 +185,7 @@ Revocation keeps the device history. You can leave the organization’s deployme
 Three different actions, not to be confused:
 
 - **Approve**: grant access. Reserved for the pending device; the device moves to the active state and starts transmitting.
-- **Revoke**: cut access while keeping the history. The confirmation states it: the device "will lose access to event submission and new policies. A new enrollment will be required to restore access."
+- **Revoke**: cut access while keeping the history. The confirmation states it: the device "will lose access to event submission and new policies. Revocation is permanent: to enroll this device again, delete it, then reinstall the organization package on it."
 - **Delete**: go further than revocation, permanently. The confirmation carries the full text: "Deletion removes the device identity: it immediately loses the right to report, exactly as if revoked, and its agent drops its local queue. It is permanent and goes further than revocation: the device disappears from the console along with its events, its policy override and its local observations. Revocation stops reporting but keeps the history." Deleting a device requires a second factor verified moments ago and is never available to an API key, because deletion erases its whole history — events and any retained request/response text included. While the device still holds retained text, deleting it also requires the right to purge content (`content.purge`, owner-only by default); otherwise the server refuses with "This device still has retained prompt text: deleting it requires the right to purge content."
 
 ![Milvago - Approve, revoke, delete](/img/docs/en/fleet-postes-08.png)

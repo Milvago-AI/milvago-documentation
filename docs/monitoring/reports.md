@@ -13,7 +13,7 @@ In the sidebar, click **Monitoring**, then **Reports**. `reports.aggregate` is r
 2. Click a map node to isolate or remove a selection.
 3. Click **Export** to download every published week for the current breakdown; when no week is published, the button is absent and **Not enough data to publish** is expected.
 
-Reports is the **aggregated and published** synthesis view of usage: complete and fixed weeks, published once, never recomputed. It answers "what is happening, week after week, by team or by fleet?" without exposing individuals: small groups and identifying links are omitted.
+Reports is the **aggregated and published** synthesis view of usage: complete and fixed weeks, published once, never recomputed. It answers "what is happening, week after week, by team or by fleet?" without exposing individuals: small groups and identifying links are omitted. For a printable report on a period and filters you choose, use the [synthesis report](rapport-synthese.md).
 
 It requires the `reports.aggregate` permission — it is the only Monitoring screen accessible to a reader of aggregates without reading the devices or the conversations.
 

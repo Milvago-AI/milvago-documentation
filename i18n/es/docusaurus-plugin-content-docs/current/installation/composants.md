@@ -7,7 +7,7 @@ title: Componentes
 
 ## Recorrido de instalación
 
-1. Despliegue el servidor Milvago y abra la consola con una cuenta administradora.
+1. Despliegue el servidor Milvago con [Docker](docker.md) para Community o con el [procedimiento Enterprise](enterprise.md), y abra la consola con una cuenta administradora.
 2. En **Administración → Ajustes**, confirme la URL HTTPS pública. Para una [prueba piloto híbrida](../avance/connexion-hybride.md), compruebe también las direcciones independientes de registro y servicio antes de instalar el agente.
 3. Abra **Parque → Dispositivos** y seleccione **Descargar el agente** para obtener el paquete de su edición.
 4. Instale ese paquete en el dispositivo y distribuya la extensión específica del navegador mediante su política empresarial.
@@ -43,7 +43,12 @@ El catálogo de fábrica Enterprise cubre **nueve proveedores**. El control de m
 
 ## macOS
 
-Las consolas Community y Enterprise ofrecen **macOS ZIP** cuando el administrador ha preparado una versión verificada para su edición. El ZIP contiene el instalador y el archivo de aprovisionamiento de la organización. La instalación nativa, la inscripción y la compatibilidad con Safari siguen pendientes de validación para producción.
+Cuando el administrador ha preparado una versión verificada para la edición, la consola ofrece dos descargas:
+
+- **Descargar el instalador de macOS (.pkg)** instala solo los archivos del agente. El Mac no queda inscrito.
+- **ZIP de inscripción de macOS** contiene el mismo paquete y `milvago-provision.json`, que inscribe el Mac en su organización. Requiere un segundo factor. Mantenga este archivo privado.
+
+La instalación nativa, la inscripción y la compatibilidad con Safari siguen pendientes de cualificación para producción.
 
 En **Flota → Dispositivos**, abra la ficha de un Mac aprobado para consultar la versión que comunicó el agente en su último contacto. Si el dispositivo cumple los criterios de una campaña, la ficha muestra también la versión ofrecida. Para cada navegador, la sección de extensiones indica la última versión observada en las últimas 24 horas y la fecha de esa observación. Un navegador cerrado puede dejar de enviar información. Ábralo con la extensión activada para obtener una nueva observación.
 
@@ -62,7 +67,7 @@ Las actualizaciones se distribuyen mediante la imagen Docker que contiene el MSI
 
 ## Consola
 
-La consola se entrega con el backend (AGPL-3.0). Para instalarla con Docker, consulte [Instalación Docker](docker.md).
+La consola se entrega con el backend (AGPL-3.0). Para Community, consulte [Instalación Docker](docker.md). Para Enterprise, consulte [Instalación Enterprise](enterprise.md).
 
 Por defecto en Community: una organización, sin control de modelos, sin motivos de enmascaramiento integrados ni sensibilidad de los usos. La observación del nombre del modelo que respondió está abierta en ambas ediciones (inventario); la decisión de control sigue limitada a los proveedores cubiertos. La gestión de roles y miembros, el directorio LDAP y el inicio de sesión SSO dependen en Community de una **licencia**: mientras no se acepte ninguna, la instancia permanece en modo restringido — 5 dispositivos, una sola cuenta de administrador, ninguna de estas tres funciones. Véase [Ajustes > Licencia](../administration/parametres.md#licencia).
 

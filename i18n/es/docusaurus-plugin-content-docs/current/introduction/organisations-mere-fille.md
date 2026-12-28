@@ -80,6 +80,10 @@ Una organización puede « **Imponer esta configuración a las organizaciones hi
 
 ![Milvago - Las exportaciones de observabilidad](/img/docs/en/introduction-organisations-mere-fille-03.png)
 
+## Lo que conserva cada organización
+
+El inicio de sesión único, el directorio LDAP y los dominios de correo verificados pertenecen a una sola organización. Una hija no los hereda, y un rol heredado de la madre no permite cambiarlos: los configura un miembro directo de la organización con `sso.manage` o `ldap.manage`. Véase [SSO](../avance/sso.md).
+
 ## Los ajustes reservados a la raíz
 
 Dos ajustes de instancia solo son modificables desde la organización raíz, por un propietario: la **URL pública del agente** (la que llevan los instaladores) y el **idioma por defecto** de la consola. Una organización hija los lee pero no los cambia.

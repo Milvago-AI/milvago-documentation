@@ -23,7 +23,7 @@ Sur une instance modifiable, **Marquer le candidat publié comme promu** n’est
 
 Le classement d’un candidat est une décision de revue. Il n’active ni collecte des conversations ni règle de blocage.
 
-Pour collecter de futurs candidats, ouvrez **Administration > Shadow AI > Plateformes IA**, activez **Découvrir les domaines candidats**, indiquez un motif d’au moins huit caractères, puis enregistrez avec une MFA récente. `settings.manage` est aussi nécessaire. Un résultat vide ne prouve pas que la découverte est désactivée : le lien de l’état vide indique le réglage enregistré et ouvre cette configuration sans la modifier.
+Pour collecter de futurs candidats, ouvrez **Administration > Shadow AI > Plateformes IA**, activez **Découvrir les domaines candidats**, indiquez un motif d’au moins huit caractères, puis enregistrez avec une MFA récente. `privacy.manage` est aussi nécessaire. Un résultat vide ne prouve pas que la découverte est désactivée : le lien de l’état vide indique le réglage enregistré et ouvre cette configuration sans la modifier.
 
 ## Postes derrière un service
 

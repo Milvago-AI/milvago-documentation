@@ -50,7 +50,7 @@ Na Community, o painel também informa: “A licença gratuita remove apenas os 
 - **Período de carência até** — visível somente durante o período de carência que segue uma expiração Enterprise.
 - **Identificador da instância** — com o botão **Copiar identificador**, para repassar à Milvago AI e obter uma licença.
 
-Abaixo dessas informações, o proprietário da instância vê um campo para colar o texto de uma nova licença e o botão **Salvar a licença** — "Licença salva." confirma o salvamento. Para qualquer outro leitor, a tela porta o aviso "Somente o proprietário da instância pode alterar a licença."
+Abaixo dessas informações, o proprietário da instância vê um campo para colar o texto de uma nova licença e o botão **Salvar a licença** — "Licença salva." confirma o salvamento. Se o número de dispositivos não revogados atingir ou exceder o limite da nova licença, a importação é recusada e a licença atual é mantida: revogue dispositivos até que o número fique estritamente abaixo do novo limite e tente novamente. Qualquer outro leitor vê, em vez disso, o aviso "Somente o proprietário da instância pode alterar a licença."
 
 Na **Community**, o proprietário da instância também vê, abaixo desse campo, uma área **Solicitar uma licença gratuita**: um endereço de e-mail (pré-preenchido com o seu) e o botão **Enviar a solicitação**; "Solicitação enviada. Verifique a caixa de entrada de {`endereço`} e cole abaixo a licença recebida." confirma o envio. A solicitação vai para a Milvago AI, que responde por e-mail com o texto a colar aqui. Essa licença gratuita é perpétua e remove todos os limites do modo restrito descritos a seguir.
 
@@ -78,7 +78,7 @@ As contas de diretório são então importadas em [Membros](membres.md).
 
 :::enterprise
 
-Criar, testar, alterar ou excluir um diretório é reservado a um proprietário da organização raiz, para a organização raiz ou, após alternar para ela, para uma organização filha — o login de toda organização consulta cada diretório do provedor de identidade compartilhado. Em uma organização filha, as demais pessoas veem em vez disso o aviso "Somente um proprietário da organização raiz pode configurar um diretório, porque o login de todas as organizações o consulta." ou, quando já há um configurado, "O diretório desta organização é configurado por um proprietário da organização raiz, porque o login de todas as organizações o consulta. Seus usuários são importados em Membros."
+Cada organização tem seu próprio login e seu próprio diretório. Somente um membro direto da organização, cuja função nela tenha `ldap.manage`, pode criar, testar, alterar ou excluir o diretório; uma função herdada de uma organização pai não basta. As demais pessoas veem "Somente um membro desta organização que tenha nela a permissão sobre o diretório pode configurar o diretório dela." ou, quando já há um configurado, "O diretório desta organização é configurado pelos membros que têm a permissão sobre o diretório. Peça a um deles que o altere."
 
 :::
 
@@ -88,7 +88,7 @@ Presente nas mesmas condições que **Diretório LDAP**: a permissão `sso.manag
 
 :::enterprise
 
-Os provedores são oferecidos na página de login de todas as organizações: somente um proprietário da organização raiz pode configurá-los. Qualquer outra pessoa lê "O login único se aplica a todas as organizações desta instância: somente um proprietário da organização raiz pode configurá-lo."
+Os provedores pertencem a uma organização e são oferecidos somente no login dela. Somente um membro direto cuja função nesta organização tenha `sso.manage` pode configurá-los; uma função herdada de uma organização pai não basta. O cartão **Domínios** comprova quais domínios de e-mail pertencem à organização. Veja [Verificar seus domínios de e-mail](../avance/sso.md#verify-your-e-mail-domains).
 
 :::
 

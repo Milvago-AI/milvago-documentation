@@ -5,7 +5,7 @@ title: Reports
 
 # Reports
 
-Reports est la vue de synthèse **agrégée et publiée** des usages : des semaines complètes et fixes, publiées une fois, jamais recalculées. Elle répond à « que se passe-t-il, semaine après semaine, par équipe ou par parc ? » sans exposer les individus : les petits groupes et les liens identifiants sont omis.
+Reports est la vue de synthèse **agrégée et publiée** des usages : des semaines complètes et fixes, publiées une fois, jamais recalculées. Elle répond à « que se passe-t-il, semaine après semaine, par équipe ou par parc ? » sans exposer les individus : les petits groupes et les liens identifiants sont omis. Pour un rapport imprimable sur une période et des filtres de votre choix, utilisez le [rapport de synthèse](rapport-synthese.md).
 
 Elle exige la permission `reports.aggregate` — c'est le seul écran de Monitoring accessible à un lecteur d'agrégats sans lecture des postes ni des conversations.
 

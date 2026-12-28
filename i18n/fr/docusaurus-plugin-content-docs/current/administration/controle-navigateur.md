@@ -33,7 +33,12 @@ Dans les mêmes conditions, et tant que la politique n'est pas arrivée, le text
 2. Si des éléments sont masqués, l'avis « Informations confidentielles » présente le texte masqué avec **Valider et coller**. **Annuler** n'insère rien.
 3. Le texte contrôlé est inséré dans la zone de saisie, puis envoyé comme tout brouillon.
 
-Un collage peut atteindre 192 Kio. Au-delà, l'avis « Collage refusé » demande de coller en plusieurs fois. Un presse-papiers sans texte brut est refusé avec la demande de coller le contenu en texte brut. Un seul collage est contrôlé à la fois.
+La taille maximale dépend de la politique :
+
+- sans politique [Data Loss Prevention](data-loss-prevention.md) dédiée, un collage peut atteindre 192 Kio ;
+- avec une telle politique, le collage entier doit tenir dans une seule inspection de 32 Kio en UTF-8, pour ne pas manquer une règle qui porte sur l'ensemble du texte.
+
+Au-delà de la limite, l'avis « Collage refusé » demande de coller en plusieurs fois. Un presse-papiers sans texte brut est refusé avec la demande de coller le contenu en texte brut. Un seul collage est contrôlé à la fois.
 
 Limite : le texte que la page écrit elle-même par l'API du presse-papiers du navigateur n'est pas intercepté.
 
@@ -48,6 +53,12 @@ Limite : le texte que la page écrit elle-même par l'API du presse-papiers du n
 - **Rediriger** : la page part vers la **destination de redirection**. La destination doit être une URL HTTPS sans identifiants, port, requête ni fragment. Une destination elle-même bloquée ou redirigée est traitée comme un blocage.
 - **Onglets déjà ouverts** sur un service qui devient bloqué ou redirigé : ils passent sur l'avis ou vers la destination au rafraîchissement suivant de la politique, sans être rechargés.
 - **Retour à la normale** : quand le service est de nouveau autorisé, ou passe de Bloquer à Rediriger, les onglets qui affichent l'avis reviennent au service ou suivent la redirection. Ce retour n'enregistre pas de nouvelle visite.
+
+:::enterprise
+
+Une [plateforme IA bloquée par son adresse](controle-acces-ia.md#block-an-ai-platform) n'affiche pas l'avis Milvago : Chrome affiche sa propre page d'erreur et Firefox une page blanche.
+
+:::
 
 Chaque visite bloquée ou redirigée est enregistrée comme une navigation au motif « Service bloqué par la politique » ou « Service redirigé par la politique » (voir [Conversations](../monitoring/conversations.md)).
 

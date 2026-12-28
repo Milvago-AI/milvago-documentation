@@ -50,7 +50,7 @@ On Community, the panel also states: "The free license lifts only Community limi
 - **Grace period until** — shown only during the grace period that follows an Enterprise expiry.
 - **Instance identifier** — with the **Copy instance ID** button, to pass on to Milvago AI to obtain a license.
 
-Below this information, the instance owner sees a field to paste a new license's text and the **Save the license** button — "License saved." confirms it was saved. Any other reader instead sees the notice "Only the instance owner can change the license."
+Below this information, the instance owner sees a field to paste a new license's text and the **Save the license** button — "License saved." confirms it was saved. If the number of non-revoked devices reaches or exceeds the limit of the new license, the import is refused and the current license is kept: revoke devices until their number is strictly below the new limit, then try again. Any other reader instead sees the notice "Only the instance owner can change the license."
 
 On **Community**, the instance owner also sees, below that field, a **Request a free license** area: an e-mail address (prefilled with their own) and the **Send the request** button; "Request sent. Check the mailbox for {`address`} and paste the license you receive below." confirms it was sent. The request goes to Milvago AI, which replies by e-mail with the text to paste here. This free license is perpetual and lifts every limit of the restricted mode described below.
 
@@ -78,7 +78,7 @@ Directory accounts are then imported in [Members](membres.md).
 
 :::enterprise
 
-Creating, testing, changing or deleting a directory is reserved to an owner of the root organization, for the root organization or, after switching to it, for a child organization — every organization's sign-in consults every directory of the shared identity provider. In a child organization, other people instead see the notice "Only an owner of the root organization can configure a directory, because every organization's sign-in consults it." or, when one is already configured, "This organization's directory is configured by an owner of the root organization, because every organization's sign-in consults it. Its users can be imported in Members."
+Each organization has its own sign-in and its own directory. Only a direct member of the organization whose role there carries `ldap.manage` can create, test, change or delete it; a role inherited from a parent organization is not enough. Other people see "Only a member of this organization holding the directory permission in it can configure its directory." or, when one is already configured, "This organization’s directory is configured by its members holding the directory permission. Ask one of them to change it."
 
 :::
 
@@ -88,7 +88,7 @@ Present under the same conditions as **LDAP directory**: the `sso.manage` permis
 
 :::enterprise
 
-The providers are offered on the sign-in page of every organization: only an owner of the root organization can configure them. Anyone else sees "Single sign-on applies to every organization of this instance: only an owner of the root organization can configure it."
+Providers belong to one organization and are offered only for its sign-in. Only a direct member whose role in this organization carries `sso.manage` can configure them; a role inherited from a parent organization is not enough. The **Domains** card proves which e-mail domains belong to the organization. See [Verify your e-mail domains](../avance/sso.md#verify-your-e-mail-domains).
 
 :::
 

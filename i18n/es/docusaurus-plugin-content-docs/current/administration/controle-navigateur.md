@@ -33,7 +33,12 @@ En las mismas condiciones, y mientras la política no haya llegado, el texto peg
 2. Si hay elementos enmascarados, el aviso « Información confidencial » muestra el texto enmascarado con **Confirmar y pegar**. **Cancelar** no inserta nada.
 3. El texto revisado se inserta en la zona de entrada y luego se envía como cualquier borrador.
 
-Un pegado puede llegar a 192 KiB. Por encima, el aviso « Pegado rechazado » pide pegar en varias partes. Un portapapeles sin texto sin formato se rechaza pidiendo pegar el contenido como texto sin formato. Solo se revisa un pegado a la vez.
+El límite de tamaño depende de la política:
+
+- sin una política [Data Loss Prevention](data-loss-prevention.md) dedicada, un pegado puede llegar a 192 KiB;
+- con una, el pegado completo debe caber en una sola inspección de 32 KiB en UTF-8, para que no se escape una regla que abarque el texto.
+
+Por encima del límite, el aviso « Pegado rechazado » pide pegar en varias partes. Un portapapeles sin texto sin formato se rechaza pidiendo pegar el contenido como texto sin formato. Solo se revisa un pegado a la vez.
 
 Límite: el texto que la propia página escribe mediante la API del portapapeles del navegador no se intercepta.
 
@@ -48,6 +53,12 @@ Límite: el texto que la propia página escribe mediante la API del portapapeles
 - **Redirigir**: la página va al **destino de la redirección**. El destino debe ser una URL HTTPS sin credenciales, puerto, consulta ni fragmento. Un destino que a su vez está bloqueado o redirigido se trata como un bloqueo.
 - **Pestañas ya abiertas** en un servicio que pasa a estar bloqueado o redirigido: cambian al aviso o al destino en la siguiente actualización de la política, sin recargarse.
 - **Vuelta a la normalidad**: cuando el servicio vuelve a estar permitido, o pasa de Bloquear a Redirigir, las pestañas que muestran el aviso vuelven al servicio o siguen la redirección. Esta vuelta no registra ninguna visita nueva.
+
+:::enterprise
+
+Una [plataforma de IA bloqueada por dirección](controle-acces-ia.md#block-an-ai-platform) no muestra el aviso de Milvago: Chrome muestra su propia página de error y Firefox una página en blanco.
+
+:::
 
 Cada visita bloqueada o redirigida se registra como una navegación con el motivo « Servicio bloqueado por la política » o « Servicio redirigido por la política » (consulte [Conversaciones](../monitoring/conversations.md)).
 

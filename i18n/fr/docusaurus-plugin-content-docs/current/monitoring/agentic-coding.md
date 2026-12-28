@@ -51,6 +51,8 @@ Ouvrez le détail du poste et vérifiez l’état du collecteur Claude Desktop. 
 
 Après activation ou rétablissement de la collecte, créez une nouvelle conversation Chat pour vérifier une demande et sa réponse. Les conversations antérieures et les périodes d’interruption ne sont pas importées. L’onglet Code utilise une télémétrie distincte et la politique Claude Desktop Agent ; un collecteur Chat fonctionnel ne prouve pas la couverture de Code ou Cowork. Pour les sessions Code locales, Anthropic documente les [paramètres OpenTelemetry administrés](https://code.claude.com/docs/en/monitoring-usage#administrator-configuration). Le paramétrage Cowork dans la console Anthropic s’applique uniquement à Cowork.
 
+Pour le sens de chaque état de collecteur, voir [Postes](../fleet/postes.md#native-collectors).
+
 ## Décisions DLP
 
 Un badge DLP compte les événements porteurs d’une preuve de règle. Le détail affiche nom, identifiant et révision figés, mode, conséquence et résultat. Préparation, transmission observée, annulation, blocage et détection après transmission sont distincts. Une tentative bloquée peut rester isolée. Les filtres par règle, mode, conséquence et résultat s’appliquent aux vues et exports. Un ancien événement sans preuve reste sans attribution ; les métadonnées ne donnent pas accès au texte. Voir [Data Loss Prevention](../administration/data-loss-prevention.md).

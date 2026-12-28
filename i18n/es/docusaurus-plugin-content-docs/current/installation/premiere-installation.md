@@ -19,7 +19,7 @@ El asistente permanece cerrado mientras el servidor no disponga de dos cosas:
 - **`MILVAGO_SETUP_TOKEN`** — un token de un solo uso de al menos 32 caracteres, proporcionado por variable de entorno o por un Secret de Kubernetes. El servidor solo conserva su huella SHA-256; no aparece en ningún registro.
 - **Una cuenta de servicio de administración de la identidad** — `OIDC_ADMIN_CLIENT_ID` y `OIDC_ADMIN_CLIENT_SECRET`.
 
-Para instalar con Docker, consulte [Instalación Docker](docker.md).
+Para Community, consulte [Instalación Docker](docker.md). Para Enterprise, consulte [Instalación Enterprise](enterprise.md).
 
 Sin uno u otro, el asistente muestra **«El asistente de instalación está cerrado»** — «Proporcione al servidor MILVAGO_SETUP_TOKEN y la cuenta de administración de la identidad (OIDC_ADMIN_CLIENT_ID, OIDC_ADMIN_CLIENT_SECRET) y recargue esta página.» Véase [Variables de entorno](variables-environnement.md).
 
