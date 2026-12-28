@@ -1,7 +1,4 @@
 {
-  "Documentation": {
-    "message": "Documentação"
-  },
   "docs.footer.navigation": {
     "message": "Navegação da documentação"
   },
@@ -10,9 +7,6 @@
   },
   "docs.footer.description": {
     "message": "Os guias para implantar o Milvago, entender os usos de IA e administrar seu ambiente."
-  },
-  "docs.footer.editions": {
-    "message": "Community & Enterprise"
   },
   "docs.footer.website": {
     "message": "Descobrir o Milvago"
@@ -73,5 +67,104 @@
   },
   "docs.footer.requirements": {
     "message": "Requisitos técnicos"
+  },
+  "home.ai.use": {
+    "message": "Monitorar e governar"
+  },
+  "home.ai.description": {
+    "message": "Veja o uso de IA nos seus dispositivos e aplique suas regras, com um servidor, um agente e uma extensão de navegador."
+  },
+  "home.flyby.use": {
+    "message": "Diagnosticar pela rede"
+  },
+  "home.flyby.description": {
+    "message": "Encontre os serviços de IA usados em uma rede com uma sonda que cabe em um único contêiner."
+  },
+  "home.title": {
+    "message": "Documentação"
+  },
+  "home.lead": {
+    "message": "Dois produtos para entender e governar o uso de IA na sua organização. Escolha o seu."
+  },
+  "home.open": {
+    "message": "Abrir a documentação"
+  },
+  "docs.footer.firstStart": {
+    "message": "Assistente de primeiro uso"
+  },
+  "docs.footer.network": {
+    "message": "Rede"
+  },
+  "docs.footer.dns": {
+    "message": "Configuração DNS"
+  },
+  "docs.footer.flows": {
+    "message": "Fluxos de rede"
+  },
+  "docs.footer.troubleshooting": {
+    "message": "Solução de problemas"
+  },
+  "docs.footer.results": {
+    "message": "Resultados"
+  },
+  "docs.footer.overview": {
+    "message": "Visão geral"
+  },
+  "docs.footer.report": {
+    "message": "Relatório"
+  },
+  "docs.footer.privacy": {
+    "message": "Privacidade e retenção"
+  },
+  "docs.footer.flybyDescription": {
+    "message": "Guias para instalar a sonda, conectar a rede e ler o diagnóstico."
+  },
+  "home.heading": {
+    "message": "Documentação do Milvago"
+  },
+  "home.installation": {
+    "message": "Instalação"
+  },
+  "home.ai.feature1": {
+    "message": "Serviços e aplicações de IA vistos em cada dispositivo"
+  },
+  "home.ai.feature2": {
+    "message": "Regras de uso assinadas, aplicadas mesmo off-line"
+  },
+  "home.ai.feature3": {
+    "message": "Dados sensíveis detectados no uso de IA"
+  },
+  "home.ai.feature4": {
+    "message": "Papéis, login único e API REST"
+  },
+  "home.ai.architecture": {
+    "message": "Arquitetura"
+  },
+  "home.ai.policies": {
+    "message": "Políticas de Shadow AI"
+  },
+  "home.flyby.free": {
+    "message": "Gratuito"
+  },
+  "home.flyby.agentless": {
+    "message": "Sem agente"
+  },
+  "home.flyby.feature1": {
+    "message": "Leitura de consultas DNS e fluxos NetFlow v9 ou IPFIX"
+  },
+  "home.flyby.feature2": {
+    "message": "Cada serviço com seu nível de evidência"
+  },
+  "home.flyby.feature3": {
+    "message": "Relatório HTML ou PDF em quatro idiomas"
+  },
+  "home.flyby.feature4": {
+    "message": "Dados mantidos por 30 dias na sonda, sem telemetria"
+  },
+  "home.flyby.dns": {
+    "message": "Configuração DNS"
+  },
+  "home.flyby.report": {
+    "message": "Relatório"
   }
 }

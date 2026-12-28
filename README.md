@@ -1,22 +1,27 @@
 # Milvago documentation
 
-Source of the Milvago product documentation — Community and Enterprise editions — built with
-[Docusaurus](https://docusaurus.io/).
+Source of the Milvago product documentation, built with [Docusaurus](https://docusaurus.io/):
+
+- **Milvago AI**, Community and Enterprise editions, served under `/docs/`;
+- **Milvago Flyby**, the network diagnostic probe, served under `/flyby/`.
 
 **Read it online at [docs.milvago.ai](https://docs.milvago.ai)** (publication coming soon).
 
-Milvago gives organizations visibility and control over the use of generative AI: a server and
+Milvago AI gives organizations visibility and control over the use of generative AI: a server and
 its console, an endpoint agent, and a browser extension. This repository holds only the
 documentation site; the product sources live in their own repositories.
 
 ## Languages
 
-| Language | Source |
+| Language | Milvago AI source |
 |---|---|
 | English (default) | `docs/` |
 | Français | `i18n/fr/docusaurus-plugin-content-docs/current/` |
 | Español | `i18n/es/docusaurus-plugin-content-docs/current/` |
 | Português (Brasil) | `i18n/pt-BR/docusaurus-plugin-content-docs/current/` |
+
+Milvago Flyby pages are in `docs-flyby/`, with translations in
+`i18n/<locale>/docusaurus-plugin-content-docs-flyby/current/`.
 
 A page exists in all four languages, with the same path and the same facts. Menu labels are
 translated in `i18n/<locale>/docusaurus-plugin-content-docs/current.json`, interface strings of
@@ -46,7 +51,8 @@ the updated files without needing a restart.
 ## Layout
 
 ```
-docs/            English pages, one folder per sidebar section (_category_.json)
+docs/            Milvago AI, English pages, one folder per sidebar section (_category_.json)
+docs-flyby/      Milvago Flyby, English pages; the menu is in sidebars-flyby.js
 i18n/            French, Spanish and Brazilian Portuguese translations
 src/components/  React components used by pages (architecture diagram)
 src/theme/       Swizzled theme parts (footer, Enterprise admonition)

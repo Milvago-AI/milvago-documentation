@@ -1,7 +1,7 @@
 ---
 sidebar_position: 1
 slug: /
-title: Documentation Milvago
+title: Documentation Milvago AI
 description: Contrôle des usages IA · Shadow AI · Documentation produit
 ---
 
@@ -9,9 +9,9 @@ description: Contrôle des usages IA · Shadow AI · Documentation produit
 
 <span className="mv-eyebrow">Contrôle des usages IA · Shadow AI · Documentation produit</span>
 
-# Bienvenue dans la documentation Milvago
+# Bienvenue dans la documentation Milvago AI
 
-<p className="mv-hero-lead">Milvago montre quels services d'IA vos équipes utilisent réellement, depuis quels postes, et si des données sensibles partent — puis laisse poser des règles signées qui tiennent, même hors connexion. Chaque écran de la console a sa page, écrite à partir du code : ce qu'il montre, ce qu'il refuse, et ce qu'il ne sait pas.</p>
+<p className="mv-hero-lead">Milvago AI montre quels services d'IA vos équipes utilisent réellement, depuis quels postes, et si des données sensibles partent — puis laisse poser des règles signées qui tiennent, même hors connexion. Chaque écran de la console a sa page, écrite à partir du code : ce qu'il montre, ce qu'il refuse, et ce qu'il ne sait pas.</p>
 
 <div className="mv-cta">
 

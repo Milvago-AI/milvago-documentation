@@ -1,0 +1,23 @@
+{
+  "sidebar.flybySidebar.category.Get started": {
+    "message": "Primeros pasos"
+  },
+  "sidebar.flybySidebar.category.Connect the network": {
+    "message": "Conectar la red"
+  },
+  "sidebar.flybySidebar.category.Network flows": {
+    "message": "Flujos de red"
+  },
+  "sidebar.flybySidebar.category.Administration": {
+    "message": "Administración"
+  },
+  "sidebar.flybySidebar.category.DNS servers": {
+    "message": "Servidores DNS"
+  },
+  "sidebar.flybySidebar.category.Use the interface": {
+    "message": "Usar la interfaz"
+  },
+  "sidebar.flybySidebar.category.Reference": {
+    "message": "Referencia"
+  }
+}
