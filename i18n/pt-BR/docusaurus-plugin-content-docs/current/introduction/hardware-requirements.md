@@ -18,7 +18,7 @@ Esta página apresenta os componentes e recursos a prever para implantar o Milva
 | Acesso | Nomes DNS e HTTPS para o Milvago e o provedor de identidade |
 | Armazenamento temporário | Diretório gravável para preparar instaladores e atualizações |
 
-Os arquivos Compose do Community e da instalação local do Enterprise especificam **PostgreSQL 19.0** e **Keycloak 26.8.3-0**. Confira as versões da sua distribuição e a disponibilidade das imagens para seu processador, principalmente em ARM64.
+Os arquivos Compose do Community e da instalação local do Enterprise especificam **PostgreSQL 19.0** e **Keycloak 26.8.4-2**. Confira as versões da sua distribuição e a disponibilidade das imagens para seu processador, principalmente em ARM64.
 
 Se já usa o PostgreSQL 18, planeje uma [atualização de versão principal](https://www.postgresql.org/docs/19/upgrading.html) para os bancos de dados da aplicação e do serviço de identidade. Teste os backups e a restauração em um ambiente separado antes de trocar a imagem. Nunca inicie o PostgreSQL 19 diretamente no diretório de dados do PostgreSQL 18.
 

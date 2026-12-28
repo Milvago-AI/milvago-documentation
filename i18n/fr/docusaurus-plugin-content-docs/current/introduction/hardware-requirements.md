@@ -18,7 +18,7 @@ Cette page présente les composants et les ressources à prévoir pour déployer
 | Accès | Noms DNS et HTTPS pour Milvago et le fournisseur d'identité |
 | Stockage temporaire | Répertoire inscriptible pour la préparation des installateurs et des mises à jour |
 
-Les fichiers Compose de Community et de l’installation locale Enterprise indiquent **PostgreSQL 19.0** et **Keycloak 26.8.3-0**. Vérifiez les versions de votre distribution et la disponibilité des images pour votre processeur, en particulier sur ARM64.
+Les fichiers Compose de Community et de l’installation locale Enterprise indiquent **PostgreSQL 19.0** et **Keycloak 26.8.4-2**. Vérifiez les versions de votre distribution et la disponibilité des images pour votre processeur, en particulier sur ARM64.
 
 Si vous utilisez déjà PostgreSQL 18, prévoyez une [mise à niveau majeure](https://www.postgresql.org/docs/19/upgrading.html) pour les bases de l’application et du service d’identité. Testez les sauvegardes et la restauration dans un environnement séparé avant de changer d’image. Ne démarrez jamais PostgreSQL 19 directement sur le répertoire de données de PostgreSQL 18.
 
