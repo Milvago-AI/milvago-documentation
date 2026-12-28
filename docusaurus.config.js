@@ -5,7 +5,7 @@ import {themes as prismThemes} from 'prism-react-renderer';
 /** @type {import('@docusaurus/types').Config} */
 const config = {
   title: 'Milvago',
-  tagline: 'Community and Enterprise documentation',
+  tagline: 'Milvago AI and Milvago Flyby documentation',
   favicon: 'img/favicon.ico',
   future: {
     v4: true,
@@ -63,6 +63,20 @@ const config = {
     ],
   ],
 
+  plugins: [
+    [
+      '@docusaurus/plugin-content-docs',
+      {
+        id: 'flyby',
+        path: 'docs-flyby',
+        routeBasePath: 'flyby',
+        sidebarPath: './sidebars-flyby.js',
+        editUrl: 'https://github.com/Milvago-AI/milvago-documentation/edit/main/',
+        editLocalizedFiles: true,
+      },
+    ],
+  ],
+
   themeConfig:
     /** @type {import('@docusaurus/preset-classic').ThemeConfig} */
     ({
@@ -88,7 +102,14 @@ const config = {
             type: 'docSidebar',
             sidebarId: 'docsSidebar',
             position: 'left',
-            label: 'Documentation',
+            label: 'Milvago AI',
+          },
+          {
+            type: 'docSidebar',
+            docsPluginId: 'flyby',
+            sidebarId: 'flybySidebar',
+            position: 'left',
+            label: 'Milvago Flyby',
           },
           {
             type: 'localeDropdown',
