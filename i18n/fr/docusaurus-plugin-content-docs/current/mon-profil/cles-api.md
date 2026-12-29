@@ -80,7 +80,7 @@ Chaque outil se limite à lire ou calculer. Un outil ne répond que si la clé o
 | Cartographie | `shadow_cartography` | `cartography.read` |
 | Rapports | `aggregate_reports`, `discovery_summary` | `reports.aggregate` |
 | Politiques | `shadow_settings`, `group_policy`, `device_policy` | `policy.read` |
-| Découverte web et détection | `discovery_candidates`, `discovery_candidate_devices`, `discovery_platforms`, `discovery_platform_devices`, `detector_health`, `shadow_operations`, `shadow_metrics` | `policy.manage` |
+| Découverte web et détection | `discovery_candidates`, `discovery_candidate_devices`, `discovery_platforms`, `discovery_platform_devices`, `detector_health`, `shadow_operations`, `shadow_metrics` | `policy.manage`. Les deux outils de postes demandent aussi `devices.read`. |
 | DLP | `dlp_settings`, `dlp_group_policy`, `dlp_device_policy`, `dlp_status` | `dlp.read` |
 | Tests DLP | `dlp_compile`, `dlp_evaluate` | `dlp.manage` |
 | Décisions DLP | `dlp_decisions` | `dlp.decisions.read` |

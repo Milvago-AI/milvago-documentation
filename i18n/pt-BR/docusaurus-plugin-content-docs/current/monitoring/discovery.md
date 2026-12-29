@@ -27,7 +27,7 @@ Para coletar futuros candidatos, abra **Administração > Shadow AI > Plataforma
 
 ## Dispositivos por trás de um serviço
 
-Selecione uma plataforma conhecida para abrir seus dispositivos em ambas as edições. Selecione um domínio candidato na Enterprise para abrir seus dispositivos atribuídos. Contadores candidatos da Community não têm atribuição: suas linhas são texto e não correspondem a filtros de nomes de dispositivos.
+A lista de dispositivos exige `devices.read` além de `policy.manage`; sem ela, os contadores continuam visíveis e as linhas são apenas texto. Selecione uma plataforma conhecida para abrir seus dispositivos em ambas as edições. Selecione um domínio candidato na Enterprise para abrir seus dispositivos atribuídos. Contadores candidatos da Community não têm atribuição: suas linhas são texto e não correspondem a filtros de nomes de dispositivos.
 
 A janela mostra nomes, contagens e datas, com pesquisa e paginação. Plataformas conhecidas usam a retenção de eventos da organização. A atribuição de candidatos usa relatórios do detector retidos por até 30 dias. Contagens anteriores da Enterprise podem continuar visíveis sem dispositivo atribuído; a pesquisa não atribui um.
 

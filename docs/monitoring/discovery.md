@@ -27,7 +27,7 @@ To collect future candidates, open **Administration > Shadow AI > AI platforms**
 
 ## Devices behind a service
 
-Select a known platform to open the device list in either edition. Select a candidate domain in Enterprise to open its attributed devices. Community candidate counters have no device attribution, so their rows are plain text and do not match a device-name filter.
+The device list requires `devices.read` in addition to `policy.manage`; without it, the counts stay visible and the rows are plain text. Select a known platform to open the device list in either edition. Select a candidate domain in Enterprise to open its attributed devices. Community candidate counters have no device attribution, so their rows are plain text and do not match a device-name filter.
 
 The dialog shows device names, observation counts and dates, with search and pagination. A known platform uses the organization's event-retention window. Candidate attribution uses retained detector reports, up to 30 days. Enterprise's older candidate counts can remain visible without an attributed device; the search does not assign them to a machine.
 

@@ -80,7 +80,7 @@ Todas las herramientas se limitan a leer o calcular. Una herramienta solo respon
 | Cartografía | `shadow_cartography` | `cartography.read` |
 | Informes | `aggregate_reports`, `discovery_summary` | `reports.aggregate` |
 | Políticas | `shadow_settings`, `group_policy`, `device_policy` | `policy.read` |
-| Descubrimiento web y detección | `discovery_candidates`, `discovery_candidate_devices`, `discovery_platforms`, `discovery_platform_devices`, `detector_health`, `shadow_operations`, `shadow_metrics` | `policy.manage` |
+| Descubrimiento web y detección | `discovery_candidates`, `discovery_candidate_devices`, `discovery_platforms`, `discovery_platform_devices`, `detector_health`, `shadow_operations`, `shadow_metrics` | `policy.manage`. Las dos herramientas de equipos también requieren `devices.read`. |
 | DLP | `dlp_settings`, `dlp_group_policy`, `dlp_device_policy`, `dlp_status` | `dlp.read` |
 | Pruebas DLP | `dlp_compile`, `dlp_evaluate` | `dlp.manage` |
 | Decisiones DLP | `dlp_decisions` | `dlp.decisions.read` |

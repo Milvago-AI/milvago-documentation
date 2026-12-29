@@ -13,6 +13,8 @@ Esta referencia se dirige a administradores que automatizan consultas o conectan
 
 ## Búsqueda unificada del inventario
 
+Las listas de equipos detrás de una plataforma o un dominio candidato requieren `policy.manage` y `devices.read`.
+
 Los detalles de entornos y destinos de proveedores locales también requieren `devices.read`. Sin ese permiso, la búsqueda global los omite y el filtro de entorno no está disponible; los servicios web conservan su permiso independiente `policy.manage`. Con `identity=aliases`, los detalles de entornos y destinos locales se excluyen de la búsqueda para evitar revelar indirectamente el nombre real de un equipo.
 
 `GET /api/discovery/inventory` devuelve `items`, el `total` exacto de coincidencias y `next_cursor`. Cada fuente conserva su permiso: `discovery.read` para descubrimiento local, `policy.manage` para observaciones web y `events.read` para inventario nativo Enterprise. Requiere visibilidad individual. Una clave sin fuentes autorizadas recibe 403.

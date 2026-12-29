@@ -80,7 +80,7 @@ Every tool only reads or computes. A tool answers only if the key or the signed-
 | Cartography | `shadow_cartography` | `cartography.read` |
 | Reports | `aggregate_reports`, `discovery_summary` | `reports.aggregate` |
 | Policies | `shadow_settings`, `group_policy`, `device_policy` | `policy.read` |
-| Web discovery and detection | `discovery_candidates`, `discovery_candidate_devices`, `discovery_platforms`, `discovery_platform_devices`, `detector_health`, `shadow_operations`, `shadow_metrics` | `policy.manage` |
+| Web discovery and detection | `discovery_candidates`, `discovery_candidate_devices`, `discovery_platforms`, `discovery_platform_devices`, `detector_health`, `shadow_operations`, `shadow_metrics` | `policy.manage`. The two device tools also require `devices.read`. |
 | DLP | `dlp_settings`, `dlp_group_policy`, `dlp_device_policy`, `dlp_status` | `dlp.read` |
 | DLP tests | `dlp_compile`, `dlp_evaluate` | `dlp.manage` |
 | DLP decisions | `dlp_decisions` | `dlp.decisions.read` |

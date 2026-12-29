@@ -13,6 +13,8 @@ Cette référence s’adresse aux administrateurs qui automatisent la consultati
 
 ## Recherche unifiée de l’inventaire
 
+Les listes de postes derrière une plateforme ou un domaine candidat demandent `policy.manage` et `devices.read`.
+
 Les détails des environnements et les destinations de fournisseur locales demandent aussi `devices.read`. Sans ce droit, la recherche globale les ignore et le filtre d’environnement est indisponible ; les services web conservent leur droit distinct `policy.manage`. Avec `identity=aliases`, les détails d’environnement et destinations locales sont exclus de la recherche afin de ne pas retrouver indirectement le vrai nom d’un poste.
 
 `GET /api/discovery/inventory` renvoie `items`, le `total` exact des correspondances et `next_cursor`. Chaque source garde son droit : `discovery.read` pour la découverte locale, `policy.manage` pour les observations web et `events.read` pour l’inventaire natif Enterprise. La visibilité individuelle est nécessaire. Une clé sans source autorisée reçoit 403.
