@@ -56,4 +56,12 @@ Em uma instância de demonstração somente para leitura, esses botões ficam oc
 
 ![Milvago - Segurança e acesso](/img/docs/en/mon-profil-profil-03.png)
 
+## Dispositivos móveis
+
+O bloco **Dispositivos móveis** lista os telefones conectados ao Milvago com a sua conta, com a data de conexão e de último uso. Ele só aparece quando há pelo menos um.
+
+Se você perder um telefone ou deixar de usá-lo, clique em **Revogar** e depois em **Confirmar a revogação**: ele é desconectado imediatamente. Alterar a senha do Milvago ou o segundo fator também desconecta seus telefones, em até 15 minutos. Se a sua senha é gerenciada pelo diretório ou pelo provedor de identidade, revogue o telefone aqui.
+
+Um telefone dá acesso ao que a sua função permite consultar. Ele pode aprovar ou revogar um dispositivo; qualquer outra alteração é feita no console.
+
 Gerencie suas chaves pessoais em [Chaves API e servidor MCP](cles-api.md).

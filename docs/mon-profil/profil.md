@@ -56,4 +56,12 @@ In a read-only demo instance, these buttons are hidden and a notice explains thi
 
 ![Milvago - Security and access](/img/docs/en/mon-profil-profil-03.png)
 
+## Mobile devices
+
+The **Mobile devices** block lists the phones signed in to Milvago with your account, with the date each one signed in and was last used. It appears only when there is at least one.
+
+If you lose a phone or stop using it, click **Revoke**, then **Confirm revocation**: it is signed out immediately. Changing your Milvago password or your second factor also signs your phones out, within 15 minutes. If your password is managed by your directory or your identity provider, revoke the phone here.
+
+A phone gives access to what your role lets you view. It can approve or revoke a device; every other change is made in the console.
+
 Manage personal keys in [API keys and MCP server](cles-api.md).
