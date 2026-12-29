@@ -1,0 +1,14 @@
+{
+  "sidebar.apiSidebar.category.Fleet": {
+    "message": "Dispositivos"
+  },
+  "sidebar.apiSidebar.category.AI usage": {
+    "message": "Uso de IA"
+  },
+  "sidebar.apiSidebar.category.AI inventory": {
+    "message": "Inventário de IA"
+  },
+  "sidebar.apiSidebar.category.Administration": {
+    "message": "Administração"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "name": "@faker-js/faker",
+  "version": "10.6.0",
+  "description": "Empty stand-in: see index.js.",
+  "license": "Apache-2.0",
+  "main": "index.js"
+}

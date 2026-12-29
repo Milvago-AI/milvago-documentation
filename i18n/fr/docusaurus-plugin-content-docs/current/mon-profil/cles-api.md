@@ -17,6 +17,8 @@ Pour créer une clé :
 
 Les clés API se trouvent sur la page **Mon profil**, sous le bloc « Sécurité et accès ». Elles répondent à la question « **comment un script ou un outil externe appelle-t-il l'API** » : « Pour qu'un script ou un outil externe appelle l'API avec vos droits, sans partager votre mot de passe. »
 
+La [référence de l’API](/api/intro) liste les opérations de lecture qu’une clé peut appeler.
+
 ## Créer une clé
 
 Le bouton « Nouvelle clé API » ouvre le dialogue de création, plafonné à 5 clés actives par compte (« Limite de 5 clés actives atteinte : révoquez-en une pour continuer. »). Quatre réglages :

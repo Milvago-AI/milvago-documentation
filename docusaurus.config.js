@@ -75,7 +75,37 @@ const config = {
         editLocalizedFiles: true,
       },
     ],
+    [
+      '@docusaurus/plugin-content-docs',
+      {
+        id: 'api',
+        path: 'docs-api',
+        routeBasePath: 'api',
+        sidebarPath: './sidebars-api.js',
+        docItemComponent: '@theme/ApiItem',
+      },
+    ],
+    [
+      'docusaurus-plugin-openapi-docs',
+      {
+        id: 'openapi',
+        docsPluginId: 'api',
+        config: {
+          milvago: {
+            specPath: 'static/openapi.yaml',
+            outputDir: 'docs-api/reference',
+            // The console answers no cross-origin request, so a page here cannot call it.
+            hideSendButton: true,
+            showInfoPage: false,
+            sidebarOptions: {groupPathsBy: 'tag'},
+          },
+        },
+      },
+    ],
+    'docusaurus-plugin-sass',
   ],
+
+  themes: ['docusaurus-theme-openapi-docs'],
 
   themeConfig:
     /** @type {import('@docusaurus/preset-classic').ThemeConfig} */
@@ -112,6 +142,13 @@ const config = {
             label: 'Milvago Flyby',
           },
           {
+            type: 'docSidebar',
+            docsPluginId: 'api',
+            sidebarId: 'apiSidebar',
+            position: 'left',
+            label: 'API',
+          },
+          {
             type: 'localeDropdown',
             position: 'right',
           },
@@ -122,6 +159,15 @@ const config = {
           },
         ],
       },
+      languageTabs: [
+        {highlight: 'bash', language: 'curl', logoClass: 'curl'},
+        {highlight: 'powershell', language: 'powershell', logoClass: 'powershell'},
+        {highlight: 'python', language: 'python', logoClass: 'python'},
+        {highlight: 'javascript', language: 'nodejs', logoClass: 'nodejs'},
+        {highlight: 'go', language: 'go', logoClass: 'go'},
+      ],
+      // Never keep an API key typed in a sample.
+      api: {authPersistence: false},
       prism: {
         theme: prismThemes.github,
         darkTheme: prismThemes.dracula,
