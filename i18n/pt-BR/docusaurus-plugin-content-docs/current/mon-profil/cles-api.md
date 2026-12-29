@@ -15,6 +15,8 @@ Clique no bloco de usuário no canto inferior esquerdo e depois em **Meu perfil*
 
 As chaves de API encontram-se na página **Meu perfil**, sob o bloco "Segurança e acesso". Elas respondem à pergunta "**como um script ou uma ferramenta externa chama a API**": "Para que um script ou uma ferramenta externa chame a API com suas permissões, sem compartilhar sua senha."
 
+A [referência da API](/api/intro) lista as operações de leitura que uma chave pode usar.
+
 ## Criar uma chave
 
 O botão "Nova chave de API" abre o diálogo de criação, limitado a 5 chaves ativas por conta ("Limite de 5 chaves ativas atingido: revogue uma para continuar."). Quatro ajustes:

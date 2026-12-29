@@ -15,6 +15,8 @@ Haga clic en su bloque de usuario abajo a la izquierda y después en **Mi perfil
 
 Las claves de API se encuentran en la página **Mi perfil**, bajo el bloque « Seguridad y acceso ». Responden a la pregunta « **cómo llama un script o una herramienta externa a la API** »: « Para que un script o una herramienta externa llame a la API con sus permisos, sin compartir su contraseña. »
 
+La [referencia de la API](/api/intro) enumera las operaciones de lectura que puede usar una clave.
+
 ## Crear una clave
 
 El botón « Nueva clave de API » abre el diálogo de creación, limitado a 5 claves activas por cuenta (« Límite de 5 claves activas alcanzado: revoque una para continuar. »). Cuatro ajustes:

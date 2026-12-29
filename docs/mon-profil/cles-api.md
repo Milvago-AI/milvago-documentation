@@ -15,6 +15,8 @@ Click your user block at the bottom left, then **My profile**. **API keys** is a
 
 API keys are found on the **My profile** page, under the "Security and access" block. They answer the question "**how does a script or an external tool call the API**": "So a script or an external tool can call the API with your rights, without sharing your password."
 
+The [API reference](/api/intro) lists the read operations a key can call.
+
 ## Creating a key
 
 The "New API key" button opens the creation dialog, capped at 5 active keys per account ("Limit of 5 active keys reached: revoke one to continue."). Four settings:
