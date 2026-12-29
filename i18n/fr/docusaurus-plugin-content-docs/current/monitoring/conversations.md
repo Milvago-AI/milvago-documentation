@@ -18,7 +18,7 @@ Dans la barre latérale, cliquez sur **Supervision**, puis sur **Conversations**
 
 1. Utilisez la recherche compacte, la période et **Ajouter un filtre**, décrits ci-dessous.
 2. Ouvrez une ligne pour lire le fil et charger les messages précédents si nécessaire. Chargez ou enregistrez un périmètre depuis **Vues**.
-3. Ouvrez **Rapports et exports** pour exporter les métadonnées ou consulter le rapport de synthèse.
+3. Ouvrez **Exports** pour exporter les métadonnées.
 
 ## La barre de filtres
 
@@ -33,7 +33,7 @@ La barre compacte réunit la recherche dans les métadonnées, la période, **Aj
 
 Changer le périmètre appliqué ramène le tableau à la première page. Échap ferme un éditeur sans appliquer son brouillon ; déplacer le focus à l'extérieur le ferme aussi.
 
-Ouvrez **Rapports et exports** dans l'en-tête pour choisir JSON ou CSV, exporter les métadonnées ou ouvrir le rapport de synthèse. Ces actions reprennent le même périmètre appliqué, y compris les critères venant de la cartographie. Les identités révélées restent soumises au droit correspondant.
+Ouvrez **Exports** dans l'en-tête pour choisir JSON ou CSV et exporter les métadonnées. L'export reprend le même périmètre appliqué, y compris les critères venant de la cartographie. Les identités révélées restent soumises au droit correspondant.
 
 ## Recherche structurée
 

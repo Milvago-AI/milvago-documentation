@@ -28,8 +28,8 @@ Si le chargement dépasse le délai ou si le résultat est trop volumineux, réd
 
 Un compte OS est une indication, pas une personne vérifiée. L'explication de l'attribution et les navigations comptées séparément figurent dans Options avancées. Les navigations et inventaires ne sont jamais convertis en requêtes.
 
-## Rapports et exports
+## Exports
 
-Ouvrez **Rapports et exports** pour le [rapport de synthèse](rapport-synthese.md) et l'export JSON/CSV. Ce menu exige `events.read` et `exports.create`. Ils reprennent la période, la sélection et les exclusions courantes. Les identités révélées exigent les droits et la vérification correspondants.
+Ouvrez **Exports** pour l'export JSON ou CSV. Ce menu exige `events.read` et `exports.create`. L'export reprend la période, la sélection et les exclusions courantes. Les identités révélées exigent les droits et la vérification correspondants.
 
 Si aucune requête ne correspond, la page affiche un état vide explicite. Enterprise expose aussi la sensibilité détectée ; Community n'affiche pas cet indicateur.

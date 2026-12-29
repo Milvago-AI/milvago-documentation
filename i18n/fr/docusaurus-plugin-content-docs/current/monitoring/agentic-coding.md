@@ -17,7 +17,7 @@ Dans Milvago Enterprise, ouvrez **Supervision → Codage agentique**. Il faut `e
 3. Dépliez les longs contenus. Les blocs de code conservent l’indentation et affichent les lignes numérotées verticalement. Un bloc long présente un aperçu compact ; **Voir tout le code** le déplie et **Réduire le code** revient à l’aperçu. Ce texte ne prouve pas qu’une commande a été exécutée ou qu’une modification a été appliquée.
 4. Ouvrez **Informations de session** pour consulter personne ou pseudonyme, poste, modèle, dates d’activité et compteurs de tokens disponibles. Le bouton d’information d’une entrée ouvre son détail. La révélation d’identité et la lecture des contenus conservent leurs autorisations et leur audit.
 
-L’adresse permet de retrouver la session et ses filtres. Sur petit écran, **Sessions** revient à la liste. **Actualiser** conserve la session sélectionnée. Les vues enregistrées et exports JSON/CSV respectent le périmètre natif courant ; le rapport de synthèse ouvre ce même périmètre.
+L’adresse permet de retrouver la session et ses filtres. Sur petit écran, **Sessions** revient à la liste. **Actualiser** conserve la session sélectionnée. Les vues enregistrées et exports JSON/CSV respectent le périmètre natif courant.
 
 ## Interpréter les informations absentes
 

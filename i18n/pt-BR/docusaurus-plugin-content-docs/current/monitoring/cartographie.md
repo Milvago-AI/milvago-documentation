@@ -28,8 +28,8 @@ Se o carregamento exceder o prazo ou o resultado for muito grande, reduza o per�
 
 Uma conta do sistema operacional é informativa, não uma pessoa verificada. A explicação de atribuição e as navegações contadas separadamente estão em Opções avançadas. Navegações e inventários nunca se tornam solicitações.
 
-## Relatórios e exportações
+## Exportações
 
-Abra **Relatórios e exportações** para o [relatório de síntese](rapport-synthese.md) e a exportação JSON/CSV. Este menu exige `events.read` e `exports.create`. Eles usam o período, a seleção e as exclusões atuais. Revelar identidades exige as permissões e a verificação correspondentes.
+Abra **Exportações** para a exportação JSON ou CSV. Este menu exige `events.read` e `exports.create`. A exportação usa o período, a seleção e as exclusões atuais. Revelar identidades exige as permissões e a verificação correspondentes.
 
 Se nenhuma solicitação corresponder, a página mostra um estado vazio explícito. Enterprise também mostra a sensibilidade detectada; Community não mostra esse indicador.

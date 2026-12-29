@@ -17,7 +17,7 @@ In Milvago Enterprise, open **Monitoring → Agentic coding**. You need `events.
 3. Expand long content to read it. Code blocks preserve indentation and display numbered lines vertically. Long blocks show a compact preview; **View all code** expands the block and **Collapse code** returns to the preview. These are captured text, not proof that a command ran or a change was applied.
 4. Open **Session information** for the person or pseudonym, device, model, activity dates and available token counters. An entry's information button opens its event detail. Identity reveal and content access retain their existing permission and audit requirements.
 
-The address identifies the selected session and its filters. On a narrow screen, use **Sessions** to return to the list. **Refresh** keeps the selected session. Saved views and JSON/CSV exports use the current native scope; the synthesis report opens that same scope.
+The address identifies the selected session and its filters. On a narrow screen, use **Sessions** to return to the list. **Refresh** keeps the selected session. Saved views and JSON/CSV exports use the current native scope.
 
 ## Interpret missing information
 

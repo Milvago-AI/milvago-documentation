@@ -109,7 +109,6 @@ description: AI usage control · Shadow AI · Product documentation
 
 <li><a href="/docs/monitoring/reports">Reports</a></li>
 
-<li><a href="/docs/monitoring/rapport-synthese">Synthesis report</a></li>
 
 </ul>
 

@@ -17,7 +17,7 @@ En Milvago Enterprise, abra **Supervisión → Programación agéntica**. Requie
 3. Expanda los contenidos largos. Los bloques de código conservan la sangría y muestran las líneas numeradas verticalmente. Los bloques largos ofrecen una vista previa compacta; **Ver todo el código** expande el bloque y **Contraer el código** vuelve a la vista previa. El texto no demuestra que se haya ejecutado una orden ni aplicado una modificación.
 4. Abra **Información de la sesión** para consultar persona o seudónimo, dispositivo, modelo, fechas y contadores de tokens disponibles. El botón de información de cada entrada abre su detalle. La revelación de identidad y la lectura de contenidos mantienen sus permisos y auditoría.
 
-La dirección identifica la sesión y sus filtros. En pantallas estrechas, **Sesiones** vuelve a la lista. Actualizar conserva la sesión seleccionada. Las vistas guardadas, las exportaciones JSON/CSV y el informe de síntesis respetan el ámbito nativo actual.
+La dirección identifica la sesión y sus filtros. En pantallas estrechas, **Sesiones** vuelve a la lista. Actualizar conserva la sesión seleccionada. Las vistas guardadas y las exportaciones JSON/CSV respetan el ámbito nativo actual.
 
 ## Interpretar los límites
 
