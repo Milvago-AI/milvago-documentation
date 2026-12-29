@@ -14,7 +14,7 @@ In the sidebar, click **Monitoring**, then **Conversations**. This screen requir
 
 1. Use the compact search, period and **Add filter** controls described below.
 2. Open a row to read its thread; load earlier messages when needed. Save or load a scope from **Views**.
-3. Open **Reports and exports** for metadata exports and the synthesis report.
+3. Open **Exports** for metadata exports.
 
 The conversation log gathers the Shadow AI exchanges observed on the organization's devices: who spoke to which service, from which device, with what outcome (observed, blocked, masked). It answers the "**what**" question that the overview leaves open after the "how much".
 
@@ -33,7 +33,7 @@ The compact bar keeps metadata search, period, **Add filter** and **Views** abov
 
 Changing the applied scope returns the table to page one. Escape closes an editor without applying its draft; moving focus outside also closes it.
 
-Open **Reports and exports** in the page header to choose JSON or CSV, export metadata or open the synthesis report. These actions use the same applied scope, including criteria inherited from cartography. Revealed identities still require the appropriate permission.
+Open **Exports** in the page header to choose JSON or CSV and export metadata. The export uses the same applied scope, including criteria inherited from cartography. Revealed identities still require the appropriate permission.
 
 ## Structured search
 

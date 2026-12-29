@@ -28,8 +28,8 @@ If loading times out or the result is too large, shorten the period or refine th
 
 An OS account is informational, not a verified person. The attribution explanation and separate navigation count are available in Advanced options. Navigations and inventories are never converted into requests.
 
-## Reports and exports
+## Exports
 
-Open **Reports and exports** for the [synthesis report](rapport-synthese.md) and JSON/CSV export. This menu requires `events.read` and `exports.create`. They use the current period, selection and exclusions. Revealed identities require the corresponding permission and verification.
+Open **Exports** for the JSON or CSV export. This menu requires `events.read` and `exports.create`. The export uses the current period, selection and exclusions. Revealed identities require the corresponding permission and verification.
 
 If no requests match, the page shows an explicit empty state. Enterprise also exposes detected sensitivity; Community does not expose that indicator.

@@ -1,55 +1,47 @@
 ---
 sidebar_position: 6
 title: Reports
+description: Read, print and export the weekly report of AI usage.
 ---
 
 # Reports
 
-## Access this screen
+The report sums up AI usage week by week: what changed, what deserves a look and the figures behind it. It suits a security review or a management meeting. It names nobody and contains no request or response.
 
-In the sidebar, click **Monitoring**, then **Reports**. `reports.aggregate` is required; the screen exists in both editions and is also the aggregate-only overview.
+## Open the report
 
-1. Choose **Teams** or **Groups** when both are available, then **Table** or **Cartography**.
-2. Click a map node to isolate or remove a selection.
-3. Click **Export** to download every published week for the current breakdown; when no week is published, the button is absent and **Not enough data to publish** is expected.
+In the sidebar, click **Monitoring**, then **Reports**. You need the `reports.aggregate` permission. The screen exists in both editions, and it replaces the overview when the organization allows aggregate reports only.
 
-Reports is the **aggregated and published** synthesis view of usage: complete and fixed weeks, published once, never recomputed. It answers "what is happening, week after week, by team or by fleet?" without exposing individuals: small groups and identifying links are omitted. For a printable report on a period and filters you choose, use the [synthesis report](rapport-synthese.md).
+1. Choose **1 week** or **4 weeks**. The report covers the latest published weeks and compares them with the same length of time just before.
+2. Read **Key points**, then **To review**.
+3. Under **Services**, click a service to see its teams or groups.
 
-It requires the `reports.aggregate` permission — it is the only Monitoring screen accessible to a reader of aggregates without reading the devices or the conversations.
+![Milvago - Weekly report](/img/docs/en/monitoring-reports-01.png)
 
-![Milvago - Access this screen](/img/docs/en/monitoring-reports-01.png)
+## Read the report
 
-## Two breakdowns of the same week
+- **Key points**: number of requests, change, first service, share of blocked requests and, in Enterprise, of sensitive requests.
+- **To review**: five items at most. An item appears when a service is new, when its requests rise by at least 20% and 100 requests, when its blocked requests rise by at least 20% and 20 requests or, in Enterprise, when at least a quarter of its requests are sensitive. **View in Cartography** opens the service over the same period, if you have access to Cartography.
+- **Requests per week**: the last 12 weeks.
+- **Services** and **Teams** or **Groups**: totals and change. Teams come from the OIDC attribute set in [Privacy](../administration/confidentialite.md). Without it, the report uses the groups created under **Fleet**.
 
-Each published week reads along two axes, placed side by side:
+If a report is missing in either period, the page shows no comparison.
 
-- **Teams** — the OIDC attribute carried by the people (configured in Privacy);
-- **Groups** — the Fleet > Groups breakdown.
+## Why some figures are missing
 
-The tab only appears if the breakdown actually exists; if neither the team attribute nor the groups exist, a warning says so and suggests where to act: "No OIDC team attribute is configured and no device group exists, so every row reads as unattributed. Set the team attribute in Privacy, or create groups under Fleet."
+A figure is published only when it covers at least *k* distinct people. You set this threshold in [Privacy](../administration/confidentialite.md). A figure is also withheld when it would let someone work out the use of a smaller group by subtraction. This is why the total of the teams can be lower than the total of the service. **Fewer than 5 people** is not a zero.
 
-A week published **before** the device group breakdown existed does not carry it: the screen displays "No breakdown by device group for this week: it was published before this breakdown existed, and a published report is never recomputed." rather than a misleading zero — the absence of the data never means "zero requests".
+Requests not linked to a person are not counted.
 
-## Table or map
+## When a week is published
 
-Each week reads as a **table** (team or group, tool, service, model, requests, responses, distinct subjects) or as a **map**: the same ribbon diagram as the Monitoring Map, where each team (or group) becomes the starting point of the flows. Selecting a node is possible there, without sensitivity coding.
+A week runs from Monday to Sunday, in UTC. It appears about a day after it ends, and is never recomputed.
 
-![Milvago - Table or map](/img/docs/en/monitoring-reports-03.png)
+Hatched weeks were published before totals by service existed. They keep their previous format, cannot be compared and stay available as CSV. After an update, the page waits for the first detailed week.
 
-## What k-anonymity does to the rows
+## Print or export
 
-A row (team or group, tool, service, model) is published only when at least *k* distinct people used it during the week. This threshold is set in [Privacy](../administration/confidentialite.md). Smaller rows are withheld. So are rows that fall under the threshold in the other breakdown (teams or groups): otherwise they could be recovered by subtraction between the two views. Activity not linked to any person is left out too.
+- **Print or save as PDF** prints the displayed period.
+- **Export CSV** requires `reports.export`. It downloads every published week. Choose the content first: totals by service, totals by service and team or group, or the detail by tool and model.
 
-Rows that clear the threshold stay displayed. An incomplete week carries the **Rows withheld** badge, and a notice above the weeks explains why. Close it with the cross: the choice is remembered in your browser, the badge stays on every affected week, and the **Why are rows withheld?** link brings the explanation back. A missing row is never a zero: what is omitted is flagged as omitted.
-
-![Milvago - What k-anonymity does to the rows](/img/docs/en/monitoring-reports-04.png)
-
-## Export
-
-The export button produces a **CSV** of all the weeks according to the current breakdown: week, team (or group), tool, service, model, requests, responses, distinct subjects. The file opens correctly in Excel without an import assistant (UTF-8 BOM, announced separator), and the values coming from an identity token or a console field are neutralized against formula injection — a cell starting with `=`, `+`, `-`, `@` is never interpreted.
-
-![Milvago - Export](/img/docs/en/monitoring-reports-05.png)
-
-At zero published weeks, the screen reads "Not enough data to publish": aggregates accumulate with the publications, they are not computed retroactively.
-
-![Milvago - Export](/img/docs/en/monitoring-reports-06.png)
+For an analysis by person, use [Cartography](cartographie.md).

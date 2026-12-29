@@ -1,55 +1,47 @@
 ---
 sidebar_position: 6
-title: Reports
+title: Relatórios
+description: Ler, imprimir e exportar o relatório semanal do uso de IA.
 ---
 
-# Reports
+# Relatórios
 
-## Acessar esta tela
+O relatório resume o uso de IA semana a semana: o que mudou, o que merece atenção e os números correspondentes. Ele serve para uma análise de segurança ou uma reunião de diretoria. Não cita o nome de ninguém e não contém solicitações nem respostas.
 
-Na barra lateral, clique em **Monitoramento > Relatórios**. Requer `reports.aggregate` e existe nas duas edições.
+## Abrir o relatório
 
-1. Escolha **Equipes** ou **Grupos** quando ambos existirem e depois **Tabela** ou **Cartografia**.
-2. Clique em um nó para isolar ou retirar uma seleção.
-3. Clique em **Exportar** para baixar todas as semanas publicadas da divisão atual; sem semanas, o botão não aparece.
+Na barra lateral, clique em **Monitoramento** e depois em **Relatórios**. É necessária a permissão `reports.aggregate`. A tela existe nas duas edições e substitui a visão geral quando a organização permite apenas relatórios agregados.
 
-O Reports é a visão de síntese **agregada e publicada** dos usos: semanas completas e fixas, publicadas uma vez, jamais recalculadas. Ele responde a "o que está acontecendo, semana após semana, por equipe ou por parque?" sem expor os indivíduos: os pequenos grupos e os vínculos identificantes são omitidos. Para um relatório imprimível sobre um período e filtros escolhidos por você, use o [relatório de síntese](rapport-synthese.md).
+1. Escolha **1 semana** ou **4 semanas**. O relatório abrange as últimas semanas publicadas e as compara com a mesma duração imediatamente anterior.
+2. Leia **O essencial** e depois **A analisar**.
+3. Em **Serviços**, clique em um serviço para ver suas equipes ou grupos.
 
-Ele exige a permissão `reports.aggregate` — é a única tela do Monitoring acessível a um leitor de agregados sem leitura dos dispositivos nem das conversas.
+![Milvago - Relatório semanal](/img/docs/pt-BR/monitoring-reports-01.png)
 
-![Milvago - Acessar esta tela](/img/docs/en/monitoring-reports-01.png)
+## Ler o relatório
 
-## Duas distribuições de uma mesma semana
+- **O essencial**: número de solicitações, evolução, primeiro serviço, parcela de solicitações bloqueadas e, no Enterprise, de solicitações sensíveis.
+- **A analisar**: no máximo cinco itens. Um item aparece quando um serviço é novo, quando suas solicitações aumentam pelo menos 20% e 100 solicitações, quando suas solicitações bloqueadas aumentam pelo menos 20% e 20 solicitações ou, no Enterprise, quando pelo menos um quarto de suas solicitações são sensíveis. **Ver na Cartografia** abre o serviço no mesmo período, se você tiver acesso à Cartografia.
+- **Solicitações por semana**: as últimas 12 semanas.
+- **Serviços** e **Equipes** ou **Grupos**: totais e evolução. As equipes vêm do atributo OIDC configurado em [Privacidade](../administration/confidentialite.md). Sem ele, o relatório usa os grupos de dispositivos do parque.
 
-Cada semana publicada lê-se segundo dois eixos, colocados lado a lado:
+Se faltar um relatório em um dos dois períodos, a página não mostra nenhuma comparação.
 
-- **Equipes** — o atributo OIDC portado pelas pessoas (configurado em Privacidade);
-- **Grupos** — a distribuição Parque > Grupos.
+## Por que faltam alguns números
 
-A aba só aparece se a distribuição existe realmente; se nem o atributo de equipe nem os grupos existem, um aviso o diz e propõe onde agir: "Nenhum atributo OIDC de equipe está configurado e nenhum grupo de máquinas existe, portanto todas as linhas aparecem como não atribuídas. Defina o atributo de equipe em Privacidade ou crie grupos em Parque."
+Um número só é publicado quando abrange pelo menos *k* pessoas distintas. Esse limite é definido em [Privacidade](../administration/confidentialite.md). Um número também é retido quando permitiria descobrir, por subtração, o uso de um grupo menor. Por isso, o total das equipes pode ser inferior ao do serviço. **Menos de 5 pessoas** não é zero.
 
-Uma semana publicada **antes** da existência da distribuição por grupos não a porta: a tela exibe "Não há divisão por grupo de máquinas para esta semana: ela foi publicada antes de essa divisão existir, e um relatório publicado nunca é recalculado." em vez de um zero enganador — a ausência do dado nunca vale "zero solicitação".
+As solicitações que não estão vinculadas a nenhuma pessoa não são contadas.
 
-## Tabela ou cartão
+## Quando uma semana é publicada
 
-Cada semana lê-se em **tabela** (equipe ou grupo, ferramenta, serviço, modelo, solicitações, respostas, titulares distintos) ou em **cartografia**: o mesmo diagrama em fitas que a Cartografia do Monitoring, onde cada equipe (ou grupo) torna-se o ponto de partida dos fluxos. A seleção de um nó é possível, sem codificação de sensibilidade.
+Uma semana vai de segunda-feira a domingo, em UTC. Ela aparece cerca de um dia após o fim e nunca é recalculada.
 
-![Milvago - Tabela ou cartão](/img/docs/en/monitoring-reports-03.png)
+As semanas hachuradas foram publicadas antes dos totais por serviço. Elas mantêm o formato anterior, não são comparáveis e continuam disponíveis em CSV. Após uma atualização, a página aguarda a primeira semana detalhada.
 
-## O que o k-anonimato faz às linhas
+## Imprimir ou exportar
 
-Uma linha (equipe ou grupo, ferramenta, serviço, modelo) só é publicada quando pelo menos *k* pessoas distintas a usaram durante a semana. Esse limite é definido em [Privacidade](../administration/confidentialite.md). Linhas menores são retiradas. As que ficam abaixo do limite na outra distribuição (equipes ou grupos) também: caso contrário, poderiam ser deduzidas por subtração entre as duas visões. A atividade não vinculada a nenhuma pessoa também é excluída.
+- **Imprimir ou salvar como PDF** imprime o período exibido.
+- **Exportar CSV** exige `reports.export` e baixa todas as semanas publicadas. Escolha antes o conteúdo: totais por serviço, totais por serviço e equipe ou grupo, ou detalhe por ferramenta e modelo.
 
-As linhas que superam o limite continuam exibidas. Uma semana incompleta leva o selo **Linhas ocultas**, e um aviso acima das semanas explica o motivo. Feche-o com o X: a escolha fica salva no seu navegador, o selo permanece em cada semana afetada e o link **Por que há linhas ocultas?** reabre a explicação. Uma linha ausente nunca é um zero: o que é omitido é sinalizado como omitido.
-
-![Milvago - O que o k-anonimato faz às linhas](/img/docs/en/monitoring-reports-04.png)
-
-## Export
-
-O botão de exportação produz um **CSV** de todas as semanas segundo a distribuição corrente: semana, equipe (ou grupo), ferramenta, serviço, modelo, solicitações, respostas, titulares distintos. O arquivo abre corretamente no Excel sem assistente de importação (BOM UTF-8, separador anunciado), e os valores vindos de um token de identidade ou de um campo do console são neutralizados contra a injeção de fórmulas — uma célula começando por `=`, `+`, `-`, `@` nunca é interpretada.
-
-![Milvago - Export](/img/docs/en/monitoring-reports-05.png)
-
-A zero semana publicada, a tela lê "Dados insuficientes para publicar": os agregados se acumulam com as publicações, eles não se retrocalculam.
-
-![Milvago - Export](/img/docs/en/monitoring-reports-06.png)
+Para uma análise por pessoa, use a [Cartografia](cartographie.md).

@@ -17,7 +17,7 @@ No Milvago Enterprise, abra **Monitoramento → Codificação agêntica**. É ne
 3. Expanda conteúdos longos. Os blocos de código preservam a indentação e mostram linhas numeradas verticalmente. Blocos longos oferecem uma prévia compacta; **Ver todo o código** expande o bloco e **Recolher o código** retorna à prévia. O texto não comprova que um comando foi executado nem que uma alteração foi aplicada.
 4. Abra **Informações da sessão** para consultar pessoa ou pseudônimo, dispositivo, modelo, datas e contadores de tokens disponíveis. O botão de informação de cada entrada abre seu detalhe. A revelação de identidade e a leitura de conteúdos mantêm suas permissões e auditoria.
 
-O endereço identifica a sessão e seus filtros. Em telas estreitas, **Sessões** retorna à lista. Atualizar mantém a sessão selecionada. Visualizações salvas, exportações JSON/CSV e o relatório de síntese respeitam o escopo nativo atual.
+O endereço identifica a sessão e seus filtros. Em telas estreitas, **Sessões** retorna à lista. Atualizar mantém a sessão selecionada. Visualizações salvas e exportações JSON/CSV respeitam o escopo nativo atual.
 
 ## Interpretar os limites
 

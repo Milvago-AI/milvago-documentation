@@ -14,7 +14,7 @@ En la barra lateral, haga clic en **Supervisión > Conversaciones**. Requiere `c
 
 1. Utilice la búsqueda compacta, el período y **Añadir filtro**, descritos a continuación.
 2. Abra una fila para leer el hilo y cargar mensajes anteriores. Cargue o guarde un perímetro desde **Vistas**.
-3. Abra **Informes y exportaciones** para exportar metadatos o consultar el informe de síntesis.
+3. Abra **Exportaciones** para exportar metadatos.
 
 El registro de conversaciones agrupa los intercambios Shadow AI observados en los dispositivos de la organización: quién habló con qué servicio, desde qué dispositivo, con qué resultado (observado, bloqueado, enmascarado). Responde a la pregunta « **qué** » que la vista general deja abierta después del « cuánto ».
 
@@ -33,7 +33,7 @@ La barra compacta reúne la búsqueda en metadatos, el período, **Añadir filtr
 
 Cambiar el perímetro aplicado devuelve la tabla a la primera página. Escape cierra un editor sin aplicar el borrador; mover el foco fuera también lo cierra.
 
-Abra **Informes y exportaciones** en la cabecera para elegir JSON o CSV, exportar metadatos o abrir el informe de síntesis. Estas acciones usan el mismo perímetro aplicado, incluidos los criterios procedentes de la cartografía. Las identidades reveladas siguen requiriendo el permiso correspondiente.
+Abra **Exportaciones** en la cabecera para elegir JSON o CSV y exportar metadatos. La exportación usa el mismo perímetro aplicado, incluidos los criterios procedentes de la cartografía. Las identidades reveladas siguen requiriendo el permiso correspondiente.
 
 ## Búsqueda estructurada
 

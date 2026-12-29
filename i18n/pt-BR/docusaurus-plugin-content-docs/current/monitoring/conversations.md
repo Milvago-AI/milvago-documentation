@@ -14,7 +14,7 @@ Na barra lateral, clique em **Monitoramento > Conversas**. Requer `conversations
 
 1. Use a pesquisa compacta, o período e **Adicionar filtro**, descritos abaixo.
 2. Abra uma linha para ler a conversa e carregar mensagens anteriores. Carregue ou salve um escopo em **Visualizações**.
-3. Abra **Relatórios e exportações** para exportar metadados ou consultar o relatório de síntese.
+3. Abra **Exportações** para exportar metadados.
 
 O registro das conversas reúne as trocas Shadow AI observadas nos dispositivos da organização: quem falou com qual serviço, a partir de qual dispositivo, com qual resultado (observado, bloqueado, mascarado). Ele responde à pergunta "**quê**" que a visão geral deixa aberta após o "quanto".
 
@@ -33,7 +33,7 @@ A barra compacta reúne a pesquisa nos metadados, o período, **Adicionar filtro
 
 Mudar o escopo aplicado retorna a tabela à primeira página. Escape fecha um editor sem aplicar o rascunho; mover o foco para fora também o fecha.
 
-Abra **Relatórios e exportações** no cabeçalho para escolher JSON ou CSV, exportar metadados ou abrir o relatório de síntese. Essas ações usam o mesmo escopo aplicado, incluindo os critérios vindos da cartografia. Identidades reveladas continuam exigindo a permissão correspondente.
+Abra **Exportações** no cabeçalho para escolher JSON ou CSV e exportar metadados. A exportação usa o mesmo escopo aplicado, incluindo os critérios vindos da cartografia. Identidades reveladas continuam exigindo a permissão correspondente.
 
 ## Pesquisa estruturada
 

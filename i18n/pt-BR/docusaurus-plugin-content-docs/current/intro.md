@@ -109,7 +109,6 @@ description: Controle dos usos de IA · Shadow AI · Documentação do produto
 
 <li><a href="/pt-BR/docs/monitoring/reports">Relatórios</a></li>
 
-<li><a href="/pt-BR/docs/monitoring/rapport-synthese">Relatório de síntese</a></li>
 
 </ul>
 
