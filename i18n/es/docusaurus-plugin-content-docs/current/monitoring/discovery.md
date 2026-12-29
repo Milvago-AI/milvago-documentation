@@ -27,7 +27,7 @@ Para recopilar futuros candidatos, abre **Administración > Shadow AI > Platafor
 
 ## Equipos detrás de un servicio
 
-Selecciona una plataforma conocida para abrir sus equipos en ambas ediciones. Selecciona un dominio candidato en Enterprise para abrir sus equipos atribuidos. Los contadores candidatos de Community no tienen atribución: sus filas son texto y no coinciden con filtros de nombres de equipos.
+La lista de equipos requiere `devices.read` además de `policy.manage`; sin él, los contadores siguen visibles y las filas son solo texto. Selecciona una plataforma conocida para abrir sus equipos en ambas ediciones. Selecciona un dominio candidato en Enterprise para abrir sus equipos atribuidos. Los contadores candidatos de Community no tienen atribución: sus filas son texto y no coinciden con filtros de nombres de equipos.
 
 El diálogo muestra nombres, contadores y fechas, con búsqueda y paginación. Las plataformas conocidas usan la retención de eventos de la organización. La atribución de candidatos usa informes del detector conservados hasta 30 días. Los contadores anteriores de Enterprise pueden seguir visibles sin equipo atribuido; la búsqueda no les asigna uno.
 

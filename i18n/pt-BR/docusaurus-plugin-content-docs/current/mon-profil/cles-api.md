@@ -80,7 +80,7 @@ Toda ferramenta apenas lê ou calcula. Uma ferramenta só responde se a chave ou
 | Cartografia | `shadow_cartography` | `cartography.read` |
 | Relatórios | `aggregate_reports`, `discovery_summary` | `reports.aggregate` |
 | Políticas | `shadow_settings`, `group_policy`, `device_policy` | `policy.read` |
-| Descoberta web e detecção | `discovery_candidates`, `discovery_candidate_devices`, `discovery_platforms`, `discovery_platform_devices`, `detector_health`, `shadow_operations`, `shadow_metrics` | `policy.manage` |
+| Descoberta web e detecção | `discovery_candidates`, `discovery_candidate_devices`, `discovery_platforms`, `discovery_platform_devices`, `detector_health`, `shadow_operations`, `shadow_metrics` | `policy.manage`. As duas ferramentas de dispositivos também exigem `devices.read`. |
 | DLP | `dlp_settings`, `dlp_group_policy`, `dlp_device_policy`, `dlp_status` | `dlp.read` |
 | Testes DLP | `dlp_compile`, `dlp_evaluate` | `dlp.manage` |
 | Decisões DLP | `dlp_decisions` | `dlp.decisions.read` |

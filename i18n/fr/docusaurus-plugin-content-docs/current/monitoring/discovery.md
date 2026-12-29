@@ -27,7 +27,7 @@ Pour collecter de futurs candidats, ouvrez **Administration > Shadow AI > Platef
 
 ## Postes derrière un service
 
-Sélectionnez une plateforme connue pour ouvrir ses postes dans les deux éditions. Sélectionnez un domaine candidat dans Enterprise pour ouvrir ses postes attribués. Les compteurs candidats Community n’ont pas d’attribution aux postes : leurs lignes restent du texte et ne correspondent pas à un filtre sur le nom du poste.
+La liste des postes demande `devices.read` en plus de `policy.manage` ; sans ce droit, les compteurs restent visibles et les lignes sont du simple texte. Sélectionnez une plateforme connue pour ouvrir ses postes dans les deux éditions. Sélectionnez un domaine candidat dans Enterprise pour ouvrir ses postes attribués. Les compteurs candidats Community n’ont pas d’attribution aux postes : leurs lignes restent du texte et ne correspondent pas à un filtre sur le nom du poste.
 
 La fenêtre présente les noms des postes, nombres d’observations et dates, avec recherche et pagination. Une plateforme connue utilise la durée de conservation des événements de l’organisation. L’attribution d’un candidat repose sur les relevés du détecteur conservés au maximum 30 jours. Les anciens compteurs candidats Enterprise peuvent rester visibles sans poste attribué ; la recherche ne leur invente pas de machine.
 

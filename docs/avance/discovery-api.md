@@ -13,6 +13,8 @@ This reference is for administrators automating discovery queries or connecting 
 
 ## Unified inventory search
 
+The device lists behind a platform or a candidate domain require `policy.manage` and `devices.read`.
+
 Environment details and local provider destinations also require `devices.read`. Without that permission, global search omits these details and the environment filter is unavailable; web-service search retains its separate `policy.manage` permission. With `identity=aliases`, local environment details and local provider destinations are excluded from the search, so they cannot reveal a real device name indirectly.
 
 `GET /api/discovery/inventory` returns `items`, the exact matching `total` and `next_cursor`. Each source is authorized separately: `discovery.read` for local discovery, `policy.manage` for web observations and `events.read` for Enterprise native inventory. Individual visibility is required. A key without any authorized source receives 403.

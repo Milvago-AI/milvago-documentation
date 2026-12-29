@@ -13,6 +13,8 @@ Esta referência se destina a administradores que automatizam consultas ou conec
 
 ## Pesquisa unificada do inventário
 
+As listas de dispositivos por trás de uma plataforma ou de um domínio candidato exigem `policy.manage` e `devices.read`.
+
 Detalhes de ambientes e destinos de fornecedores locais também exigem `devices.read`. Sem essa permissão, a pesquisa global os ignora e o filtro de ambiente fica indisponível; serviços web mantêm a permissão independente `policy.manage`. Com `identity=aliases`, detalhes de ambientes e destinos locais são excluídos da pesquisa para impedir a descoberta indireta do nome real de um dispositivo.
 
 `GET /api/discovery/inventory` retorna `items`, o `total` exato de correspondências e `next_cursor`. Cada fonte mantém sua permissão: `discovery.read` para descoberta local, `policy.manage` para observações web e `events.read` para inventário nativo Enterprise. Exige visibilidade individual. Uma chave sem fontes autorizadas recebe 403.
