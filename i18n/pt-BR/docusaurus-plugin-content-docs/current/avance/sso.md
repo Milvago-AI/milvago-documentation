@@ -20,13 +20,35 @@ A seção exibe um bloco por provedor — **Google Workspace** e **Microsoft Ent
 
 ## Quem pode configurá-lo
 
-- A seção **SSO** aparece com a permissão `directory.manage` ("Gerenciar o diretório LDAP e o SSO") e uma licença fora do modo restrito: uma instância Community sem licença não exibe nem a seção, nem o login SSO.
+- A seção **SSO** aparece com a permissão `sso.manage` ("Gerenciar SSO") e uma licença fora do modo restrito: uma instância Community sem licença não exibe nem a seção, nem o login SSO.
 - Salvar ou remover um provedor exige um segundo fator verificado há instantes, e nenhuma das duas ações está disponível para uma chave de API.
 - O segredo do cliente nunca é exibido novamente depois de salvo: o campo permanece vazio, e deixá-lo vazio mantém o segredo armazenado.
 
 :::enterprise
 
-Um provedor é oferecido na página de login de todas as organizações da instância. Somente um proprietário da organização raiz pode configurá-lo; qualquer outra pessoa que abrir a seção lê "O login único se aplica a todas as organizações desta instância: somente um proprietário da organização raiz pode configurá-lo."
+Cada organização configura seus próprios provedores, que atendem somente o login dela. Você precisa ser um membro direto da organização, com uma função nela que tenha `sso.manage`. Uma função herdada de uma organização pai não basta: a seção então mostra "Somente um membro desta organização que tenha nela a permissão sobre o diretório pode configurar o login único dela."
+
+:::
+
+:::enterprise
+
+## Verificar seus domínios de e-mail {/* #verify-your-e-mail-domains */}
+
+Na Enterprise, o que a pessoa digita na [página de login](../mon-profil/connexion.md) a leva à sua organização. O cartão **Domínios** comprova que um domínio de e-mail pertence à sua organização. Verifique o domínio antes de informá-lo como **Domínio do Google Workspace** ou como o **Domínio dos convites** da Microsoft; caso contrário, salvar o provedor é recusado com "Verifique primeiro este domínio: publique o registro DNS e depois confira-o em Domínios."
+
+1. Em **Domínios**, informe o **Domínio**, por exemplo `example.com`, e selecione **Adicionar o domínio**.
+2. Copie o **Registro TXT a publicar**: o nome é `_milvago-challenge.example.com` e o valor começa com `milvago-verification=`.
+3. Crie esse registro TXT no seu provedor de DNS e aguarde a propagação.
+4. Selecione **Verificar o registro**. O estado muda de **Aguardando o registro DNS** para **Verificado**.
+
+![Milvago - Domínios de e-mail, um verificado e um aguardando o registro DNS](/img/docs/pt-BR/avance-sso-02.png)
+
+- Uma organização pode declarar até 20 domínios. Adicionar e remover um domínio exigem um segundo fator verificado há instantes, e uma chave de API não pode fazer nenhum dos dois.
+- "O registro DNS ainda não foi encontrado." significa que o registro está ausente ou não se propagou. Confira o nome e o valor exatos e tente novamente.
+- "Este domínio não pode ser verificado para esta organização." significa que o domínio não está disponível para você, por exemplo porque outra organização já o verificou.
+- Depois de **Remover o domínio**, os endereços dele deixam de ser direcionados a esta organização.
+
+O log de auditoria registra `sso.domain_add`, `sso.domain_verify` e `sso.domain_remove`.
 
 :::
 

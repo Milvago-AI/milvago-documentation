@@ -7,8 +7,8 @@ title: Composants
 
 ## Parcours d'installation
 
-1. Déployez le serveur Milvago, puis ouvrez la console avec un compte administrateur.
-2. Dans **Administration → Paramètres**, définissez et confirmez l’URL HTTPS publique qui sera portée par les agents.
+1. Déployez le serveur Milvago avec [Docker](docker.md) pour Community ou selon la [procédure Enterprise](enterprise.md), puis ouvrez la console avec un compte administrateur.
+2. Dans **Administration → Paramètres**, confirmez l’URL HTTPS publique. Pour un [pilote hybride](../avance/connexion-hybride.md), vérifiez aussi les adresses distinctes d’enrôlement et de service avant d’installer l’agent.
 3. Ouvrez **Parc → Postes** et sélectionnez **Télécharger l’agent** pour obtenir le paquet de votre édition.
 4. Installez ce paquet sur le poste, puis distribuez l’extension adaptée au navigateur par votre politique d’entreprise.
 5. Revenez dans **Parc → Postes** : approuvez le poste s’il est en attente et vérifiez ses derniers contacts ainsi que ses extensions navigateur.
@@ -39,6 +39,19 @@ Le catalogue d'usine Enterprise couvre **neuf fournisseurs**. Le contrôle des m
 
 :::
 
+## macOS
+
+Lorsque l’administrateur a mis à disposition une version vérifiée pour l’édition, la console propose deux téléchargements :
+
+- **Télécharger l’installateur macOS (.pkg)** installe seulement les fichiers de l’agent. Le Mac n’est pas inscrit.
+- **ZIP d’enrôlement macOS** contient le même paquet et `milvago-provision.json`, qui inscrit le Mac dans votre organisation. Il exige un second facteur. Gardez ce fichier confidentiel.
+
+L’installation native, l’enrôlement et la prise en charge de Safari restent à qualifier pour la production.
+
+Dans **Parc → Postes**, ouvrez la fiche d’un Mac approuvé pour consulter la version communiquée par l’agent lors de son dernier contact. Si ce poste est éligible à une campagne, sa fiche affiche aussi la version proposée. Pour chaque navigateur, la rubrique des extensions indique la dernière version observée au cours des 24 dernières heures et la date de cette observation. Un navigateur fermé peut cesser de transmettre des informations. Ouvrez-le avec l’extension activée pour obtenir une nouvelle observation.
+
+Installer une extension de navigateur ou configurer un proxy HTTP sur un Mac ne permet pas d'établir une protection Milvago. Appuyez-vous sur les combinaisons de système et de navigateur indiquées dans [Architecture technique](../introduction/architecture.md#navigateurs-pris-en-charge) pour préparer un déploiement.
+
 ## Agent Windows
 
 L'agent Windows est distribué sous forme de MSI immuable. Son manifeste de mise à jour est signé ; la signature Authenticode du MSI attend le certificat de l'éditeur :
@@ -52,7 +65,7 @@ Les mises à jour sont distribuées par l'image Docker contenant le MSI et son m
 
 ## Console
 
-La console est fournie avec le backend (AGPL-3.0). Pour la mise en place avec Docker, voir [Installation Docker](docker.md).
+La console est fournie avec le backend (AGPL-3.0). Pour Community, voir [Installation Docker](docker.md). Pour Enterprise, voir [Installation Enterprise](enterprise.md).
 
 Par défaut en Community : une organisation, sans contrôle de modèle, sans motifs de masquage intégrés ni sensibilité des usages. L'observation du nom du modèle ayant répondu est ouverte dans les deux éditions (inventaire) ; la décision de contrôle reste limitée aux fournisseurs couverts. La gestion des rôles et des membres, l'annuaire LDAP et la connexion SSO dépendent en Community d'une **licence** : tant qu'aucune n'est acceptée, l'instance reste en mode restreint — 5 postes, un seul compte administrateur, aucune de ces trois fonctions. Voir [Paramètres > Licence](../administration/parametres.md#licence).
 

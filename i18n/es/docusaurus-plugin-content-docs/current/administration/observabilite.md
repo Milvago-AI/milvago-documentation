@@ -10,7 +10,11 @@ tags: [Enterprise]
 
 Haga clic en **Administración** > **Observabilidad**. Esta página Enterprise exige `observability.manage`.
 
-1. Active un destino e introduzca la URL y **Authorization** si es necesario.
+La página usa el mismo editor que Shadow AI: elija una sección en la navegación izquierda o en **Elegir una sección** en pantallas estrechas. **Grafana** y **Destino personalizado (SIEM)** abren sus propios formularios. **Organización** contiene la herencia y los ajustes de las organizaciones hijas; **Datos exportados** describe los metadatos enviados; **Estado de la entrega** muestra las aceptaciones del colector y la cola de auditorías sensibles.
+
+Cambiar de sección conserva el borrador. **Guardar la observabilidad** guarda todos los destinos juntos; **Descartar el borrador** restaura la última configuración guardada.
+
+1. Abra un destino, actívelo e introduzca la URL y **Authorization** si es necesario.
 2. Elija los flujos y guarde la configuración.
 3. Pruebe la configuración guardada.
 
@@ -36,11 +40,11 @@ El **panel descargable** utiliza una fuente de datos **Prometheus**. Configure p
 
 ## Destino SIEM personalizado
 
-La segunda tarjeta, titulada **Destino personalizado (SIEM)**, es una ranura OTLP personalizada. No implementa ninguna API específica de un fabricante de SIEM ni syslog. Necesita un receptor OTLP/HTTP JSON compatible, como un colector configurado para transformar y reenviar los datos al SIEM elegido. El protocolo final, las credenciales y el esquema dependen de esa configuración externa.
+La sección **Destino personalizado (SIEM)** es una ranura OTLP personalizada. No implementa ninguna API específica de un fabricante de SIEM ni syslog. Necesita un receptor OTLP/HTTP JSON compatible, como un colector configurado para transformar y reenviar los datos al SIEM elegido. El protocolo final, las credenciales y el esquema dependen de esa configuración externa.
 
 Si su SIEM exige Syslog sobre TLS o una API específica, configure la conversión y la autenticación correspondiente en el colector. El campo **Authorization** de Milvago solo autentica su envío al receptor OTLP indicado.
 
-Cuando se activa, este destino también recibe **auditorías sensibles de privacidad** mediante una cola específica, incluso si el flujo **Registro de auditoría** está desactivado. El estado de la cola aparece al final de la página.
+Cuando se activa, este destino también recibe **auditorías sensibles de privacidad** mediante una cola específica, incluso si el flujo **Registro de auditoría** está desactivado. Abra **Estado de la entrega** para consultar esta cola.
 
 ## Protocolo y autenticación
 

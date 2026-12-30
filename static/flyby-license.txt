@@ -1,0 +1,114 @@
+Milvago Flyby Free Use License
+Version 1.0
+
+Copyright (C) 2026 Milvago AI, LLC. All rights reserved.
+
+Milvago Flyby is proprietary software. It is free of charge to use under the
+terms below. Its source code is not provided. By downloading, installing or
+using it, you accept these terms. If you act for an organization, you accept
+them on its behalf. If you do not accept them, do not use the Software.
+
+1. Definitions
+
+"Milvago" means Milvago AI, LLC. The "Software" is the Milvago Flyby container
+image, its programs, its catalog of AI services and its documentation inside
+the image. "You" means the person or organization that uses the Software. A
+"Customer" is an organization for which you provide IT services.
+
+2. What you may do
+
+Milvago grants you a worldwide, non-exclusive, free of charge license to:
+
+  a. install and run the Software, for any number of networks, for the internal
+     purposes of your organization, including commercial ones;
+  b. install and run the Software for your Customers, and charge them for your
+     own work, such as installation, operation, analysis and advice;
+  c. make unmodified copies of the Software for these purposes, including in a
+     private image registry and as backups, and give such a copy to a Customer
+     together with this license.
+
+You may use, share and publish the reports that the Software produces for you
+or your Customers.
+
+3. What you may not do
+
+Unless Milvago agrees in writing, you may not:
+
+  a. sell, rent, lease or sublicense the Software, or charge for the Software
+     itself;
+  b. distribute the Software to the public, or publish a copy of it: refer to
+     the official download location instead;
+  c. modify the Software or create derivative works of it;
+  d. reverse engineer, decompile or disassemble the Software, or extract its
+     catalog to use it outside the Software;
+  e. remove or change a copyright, trademark or license notice.
+
+These restrictions do not apply where the law gives you a right that a contract
+cannot take away, nor to rights granted by the license of a third-party
+component.
+
+4. Your responsibilities
+
+The Software analyzes DNS queries and network flows. Use it only on networks
+that you own or that you are authorized to monitor. You are responsible for
+complying with the laws that apply to this use, including those on privacy,
+employment and electronic communications, and for informing the people
+concerned where the law requires it.
+
+5. Third-party components
+
+The Software includes third-party components under their own licenses. They are
+listed in NOTICE, and the license texts are in THIRD_PARTY_LICENSES, both
+supplied in the image. For these components, their own licenses prevail over
+this one.
+
+6. Ownership and trademarks
+
+The Software is licensed, not sold. Milvago keeps all rights that this license
+does not expressly grant. This license gives no right to use the Milvago names
+and logos, except as they appear in the unmodified Software and its reports, or
+to refer to the Software truthfully.
+
+7. Versions and support
+
+This license applies to the version of the Software it is supplied with. Other
+versions may come with other terms. Milvago has no obligation to provide
+support, updates or corrections.
+
+8. Termination
+
+This license lasts for as long as you comply with it. It ends if you breach it
+and do not correct the breach within 30 days after you become aware of it.
+When it ends, stop using the Software and delete your copies. You may keep the
+reports already produced. Sections 4, 6, 9, 10 and 11 remain in force.
+
+9. No warranty
+
+THE SOFTWARE IS PROVIDED "AS IS" AND "AS AVAILABLE", WITHOUT WARRANTY OF ANY
+KIND, EXPRESS OR IMPLIED, INCLUDING WARRANTIES OF MERCHANTABILITY, FITNESS FOR
+A PARTICULAR PURPOSE, TITLE AND NON-INFRINGEMENT. MILVAGO DOES NOT WARRANT THAT
+THE SOFTWARE DETECTS EVERY AI SERVICE, THAT ITS RESULTS ARE COMPLETE OR EXACT,
+OR THAT IT RUNS WITHOUT INTERRUPTION OR ERROR. A REPORT IS AN INDICATION, NOT
+PROOF OF THE CONDUCT OF A PERSON.
+
+10. Limitation of liability
+
+TO THE EXTENT PERMITTED BY LAW, MILVAGO IS NOT LIABLE FOR ANY DAMAGE ARISING
+FROM THE SOFTWARE OR THIS LICENSE, WHETHER DIRECT, INDIRECT, INCIDENTAL,
+SPECIAL OR CONSEQUENTIAL, INCLUDING LOSS OF DATA, PROFIT OR BUSINESS AND
+NETWORK INTERRUPTION, WHATEVER THE LEGAL BASIS AND EVEN IF ADVISED OF THE
+POSSIBILITY OF SUCH DAMAGE.
+
+Nothing in this license excludes a warranty or a liability that the law does
+not allow to be excluded.
+
+11. General
+
+This license is governed by the laws of the State of Delaware, United States of
+America, without regard to its conflict of laws rules. The courts located in
+the State of Delaware have exclusive jurisdiction. Mandatory rules of the
+country where you are established still apply where the law requires it.
+
+If a provision is unenforceable, the others remain in force. A written
+agreement signed between you and Milvago that covers the Software prevails over
+this license.

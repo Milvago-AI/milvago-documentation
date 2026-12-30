@@ -9,6 +9,8 @@ title: Settings
 
 Click **Administration** > **Settings** in the sidebar. Sections and actions depend on your permissions.
 
+In Enterprise, settings use the same icon navigation and blue selection as Shadow AI settings. On a narrow screen, the sections appear above the form; select a section to open its settings. The console uses this presentation across its menus in both light and dark themes.
+
 1. Open **LDAP directory** in the vertical navigation.
 2. Enter the connection and attribute settings.
 3. Click **Test connection** and correct any step reported as failed.
@@ -21,12 +23,17 @@ The Settings screen answers the question "**how this organization and this insta
 
 ## Organization
 
-Always present. Four fields, saved together:
+Always present. Five fields, saved together:
 
 - **Organization name** — changeable by the organization owner.
 - **Public Milvago URL** — The browser console, Keycloak sign-in, agents, and the browser extension use this origin. Only the root organization owner can change it. Milvago updates the Keycloak realm and console redirect through its private API; new sign-ins use the new URL. Already enrolled devices keep their previous URL and must be re-enrolled to move. Confirming the URL also enables installer downloads.
 - **Instance default language** — "Applies to the sign-in page reached without a language. Users without a personal preference follow their own browser, then English. Only the root organization owner can change it."
-- **Event retention (days)** — from 1 to 365; "The server validates and applies the retention period." Shortening this duration requires a second factor verified moments ago and is never available to an API key: the next hourly purge immediately deletes the history that becomes older than the new duration, retained texts included. Lengthening it is unchanged.
+- **Event retention (days)** — from 1 to 1095; "The server validates and applies the retention period." Shortening this duration requires a second factor verified moments ago and is never available to an API key: the next hourly purge immediately deletes the history that becomes older than the new duration, retained texts included. Lengthening it is unchanged.
+- **Audit retention (days)** — from 730 to 1095. The database refuses deletion before this duration. Shortening it requires a recent second factor; API keys cannot do this.
+
+The event duration also governs new detector health reports, discovery history and DLP decisions. A report or history record keeps the expiry assigned when it was collected: increasing the setting does not extend an existing expiry. Reducing the setting can delete it sooner. Discovery's current inventory still uses its freshness window; retaining its history does not make an old observation current. Identity links and captured text have their own retention settings.
+
+For detector health, a shorter retention period restricts reads immediately. Increasing it again does not make expired reports visible again, including reports still awaiting database cleanup.
 
 A "Complete setup" banner appears as long as the public URL is not confirmed on an instance installed in automatic mode (`BOOTSTRAP_EMAIL`) — the [first installation](../installation/premiere-installation.md) wizard sets these values directly and never leaves this banner behind. It opens a two-step wizard: instance default language, then organization name and public HTTPS URL. The same banner restates it differently: "Agents and the browser extension will connect to this URL. Confirm it in Administration before deploying."
 
@@ -43,7 +50,7 @@ On Community, the panel also states: "The free license lifts only Community limi
 - **Grace period until** — shown only during the grace period that follows an Enterprise expiry.
 - **Instance identifier** — with the **Copy instance ID** button, to pass on to Milvago AI to obtain a license.
 
-Below this information, the instance owner sees a field to paste a new license's text and the **Save the license** button — "License saved." confirms it was saved. Any other reader instead sees the notice "Only the instance owner can change the license."
+Below this information, the instance owner sees a field to paste a new license's text and the **Save the license** button — "License saved." confirms it was saved. If the number of non-revoked devices reaches or exceeds the limit of the new license, the import is refused and the current license is kept: revoke devices until their number is strictly below the new limit, then try again. Any other reader instead sees the notice "Only the instance owner can change the license."
 
 On **Community**, the instance owner also sees, below that field, a **Request a free license** area: an e-mail address (prefilled with their own) and the **Send the request** button; "Request sent. Check the mailbox for {`address`} and paste the license you receive below." confirms it was sent. The request goes to Milvago AI, which replies by e-mail with the text to paste here. This free license is perpetual and lifts every limit of the restricted mode described below.
 
@@ -63,7 +70,7 @@ A license is bound to this instance's identifier (shown above): reinstalling Mil
 
 ## LDAP directory
 
-Present with the `directory.manage` permission ("Manage LDAP directory and SSO") and a license outside restricted mode: on a Community instance without a license, this section does not show up. An LDAP directory specific to the organization, materialized at the identity provider: directory type (Active Directory, and the pre-filled conventions for the others, editable), connection URL `ldap://` or `ldaps://`, bind DN, users DN, attributes, filter, scope, timeouts, pagination. The screen requires a verified transport — LDAPS or StartTLS — before any transmission of credentials: "LDAP requires LDAPS or StartTLS before any directory credentials are transmitted.", the validation refuses otherwise.
+Present with the `ldap.manage` permission ("Manage LDAP") and a license outside restricted mode: on a Community instance without a license, this section does not show up. An LDAP directory specific to the organization, materialized at the identity provider: directory type (Active Directory, and the pre-filled conventions for the others, editable), connection URL `ldap://` or `ldaps://`, bind DN, users DN, attributes, filter, scope, timeouts, pagination. The screen requires a verified transport — LDAPS or StartTLS — before any transmission of credentials: "LDAP requires LDAPS or StartTLS before any directory credentials are transmitted.", the validation refuses otherwise.
 
 The **Test connection** button replays the two steps ("Connection and authentication succeeded." or the failed step); **Save directory** activates the LDAP connection; **Remove directory** warns: "Users of this directory will no longer be able to sign in." Testing, saving and removing the directory each require a second factor verified moments ago; none of these three actions is available to an API key.
 
@@ -71,23 +78,23 @@ Directory accounts are then imported in [Members](membres.md).
 
 :::enterprise
 
-Creating, testing, changing or deleting a directory is reserved to an owner of the root organization, for the root organization or, after switching to it, for a child organization — every organization's sign-in consults every directory of the shared identity provider. In a child organization, other people instead see the notice "Only an owner of the root organization can configure a directory, because every organization's sign-in consults it." or, when one is already configured, "This organization's directory is configured by an owner of the root organization, because every organization's sign-in consults it. Its users can be imported in Members."
+Each organization has its own sign-in and its own directory. Only a direct member of the organization whose role there carries `ldap.manage` can create, test, change or delete it; a role inherited from a parent organization is not enough. Other people see "Only a member of this organization holding the directory permission in it can configure its directory." or, when one is already configured, "This organization’s directory is configured by its members holding the directory permission. Ask one of them to change it."
 
 :::
 
 ## SSO
 
-Present under the same conditions as **LDAP directory**: the `directory.manage` permission and a license outside restricted mode. It configures sign-in with **Google Workspace** and **Microsoft Entra ID**: for each provider, the **Redirect URI** to register at the provider, the client ID, the client secret — never shown again, left empty to keep it — and the Google Workspace domain or the Microsoft Entra tenant that restricts who can sign in. **Save** and **Remove provider** each require a second factor verified moments ago, and neither is available to an API key. The full procedure is in [SSO (Google / Microsoft Entra ID)](../avance/sso.md).
+Present under the same conditions as **LDAP directory**: the `sso.manage` permission and a license outside restricted mode. It configures sign-in with **Google Workspace** and **Microsoft Entra ID**: for each provider, the **Redirect URI** to register at the provider, the client ID, the client secret — never shown again, left empty to keep it — and the Google Workspace domain or the Microsoft Entra tenant that restricts who can sign in. **Save** and **Remove provider** each require a second factor verified moments ago, and neither is available to an API key. The full procedure is in [SSO (Google / Microsoft Entra ID)](../avance/sso.md).
 
 :::enterprise
 
-The providers are offered on the sign-in page of every organization: only an owner of the root organization can configure them. Anyone else sees "Single sign-on applies to every organization of this instance: only an owner of the root organization can configure it."
+Providers belong to one organization and are offered only for its sign-in. Only a direct member whose role in this organization carries `sso.manage` can configure them; a role inherited from a parent organization is not enough. The **Domains** card proves which e-mail domains belong to the organization. See [Verify your e-mail domains](../avance/sso.md#verify-your-e-mail-domains).
 
 :::
 
 ## Deployment key
 
-Present with the `installers.manage` permission ("Manage installers"). See [Deployment](deploiement.md), which describes it in detail.
+Present with the `deployment_keys.read` permission ("View deployment keys"). See [Deployment](deploiement.md), which describes it in detail.
 
 ## Connector self-registration
 

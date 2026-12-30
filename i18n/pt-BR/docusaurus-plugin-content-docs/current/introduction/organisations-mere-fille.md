@@ -80,6 +80,10 @@ Uma organização pode "**Impor esta configuração às organizações filhas**"
 
 ![Milvago - Os exports de observabilidade](/img/docs/en/introduction-organisations-mere-fille-03.png)
 
+## O que cada organização mantém
+
+O login único, o diretório LDAP e os domínios de e-mail verificados pertencem a uma organização. Uma filha não os herda, e uma função herdada da pai não permite alterá-los: um membro direto da organização os configura com `sso.manage` ou `ldap.manage`. Veja [SSO](../avance/sso.md).
+
 ## As configurações reservadas à raiz
 
 Duas configurações de instância só são modificáveis a partir da organização raiz, por um proprietário: a **URL pública do agente** (aquela que os instaladores portam) e o **idioma padrão** do console. Uma organização filha as lê, mas não as muda.

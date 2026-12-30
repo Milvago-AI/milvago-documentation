@@ -9,6 +9,10 @@ As salvaguardas do Milvago distribuem-se em quatro camadas: **a integridade das 
 
 ![Milvago - Mecanismos de segurança](/img/docs/en/introduction-securite-01.png)
 
+## Proteção da conexão do agente
+
+O [piloto híbrido](../avance/connexion-hybride.md) usa TLS 1.3 no registro e TLS mútuo nas trocas seguintes. Uma chave de implantação ativa permite registrar vários dispositivos da mesma organização. Cada dispositivo passa a usar um certificado próprio. Em caso de perda, informe ao administrador qual dispositivo revogar. Se um pacote de instalação tiver sido exposto, informe a organização e a versão do pacote sem encaminhar o arquivo.
+
 ## Políticas assinadas e efêmeras
 
 Tudo o que controla um dispositivo é **assinado no lado do servidor e verificado no lado do agente**:
@@ -30,7 +34,7 @@ Tudo o que controla um dispositivo é **assinado no lado do servidor e verificad
 - **Row-Level Security**: na Enterprise, cada organização acessa apenas suas linhas no nível do banco — não uma filtragem aplicativa; o isolamento é provado pela suíte de testes.
 - **RBAC por permissões vivas**: as rotas exigem permissões verificadas a cada chamada; a edição declarada pelo cliente não concede nada.
 - **Travas de privacidade**: nomes de máquinas, leitura de conversa, descoberta dos domínios candidatos — cada rota exige sessão válida, **MFA recente** e **motivo escrito**; a mudança de privacidade porta seu motivo e sua revisão.
-- **Registro de auditoria não purgável**: retenção de 730 dias aplicada por um gatilho no banco — nenhum caminho de código, nem um papel comprometido, pode encurtar o rastro das ações.
+- O [registro de auditoria](../administration/audit.md) mantém as entradas de cada organização ativa por 730 a 1095 dias. Confira o prazo configurado antes de planejar uma revisão.
 - **Chaves de API com hash** (SHA-256, 256 bits de `crypto/rand`) e de autoridade delimitada (`keyOnly` para o servidor MCP, somente leitura); expirações e revogações verificadas a cada chamada.
 - **Conteúdo lacrado**: todo texto conservado e todo segredo durável passam por uma criptografia **AES-256-GCM** cujo envelope porta sua própria versão, ligada ao criptograma — um envelope reetiquetado não pode abrir os bytes com outra chave; duas raízes de chaves distintas separam a rotação barata (sessões) do re-lacramento (conteúdo).
 - **Ingestão defensiva**: documentos JSON estritos (campos desconhecidos recusados), limites de tamanho, sanitização do usuário do SO (jamais a conta de serviço), validação Origin/CSRF no lado do console, limites de taxa por dispositivo e por rota.

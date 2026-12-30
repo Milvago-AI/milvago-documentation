@@ -9,6 +9,8 @@ title: Paramètres
 
 Dans la barre latérale, cliquez sur **Administration**, puis sur **Paramètres**. L’entrée est visible dans la console ; les sections et actions disponibles dépendent ensuite de vos permissions et, pour certains réglages, de votre rôle de propriétaire de l’organisation racine.
 
+Dans Enterprise, les réglages reprennent la navigation avec icônes et la sélection bleue des paramètres Shadow AI. Sur un écran étroit, les rubriques apparaissent au-dessus du formulaire ; sélectionnez une rubrique pour ouvrir ses réglages. Cette présentation est commune aux menus de la console, en thèmes clair et sombre.
+
 1. Ouvrez **Annuaire LDAP** dans la navigation verticale.
 2. Renseignez les paramètres de connexion et d’attributs.
 3. Cliquez sur **Tester la connexion** et corrigez toute étape signalée en échec.
@@ -21,12 +23,17 @@ L'écran Paramètres répond à la question « **comment cette organisation et c
 
 ## Organisation
 
-Toujours présente. Quatre champs, enregistrés ensemble :
+Toujours présente. Cinq champs, enregistrés ensemble :
 
 - **Nom de l'organisation** — modifiable par le propriétaire de l'organisation.
 - **URL publique de Milvago** — La console dans le navigateur, la connexion Keycloak, les agents et l’extension utilisent cette origine. Seul le propriétaire de l’organisation racine peut la modifier. Milvago met à jour le realm et la redirection de la console par l’API privée de Keycloak ; les nouvelles connexions utilisent la nouvelle URL. Les postes déjà enrôlés conservent leur ancienne URL et doivent être ré-enrôlés pour changer. La confirmation de l’URL active aussi le téléchargement des installateurs.
 - **Langue par défaut de l'instance** — « S'applique à la page de connexion atteinte sans langue. Les utilisateurs sans préférence personnelle suivent leur navigateur, puis l'anglais. Seul le propriétaire de l'organisation racine peut la modifier. »
-- **Conservation des événements (jours)** — de 1 à 365 ; « La durée est validée et appliquée par le serveur. » Raccourcir cette durée exige un second facteur vérifié à l'instant et n'est jamais accessible à une clé API : la purge horaire suivante supprime aussitôt l'historique devenu plus ancien que la nouvelle durée, textes conservés compris. L'allonger reste inchangé.
+- **Conservation des événements (jours)** — de 1 à 1095 ; « La durée est validée et appliquée par le serveur. » Raccourcir cette durée exige un second facteur vérifié à l'instant et n'est jamais accessible à une clé API : la purge horaire suivante supprime aussitôt l'historique devenu plus ancien que la nouvelle durée, textes conservés compris. L'allonger reste inchangé.
+- **Conservation de l’audit (jours)** — de 730 à 1095. La base refuse toute suppression avant cette durée. La réduire exige un second facteur récent ; une clé API ne peut pas effectuer cette action.
+
+La durée des événements s’applique aussi aux nouveaux rapports de santé des détecteurs, à l’historique de découverte et aux décisions DLP. Un rapport ou une entrée d’historique conserve l’expiration fixée lors de sa collecte : augmenter le réglage ne prolonge pas une expiration existante. Le réduire peut provoquer une suppression plus tôt. L’inventaire courant de découverte garde sa fenêtre de fraîcheur ; conserver son historique ne rend pas une ancienne observation actuelle. Les liens d’identité et les textes capturés ont leurs propres durées de conservation.
+
+Pour la santé des détecteurs, une durée plus courte restreint immédiatement les lectures. L’augmenter ensuite ne rend pas les rapports expirés de nouveau visibles, même s’ils attendent encore leur suppression en base.
 
 Un bandeau « Terminer l'installation » apparaît tant que l'URL publique n'est pas confirmée sur une instance installée en mode automatique (`BOOTSTRAP_EMAIL`) — l'assistant de [première installation](../installation/premiere-installation.md) règle directement ces valeurs et ne laisse jamais ce bandeau derrière lui. Il ouvre un assistant en deux étapes : langue par défaut de l'instance, puis nom de l'organisation et URL HTTPS publique. Le même bandeau le rappelle autrement : « Les agents et l'extension navigateur se connecteront à cette URL. Vérifiez-la dans Administration avant tout déploiement. »
 
@@ -43,7 +50,7 @@ En Community, le panneau précise aussi : « La licence gratuite lève uniquemen
 - **Période de grâce jusqu'au** — visible seulement pendant la période de grâce qui suit une expiration Enterprise.
 - **Identifiant d'instance** — avec le bouton **Copier l'identifiant**, à transmettre à Milvago AI pour obtenir une licence.
 
-Le propriétaire de l'instance voit, sous ces informations, un champ pour coller le texte d'une nouvelle licence et le bouton **Enregistrer la licence** — « Licence enregistrée. » confirme l'enregistrement. Pour tout autre lecteur, l'écran porte l'avis « Seul le propriétaire de l'instance peut modifier la licence. »
+Le propriétaire de l'instance voit, sous ces informations, un champ pour coller le texte d'une nouvelle licence et le bouton **Enregistrer la licence** — « Licence enregistrée. » confirme l'enregistrement. Si le nombre de postes non révoqués atteint ou dépasse la limite de la nouvelle licence, l'import est refusé et la licence actuelle est conservée : révoquez des postes jusqu'à ce que leur nombre soit strictement inférieur à la nouvelle limite, puis réessayez. Pour tout autre lecteur, l'écran porte l'avis « Seul le propriétaire de l'instance peut modifier la licence. »
 
 En **Community**, le propriétaire de l'instance voit aussi, sous ce champ, une zone **Demander une licence gratuite** : une adresse e-mail (préremplie avec la sienne) et le bouton **Envoyer la demande** ; « Demande envoyée. Consultez la boîte de réception de {`adresse`} et collez ci-dessous la licence reçue. » confirme l'envoi. La demande part vers Milvago AI, qui répond par e-mail avec le texte à coller ici. Cette licence gratuite est perpétuelle et lève toutes les limites du mode restreint décrites ci-dessous.
 
@@ -63,7 +70,7 @@ Une licence est liée à l'identifiant de cette instance (affiché ci-dessus) : 
 
 ## Annuaire LDAP
 
-Présente avec la permission `directory.manage` (« Gérer l'annuaire LDAP et le SSO ») et une licence hors mode restreint : dans une instance Community sans licence, cette section ne s'affiche pas. Un annuaire LDAP propre à l'organisation, matérialisé chez le fournisseur d'identité : type d'annuaire (Active Directory, et les conventions pré-remplies pour les autres, modifiables), URL de connexion `ldap://` ou `ldaps://`, DN de connexion, DN des utilisateurs, attributs, filtre, portée, délais, pagination. L'écran impose un transport vérifié — LDAPS ou StartTLS — avant toute transmission d'identifiants : « LDAP requires LDAPS or StartTLS before any directory credentials are transmitted. », la validation le refuse sinon.
+Présente avec la permission `ldap.manage` (« Gérer LDAP ») et une licence hors mode restreint : dans une instance Community sans licence, cette section ne s'affiche pas. Un annuaire LDAP propre à l'organisation, matérialisé chez le fournisseur d'identité : type d'annuaire (Active Directory, et les conventions pré-remplies pour les autres, modifiables), URL de connexion `ldap://` ou `ldaps://`, DN de connexion, DN des utilisateurs, attributs, filtre, portée, délais, pagination. L'écran impose un transport vérifié — LDAPS ou StartTLS — avant toute transmission d'identifiants : « LDAP requires LDAPS or StartTLS before any directory credentials are transmitted. », la validation le refuse sinon.
 
 Le bouton **Tester la connexion** rejoue les deux étapes (« Connexion et authentification réussies. » ou l'étape en échec) ; **Enregistrer l'annuaire** active la connexion LDAP ; **Supprimer l'annuaire** prévient : « Les utilisateurs de cet annuaire ne pourront plus se connecter. » Tester, enregistrer et supprimer l'annuaire exigent chacun un second facteur vérifié à l'instant ; aucune de ces trois actions n'est accessible à une clé API.
 
@@ -71,23 +78,23 @@ Les comptes d'annuaire s'importent ensuite dans [Membres](membres.md).
 
 :::enterprise
 
-Créer, tester, modifier ou supprimer un annuaire est réservé à un propriétaire de l'organisation racine, pour l'organisation racine ou, après bascule vers elle, pour une organisation fille — la connexion de toute organisation consulte chaque annuaire du fournisseur d'identité partagé. Dans une organisation fille, les autres personnes voient à la place l'avis « Seul un propriétaire de l'organisation racine peut configurer un annuaire, car la connexion de toutes les organisations le consulte. » ou, quand un annuaire y est déjà configuré, « L'annuaire de cette organisation est configuré par un propriétaire de l'organisation racine, car la connexion de toutes les organisations le consulte. Ses utilisateurs s'importent dans Membres. »
+Chaque organisation a sa propre connexion et son propre annuaire. Seul un membre direct de l'organisation, dont le rôle y porte `ldap.manage`, peut le créer, le tester, le modifier ou le supprimer ; un rôle hérité d'une organisation mère ne suffit pas. Les autres personnes voient « Seul un membre de cette organisation qui y détient le droit sur l’annuaire peut configurer son annuaire. » ou, quand un annuaire est déjà configuré, « L’annuaire de cette organisation est configuré par ses membres qui détiennent le droit sur l’annuaire. Demandez à l’un d’eux de le modifier. »
 
 :::
 
 ## SSO
 
-Présente dans les mêmes conditions que **Annuaire LDAP** : la permission `directory.manage` et une licence hors mode restreint. Elle configure la connexion avec **Google Workspace** et **Microsoft Entra ID** : pour chaque fournisseur, l'**URI de redirection** à enregistrer chez le fournisseur, l'ID client, le secret client — jamais réaffiché, laissé vide pour le conserver — et le domaine Google Workspace ou le tenant Microsoft Entra qui restreint qui peut se connecter. **Enregistrer** et **Supprimer le fournisseur** exigent chacun un second facteur vérifié à l'instant, et aucun des deux n'est accessible à une clé API. La procédure complète est dans [SSO (Google / Microsoft Entra ID)](../avance/sso.md).
+Présente dans les mêmes conditions que **Annuaire LDAP** : la permission `sso.manage` et une licence hors mode restreint. Elle configure la connexion avec **Google Workspace** et **Microsoft Entra ID** : pour chaque fournisseur, l'**URI de redirection** à enregistrer chez le fournisseur, l'ID client, le secret client — jamais réaffiché, laissé vide pour le conserver — et le domaine Google Workspace ou le tenant Microsoft Entra qui restreint qui peut se connecter. **Enregistrer** et **Supprimer le fournisseur** exigent chacun un second facteur vérifié à l'instant, et aucun des deux n'est accessible à une clé API. La procédure complète est dans [SSO (Google / Microsoft Entra ID)](../avance/sso.md).
 
 :::enterprise
 
-Les fournisseurs sont proposés sur la page de connexion de toutes les organisations : seul un propriétaire de l'organisation racine peut les configurer. Toute autre personne lit « L'authentification unique s'applique à toutes les organisations de cette instance : seul un propriétaire de l'organisation racine peut la configurer. »
+Les fournisseurs appartiennent à une organisation et ne sont proposés que pour sa connexion. Seul un membre direct dont le rôle dans cette organisation porte `sso.manage` peut les configurer ; un rôle hérité d'une organisation mère ne suffit pas. La carte **Domaines** prouve quels domaines de messagerie appartiennent à l'organisation. Voir [Vérifier vos domaines de messagerie](../avance/sso.md#verify-your-e-mail-domains).
 
 :::
 
 ## Clé de déploiement
 
-Présente avec la permission `installers.manage` (« Gérer les installeurs »). Voir [Déploiement](deploiement.md), qui la décrit en détail.
+Présente avec la permission `deployment_keys.read` (« Consulter les clés de déploiement »). Voir [Déploiement](deploiement.md), qui la décrit en détail.
 
 ## Inscription automatique des connecteurs
 

@@ -28,9 +28,11 @@ A local account can edit its first and last names, then save the profile. For an
 
 The **Console language** list is available for every account type: Français, English, Español, and Português (Brasil). With **Default**, the console first follows an explicit choice already saved in this browser, then the browser's preferred language; when none of the four languages is requested, it is shown in English. Click **Save my profile** to apply the choice to the account and current session.
 
+To see what your role allows, select **Effective permissions**: see [Roles](../administration/roles.md#check-effective-permissions).
+
 ## Security and access
 
-The **Security and access** block shows the second-factor status: **unknown status** when it cannot be retrieved, **configured**, or **not configured**.
+The **Security and access** block lists, one row each, your email address, your password and your second factor. Each **Change**, **Add a device** or **Remove** button opens a secure Milvago sign-in page in the same tab, then brings you back to **My profile**, where a message confirms the change.
 
 The available actions depend on the account type:
 
@@ -38,14 +40,28 @@ The available actions depend on the account type:
 - **LDAP**: manage the second factor, which can be configured locally.
 - **SSO**: the name, email address, password, and second factor are managed by the identity provider.
 
-When the second factor is **not configured**, the **Configure my second factor** button opens direct enrollment with the identity provider in the current tab. Once enrollment is complete, you return automatically to **My profile**. When it is **configured** or its status is **unknown**, the **Manage my second factors** button opens the identity provider's secure area in a new tab, where you can view, add, or remove authenticators.
+The **Second factor** row lists your devices, each with its name and the date it was added:
 
-**My profile** remains open in its tab: return to it after managing authenticators with the identity provider, and its status refreshes. The actions to change the email address and password also return automatically to **My profile**.
+- With no device, **Configure my second factor** walks you through scanning a QR code with an authenticator app (Microsoft Authenticator, Google Authenticator, FreeOTP…), then entering the code it shows.
+- **Add a device** sets up another app, for example on a second phone; at sign-in, you choose which device shows the code.
+- **Remove** asks for confirmation first, then a code from one of your devices. If you signed in more than a few minutes ago, your password is asked again too. Without any device left, your sign-in only asks for your password, unless your organization requires a second factor: you then set up a new device at your next sign-in.
 
-If you use **Forgot password** on the sign-in page, the email link lets you set a new password. An authenticator already configured for the account remains in place and is still required at the next sign-in.
+Changing your password, or adding or removing a device, also ends the trust given to your browsers: the next sign-in asks for a code again. See [Sign in](connexion.md).
+
+When the second factor cannot be checked, the row says so and offers no action.
+
+If you use **Forgot your password?** on the sign-in page, the email link lets you set a new password. A device already configured for the account remains in place and is still required at the next sign-in.
 
 In a read-only demo instance, these buttons are hidden and a notice explains this.
 
 ![Milvago - Security and access](/img/docs/en/mon-profil-profil-03.png)
+
+## Mobile devices
+
+The **Mobile devices** block lists the phones signed in to Milvago with your account, with the date each one signed in and was last used. It appears only when there is at least one.
+
+If you lose a phone or stop using it, click **Revoke**, then **Confirm revocation**: it is signed out immediately. Changing your Milvago password or your second factor also signs your phones out, within 15 minutes. If your password is managed by your directory or your identity provider, revoke the phone here.
+
+A phone gives access to what your role lets you view. It can approve or revoke a device; every other change is made in the console.
 
 Manage personal keys in [API keys and MCP server](cles-api.md).

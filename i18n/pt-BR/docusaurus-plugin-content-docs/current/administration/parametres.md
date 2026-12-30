@@ -9,6 +9,8 @@ title: Configurações
 
 Clique em **Administração** > **Configurações**. As seções dependem das permissões.
 
+No Enterprise, as configurações usam a mesma navegação com ícones e seleção azul das configurações de Shadow AI. Em uma tela estreita, as seções aparecem acima do formulário; selecione uma seção para abrir suas configurações. Essa apresentação é comum aos menus do console, nos temas claro e escuro.
+
 1. Abra **Diretório LDAP** na navegação vertical.
 2. Preencha os parâmetros de conexão e atributos.
 3. Clique em **Testar a conexão** e corrija qualquer etapa indicada como falha.
@@ -21,14 +23,19 @@ A tela Configurações responde à pergunta "**como esta organização e esta in
 
 ## Organização
 
-Sempre presente. Quatro campos, salvos juntos:
+Sempre presente. Cinco campos, salvos juntos:
 
 - **Nome da organização** — modificável pelo proprietário da organização.
 - **URL pública do Milvago** — O console no navegador, o login do Keycloak, os agentes e a extensão usam essa origem. Somente o proprietário da organização raiz pode alterá-la. O Milvago atualiza o realm e o redirecionamento do console pela API privada do Keycloak; novos logins usam a nova URL. Dispositivos já inscritos mantêm a URL anterior e precisam ser reinscritos para mudar. Confirmar a URL também libera o download dos instaladores.
 - **Idioma padrão da instância** — "Aplica-se à página de login alcançada sem idioma. Os usuários sem preferência pessoal seguem o próprio navegador e depois o inglês. Apenas o proprietário da organização raiz pode alterá-lo."
-- **Retenção de eventos (dias)** — de 1 a 365; "O servidor valida e aplica o período de retenção." Encurtar essa duração exige um segundo fator verificado há instantes e nunca está disponível para uma chave de API: a próxima purga horária apaga imediatamente o histórico que ficar mais antigo que a nova duração, incluindo os textos retidos. Alongá-la permanece inalterado.
+- **Retenção de eventos (dias)** — de 1 a 1095; "O servidor valida e aplica o período de retenção." Encurtar essa duração exige um segundo fator verificado há instantes e nunca está disponível para uma chave de API: a próxima purga horária apaga imediatamente o histórico que ficar mais antigo que a nova duração, incluindo os textos retidos. Alongá-la permanece inalterado.
+- **Retenção da auditoria (dias)** — de 730 a 1095. O banco impede a exclusão de entradas antes desse prazo. Reduzi-lo exige um segundo fator recente; uma chave de API não pode realizar essa ação.
 
 Um banner "Concluir a configuração" aparece enquanto a URL pública não estiver confirmada em uma instância instalada em modo automático (`BOOTSTRAP_EMAIL`) — o assistente de [primeira instalação](../installation/premiere-installation.md) define esses valores diretamente e nunca deixa esse banner para trás. Ele abre um assistente em duas etapas: idioma padrão da instância, depois nome da organização e URL HTTPS pública. O mesmo banner o lembra de outro modo: "Os agentes e a extensão do navegador se conectarão a esta URL. Confirme-a em Administração antes de implantar."
+
+A duração dos eventos também se aplica aos novos relatórios de saúde dos detectores, ao histórico de descoberta e às decisões DLP. Cada relatório ou registro histórico mantém a expiração definida na coleta: aumentar a configuração não prolonga uma expiração existente. Reduzi-la pode antecipar a exclusão. O inventário atual de descoberta mantém sua janela de atualização; conservar o histórico não torna uma observação antiga atual. Os vínculos de identidade e os textos capturados têm seus próprios prazos de retenção.
+
+Para a saúde dos detectores, um prazo menor restringe as leituras imediatamente. Aumentá-lo depois não torna os relatórios expirados visíveis novamente, mesmo que ainda aguardem exclusão do banco de dados.
 
 ## Licença
 
@@ -43,7 +50,7 @@ Na Community, o painel também informa: “A licença gratuita remove apenas os 
 - **Período de carência até** — visível somente durante o período de carência que segue uma expiração Enterprise.
 - **Identificador da instância** — com o botão **Copiar identificador**, para repassar à Milvago AI e obter uma licença.
 
-Abaixo dessas informações, o proprietário da instância vê um campo para colar o texto de uma nova licença e o botão **Salvar a licença** — "Licença salva." confirma o salvamento. Para qualquer outro leitor, a tela porta o aviso "Somente o proprietário da instância pode alterar a licença."
+Abaixo dessas informações, o proprietário da instância vê um campo para colar o texto de uma nova licença e o botão **Salvar a licença** — "Licença salva." confirma o salvamento. Se o número de dispositivos não revogados atingir ou exceder o limite da nova licença, a importação é recusada e a licença atual é mantida: revogue dispositivos até que o número fique estritamente abaixo do novo limite e tente novamente. Qualquer outro leitor vê, em vez disso, o aviso "Somente o proprietário da instância pode alterar a licença."
 
 Na **Community**, o proprietário da instância também vê, abaixo desse campo, uma área **Solicitar uma licença gratuita**: um endereço de e-mail (pré-preenchido com o seu) e o botão **Enviar a solicitação**; "Solicitação enviada. Verifique a caixa de entrada de {`endereço`} e cole abaixo a licença recebida." confirma o envio. A solicitação vai para a Milvago AI, que responde por e-mail com o texto a colar aqui. Essa licença gratuita é perpétua e remove todos os limites do modo restrito descritos a seguir.
 
@@ -63,7 +70,7 @@ Uma licença está vinculada ao identificador desta instância (exibido acima): 
 
 ## Diretório LDAP
 
-Presente com a permissão `directory.manage` ("Gerenciar o diretório LDAP e o SSO") e uma licença fora do modo restrito: em uma instância Community sem licença, esta seção não aparece. Um diretório LDAP próprio da organização, materializado no provedor de identidade: tipo de diretório (Active Directory, e as convenções pré-preenchidas para os demais, editáveis), URL de conexão `ldap://` ou `ldaps://`, DN de conexão, DN de usuários, atributos, filtro, escopo, tempos-limite, paginação. A tela impõe um transporte verificado — LDAPS ou StartTLS — antes de qualquer transmissão de credenciais: "LDAP requires LDAPS or StartTLS before any directory credentials are transmitted.", a validação recusa caso contrário.
+Presente com a permissão `ldap.manage` ("Gerenciar LDAP") e uma licença fora do modo restrito: em uma instância Community sem licença, esta seção não aparece. Um diretório LDAP próprio da organização, materializado no provedor de identidade: tipo de diretório (Active Directory, e as convenções pré-preenchidas para os demais, editáveis), URL de conexão `ldap://` ou `ldaps://`, DN de conexão, DN de usuários, atributos, filtro, escopo, tempos-limite, paginação. A tela impõe um transporte verificado — LDAPS ou StartTLS — antes de qualquer transmissão de credenciais: "LDAP requires LDAPS or StartTLS before any directory credentials are transmitted.", a validação recusa caso contrário.
 
 O botão **Testar a conexão** reproduz as duas etapas ("A conexão e a autenticação funcionaram." ou a etapa em falha); **Salvar o diretório** ativa a conexão LDAP; **Remover o diretório** adverte: "Os usuários deste diretório não poderão mais fazer login." Testar, salvar e remover o diretório exigem cada um um segundo fator verificado há instantes; nenhuma dessas três ações está disponível para uma chave de API.
 
@@ -71,23 +78,23 @@ As contas de diretório são então importadas em [Membros](membres.md).
 
 :::enterprise
 
-Criar, testar, alterar ou excluir um diretório é reservado a um proprietário da organização raiz, para a organização raiz ou, após alternar para ela, para uma organização filha — o login de toda organização consulta cada diretório do provedor de identidade compartilhado. Em uma organização filha, as demais pessoas veem em vez disso o aviso "Somente um proprietário da organização raiz pode configurar um diretório, porque o login de todas as organizações o consulta." ou, quando já há um configurado, "O diretório desta organização é configurado por um proprietário da organização raiz, porque o login de todas as organizações o consulta. Seus usuários são importados em Membros."
+Cada organização tem seu próprio login e seu próprio diretório. Somente um membro direto da organização, cuja função nela tenha `ldap.manage`, pode criar, testar, alterar ou excluir o diretório; uma função herdada de uma organização pai não basta. As demais pessoas veem "Somente um membro desta organização que tenha nela a permissão sobre o diretório pode configurar o diretório dela." ou, quando já há um configurado, "O diretório desta organização é configurado pelos membros que têm a permissão sobre o diretório. Peça a um deles que o altere."
 
 :::
 
 ## SSO
 
-Presente nas mesmas condições que **Diretório LDAP**: a permissão `directory.manage` e uma licença fora do modo restrito. Ela configura o login com **Google Workspace** e **Microsoft Entra ID**: para cada provedor, a **URI de redirecionamento** a ser registrada no provedor, o ID do cliente, o segredo do cliente — nunca exibido novamente, deixado em branco para mantê-lo — e o domínio do Google Workspace ou o tenant do Microsoft Entra que restringe quem pode entrar. **Salvar** e **Remover o provedor** exigem cada um um segundo fator verificado há instantes, e nenhum dos dois está disponível para uma chave de API. O procedimento completo está em [SSO (Google / Microsoft Entra ID)](../avance/sso.md).
+Presente nas mesmas condições que **Diretório LDAP**: a permissão `sso.manage` e uma licença fora do modo restrito. Ela configura o login com **Google Workspace** e **Microsoft Entra ID**: para cada provedor, a **URI de redirecionamento** a ser registrada no provedor, o ID do cliente, o segredo do cliente — nunca exibido novamente, deixado em branco para mantê-lo — e o domínio do Google Workspace ou o tenant do Microsoft Entra que restringe quem pode entrar. **Salvar** e **Remover o provedor** exigem cada um um segundo fator verificado há instantes, e nenhum dos dois está disponível para uma chave de API. O procedimento completo está em [SSO (Google / Microsoft Entra ID)](../avance/sso.md).
 
 :::enterprise
 
-Os provedores são oferecidos na página de login de todas as organizações: somente um proprietário da organização raiz pode configurá-los. Qualquer outra pessoa lê "O login único se aplica a todas as organizações desta instância: somente um proprietário da organização raiz pode configurá-lo."
+Os provedores pertencem a uma organização e são oferecidos somente no login dela. Somente um membro direto cuja função nesta organização tenha `sso.manage` pode configurá-los; uma função herdada de uma organização pai não basta. O cartão **Domínios** comprova quais domínios de e-mail pertencem à organização. Veja [Verificar seus domínios de e-mail](../avance/sso.md#verify-your-e-mail-domains).
 
 :::
 
 ## Chave de implantação
 
-Presente com a permissão `installers.manage` ("Gerenciar os instaladores"). Veja [Implantação](deploiement.md), que a descreve em detalhe.
+Presente com a permissão `deployment_keys.read` ("Ver chaves de implantação"). Veja [Implantação](deploiement.md), que a descreve em detalhe.
 
 ## Registro automático de conectores
 

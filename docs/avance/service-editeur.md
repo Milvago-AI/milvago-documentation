@@ -21,12 +21,25 @@ Milvago Community also requires these three variables, but no separate client ID
 
 ## Choose features in the console
 
-1. Sign in with `settings.manage` and fresh MFA.
+1. Sign in with `privacy.manage` and fresh MFA.
 2. In the side navigation, open **Administration → Privacy**.
 3. Under **Publisher sharing**, select the relevant choices: **Automatically import the publisher catalogue**, **Share detector health**, or **Share fleet counts**.
 4. Enter the required reason, then select **Save**. Automatic catalogue import is offered only to the root organization.
 5. If you are the instance owner, review the publisher service preview shown below these choices.
 
 The server connection alone does not enable these choices.
+
+## Follow deliveries
+
+The preview shows exactly what the saved choices allow Milvago to send. Displaying it sends nothing. The **Publisher queue** then shows the state of deliveries, the number of attempts, the next attempt and the **Last successful delivery**.
+
+| State | Meaning |
+| --- | --- |
+| **Empty** | Nothing is waiting |
+| **Pending** | A batch is waiting to be sent |
+| **Retry scheduled** | The last attempt failed; the next one has a date |
+| **Held: configuration or consent changed** | The destination, credentials or sharing choices changed after the batch was prepared |
+
+Milvago reports a discarded batch when it expired, or when the destination, credentials or sharing consent changed. A discarded batch is not sent later.
 
 See [Privacy](../administration/confidentialite.md) for the screen permissions and settings.

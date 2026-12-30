@@ -21,12 +21,25 @@ O Milvago Community também exige estas três variáveis, mas nenhum ID de clien
 
 ## Escolher recursos no console
 
-1. Entre com `settings.manage` e MFA recente.
+1. Entre com `privacy.manage` e MFA recente.
 2. No menu lateral, abra **Administração → Privacidade**.
 3. Em **Dados compartilhados com o editor**, selecione as opções adequadas: **Importar automaticamente o catálogo do editor**, **Compartilhar a saúde dos detectores** ou **Compartilhar as contagens do parque**.
 4. Informe o motivo exigido e selecione **Salvar**. A importação automática do catálogo é oferecida apenas à organização raiz.
 5. Se você for o proprietário da instância, consulte a visualização do serviço do editor exibida abaixo dessas opções.
 
 A conexão do servidor por si só não ativa essas opções.
+
+## Acompanhar as entregas
+
+A prévia mostra exatamente o que as escolhas salvas permitem que o Milvago envie. Exibi-la não envia nada. A **Fila do editor** mostra então o estado das entregas, o número de tentativas, a próxima tentativa e a **Última entrega bem-sucedida**.
+
+| Estado | Significado |
+| --- | --- |
+| **Vazia** | Nada está aguardando |
+| **Pendente** | Um lote aguarda o envio |
+| **Nova tentativa agendada** | A última tentativa falhou; a próxima tem uma data |
+| **Retido: configuração ou consentimento alterado** | O destino, as credenciais ou as opções de compartilhamento mudaram depois que o lote foi preparado |
+
+O Milvago informa um lote descartado quando ele expirou ou quando o destino, as credenciais ou o consentimento de compartilhamento mudaram. Um lote descartado não é enviado depois.
 
 Consulte [Privacidade](../administration/confidentialite.md) para conhecer as permissões e configurações da tela.

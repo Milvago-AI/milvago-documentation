@@ -5,35 +5,30 @@ title: Shadow AI
 
 # Shadow AI
 
+**Données et protection** regroupe collecte, inscription et gestion avant **Accès aux outils IA**. Changer de rubrique conserve le brouillon en cours.
+
 ## Accéder à l’écran
 
-Dans la barre latérale, cliquez sur **Administration**, puis sur **Shadow AI**. Vous devez disposer de `policy.manage` (« Gérer la politique (Shadow AI) »).
+Ouvrez **Administration → Shadow AI** avec `policy.read` ; les modifications exigent `policy.manage`. Choisissez une rubrique, modifiez les champs puis cliquez sur **Enregistrer les changements**. Changer de rubrique conserve le brouillon ; l’enregistrement applique toutes ses modifications. La découverte des plateformes possède son propre enregistrement.
 
-Pour modifier une règle :
+Cet écran gère l’enrôlement, la collecte et l’accès aux services IA. Les expressions protégées, fichiers, masquages, remplacements se configurent dans [Data Loss Prevention](data-loss-prevention.md).
 
-1. Sélectionnez sa section dans la navigation verticale.
-2. Modifiez les champs concernés.
-3. Cliquez sur **Enregistrer les modifications**. Le badge Brouillon disparaît et la confirmation indique que les installations recevront la nouvelle révision à leur prochaine synchronisation.
-
-L'écran « Administration Shadow AI » porte la **politique appliquée aux usages d'IA** : ce qui est collecté, quels services sont observés, bloqués ou redirigés, ce qui est masqué au départ du poste, ce que Découverte a le droit de nommer. Il répond à la question « **quelles règles mes postes appliquent-ils** ». L'accès exige la permission `policy.manage` (« Gérer la politique (Shadow AI) »).
-
-La ligne sous le titre fixe le cadre : « Collecte, protection et exploitation, dans une politique cohérente. » La politique est **signée et révisée** — chaque enregistrement produit une nouvelle révision, distribuée aux installations à leur prochaine synchronisation ; un poste n'applique jamais une révision plus ancienne que la sienne.
+Les politiques enregistrées sont signées et révisées. Les installations reçoivent la nouvelle révision à la synchronisation ; configuration enregistrée et disponibilité effective des composants restent distinctes.
 
 ## Les sections
 
-Une navigation verticale découpe l'écran, numérotée dans l'ordre de la politique :
+| Groupe | Rubrique | Rôle |
+| --- | --- | --- |
+| **Données et protection** | **Enrôlement & collecte** | Quels postes peuvent transmettre, et ce qui est collecté |
+| | **Sensibilité des usages** (Enterprise) | Quelles données détectées rendent un usage sensible |
+| | **Plateformes IA** | Plateformes nommées dans Découverte et, en Enterprise, blocage de plateformes |
+| | **Gouvernance IA** | [Autorisations par poste](ai-governance.md) ; exige `governance.read` |
+| **Accès aux outils IA** | **Sites web** | Observer, bloquer ou rediriger les services couverts |
+| | **Applications installées** (Enterprise) | Observer ou filtrer les applications IA natives |
+| | **Extensions navigateur** (Enterprise) | [Bloquer les extensions IA du navigateur](extensions-navigateur.md) |
+| | **Contrôle des modèles** (Enterprise) | Autoriser ou interdire des modèles |
 
-1. **Enrôlement & collecte** — comment un poste obtient le droit de transmettre, et ce que la collecte conserve.
-2. **Services** — les services couverts et leur comportement ; en Enterprise, le contrôle des modèles.
-3. **Protections** — blocage des pièces jointes et mots protégés.
-4. **Masquage local** — remplacement des données détectées avant tout envoi.
-5. **Sensibilité des usages** — Enterprise uniquement ; la section n'existe pas dans le reste.
-6. **Plateformes IA** — ce que Découverte signale, au niveau de l'organisation.
-7. **Exploitation** — mises à jour signées et parc pilote, sous drapeau de diagnostic.
-
-Chaque enregistrement lit « Configuration enregistrée. Les installations la recevront à leur prochaine synchronisation. » Tant que des champs changent, un badge « Brouillon » signale l'état non enregistré.
-
-![Milvago - Les sections](/img/docs/fr/administration-shadow-ai-01.png)
+Pour choisir entre ces contrôles, voir [Contrôler l'accès à l'IA](controle-acces-ia.md).
 
 ## Enrôlement & collecte
 
@@ -55,15 +50,22 @@ Cette section n'existe qu'au niveau de l'organisation : ni un groupe, ni un post
 
 ### Collecte navigateur
 
-- **Activer la collecte** — les usages dans le navigateur. La désactivation arrête les nouvelles collectes.
-- **Conserver le texte des requêtes et réponses** — « Désactivé par défaut. L'activation exige un second facteur vérifié à l'instant, jamais une clé d'API. La lecture nécessite une autorisation distincte. » La console redirige alors vers la vérification du second facteur et rejoue le changement au retour. La conservation des textes est bornée par « Conservation des textes (jours) », de 1 à 30. Désactiver le contenu arrête les nouvelles collectes et retire les textes en attente au prochain rafraîchissement de politique ; il ne supprime pas les métadonnées déjà reçues.
+- **Activer la collecte** — les usages dans le navigateur. Les postes cessent de collecter dès qu’ils reçoivent la politique mise à jour.
+- **Conserver le texte des requêtes et réponses** — « Désactivé par défaut. L'activation exige un second facteur vérifié à l'instant, jamais une clé d'API. La lecture nécessite une autorisation distincte. » La console redirige alors vers la vérification du second facteur et rejoue le changement au retour. La conservation des textes est bornée par « Conservation des textes (jours) », de 1 à 1095. Désactiver le contenu arrête les nouvelles collectes et retire les textes en attente au prochain rafraîchissement de politique ; il ne supprime pas les métadonnées déjà reçues.
 - **Conserver les noms des fichiers transmis** — « Les noms seuls, jamais le contenu. » Ils sont relevés là où un fichier entre réellement dans le composeur — sélection, dépôt, collage ; un fichier ajouté par un chemin que la page n'expose pas reste invisible.
+- **Valeurs réaffichées dans les réponses IA (heures)** — quand une règle masque une valeur avant l'envoi, l'IA reçoit un libellé comme `[IBAN]`. Une fois sa réponse terminée, la personne revoit sa propre valeur à la place du libellé, surlignée. Au survol, une bulle explique que Milvago a sécurisé l'information et propose **Copier la valeur**. La valeur reste dans la mémoire du navigateur, 24 heures au plus, et disparaît à sa fermeture ; elle n'est jamais envoyée à l'IA ni à Milvago. Réglez une durée plus courte, ou 0 pour désactiver cet affichage. Ce réglage suit l'héritage habituel : organisation, groupe, puis poste. Le bouton de copie du site copie toujours le libellé.
+
+La conservation des textes est calculée depuis la date de l’événement. Un événement reçu en retard peut donc être accepté comme métadonnée alors que son texte a déjà expiré.
+
+Si vous désactivez la collecte navigateur pendant qu’un poste est hors ligne, son premier envoi à la reconnexion peut encore contenir du texte ou des noms de fichiers autorisés par l’ancienne politique. Si la collecte est toujours suspendue, le serveur refuse ce lot. L’agent efface alors le texte et les noms de fichiers de sa file d’attente. À la réactivation de la collecte, il peut transmettre les métadonnées restantes avec le même enrôlement. La reprise de la collecte ne restaure ni le texte ni les noms effacés.
+
+Pour suspendre aussi la transmission des événements DLP, ouvrez **Data Loss Prevention**, décochez **Journaliser les décisions DLP**, puis cliquez sur **Enregistrer la politique**. Les limites de la file sont décrites dans [Configuration de l’agent](../avance/agent-configuration.md).
 
 La description de section porte la limite d'édition : « Community associe l'extension au pont Rust ouvert. Les conversations d'applications locales restent une capacité Enterprise. »
 
 Le bouton **Purge**, à côté de **Conserver le texte des requêtes et réponses**, ouvre une fenêtre pour choisir une date limite et confirmer la suppression définitive des textes conservés avant cette date. Il est accessible avec le droit de purger les contenus (`content.purge`, propriétaire par défaut) et exige un second facteur récemment vérifié. Les métadonnées des événements sont conservées.
 
-## Services
+## Sites web
 
 « Le catalogue et les domaines autorisés viennent du serveur. Un service activé n'implique pas une couverture exhaustive de son interface. » Chaque service couvert porte :
 
@@ -74,67 +76,39 @@ Le bouton **Purge**, à côté de **Conserver le texte des requêtes et réponse
 
 :::enterprise
 
-Le paquet Community ne construit que les adaptateurs ChatGPT et Claude : son catalogue d'usine et son exécution ne nomment jamais les autres services. Enterprise couvre neuf fournisseurs — ChatGPT, Claude, Le Chat, Copilot, Gemini, NotebookLM, DeepSeek, Perplexity, Grok.
+Le paquet Community ne construit que les adaptateurs ChatGPT et Claude : son catalogue d'usine et son exécution ne nomment jamais les autres services. Enterprise couvre neuf fournisseurs — ChatGPT, Claude, Mistral Vibe, Copilot, Gemini, NotebookLM, DeepSeek, Perplexity, Grok.
 
 ### Contrôle des modèles
 
-Quand l'édition qualifie le contrôle des modèles, la section Services gagne un bloc « Contrôle des modèles » : « Les restrictions de services sont prioritaires. Ces règles précisent les modèles autorisés ou refusés par plateforme. » Chaque plateforme, par canal (Navigateur ou Application locale), porte une règle — « Sans restriction », « Tout autoriser sauf la liste », « Tout interdire sauf la liste » — et, le cas échéant, une liste d'identifiants exacts de modèles : un identifiant par ligne, 100 maximum, non approchés. « Les modèles Unknown ou Auto non vérifiables sont bloqués tant qu'une restriction est active. »
+Dans Enterprise, ouvrez la rubrique dédiée **Contrôle des modèles** dans **Accès aux outils IA**. « Les restrictions de services sont prioritaires. Ces règles précisent les modèles autorisés ou refusés par plateforme. » Chaque plateforme, par canal (Navigateur ou Application locale), porte une règle — « Sans restriction », « Tout autoriser sauf la liste », « Tout interdire sauf la liste » — et, le cas échéant, une liste de 100 identifiants de modèles au maximum, à raison d’un par ligne. « Les modèles Unknown ou Auto non vérifiables sont bloqués tant qu'une restriction est active. »
+
+Avec l’extension Enterprise mise à jour pour Chrome et Firefox administrés, interdire `example-pro` bloque aussi `EXAMPLE-PRO`, `example-pro-latest`, `example-pro-0613` et `example-pro-2026-12-21`. Un suffixe composé de chiffres et de tirets doit contenir au moins un chiffre. Pour bloquer `example-pro-mini`, ajoutez-le séparément. La liste des modèles autorisés exige une correspondance exacte, majuscules et minuscules comprises.
+
+Pour Gemini dans un navigateur Chromium administré ou dans Firefox administré, saisissez exactement `gemini-auto` dans la liste des modèles autorisés pour permettre le choix automatique, ou dans la liste des modèles interdits pour le bloquer. Avec cet identifiant, Gemini choisit le modèle qui répond. Pour imposer un modèle précis, inscrivez uniquement les identifiants approuvés dans la liste des modèles autorisés. Si le choix automatique ne figure pas dans la liste, il est bloqué tant que la restriction est active.
 
 Un tableau « État appliqué par poste » recense, par poste et plateforme, l'état (À mettre à jour, En attente, Appliqué, Indisponible), la révision attendue et la raison éventuelle : « Les règles enregistrées restent distinctes des révisions effectivement appliquées. » Le poste y apparaît sous son nom réel pour qui porte `devices.read` hors consultation agrégée seule ; les autres lecteurs voient l'alias du poste. En consultation agrégée seule, le tableau ne compte que les postes par plateforme, canal et état, sans désigner de poste. L'observation du nom du modèle ayant répondu reste ouverte aux deux éditions ; la décision d'autoriser ou refuser un modèle est Enterprise.
+
+Utilisez **Suivant** et **Précédent** pour consulter les autres postes. Une page sans restriction de modèle ne décrit que les postes de cette page. En consultation agrégée seule, les compteurs portent sur toute la flotte avant l’application du seuil de confidentialité.
 
 Le confinement au niveau système (WFP sous Windows, SELinux sous Linux) ne couvre que les exécutables enregistrés, à leur emplacement d'installation. Une copie de l'exécutable placée ailleurs n'est pas confinée.
 
 :::
 
-![Milvago - Contrôle des modèles](/img/docs/fr/administration-shadow-ai-03.png)
 
-## Protections
-
-### Pièces jointes
-
-**Bloquer les envois de fichiers** scelle les routes de téléversement **mesurées** du catalogue (`kind:"file"`) — les URL qu'un envoi déclenche réellement sur le site, relevées sur place et publiées dans le catalogue signé, jamais devinées. Aucune heuristique sur la méthode, l'hôte ou la forme du corps : seules les routes de téléversement mesurées sont concernées, afin d’éviter d’intercepter un envoi légitime. « L'interception dépend du navigateur et des interfaces prises en charge. »
-
-### Mots et expressions à protéger
-
-« Les détections sont appliquées localement selon la politique signée. » Le bloc porte :
-
-- **Expressions protégées** — une expression par ligne ; ne pas y placer d'identifiants d'accès.
-- Trois paliers de correspondance, réglés séparément : **Correspondance exacte**, **Variantes Unicode**, **Correspondance approchée** (ce dernier peut être Désactivé).
-- **Exceptions** — une par ligne ; elles réduisent le périmètre de détection.
-- **Message présenté lors d'un blocage**.
-
-![Milvago - Mots et expressions à protéger](/img/docs/fr/administration-shadow-ai-04.png)
-
-## Masquage local
-
-« Agit sur le texte capturé, sur le poste, avant tout envoi : chaque donnée détectée est remplacée par son étiquette, par exemple [email]. Indépendant de la sensibilité des usages (tableaux de bord) et de la conservation des textes. Les détections restent heuristiques et limitées aux formats pris en charge ; vérifiez les résultats avant d'élargir le déploiement. » Deux interrupteurs : **Activer le masquage**, et **Demander une relecture avant envoi**.
+## Sensibilité des usages {/* #usage-sensitivity */}
 
 :::enterprise
 
-Les **catégories intégrées** — E-mail, Téléphone, IBAN, Carte de paiement, Identifiant social (France), Numéro de sécurité sociale (États-Unis), Adresse IP — sont une capacité Enterprise. La garde réseau ne retient que ce qui porte un prompt : une route de prompt du catalogue, ou un corps ayant la forme d'un prompt — le composeur a déjà arrêté ou masqué le texte à la source. Les marqueurs portent le **libellé de la règle** et un numéro par valeur distincte dès qu'il y en a plusieurs : `[IP]`, ou `[IP1]` et `[IP2]`.
+Choisissez les catégories détectées qui rendent un événement sensible dans Conversations, la Cartographie et les exports.
 
-:::
+1. Sous **Sensibilité des usages navigateur**, cochez les catégories pour les sites d'IA.
+2. Sous **Sensibilité des applications locales**, cochez celles pour les applications installées.
+3. Pour utiliser **Données médicales**, saisissez vos mots sous **Termes médicaux** : un terme par ligne, 100 au maximum, 60 caractères chacun. Une liste vide ne détecte rien.
+4. Sélectionnez **Enregistrer les changements**.
 
-### Règles de masquage personnalisées
+![Milvago - Sensibilité des usages](/img/docs/fr/administration-shadow-ai-07.png)
 
-Les deux éditions définissent des règles personnalisées : un **libellé**, une **expression régulière** bornée (sans références arrière ni assertions — le serveur refuse les motifs dangereux), **Active**, **Ignorer la casse**. Un libellé que sa propre expression reconnaît est signalé et bloqué à l'enregistrement : le libellé devient le marqueur inséré dans le texte masqué (`[LIBELLE]`, `[LIBELLE1]`…), et une expression qui le capturerait masquerait ses propres marqueurs à chaque passage, sans fin.
-
-En Community, sans catégories intégrées, l'écran l'explicitement : « Cette édition ne fournit pas de motifs de détection intégrés : définissez vos propres expressions régulières dans « Règles de masquage personnalisées » ci-dessous. »
-
-![Milvago - Règles de masquage personnalisées](/img/docs/fr/administration-shadow-ai-05.png)
-
-:::enterprise
-
-## Sensibilité des usages
-
-La section n'existe en Enterprise que si l'édition qualifie la sensibilité — sans quoi elle n'est pas affichée du tout, jamais vide. « Détermine quelles catégories détectées rendent un événement « sensible » dans le journal, la cartographie et les exports. Ne modifie pas le texte capturé : le masquage se règle dans « Masquage local ». Les catégories sont des indices de sensibilité, pas une certification de conformité. »
-
-Trois blocs :
-
-- **Sensibilité des usages navigateur** et **Sensibilité des applications locales** — les catégories qui marquent un événement sensible : les données personnelles, plus Code source, Données médicales et Mots-clés.
-- **Termes médicaux** — « Un texte contenant l'un de ces termes reçoit l'étiquette « Données médicales ». Recherche de sous-chaîne, insensible à la casse, sur le poste. » Un terme par ligne, 100 au maximum, 60 caractères chacun ; liste vide, aucune détection.
-
-Les mots-clés viennent des expressions protégées de « Protections ».
+Ce réglage ne fait que classer : il ne bloque et ne masque rien. Pour protéger les données, utilisez la [Data Loss Prevention](data-loss-prevention.md). Le changement vaut pour les événements reçus ensuite ; les événements antérieurs gardent leur classement. Un groupe ou un poste peut avoir son propre choix.
 
 :::
 
@@ -142,14 +116,14 @@ Les mots-clés viennent des expressions protégées de « Protections ».
 
 En Community, un court message sous l’explication de la détection de présence indique : “Avec Milvago Enterprise, vous pouvez bloquer l’accès aux URL de ces plateformes IA.”
 
-Cette section se règle **au niveau de l'organisation** : Découverte se lit là, les plateformes qu'elle a le droit de nommer s'y choisissent. Elle porte deux réglages distincts :
+Cette section se règle **au niveau de l'organisation** : Découverte se lit là, les plateformes qu'elle a le droit de nommer s'y choisissent. Elle porte ces réglages distincts :
 
-- **Découvrir les domaines candidats** — « Une fois activée, la découverte inspecte localement les corps des requêtes en mémoire pour reconnaître leur structure, sans les conserver. » L'interrupteur écrit dans les réglages de confidentialité : il exige `settings.manage`, une MFA fraîche et un motif écrit d'au moins 8 caractères, conservé au journal d'audit. Désactivée par défaut, l'écran Découverte reste vide avec l'avis qui renvoie ici.
+- **Découvrir les domaines candidats** — « Une fois activée, la découverte inspecte localement les corps des requêtes en mémoire pour reconnaître leur structure, sans les conserver. » L'interrupteur écrit dans les réglages de confidentialité : il exige `privacy.manage`, une MFA fraîche et un motif écrit d'au moins 8 caractères, conservé au journal d'audit. Désactivée par défaut, l'écran Découverte reste vide avec l'avis qui renvoie ici.
 - **La liste des plateformes connues** — regroupées par catégorie (Assistants généralistes, Assistants de programmation, Agrégateurs multi-modèles…), avec recherche et compte « Plateformes : N · masquées de Découverte : N ». Décocher une plateforme la **masque de Découverte** : « Présence seule : ces plateformes sont signalées comme atteintes, rien n'est lu dans leurs pages. Masquer une plateforme continue d'enregistrer ses visites et la retire de Découverte ; l'afficher de nouveau restitue son historique. » Le masquage ne traverse pas le catalogue signé : c'est un choix de lecture, pas un changement de détection, et il ne produit pas de nouvelle révision de politique.
+- **Bloquer** (Enterprise) — empêche une plateforme listée de s'ouvrir dans les navigateurs des postes de l'organisation. Le changement prend effet sans **Enregistrer les changements**. Voir [Bloquer une plateforme IA](controle-acces-ia.md#block-an-ai-platform).
 
 Une plateforme que l'édition capture déjà n'apparaît jamais dans la liste : le serveur n'envoie que ce que cette édition ne capture pas en entier, et une plateforme capturée ne peut pas atteindre Découverte.
 
-![Milvago - Plateformes IA](/img/docs/fr/administration-shadow-ai-06.png)
 
 ## Exploitation
 
@@ -160,3 +134,11 @@ Un bloc « État constaté par le serveur » affiche l'état annoncé et les ver
 ## Héritage et dérogations
 
 La politique se lit en cascade : **organisation → groupe de postes → poste**. Au niveau organisation, chaque section peut être **imposée** aux descendants qui héritent ; un groupe ou un poste peut déroger section par section, la dérogation la plus proche du poste gagnant. Voir [Héritage de la configuration](../introduction/heritage-configuration.md), [Groupes de postes](../fleet/groupes.md) et [Postes](../fleet/postes.md).
+
+:::enterprise
+
+[Blocage des extensions navigateur (Enterprise)](extensions-navigateur.md).
+
+:::
+
+Pour les autorisations par poste, les dates de réexamen et les exceptions, consultez [Autorisations IA et NIST](../administration/ai-governance.md). **Emplacements** regroupe les observations par poste ; **Preuves** explique leur reconnaissance et se filtre par emplacement sélectionné.

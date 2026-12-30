@@ -38,6 +38,10 @@ Portuguese live under
 lands in all four languages in the same pull request. If you can only write one language, say
 so in the pull request: a maintainer will complete the others before merging.
 
+Milvago Flyby follows the same rule: English in `docs-flyby/`, translations in
+`i18n/<locale>/docusaurus-plugin-content-docs-flyby/current/`, and its menu in
+`sidebars-flyby.js`.
+
 A new sidebar category also needs its label in
 `i18n/<locale>/docusaurus-plugin-content-docs/current.json`.
 

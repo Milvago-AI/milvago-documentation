@@ -21,12 +21,25 @@ Ces valeurs sont transmises par votre déploiement, puis prises en compte au dé
 
 ## Choisir les fonctions dans la console
 
-1. Connectez-vous avec le droit `settings.manage` et une MFA fraîche.
+1. Connectez-vous avec le droit `privacy.manage` et une MFA fraîche.
 2. Dans le menu latéral, ouvrez **Administration → Confidentialité**.
 3. Dans **Partages éditeur**, cochez les choix adaptés : **Importer automatiquement le catalogue éditeur**, **Partager la santé des détecteurs** ou **Partager les effectifs du parc**.
 4. Saisissez le motif demandé, puis sélectionnez **Enregistrer**. L’import automatique du catalogue n’est proposé qu’à l’organisation racine.
 5. Si vous êtes propriétaire de l’instance, consultez l’aperçu du service éditeur affiché sous ces choix.
 
 La connexion serveur seule n'active pas ces choix.
+
+## Suivre les livraisons
+
+L'aperçu montre exactement ce que les choix enregistrés autorisent Milvago à envoyer. L'afficher n'envoie rien. La **File éditeur** montre ensuite l'état des livraisons, le nombre de tentatives, la prochaine tentative et la **Dernière livraison réussie**.
+
+| État | Signification |
+| --- | --- |
+| **Vide** | Rien n'attend |
+| **En attente** | Un lot attend d'être envoyé |
+| **Nouvelle tentative planifiée** | La dernière tentative a échoué ; la suivante a une date |
+| **Retenu : configuration ou consentement modifié** | La destination, les identifiants ou les choix de partage ont changé après la préparation du lot |
+
+Milvago signale un lot abandonné lorsqu'il a expiré, ou lorsque la destination, les identifiants ou le consentement au partage ont changé. Un lot abandonné n'est pas envoyé plus tard.
 
 Voir [Confidentialité](../administration/confidentialite.md) pour les droits et les réglages de l'écran.

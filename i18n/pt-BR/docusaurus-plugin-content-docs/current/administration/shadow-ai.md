@@ -5,33 +5,30 @@ title: Shadow AI
 
 # Shadow AI
 
+**Dados e proteção** reúne coleta, inscrição e gestão antes de **Acesso às ferramentas de IA**. Mudar de tópico preserva o rascunho.
+
 ## Acessar a tela
 
-Clique em **Administração** > **Shadow AI**. Você precisa de `policy.manage`.
+Abra **Administração → Shadow AI** com `policy.read`; as alterações exigem `policy.manage`. Escolha uma seção, altere os campos e clique em **Salvar as alterações**. Mudar de seção conserva o rascunho; salvar aplica todas as suas mudanças. A descoberta de plataformas tem sua própria ação de salvamento.
 
-1. Selecione uma seção.
-2. Altere os campos.
-3. Salve as alterações; a confirmação informa a próxima sincronização.
+Esta tela administra inscrição, coleta e acesso a serviços de IA. Expressões protegidas, arquivos, mascaramento, substituição são configurados em [Data Loss Prevention](data-loss-prevention.md).
 
-A tela "Administração do Shadow AI" carrega a **política aplicada aos usos de IA**: o que é coletado, quais serviços são observados, bloqueados ou redirecionados, o que é mascarado na saída do dispositivo, o que a Descoberta tem o direito de nomear. Ela responde à pergunta "**quais regras os meus dispositivos aplicam**". O acesso exige a permissão `policy.manage` ("Gerenciar a política (Shadow AI)").
-
-A linha sob o título fixa o quadro: "Coleta, proteção e operações em uma única política coerente." A política é **assinada e revisada** — cada salvamento produz uma nova revisão, distribuída às instalações na próxima sincronização delas; um dispositivo nunca aplica uma revisão mais antiga que a sua.
+Políticas salvas são assinadas e versionadas. As instalações recebem a nova revisão ao sincronizar; configuração salva e disponibilidade efetiva são estados distintos.
 
 ## As seções
 
-Uma navegação vertical divide a tela, numerada na ordem da política:
+| Grupo | Tópico | Finalidade |
+| --- | --- | --- |
+| **Dados e proteção** | **Inscrição e coleta** | Quais dispositivos podem reportar e o que é coletado |
+| | **Sensibilidade dos usos** (Enterprise) | Quais dados detectados marcam um uso como sensível |
+| | **Plataformas de IA** | Plataformas nomeadas na Descoberta e, na Enterprise, bloqueio de plataformas |
+| | **Governança de IA** | [Autorizações por dispositivo](ai-governance.md); exige `governance.read` |
+| **Acesso às ferramentas de IA** | **Sites** | Observar, bloquear ou redirecionar os serviços cobertos |
+| | **Aplicativos instalados** (Enterprise) | Observar ou filtrar aplicativos de IA nativos |
+| | **Extensões do navegador** (Enterprise) | [Bloquear extensões de IA do navegador](extensions-navigateur.md) |
+| | **Controles de modelos** (Enterprise) | Permitir ou negar modelos |
 
-1. **Inscrição e coleta** — como um dispositivo obtém o direito de reportar, e o que a coleta conserva.
-2. **Serviços** — os serviços cobertos e o comportamento deles; na Enterprise, os controles de modelos.
-3. **Proteções** — bloqueio de anexos e palavras protegidas.
-4. **Mascaramento local** — substituição dos dados detectados antes de qualquer envio.
-5. **Sensibilidade dos usos** — somente Enterprise; a seção não existe no restante.
-6. **Plataformas de IA** — o que a Descoberta informa, no nível da organização.
-7. **Operações** — atualizações assinadas e parque piloto, sob a bandeira de diagnóstico.
-
-Cada salvamento lê "Configuração salva. As instalações a receberão na próxima sincronização." Enquanto houver campos alterados, um badge "Rascunho" sinaliza o estado não salvo.
-
-![Milvago - As seções](/img/docs/en/administration-shadow-ai-01.png)
+Para escolher entre esses controles, consulte [Controlar o acesso à IA](controle-acces-ia.md).
 
 ## Inscrição e coleta
 
@@ -53,15 +50,22 @@ Esta seção só existe no nível da organização: nem um grupo, nem um disposi
 
 ### Coleta no navegador
 
-- **Ativar a coleta** — os usos no navegador. Desativá-la interrompe as novas coletas.
-- **Reter o texto das solicitações e das respostas** — "Desativado por padrão. Ativar exige um segundo fator verificado há instantes, nunca uma chave de API. Ler exige uma permissão separada." O console então redireciona para a verificação do segundo fator e reaplica a alteração ao retornar. A retenção dos textos é limitada por "Retenção do texto (dias)", de 1 a 30. Desativar o conteúdo interrompe as novas coletas e remove o texto em fila na próxima atualização da política; ele não apaga os metadados já recebidos.
+- **Ativar a coleta** — os usos no navegador. Os dispositivos param de coletar dados quando recebem a política atualizada.
+- **Reter o texto das solicitações e das respostas** — "Desativado por padrão. Ativar exige um segundo fator verificado há instantes, nunca uma chave de API. Ler exige uma permissão separada." O console então redireciona para a verificação do segundo fator e reaplica a alteração ao retornar. A retenção dos textos é limitada por "Retenção do texto (dias)", de 1 a 1095. Desativar o conteúdo interrompe as novas coletas e remove o texto em fila na próxima atualização da política; ele não apaga os metadados já recebidos.
 - **Reter os nomes dos arquivos enviados** — "Apenas nomes, nunca conteúdos." Eles são coletados onde um arquivo realmente entra no compositor — seleção, arraste, colagem; um arquivo adicionado por um caminho que a página não expõe permanece invisível.
+- **Valores reexibidos nas respostas da IA (horas)** — quando uma regra mascara um valor antes do envio, a IA recebe um rótulo como `[IBAN]`. Quando a resposta termina, a pessoa volta a ver o próprio valor, destacado, no lugar do rótulo. Ao passar o cursor, uma mensagem explica que a Milvago protegeu a informação e oferece **Copiar o valor**. O valor fica na memória do navegador, por 24 horas no máximo, e é apagado quando ele é fechado; nunca é enviado à IA nem à Milvago. Defina uma duração menor, ou 0 para desativar esse recurso. Essa configuração segue a herança habitual: organização, grupo e dispositivo. O botão de cópia do site continua copiando o rótulo.
+
+A retenção de textos é calculada a partir da data do evento. Um evento recebido com atraso pode ser aceito como metadados mesmo que seu texto já tenha expirado.
+
+Se você desativar a coleta do navegador enquanto um dispositivo estiver offline, o primeiro envio após a reconexão ainda poderá conter texto ou nomes de arquivos permitidos pela política anterior. Se a coleta ainda estiver suspensa, o servidor rejeita esse lote. O agente então remove o texto e os nomes dos arquivos da fila. Quando você reativa a coleta, o agente pode enviar os metadados pendentes sem precisar de um novo registro do dispositivo. Retomar a coleta não restaura o texto nem os nomes removidos.
+
+Para suspender também o envio de eventos de DLP, abra **Data Loss Prevention**, desmarque **Registrar decisões DLP** e selecione **Salvar política**. Consulte os limites da fila em [Configuração do agente](../avance/agent-configuration.md).
 
 A descrição da seção carrega o limite da edição: "O Community conecta a extensão à ponte Rust aberta. As conversas de aplicações locais continuam sendo um recurso Enterprise."
 
 O botão **Purgar**, ao lado de **Reter o texto das solicitações e das respostas**, abre uma janela para escolher uma data limite e confirmar a exclusão permanente dos textos retidos anteriores a essa data. Está disponível com o direito de purgar conteúdos (`content.purge`, proprietário por padrão) e exige um segundo fator verificado recentemente. Os metadados dos eventos são mantidos.
 
-## Serviços
+## Sites
 
 "O catálogo e os domínios autorizados vêm do servidor. Um serviço ativado não implica cobertura exaustiva da interface." Cada serviço coberto porta:
 
@@ -72,67 +76,39 @@ O botão **Purgar**, ao lado de **Reter o texto das solicitações e das respost
 
 :::enterprise
 
-O pacote Community constrói apenas os adaptadores ChatGPT e Claude: o catálogo de fábrica e a execução dele nunca nomeiam os outros serviços. A Enterprise cobre nove provedores — ChatGPT, Claude, Le Chat, Copilot, Gemini, NotebookLM, DeepSeek, Perplexity, Grok.
+O pacote Community constrói apenas os adaptadores ChatGPT e Claude: o catálogo de fábrica e a execução dele nunca nomeiam os outros serviços. A Enterprise cobre nove provedores — ChatGPT, Claude, Mistral Vibe, Copilot, Gemini, NotebookLM, DeepSeek, Perplexity, Grok.
 
 ### Controles de modelos
 
-Quando a edição qualifica os controles de modelos, a seção Serviços ganha um bloco "Controles de modelos": "As restrições de serviço têm prioridade. Estas regras refinam os modelos permitidos ou negados em cada plataforma." Cada plataforma, por canal (Navegador ou Aplicação local), porta uma regra — "Nenhuma restrição", "Permitir todos, exceto os listados", "Negar todos, exceto os listados" — e, quando for o caso, uma lista de identificadores exatos de modelos: um identificador por linha, no máximo 100, jamais aproximados. "Os modelos Unknown ou Auto não verificáveis são bloqueados enquanto houver uma restrição ativa."
+No Enterprise, abra a seção independente **Controles de modelos**, em **Acesso às ferramentas de IA**. "As restrições de serviço têm prioridade. Estas regras refinam os modelos permitidos ou negados em cada plataforma." Cada plataforma, por canal (Navegador ou Aplicação local), porta uma regra — "Nenhuma restrição", "Permitir todos, exceto os listados", "Negar todos, exceto os listados" — e, quando for o caso, uma lista de até 100 identificadores de modelos, um por linha. "Os modelos Unknown ou Auto não verificáveis são bloqueados enquanto houver uma restrição ativa."
+
+Com a extensão Enterprise atualizada para Chrome e Firefox gerenciados, bloquear `example-pro` também bloqueia `EXAMPLE-PRO`, `example-pro-latest`, `example-pro-0613` e `example-pro-2026-12-21`. Um sufixo formado por dígitos e hífens deve conter pelo menos um dígito. Para bloquear `example-pro-mini`, adicione-o separadamente. A lista de modelos permitidos exige uma correspondência exata, inclusive quanto a maiúsculas e minúsculas.
+
+Para o Gemini em um navegador Chromium ou Firefox gerenciado, digite exatamente `gemini-auto` na lista de modelos permitidos para autorizar a seleção automática ou na lista de modelos bloqueados para impedi-la. Com esse identificador, o Gemini escolhe o modelo que responde. Para exigir um modelo específico, inclua apenas os identificadores aprovados na lista de modelos permitidos. Se a seleção automática não estiver na lista, ela será bloqueada enquanto a restrição estiver ativa.
 
 Uma tabela "Status aplicado nos dispositivos" recenseia, por dispositivo e plataforma, o estado (Requer atualização, Pendente, Aplicada, Indisponível), a revisão esperada e o motivo eventual: "As regras salvas continuam distintas das revisões efetivamente aplicadas." O dispositivo aparece ali com o nome real para quem possui `devices.read` fora da consulta somente agregada; os demais leitores veem o alias do dispositivo. Em consulta somente agregada, a tabela conta apenas os dispositivos por plataforma, canal e estado, sem designar um dispositivo. A observação do nome do modelo que respondeu permanece aberta às duas edições; a decisão de autorizar ou negar um modelo é Enterprise.
+
+Use **Próximo** e **Anterior** para consultar outros dispositivos. Uma página sem restrições de modelo descreve apenas os dispositivos dessa página. Na consulta somente agregada, as contagens abrangem toda a frota antes da aplicação do limite de privacidade.
 
 O confinamento em nível de sistema (WFP no Windows, SELinux no Linux) cobre apenas os executáveis registrados em seu caminho de instalação. Uma cópia do executável colocada em outro local não é confinada.
 
 :::
 
-![Milvago - Controles de modelos](/img/docs/en/administration-shadow-ai-03.png)
 
-## Proteções
-
-### Anexos
-
-**Bloquear o envio de arquivos** lacra as rotas de upload **medidas** do catálogo (`kind:"file"`) — as URL que um envio realmente desencadeia no site, levantadas no local e publicadas no catálogo assinado, jamais adivinhadas. Nenhuma heurística sobre o método, o host ou a forma do corpo: apenas as rotas de upload medidas são lacradas, para nunca interceptar um envio legítimo. "A interceptação depende do navegador e das interfaces compatíveis."
-
-### Palavras e frases protegidas
-
-"As detecções são aplicadas localmente conforme a política assinada." O bloco porta:
-
-- **Frases protegidas** — uma frase por linha; não coloque nelas credenciais de acesso.
-- Três níveis de correspondência, ajustados separadamente: **Correspondência exata**, **Variantes Unicode**, **Correspondência aproximada** (esta última pode estar Desativada).
-- **Exceções** — uma por linha; elas reduzem a cobertura de detecção.
-- **Mensagem exibida ao bloquear**.
-
-![Milvago - Palavras e frases protegidas](/img/docs/en/administration-shadow-ai-04.png)
-
-## Mascaramento local
-
-"Atua sobre o texto capturado, no dispositivo, antes de qualquer envio: cada item detectado é substituído pelo seu rótulo, por exemplo [email]. É independente da sensibilidade dos usos (painéis) e da retenção do texto. A detecção é heurística e se limita aos formatos compatíveis; revise os resultados antes de ampliar a implantação." Duas chaves: **Ativar o mascaramento**, e **Exigir uma revisão antes do envio**.
+## Sensibilidade dos usos {/* #usage-sensitivity */}
 
 :::enterprise
 
-As **categorias integradas** — E-mail, Telefone, IBAN, Cartão de pagamento, Identificador social (França), Número de Seguro Social (Estados Unidos), Endereço IP — são um recurso Enterprise. A guarda de rede retém apenas o que porta um prompt: uma rota de prompt do catálogo, ou um corpo com a forma de um prompt — o compositor já deteve ou mascarou o texto na origem. Os marcadores portam o **rótulo da regra** e um número por valor distinta assim que houver várias: `[IP]`, ou `[IP1]` e `[IP2]`.
+Escolha as categorias detectadas que marcam um evento como sensível em Conversas, na Cartografia e nas exportações.
 
-:::
+1. Em **Sensibilidade dos usos no navegador**, marque as categorias para os sites de IA.
+2. Em **Sensibilidade das aplicações locais**, marque as dos aplicativos instalados.
+3. Para usar **Dados médicos**, informe suas palavras em **Termos médicos**: um termo por linha, no máximo 100, com 60 caracteres cada. Uma lista vazia não detecta nada.
+4. Selecione **Salvar as alterações**.
 
-### Regras de mascaramento personalizadas
+![Milvago - Sensibilidade dos usos](/img/docs/pt-BR/administration-shadow-ai-07.png)
 
-As duas edições definem regras personalizadas: um **rótulo**, uma **expressão regular** limitada (sem retrorreferências nem asserções — o servidor rejeita padrões inseguros), **Ativada**, **Ignorar maiúsculas**. Um rótulo que a própria expressão reconhece é sinalizado e bloqueia o salvamento: o rótulo se torna o marcador inserido no texto mascarado (`[ROTULO]`, `[ROTULO1]`…), e uma expressão que o capturasse mascararia os próprios marcadores a cada passagem, sem fim.
-
-Na Community, sem categorias integradas, a tela o explicita: "Esta edição não inclui padrões de detecção integrados: defina suas próprias expressões regulares em "Regras de mascaramento personalizadas" abaixo."
-
-![Milvago - Regras de mascaramento personalizadas](/img/docs/en/administration-shadow-ai-05.png)
-
-:::enterprise
-
-## Sensibilidade dos usos
-
-A seção só existe na Enterprise quando a edição qualifica a sensibilidade — caso contrário, ela não é exibida de forma alguma, nunca vazia. "Define quais categorias detectadas marcam um evento como sensível no registro, na cartografia e nas exportações. Não altera o texto capturado: o mascaramento é configurado em Mascaramento local. As categorias indicam sensibilidade; elas não certificam conformidade."
-
-Três blocos:
-
-- **Sensibilidade dos usos no navegador** e **Sensibilidade das aplicações locais** — as categorias que marcam um evento como sensível: os dados pessoais, mais Código-fonte, Dados médicos e Palavras-chave.
-- **Termos médicos** — "Um texto que contenha um destes termos recebe o rótulo "Dados médicos". Busca de subcadeia sem diferenciar maiúsculas, no dispositivo." Um termo por linha, no máximo 100, com 60 caracteres cada; lista vazia, nenhuma detecção.
-
-As palavras-chave vêm das frases protegidas de "Proteções".
+Esta configuração apenas classifica: não bloqueia nem mascara nada. Para proteger os dados, use [Data Loss Prevention](data-loss-prevention.md). A alteração vale para os eventos recebidos depois; os anteriores mantêm a classificação. Um grupo ou um dispositivo pode ter sua própria escolha.
 
 :::
 
@@ -140,14 +116,14 @@ As palavras-chave vêm das frases protegidas de "Proteções".
 
 No Community, uma breve mensagem abaixo da explicação da detecção de presença informa: “Com o Milvago Enterprise, você pode bloquear o acesso às URLs dessas plataformas de IA.”
 
-Esta seção se configura **no nível da organização**: a Descoberta se lê aí, as plataformas que ela tem o direito de nomear se escolhem aí. Ela porta dois ajustes distintos:
+Esta seção se configura **no nível da organização**: é nele que a Descoberta é consultada e que se escolhem as plataformas que ela pode nomear. Ela reúne estes ajustes distintos:
 
-- **Descobrir domínios candidatos** — "Quando ativada, a descoberta inspeciona localmente a estrutura das solicitações em memória, sem armazená-las." O interruptor escreve nas configurações de privacidade: ele exige `settings.manage`, um MFA recente e um motivo escrito de no mínimo 8 caracteres, conservado no registro de auditoria. Desativado por padrão, a tela Descoberta permanece vazia com o aviso que remete para cá.
+- **Descobrir domínios candidatos** — "Quando ativada, a descoberta inspeciona localmente a estrutura das solicitações em memória, sem armazená-las." O interruptor grava nas configurações de privacidade: ele exige `privacy.manage`, um MFA recente e um motivo escrito de no mínimo 8 caracteres, conservado no registro de auditoria. Por padrão, fica desativado e a tela Descoberta permanece vazia com o aviso que remete para cá.
 - **A lista de plataformas conhecidas** — agrupadas por categoria (Assistentes gerais, Assistentes de programação, Agregadores de múltiplos modelos…), com busca e a contagem "Plataformas: N · ocultas da Descoberta: N". Desmarcar uma plataforma a **oculta da Descoberta**: "Apenas presença: estas plataformas são reportadas como acessadas, e nada é lido de suas páginas. Ocultar uma mantém o registro das visitas e a remove de Descoberta; exibi-la novamente traz o histórico de volta." O ocultamento não atravessa o catálogo assinado: é uma escolha de leitura, não uma mudança de detecção, e ele não produz nenhuma nova revisão de política.
+- **Bloquear** (Enterprise) — impede que uma plataforma listada abra nos navegadores dos dispositivos da organização. Vale sem **Salvar as alterações**. Veja [Bloquear uma plataforma de IA](controle-acces-ia.md#block-an-ai-platform).
 
 Uma plataforma que a edição já captura jamais aparece na lista: o servidor envia apenas o que esta edição não captura por inteiro, e uma plataforma capturada não pode alcançar a Descoberta.
 
-![Milvago - Plataformas de IA](/img/docs/en/administration-shadow-ai-06.png)
 
 ## Operações
 
@@ -158,3 +134,11 @@ Um bloco "Status informado pelo servidor" mostra o estado anunciado e as versõe
 ## Herança e exceções
 
 A política se lê em cascata: **organização → grupo de dispositivos → dispositivo**. No nível da organização, cada seção pode ser **imposta** aos descendentes que herdam; um grupo ou um dispositivo pode se excetuar seção por seção, a exceção mais próxima do dispositivo prevalece. Veja [Herança da configuração](../introduction/heritage-configuration.md), [Grupos de dispositivos](../fleet/groupes.md) e [Dispositivos](../fleet/postes.md).
+
+:::enterprise
+
+[Bloqueio de extensões do navegador (Enterprise)](extensions-navigateur.md).
+
+:::
+
+Para autorizações por dispositivo, revisões e exceções, consulte [Autorizações de IA e NIST](../administration/ai-governance.md). **Localizações** agrupa observações por dispositivo; **Evidências** explica o reconhecimento e permite filtrar pela localização.

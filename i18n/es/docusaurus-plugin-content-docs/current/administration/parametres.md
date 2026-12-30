@@ -9,6 +9,8 @@ title: Ajustes
 
 Haga clic en **Administración** > **Ajustes**. Las secciones dependen de sus permisos.
 
+En Enterprise, los ajustes usan la misma navegación con iconos y selección azul que los ajustes de Shadow AI. En una pantalla estrecha, las secciones aparecen encima del formulario; seleccione una sección para abrir sus ajustes. Esta presentación se aplica a los menús de la consola, tanto en el tema claro como en el oscuro.
+
 1. Abra **Directorio LDAP** en la navegación vertical.
 2. Complete los parámetros de conexión y atributos.
 3. Haga clic en **Probar la conexión** y corrija cualquier etapa indicada como fallida.
@@ -21,14 +23,19 @@ La pantalla Ajustes responde a la pregunta « **cómo se configuran esta organiz
 
 ## Organización
 
-Siempre presente. Cuatro campos, guardados juntos:
+Siempre presente. Cinco campos, guardados juntos:
 
 - **Nombre de la organización** — modificable por el propietario de la organización.
 - **URL pública de Milvago** — La consola del navegador, el inicio de sesión de Keycloak, los agentes y la extensión usan este origen. Solo el propietario de la organización raíz puede cambiarlo. Milvago actualiza el realm y la redirección de la consola mediante la API privada de Keycloak; los nuevos inicios de sesión usan la URL nueva. Los dispositivos ya inscritos conservan la URL anterior y deben volver a inscribirse para cambiar. Confirmar la URL también habilita las descargas de instaladores.
 - **Idioma predeterminado de la instancia** — « Se aplica a la página de inicio de sesión a la que se llega sin idioma. Los usuarios sin preferencia personal siguen su navegador y luego el inglés. Solo el propietario de la organización raíz puede cambiarlo. »
-- **Conservación de eventos (días)** — de 1 a 365; « El servidor valida y aplica el periodo de conservación. » Acortar esta duración exige un segundo factor verificado hace un momento y nunca está disponible para una clave API: la siguiente purga horaria elimina de inmediato el historial que quede más antiguo que la nueva duración, textos conservados incluidos. Alargarla no cambia.
+- **Conservación de eventos (días)** — de 1 a 1095; « El servidor valida y aplica el periodo de conservación. » Acortar esta duración exige un segundo factor verificado hace un momento y nunca está disponible para una clave API: la siguiente purga horaria elimina de inmediato el historial que quede más antiguo que la nueva duración, textos conservados incluidos. Alargarla no cambia.
+- **Conservación de la auditoría (días)** — de 730 a 1095. La base de datos impide borrar entradas antes de ese plazo. Reducirlo requiere un segundo factor reciente; una clave API no puede realizar esta acción.
 
 Un banner « Completar la configuración » aparece mientras la URL pública no esté confirmada en una instancia instalada en modo automático (`BOOTSTRAP_EMAIL`) — el asistente de [primera instalación](../installation/premiere-installation.md) fija directamente estos valores y nunca deja este banner detrás. Abre un asistente en dos pasos: idioma predeterminado de la instancia, luego nombre de la organización y URL HTTPS pública. El mismo banner lo recuerda de otro modo: « Los agentes y la extensión del navegador se conectarán a esta URL. Confírmela en Administración antes de desplegar. »
+
+La duración de los eventos también se aplica a los nuevos informes de salud de los detectores, al historial de descubrimiento y a las decisiones DLP. Cada informe o entrada del historial conserva el vencimiento fijado al recopilarse: aumentar el ajuste no prolonga un vencimiento existente. Reducirlo puede adelantar la eliminación. El inventario actual de descubrimiento mantiene su ventana de vigencia; conservar su historial no convierte una observación antigua en actual. Los vínculos de identidad y los textos capturados tienen sus propios plazos de conservación.
+
+Para la salud de los detectores, un plazo más corto restringe las lecturas de inmediato. Volver a ampliarlo no hace visibles los informes vencidos, aunque todavía estén pendientes de eliminación en la base de datos.
 
 ## Licencia
 
@@ -43,7 +50,7 @@ En Community, el panel también indica: «La licencia gratuita solo elimina los 
 - **Período de gracia hasta el** — visible solo durante el período de gracia que sigue a una expiración Enterprise.
 - **Identificador de instancia** — con el botón **Copiar el identificador**, para transmitir a Milvago AI y obtener una licencia.
 
-Bajo esta información, el propietario de la instancia ve un campo para pegar el texto de una nueva licencia y el botón **Guardar la licencia** — « Licencia guardada. » confirma el guardado. Para cualquier otro lector, la pantalla porta el aviso « Solo el propietario de la instancia puede cambiar la licencia. »
+Bajo esta información, el propietario de la instancia ve un campo para pegar el texto de una nueva licencia y el botón **Guardar la licencia** — « Licencia guardada. » confirma el guardado. Si el número de dispositivos no revocados alcanza o supera el límite de la nueva licencia, la importación se rechaza y se conserva la licencia actual: revoque dispositivos hasta que su número sea estrictamente inferior al nuevo límite y vuelva a intentarlo. Para cualquier otro lector, la pantalla muestra el aviso « Solo el propietario de la instancia puede cambiar la licencia. »
 
 En **Community**, el propietario de la instancia ve también, bajo ese campo, una zona **Solicitar una licencia gratuita**: una dirección de correo (precargada con la suya) y el botón **Enviar la solicitud**; « Solicitud enviada. Revise el correo de {`dirección`} y pegue a continuación la licencia recibida. » confirma el envío. La solicitud va a Milvago AI, que responde por correo con el texto a pegar aquí. Esta licencia gratuita es perpetua y levanta todos los límites del modo restringido descritos a continuación.
 
@@ -63,7 +70,7 @@ Una licencia está vinculada al identificador de esta instancia (mostrado arriba
 
 ## Directorio LDAP
 
-Presente con el permiso `directory.manage` (« Gestionar el directorio LDAP y el SSO ») y una licencia fuera del modo restringido: en una instancia Community sin licencia, esta sección no se muestra. Un directorio LDAP propio de la organización, materializado en el proveedor de identidad: tipo de directorio (Active Directory, y las convenciones prellenadas para los demás, editables), URL de conexión `ldap://` o `ldaps://`, DN de conexión, DN de usuarios, atributos, filtro, ámbito, tiempos de espera, paginación. La pantalla impone un transporte verificado — LDAPS o StartTLS — antes de toda transmisión de credenciales: « LDAP requires LDAPS or StartTLS before any directory credentials are transmitted. », la validación lo rechaza si no.
+Presente con el permiso `ldap.manage` (« Gestionar LDAP ») y una licencia fuera del modo restringido: en una instancia Community sin licencia, esta sección no se muestra. Un directorio LDAP propio de la organización, materializado en el proveedor de identidad: tipo de directorio (Active Directory, y las convenciones prellenadas para los demás, editables), URL de conexión `ldap://` o `ldaps://`, DN de conexión, DN de usuarios, atributos, filtro, ámbito, tiempos de espera, paginación. La pantalla impone un transporte verificado — LDAPS o StartTLS — antes de toda transmisión de credenciales: « LDAP requires LDAPS or StartTLS before any directory credentials are transmitted. », la validación lo rechaza si no.
 
 El botón **Probar la conexión** repite las dos etapas (« La conexión y la autenticación funcionaron. » o la etapa en fallo); **Guardar el directorio** activa la conexión LDAP; **Eliminar el directorio** advierte: « Los usuarios de este directorio ya no podrán iniciar sesión. » Probar, guardar y eliminar el directorio exigen cada uno un segundo factor verificado hace un momento; ninguna de estas tres acciones está disponible para una clave API.
 
@@ -71,23 +78,23 @@ Las cuentas de directorio se importan luego en [Miembros](membres.md).
 
 :::enterprise
 
-Crear, probar, modificar o eliminar un directorio está reservado a un propietario de la organización raíz, para la organización raíz o, tras cambiar a ella, para una organización hija — el inicio de sesión de toda organización consulta cada directorio del proveedor de identidad compartido. En una organización hija, las demás personas ven en su lugar el aviso « Solo un propietario de la organización raíz puede configurar un directorio, porque el inicio de sesión de todas las organizaciones lo consulta. » o, cuando ya hay uno configurado, « El directorio de esta organización lo configura un propietario de la organización raíz, porque el inicio de sesión de todas las organizaciones lo consulta. Sus usuarios se importan en Miembros. »
+Cada organización tiene su propio inicio de sesión y su propio directorio. Solo un miembro directo de la organización cuyo rol en ella incluya `ldap.manage` puede crearlo, probarlo, modificarlo o eliminarlo; un rol heredado de una organización padre no basta. Las demás personas ven « Solo un miembro de esta organización que tenga en ella el permiso sobre el directorio puede configurar su directorio. » o, cuando ya hay uno configurado, « El directorio de esta organización lo configuran sus miembros que tienen el permiso sobre el directorio. Pida a uno de ellos que lo cambie. »
 
 :::
 
 ## SSO
 
-Presente bajo las mismas condiciones que **Directorio LDAP**: el permiso `directory.manage` y una licencia fuera del modo restringido. Configura el inicio de sesión con **Google Workspace** y **Microsoft Entra ID**: para cada proveedor, la **URI de redirección** que hay que registrar en el proveedor, el ID de cliente, el secreto de cliente — nunca vuelve a mostrarse, se deja en blanco para conservarlo — y el dominio de Google Workspace o el tenant de Microsoft Entra que restringe quién puede iniciar sesión. **Guardar** y **Eliminar el proveedor** exigen cada uno un segundo factor verificado hace un momento, y ninguno está disponible para una clave API. El procedimiento completo está en [SSO (Google / Microsoft Entra ID)](../avance/sso.md).
+Presente bajo las mismas condiciones que **Directorio LDAP**: el permiso `sso.manage` y una licencia fuera del modo restringido. Configura el inicio de sesión con **Google Workspace** y **Microsoft Entra ID**: para cada proveedor, la **URI de redirección** que hay que registrar en el proveedor, el ID de cliente, el secreto de cliente — nunca vuelve a mostrarse, se deja en blanco para conservarlo — y el dominio de Google Workspace o el tenant de Microsoft Entra que restringe quién puede iniciar sesión. **Guardar** y **Eliminar el proveedor** exigen cada uno un segundo factor verificado hace un momento, y ninguno está disponible para una clave API. El procedimiento completo está en [SSO (Google / Microsoft Entra ID)](../avance/sso.md).
 
 :::enterprise
 
-Los proveedores se ofrecen en la página de inicio de sesión de todas las organizaciones: solo un propietario de la organización raíz puede configurarlos. Cualquier otra persona lee « El inicio de sesión único se aplica a todas las organizaciones de esta instancia: solo un propietario de la organización raíz puede configurarlo. »
+Los proveedores pertenecen a una organización y solo se ofrecen para su inicio de sesión. Solo un miembro directo cuyo rol en esta organización incluya `sso.manage` puede configurarlos; un rol heredado de una organización padre no basta. La tarjeta **Dominios** demuestra qué dominios de correo pertenecen a la organización. Véase [Verificar sus dominios de correo](../avance/sso.md#verify-your-e-mail-domains).
 
 :::
 
 ## Clave de despliegue
 
-Presente con el permiso `installers.manage` (« Gestionar los instaladores »). Véase [Despliegue](deploiement.md), que la describe en detalle.
+Presente con el permiso `deployment_keys.read` (« Ver claves de despliegue »). Véase [Despliegue](deploiement.md), que la describe en detalle.
 
 ## Registro automático de conectores
 

@@ -19,7 +19,7 @@ The wizard stays closed until the server has both:
 - **`MILVAGO_SETUP_TOKEN`** — a one-time token of at least 32 characters, given by environment variable or by a Kubernetes Secret. The server keeps only its SHA-256 digest; it appears in no log.
 - **An identity administration service account** — `OIDC_ADMIN_CLIENT_ID` and `OIDC_ADMIN_CLIENT_SECRET`.
 
-For Docker installation, see [Docker installation](docker.md).
+For Community, see [Docker installation](docker.md). For Enterprise, see [Enterprise installation](enterprise.md).
 
 Without either, the wizard shows **"The setup wizard is closed"** — "Give the server MILVAGO_SETUP_TOKEN and the identity administration account (OIDC_ADMIN_CLIENT_ID, OIDC_ADMIN_CLIENT_SECRET), then reload this page." See [Environment variables](variables-environnement.md).
 

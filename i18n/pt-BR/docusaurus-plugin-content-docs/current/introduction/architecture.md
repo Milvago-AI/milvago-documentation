@@ -19,9 +19,10 @@ As setas do diagrama indicam **quem abre a conexão**. As respostas usam o mesmo
 
 | Iniciador → destino | Protocolo e porta | Uso e configuração |
 | --- | --- | --- |
-| Agente → ponto de entrada da instância | HTTPS, geralmente TCP **443** | Políticas assinadas, eventos, heartbeat, catálogo e atualizações. A porta vem da URL de provisionamento. |
+| Agente com perfil anterior → instância | HTTPS, geralmente TCP **443** | Políticas assinadas, eventos, heartbeat, catálogo e atualizações. A porta vem da URL de provisionamento. |
+| Agente híbrido → endereços de registro e de serviço | TLS 1.3, portas HTTPS configuradas | O servidor se autentica no registro. O serviço exige mTLS com um certificado por dispositivo. Consulte [Verificar a conexão híbrida do agente](../avance/connexion-hybride.md). |
 | Navegador do console → ponto de entrada da instância | HTTPS, geralmente TCP **443** | Console React e API na mesma origem; sem servidor Node.js separado. |
-| Proxy reverso / Ingress / Gateway API → servidor Go | HTTP, TCP **4020** por padrão | Escuta em `LISTEN_ADDR=:4020`. A terminação TLS deve ser configurada upstream; o binário constrói um `http.Server` e chama `Serve` sobre uma escuta `net.Listen`, não um servidor TLS integrado. |
+| Proxy reverso / Ingress / Gateway API → servidor Go | HTTP, TCP **4020** por padrão | O proxy encerra a conexão HTTPS do console e da API pública antes de encaminhar as solicitações para `LISTEN_ADDR=:4020`. Mantenha essa porta privada. Encaminhe o tráfego híbrido separadamente sem encerrar a conexão TLS. |
 | Servidor Go → PostgreSQL | PostgreSQL, TCP **5432** no Compose | Conexões `DATABASE_URL` e `MIGRATION_DATABASE_URL`, em rede privada. |
 | Navegador do console → Keycloak | HTTPS, geralmente TCP **443** em produção | Login, MFA e redirecionamentos OIDC pela URL pública do emissor. O acesso apenas do servidor ao Keycloak não é suficiente. |
 | Servidor Go → Keycloak | HTTP **8080** no Compose; caso contrário, porta da URL escolhida | Descoberta OIDC, chaves públicas, troca de código e administração de identidade. `OIDC_INTERNAL_URL` pode encaminhar essas chamadas pela rede privada mantendo o emissor público. |
@@ -108,13 +109,18 @@ O console (React) é servido pelo mesmo binário; **nenhum recurso externo** é 
 - O **filtro de rede** (`filter`) observa o tráfego dos serviços cobertos no lado da máquina.
 - O **inventário** funde as aplicações de IA por dispositivo (jamais um instantâneo destrutivo: um levantamento vazio não apaga nada), com `first_seen` para colocar a pergunta "o que apareceu esta semana?".
 
+O suporte ao Antigravity se limita às versões Windows App, CLI e IDE e às configurações de conta documentadas. Consulte [Antigravity no Windows](../administration/antigravity.md) para implantação e cobertura. O isolamento no Linux continua sem qualificação. A detecção no inventário não comprova, por si só, coleta nem proteção.
+
+Consulte as [configurações do Shadow AI](../administration/shadow-ai.md) para conhecer os serviços disponíveis e o estado de proteção por dispositivo. O estado **Indisponível** não confirma a proteção; não confie nele para proteger dados sensíveis.
+
 ## Os canais, em resumo
 
 Para `/v2/events`, o agente primeiro grava o evento em seu armazenamento local criptografado. O servidor só devolve o identificador em `accepted_ids` depois de validar o dispositivo e confirmar a transação no PostgreSQL. Se o PostgreSQL estiver indisponível, a API responde temporariamente `503`: o agente mantém o mesmo identificador e tenta novamente. A repetição é esperada e continua idempotente; uma confirmação recebida significa que o PostgreSQL assumiu a guarda do evento.
 
 | Canal | Sentido | Conteúdo |
 | --- | --- | --- |
-| `/v3/policy` | extensão → agente → servidor | política **projetada**: serviços, coleta, controle de modelos; as palavras-chave e exceções não saem dela |
+| `/v5/policy` | agente híbrido → servidor | Política assinada ou prova que confirma o documento em cache |
+| `/v4/policy`, `/v3/policy` | agente com perfil anterior → servidor | Política para perfis anteriores |
 | `/v2/events` | agente → servidor | eventos Shadow AI, em lotes, confirmados |
 | `/v2/heartbeat` | agente → servidor | usuário do SO da sessão ativa (informação, jamais uma autoridade), extensões vistas |
 | `/v1/inventory` | agente → servidor | aplicações de IA detectadas (Enterprise) |

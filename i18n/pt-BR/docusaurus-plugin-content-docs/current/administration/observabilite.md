@@ -10,7 +10,11 @@ tags: [Enterprise]
 
 Clique em **Administração** > **Observabilidade**. Esta página Enterprise exige `observability.manage`.
 
-1. Ative um destino e informe URL e **Authorization** se necessário.
+A página usa o mesmo editor do Shadow AI: escolha uma seção na navegação à esquerda ou em **Escolher uma seção** nas telas estreitas. **Grafana** e **Destino personalizado (SIEM)** abrem seus próprios formulários. **Organização** reúne a herança e as configurações das organizações filhas; **Dados exportados** descreve os metadados enviados; **Status da entrega** mostra as aceitações do coletor e a fila de auditorias sensíveis.
+
+Trocar de seção mantém o rascunho. **Salvar a observabilidade** salva todos os destinos juntos; **Descartar o rascunho** restaura a última configuração salva.
+
+1. Abra um destino, ative-o e informe URL e **Authorization** se necessário.
 2. Escolha os fluxos e salve a configuração.
 3. Teste a configuração salva.
 
@@ -36,11 +40,11 @@ O **painel para download** usa uma fonte de dados **Prometheus**. Configure sepa
 
 ## Destino SIEM personalizado
 
-O segundo cartão, intitulado **Destino personalizado (SIEM)**, é um destino OTLP personalizado. Ele não implementa uma API específica de fornecedor de SIEM nem syslog. É necessário um receptor OTLP/HTTP JSON compatível, como um coletor configurado para transformar e encaminhar os dados ao SIEM escolhido. O protocolo final, as credenciais e o esquema dependem dessa configuração externa.
+A seção **Destino personalizado (SIEM)** é um destino OTLP personalizado. Ela não implementa uma API específica de fornecedor de SIEM nem syslog. É necessário um receptor OTLP/HTTP JSON compatível, como um coletor configurado para transformar e encaminhar os dados ao SIEM escolhido. O protocolo final, as credenciais e o esquema dependem dessa configuração externa.
 
 Se o seu SIEM exigir Syslog sobre TLS ou uma API específica, configure essa conversão e a autenticação correspondente no coletor. O campo **Authorization** do Milvago autentica apenas o envio ao receptor OTLP informado.
 
-Quando ativado, esse destino também recebe **auditorias sensíveis de privacidade** por uma fila dedicada, mesmo com o fluxo **Registro de auditoria** desmarcado. O estado da fila aparece no fim da página.
+Quando ativado, esse destino também recebe **auditorias sensíveis de privacidade** por uma fila dedicada, mesmo com o fluxo **Registro de auditoria** desmarcado. Abra **Status da entrega** para consultar essa fila.
 
 ## Protocolo e autenticação
 

@@ -1,7 +1,7 @@
 ---
 sidebar_position: 1
 slug: /
-title: Milvago Documentation
+title: Milvago AI Documentation
 description: AI usage control · Shadow AI · Product documentation
 ---
 
@@ -9,9 +9,9 @@ description: AI usage control · Shadow AI · Product documentation
 
 <span className="mv-eyebrow">AI usage control · Shadow AI · Product documentation</span>
 
-# Welcome to the Milvago documentation
+# Welcome to the Milvago AI documentation
 
-<p className="mv-hero-lead">Milvago shows which AI services your teams actually use, from which devices, and whether sensitive data is leaving — then lets you set signed rules that hold, even offline. Every console screen has its own page, written from the code: what it shows, what it refuses, and what it does not know.</p>
+<p className="mv-hero-lead">Milvago AI shows which AI services your teams actually use, from which devices, and whether sensitive data is leaving — then lets you set signed rules that hold, even offline. Every console screen has its own page, written from the code: what it shows, what it refuses, and what it does not know.</p>
 
 <div className="mv-cta">
 
@@ -27,7 +27,7 @@ description: AI usage control · Shadow AI · Product documentation
 
 <span>Self-hosted on your infrastructure</span>
 
-<span>Windows · Linux · 6 browsers</span>
+<span>Windows · Linux · 6 browsers · macOS in evaluation</span>
 
 </div>
 
@@ -61,6 +61,8 @@ description: AI usage control · Shadow AI · Product documentation
 
 <li><a href="/docs/introduction/organisations-mere-fille">Parent and child organisations</a> <span className="mv-edition-tag">Enterprise</span></li>
 
+<li><a href="/docs/introduction/glossaire">Glossary</a></li>
+
 </ul>
 
 </div>
@@ -73,7 +75,9 @@ description: AI usage control · Shadow AI · Product documentation
 
 <li><a href="/docs/installation/composants">Components</a></li>
 
-<li><a href="/docs/installation/docker">Docker</a></li>
+<li><a href="/docs/installation/docker">Docker</a> (Community)</li>
+
+<li><a href="/docs/installation/enterprise">Enterprise installation</a> <span className="mv-edition-tag">Enterprise</span></li>
 
 <li><a href="/docs/installation/premiere-installation">First installation</a></li>
 
@@ -95,13 +99,16 @@ description: AI usage control · Shadow AI · Product documentation
 
 <li><a href="/docs/monitoring/conversations">Conversations</a></li>
 
+<li><a href="/docs/monitoring/agentic-coding">Agentic coding</a> <span className="mv-edition-tag">Enterprise</span></li>
+
 <li><a href="/docs/monitoring/cartographie">Mapping</a></li>
 
-<li><a href="/docs/monitoring/ai-applications">AI applications</a> <span className="mv-edition-tag">Enterprise</span></li>
+<li><a href="/docs/monitoring/ai-applications">AI inventory</a></li>
 
 <li><a href="/docs/monitoring/discovery">Discovery</a></li>
 
 <li><a href="/docs/monitoring/reports">Reports</a></li>
+
 
 </ul>
 
@@ -133,6 +140,14 @@ description: AI usage control · Shadow AI · Product documentation
 
 <li><a href="/docs/administration/shadow-ai">Shadow AI</a></li>
 
+<li><a href="/docs/administration/data-loss-prevention">Data Loss Prevention</a></li>
+
+<li><a href="/docs/administration/controle-acces-ia">Control access to AI</a></li>
+
+<li><a href="/docs/administration/antigravity">Antigravity</a> <span className="mv-edition-tag">Enterprise</span></li>
+
+<li><a href="/docs/administration/controle-navigateur">In the browser</a></li>
+
 <li><a href="/docs/administration/confidentialite">Privacy</a></li>
 
 <li><a href="/docs/administration/organisations">Organisations</a> <span className="mv-edition-tag">Enterprise</span></li>
@@ -145,6 +160,12 @@ description: AI usage control · Shadow AI · Product documentation
 
 <li><a href="/docs/administration/deploiement">Deployment</a></li>
 
+<li><a href="/docs/administration/ai-governance">AI authorizations and NIST</a></li>
+
+<li><a href="/docs/administration/extensions-navigateur">Block AI browser extensions</a> <span className="mv-edition-tag">Enterprise</span></li>
+
+<li><a href="/docs/administration/discovery-setup">Discovery setup</a></li>
+
 </ul>
 
 </div>
@@ -154,6 +175,8 @@ description: AI usage control · Shadow AI · Product documentation
 <strong>My Profile</strong>
 
 <ul>
+
+<li><a href="/docs/mon-profil/connexion">Sign in</a></li>
 
 <li><a href="/docs/mon-profil/profil">Configure my profile</a></li>
 
@@ -180,6 +203,12 @@ description: AI usage control · Shadow AI · Product documentation
 <li><a href="/docs/avance/sso">SSO (Google / Microsoft Entra ID)</a></li>
 
 <li><a href="/docs/avance/dimensionnement-postgresql-hpa">Sizing PostgreSQL and autoscaling</a></li>
+
+<li><a href="/docs/avance/connexion-hybride">Verify the hybrid agent connection</a></li>
+
+<li><a href="/docs/avance/discovery-api">Discovery API and MCP</a></li>
+
+<li><a href="/docs/avance/depannage">Troubleshooting</a></li>
 
 </ul>
 

@@ -31,6 +31,10 @@ To open the editing screen, select **Administration → Detection catalogue**. I
 - A **published catalog keeps its signed bytes**: republishing does not rewrite them.
 - The server remains the authority: promoting or publishing something it does not carry answers an explicit error, not a silent success.
 
+## Edit entries
+
+The editor separates **Browser** and **Native tools**, with a search and bulk editing. A catalogue holds up to 128 providers and 32 native tools. Changes go into a draft: check the preview, then publish. Publishing changes what every device of the instance detects, so test on a non-production instance first.
+
 ## Detector health
 
 The screen displays the server's verdict per provider **and per revision**: service, state, applied revision, devices, requests seen by the network detector and by the DOM detector. The states read in catalog terms — a network rule that no longer matches, selectors renamed by the site:
