@@ -27,7 +27,7 @@
     "@mdx-js/react": "3.1.1",
     "clsx": "2.1.1",
     "docusaurus-plugin-openapi-docs": "5.3.0",
-    "docusaurus-plugin-sass": "0.2.6",
+    "docusaurus-plugin-sass": "0.2.7",
     "docusaurus-theme-openapi-docs": "5.3.0",
     "html-minifier-terser": "file:tools/html-minifier-terser-stub",
     "prism-react-renderer": "2.4.1",

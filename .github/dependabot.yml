@@ -8,6 +8,10 @@ updates:
     schedule:
       interval: weekly
     versioning-strategy: increase
+    # docusaurus-plugin-sass accepts sass 1.x only: npm refuses to install sass 2 with it.
+    ignore:
+      - dependency-name: sass
+        update-types: ["version-update:semver-major"]
     groups:
       npm:
         patterns: ["*"]
