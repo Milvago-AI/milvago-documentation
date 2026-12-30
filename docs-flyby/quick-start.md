@@ -8,13 +8,13 @@ description: From an empty host to the first detected service
 
 This page takes you from an empty Linux host to the first detected AI service. It uses DNS only. You can add network flows later.
 
-You need a Linux host with Docker, the image reference supplied by Milvago, and administrator access to one DNS server.
+You need a Linux host with Docker and administrator access to one DNS server.
 
 In the examples, the probe is `192.0.2.10`, your DNS server is `192.0.2.21` and your usual resolver is `192.0.2.53`.
 
 ## 1. Start the probe
 
-[Verify the image](installation.md#verify-the-image), then start it:
+[Download and verify the image](installation.md#download-the-image), then start it:
 
 ```bash
 docker volume create flyby-data
@@ -24,7 +24,7 @@ docker run -d --name flyby --restart unless-stopped \
   -v flyby-data:/data \
   -p 53:53/udp -p 53:53/tcp \
   -p 2055:2055/udp -p 4739:4739/udp -p 8443:8443/tcp \
-  <image>@sha256:<digest>
+  ghcr.io/milvago-ai/milvago-flyby:1.0.0
 docker logs flyby
 ```
 

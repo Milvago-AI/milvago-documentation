@@ -1,7 +1,7 @@
 ---
 sidebar_position: 3
 title: Instale a sonda
-description: Requisitos, verificação da imagem e início do contêiner
+description: Requisitos, download e verificação da imagem, início do contêiner
 ---
 
 # Instale a sonda
@@ -11,7 +11,8 @@ description: Requisitos, verificação da imagem e início do contêiner
 - Um host Linux, amd64 ou arm64, com Docker ou um mecanismo compatível.
 - 2 vCPU, 4 GB de RAM e 20 GB de disco.
 - Um disco local para o volume de dados. Não use NFS, SMB nem outro sistema de arquivos de rede.
-- A referência da imagem, o digest dela e a chave pública de assinatura, fornecidos pela Milvago.
+- Acesso HTTPS do host a `ghcr.io` e `pkg-containers.githubusercontent.com`, para baixar a imagem.
+- [cosign](https://docs.sigstore.dev/cosign/system_config/installation/), para verificar a imagem.
 
 ### Portas
 
@@ -37,13 +38,35 @@ sudo sysctl --system
 
 Configure a rotação de logs e um limite de tamanho de log no seu mecanismo de contêineres.
 
-## Verifique a imagem {/* #verify-the-image */}
+## Baixe a imagem {/* #download-the-image */}
 
-Obtenha da Milvago a chave pública e a impressão digital dela por um canal diferente do registro de imagens. Compare a impressão digital e depois execute:
+A imagem é pública: você não precisa de conta nem de token. A versão atual é `1.0.0`, para amd64 e arm64.
+
+Ao baixar a imagem, você aceita a [licença](license.md). Ela permite o uso gratuito na sua organização e para os seus clientes.
 
 ```bash
-cosign verify --key flyby-cosign.pub --private-infrastructure <image>@sha256:<digest>
+docker pull ghcr.io/milvago-ai/milvago-flyby:1.0.0
 ```
+
+Mantenha o número da versão em todos os comandos. Não existe a tag `latest`: você escolhe quando mudar de versão.
+
+## Verifique a imagem {/* #verify-the-image */}
+
+Baixe deste site a chave pública de assinatura da Milvago e depois confira a assinatura:
+
+```bash
+curl -fsSLO https://docs.milvago.ai/flyby-cosign.pub
+cosign verify --key flyby-cosign.pub --private-infrastructure \
+  ghcr.io/milvago-ai/milvago-flyby:1.0.0
+```
+
+O resultado deve mostrar este digest, que identifica a versão `1.0.0`:
+
+```text
+sha256:8894ac82d4168394b81c86d38f15d69eb6c3cf20aefd46e374de98fdb93787ab
+```
+
+O SHA-256 do arquivo da chave é `9f8d3b934e9362320c8a5bdfd13037927352fd16ced43fc6abe00057da923894`.
 
 `--private-infrastructure` é necessário porque a assinatura não é registrada no log público do Sigstore. Não inicie a imagem se a verificação falhar.
 
@@ -57,7 +80,7 @@ docker run -d --name flyby --restart unless-stopped \
   -v flyby-data:/data \
   -p 53:53/udp -p 53:53/tcp \
   -p 2055:2055/udp -p 4739:4739/udp -p 8443:8443/tcp \
-  <image>@sha256:<digest>
+  ghcr.io/milvago-ai/milvago-flyby:1.0.0
 docker logs flyby
 ```
 

@@ -10,8 +10,8 @@ description: Actualizaciones, acceso perdido, estado, copia de seguridad y certi
 
 El catálogo de servicios de IA forma parte de la imagen. Actualice la imagen para renovarlo.
 
-1. [Verifique la nueva imagen](installation.md#verify-the-image).
-2. Detenga y elimine el contenedor, pero conserve el volumen `flyby-data`.
+1. [Descargue y verifique la nueva imagen](installation.md#download-the-image). La página de instalación indica la versión actual.
+2. Detenga y elimine el contenedor con `docker stop flyby` y después `docker rm flyby`. Conserve el volumen `flyby-data`.
 3. Arranque la nueva imagen con las mismas opciones y el mismo volumen.
 4. Abra la vista general y revise las alertas. Si se añadieron dominios, vuelva a aplicar la configuración DNS.
 

@@ -8,13 +8,13 @@ description: De um host vazio ao primeiro serviço detectado
 
 Esta página leva você de um host Linux vazio ao primeiro serviço de IA detectado. Ela usa somente o DNS. Você pode adicionar os fluxos de rede depois.
 
-Você precisa de um host Linux com Docker, da referência da imagem fornecida pela Milvago e de acesso de administrador a um servidor DNS.
+Você precisa de um host Linux com Docker e de acesso de administrador a um servidor DNS.
 
 Nos exemplos, a sonda é `192.0.2.10`, seu servidor DNS é `192.0.2.21` e seu resolvedor habitual é `192.0.2.53`.
 
 ## 1. Inicie a sonda
 
-[Verifique a imagem](installation.md#verify-the-image) e inicie-a:
+[Baixe e verifique a imagem](installation.md#download-the-image) e inicie-a:
 
 ```bash
 docker volume create flyby-data
@@ -24,7 +24,7 @@ docker run -d --name flyby --restart unless-stopped \
   -v flyby-data:/data \
   -p 53:53/udp -p 53:53/tcp \
   -p 2055:2055/udp -p 4739:4739/udp -p 8443:8443/tcp \
-  <image>@sha256:<digest>
+  ghcr.io/milvago-ai/milvago-flyby:1.0.0
 docker logs flyby
 ```
 
