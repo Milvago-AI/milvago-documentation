@@ -10,8 +10,8 @@ description: Updates, lost access, health, backup and certificate
 
 The catalog of AI services is part of the image. Update the image to refresh it.
 
-1. [Verify the new image](installation.md#verify-the-image).
-2. Stop and remove the container, but keep the `flyby-data` volume.
+1. [Download and verify the new image](installation.md#download-the-image). The installation page gives the current release.
+2. Stop and remove the container with `docker stop flyby`, then `docker rm flyby`. Keep the `flyby-data` volume.
 3. Start the new image with the same options and the same volume.
 4. Open the overview and check the alerts. If domains were added, apply the DNS configuration again.
 

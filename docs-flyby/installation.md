@@ -1,7 +1,7 @@
 ---
 sidebar_position: 3
 title: Install the probe
-description: Requirements, image verification and container start
+description: Requirements, image download and verification, container start
 ---
 
 # Install the probe
@@ -11,7 +11,8 @@ description: Requirements, image verification and container start
 - A Linux host, amd64 or arm64, with Docker or a compatible engine.
 - 2 vCPU, 4 GB of RAM and 20 GB of disk.
 - A local disk for the data volume. Do not use NFS, SMB or another network file system.
-- The image reference, its digest and the public signing key, supplied by Milvago.
+- HTTPS access from the host to `ghcr.io` and `pkg-containers.githubusercontent.com`, to download the image.
+- [cosign](https://docs.sigstore.dev/cosign/system_config/installation/), to verify the image.
 
 ### Ports
 
@@ -37,13 +38,35 @@ sudo sysctl --system
 
 Set log rotation and a log size limit in your container engine.
 
-## Verify the image {/* #verify-the-image */}
+## Download the image {/* #download-the-image */}
 
-Get the public key and its fingerprint from Milvago through a channel other than the image registry. Compare the fingerprint, then run:
+The image is public: you need no account and no token. The current release is `1.0.0`, for amd64 and arm64.
+
+By downloading the image, you accept the [license](license.md). It allows free use in your organization and for your customers.
 
 ```bash
-cosign verify --key flyby-cosign.pub --private-infrastructure <image>@sha256:<digest>
+docker pull ghcr.io/milvago-ai/milvago-flyby:1.0.0
 ```
+
+Keep the version number in every command. There is no `latest` tag: you choose when to change release.
+
+## Verify the image {/* #verify-the-image */}
+
+Download the public signing key of Milvago from this site, then check the signature:
+
+```bash
+curl -fsSLO https://docs.milvago.ai/flyby-cosign.pub
+cosign verify --key flyby-cosign.pub --private-infrastructure \
+  ghcr.io/milvago-ai/milvago-flyby:1.0.0
+```
+
+The result must show this digest, which identifies release `1.0.0`:
+
+```text
+sha256:8894ac82d4168394b81c86d38f15d69eb6c3cf20aefd46e374de98fdb93787ab
+```
+
+The SHA-256 of the key file is `9f8d3b934e9362320c8a5bdfd13037927352fd16ced43fc6abe00057da923894`.
 
 `--private-infrastructure` is needed because the signature is not recorded in the public Sigstore log. Do not start the image if the verification fails.
 
@@ -57,7 +80,7 @@ docker run -d --name flyby --restart unless-stopped \
   -v flyby-data:/data \
   -p 53:53/udp -p 53:53/tcp \
   -p 2055:2055/udp -p 4739:4739/udp -p 8443:8443/tcp \
-  <image>@sha256:<digest>
+  ghcr.io/milvago-ai/milvago-flyby:1.0.0
 docker logs flyby
 ```
 

@@ -21,7 +21,7 @@ const sidebars = {
     },
     {type: 'category', label: 'Use the interface', className: 'mv-nav-monitoring', items: ['sign-in', 'overview', 'tools', 'report', 'network', 'lifecycle']},
     {type: 'category', label: 'Administration', className: 'mv-nav-administration', items: ['administration', 'privacy', 'uninstall', 'troubleshooting', 'faq']},
-    {type: 'category', label: 'Reference', className: 'mv-nav-avance', items: ['reference', 'catalog', 'glossary']},
+    {type: 'category', label: 'Reference', className: 'mv-nav-avance', items: ['reference', 'catalog', 'glossary', 'license']},
   ],
 };
 
