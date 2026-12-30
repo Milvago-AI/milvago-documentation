@@ -61,7 +61,7 @@ Without a valid policy (agent down, revocation), it **fails closed**: the covere
 
 ## Supported browsers
 
-The product scope includes six browsers: Google Chrome, Microsoft Edge, Brave, Vivaldi, Mozilla Firefox, and Arc. Standalone Chromium is not included, even where it remains in historical scripts. No macOS, Safari, or mobile agent is declared.
+The product scope includes six browsers: Google Chrome, Microsoft Edge, Brave, Vivaldi, Mozilla Firefox, and Arc. Standalone Chromium is not included, even where it remains in historical scripts. The table below shows their coverage on Windows and Linux. macOS and Safari support still awaits qualification for production: see [Installing the components](../installation/composants.md#macos). No mobile agent is available.
 
 | Browser | Family | Windows | Linux |
 | --- | --- | --- | --- |

@@ -61,7 +61,7 @@ Sans politique valable (agent arrêté, révocation), elle **échoue en fermetur
 
 ## Navigateurs pris en charge
 
-Le périmètre produit comprend six navigateurs : Google Chrome, Microsoft Edge, Brave, Vivaldi, Mozilla Firefox et Arc. Chromium autonome n'en fait pas partie, même s'il peut encore apparaître dans des scripts historiques. Aucun agent macOS, Safari ou mobile n'est déclaré.
+Le périmètre produit comprend six navigateurs : Google Chrome, Microsoft Edge, Brave, Vivaldi, Mozilla Firefox et Arc. Chromium autonome n'en fait pas partie, même s'il peut encore apparaître dans des scripts historiques. Le tableau ci-dessous précise leur couverture sous Windows et Linux. La prise en charge de macOS et de Safari reste à qualifier pour la production : consultez [Installation des composants](../installation/composants.md#macos). Aucun agent mobile n'est disponible.
 
 | Navigateur | Famille | Windows | Linux |
 | --- | --- | --- | --- |

@@ -61,7 +61,7 @@ Sem política válida (agente parado, revogação), ela **falha em modo fechado*
 
 ## Navegadores compatíveis
 
-O escopo do produto inclui seis navegadores: Google Chrome, Microsoft Edge, Brave, Vivaldi, Mozilla Firefox e Arc. O Chromium independente não faz parte dele, mesmo que ainda apareça em scripts históricos. Nenhum agente para macOS, Safari ou dispositivos móveis é declarado.
+O escopo do produto inclui seis navegadores: Google Chrome, Microsoft Edge, Brave, Vivaldi, Mozilla Firefox e Arc. O Chromium independente não faz parte dele, mesmo que ainda apareça em scripts históricos. A tabela abaixo detalha a cobertura deles no Windows e no Linux. O suporte ao macOS e ao Safari ainda aguarda validação para produção: consulte [Instalação dos componentes](../installation/composants.md#macos). Nenhum agente para dispositivos móveis está disponível.
 
 | Navegador | Família | Windows | Linux |
 | --- | --- | --- | --- |
