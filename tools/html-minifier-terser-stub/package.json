@@ -1,0 +1,7 @@
+{
+  "name": "html-minifier-terser",
+  "version": "99.0.0",
+  "description": "Stand-in that refuses to run: see index.js.",
+  "license": "Apache-2.0",
+  "main": "index.js"
+}
