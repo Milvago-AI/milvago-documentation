@@ -57,11 +57,13 @@ O bloqueio vale para a organização: um grupo ou um dispositivo não pode ter e
 :::enterprise
 
 1. Abra **Administração → Shadow AI** e depois **Aplicativos instalados**. Para um grupo ou um dispositivo, abra a política dele em **Parque**.
-2. Marque o aplicativo: Claude Code, Claude Desktop, Claude Desktop Agent, Codex ou Antigravity App, CLI ou IDE.
+2. Marque o aplicativo: Claude Code, Claude Desktop, Claude Desktop (Code), Codex ou Antigravity App, CLI ou IDE.
 3. Escolha o **Comportamento**: **Observar** coleta a atividade autorizada; **Bloquear** solicita a filtragem das comunicações.
 4. Selecione **Salvar as alterações** e confira o estado informado pelo dispositivo.
 
 ![Milvago - Aplicativos instalados](/img/docs/pt-BR/administration-acces-ia-02.png)
+
+O Claude Desktop não separa mais Chat e Cowork: toda conversa pertence ao **Claude Desktop**, inclusive quando o Claude executa código ou trabalha com arquivos nela. **Claude Desktop (Code)**, antes Claude Desktop Agent, cobre somente a aba Code e as sessões Cowork que continuam separadas. Desativá-lo não exclui o trabalho feito em uma conversa.
 
 **Bloquear** funciona somente quando o cliente e a versão dele estão qualificados. Não presuma que um aplicativo está protegido porque **Bloquear** está selecionado: confira a [página do dispositivo](../fleet/postes.md#native-collectors). Ele também não impede o aplicativo de iniciar; para isso, use o [bloqueio de executáveis](ai-governance.md#bloqueio-de-executáveis-no-enterprise).
 

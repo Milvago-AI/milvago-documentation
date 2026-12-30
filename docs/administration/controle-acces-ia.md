@@ -57,11 +57,13 @@ Blocking applies to the organization: a group or a device cannot have an excepti
 :::enterprise
 
 1. Open **Administration → Shadow AI**, then **Installed applications**. For a group or a device, open its policy from **Fleet**.
-2. Tick the application: Claude Code, Claude Desktop, Claude Desktop Agent, Codex, or Antigravity App, CLI or IDE.
+2. Tick the application: Claude Code, Claude Desktop, Claude Desktop (Code), Codex, or Antigravity App, CLI or IDE.
 3. Choose its **Behavior**: **Observe** collects the authorized activity; **Block** requests filtering of its communications.
 4. Select **Save changes**, then check the status reported by the device.
 
 ![Milvago - Installed applications](/img/docs/en/administration-acces-ia-02.png)
+
+Claude Desktop no longer separates Chat and Cowork: every conversation comes under **Claude Desktop**, including when Claude runs code or works on files in it. **Claude Desktop (Code)**, formerly Claude Desktop Agent, covers only the Code tab and Cowork sessions that remain separate. Turning it off does not exclude work done in a conversation.
 
 **Block** works only where the client and its version are qualified. Do not assume that an application is protected because **Block** is selected: check the [device page](../fleet/postes.md#native-collectors). It does not prevent the application from launching either; use [executable blocking](ai-governance.md#executable-blocking-in-enterprise) for that.
 

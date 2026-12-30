@@ -44,7 +44,7 @@ Pour Kubernetes, prévoyez des rôles distincts pour l’API, la maintenance et 
 | Navigateur → site IA | HTTPS, généralement TCP **443** | Trafic direct vers le fournisseur, contrôlé par l'extension sur les sites couverts. |
 | Agent Enterprise → collecteur natif | IPC local, sans TCP | L'agent demande les observations puis acquitte leur persistance. Le collecteur ne pousse pas directement vers le serveur. |
 | Outils natifs → collecteur natif Enterprise | OTLP/HTTP protobuf sur **127.0.0.1**, port attribué au premier démarrage puis conservé | `/v1/logs`, authentification et attribution au processus appelant ; ce port n'est pas fixé à 4318. |
-| Clients natifs couverts → filtre Enterprise | Proxy TLS sur **127.0.0.1:47831–47834** | Respectivement Codex, Claude Code, Claude Desktop, Claude Desktop Agent ; connexions sortantes du filtre vers les fournisseurs sur **443**. Uniquement pour les clients configurés. |
+| Clients natifs couverts → filtre Enterprise | Proxy TLS sur **127.0.0.1:47831–47834** | Respectivement Codex, Claude Code, Claude Desktop, Claude Desktop (Code) ; connexions sortantes du filtre vers les fournisseurs sur **443**. Uniquement pour les clients configurés. |
 | Détection Enterprise → services de modèles locaux | Sondes loopback **11434, 1234, 1337, 4891** | Ports cibles autorisés pour l'inventaire local ; ce ne sont pas des serveurs ouverts par Milvago. |
 
 Les écoutes loopback restent accessibles uniquement sur le poste. Elles ne justifient aucune règle entrante depuis le LAN. La présence d'un port dans le tableau ne signifie pas que sa fonctionnalité optionnelle est active.
