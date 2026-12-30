@@ -44,7 +44,7 @@ Para Kubernetes, prevea roles separados para la API, el mantenimiento y las expo
 | Navegador → sitio de IA | HTTPS, generalmente TCP **443** | Tráfico directo al proveedor, controlado por la extensión en los sitios cubiertos. |
 | Agente Enterprise → colector nativo | IPC local, sin TCP | El agente solicita las observaciones y después confirma su persistencia. El colector no envía directamente al servidor. |
 | Herramientas nativas → colector nativo Enterprise | OTLP/HTTP protobuf en **127.0.0.1**, puerto asignado en el primer inicio y después conservado | `/v1/logs`, autenticación y atribución al proceso que llama; este puerto no está fijado a 4318. |
-| Clientes nativos cubiertos → filtro Enterprise | Proxy TLS en **127.0.0.1:47831–47834** | Respectivamente Codex, Claude Code, Claude Desktop, Claude Desktop Agent; conexiones salientes del filtro hacia los proveedores en **443**. Solo para los clientes configurados. |
+| Clientes nativos cubiertos → filtro Enterprise | Proxy TLS en **127.0.0.1:47831–47834** | Respectivamente Codex, Claude Code, Claude Desktop, Claude Desktop (Code); conexiones salientes del filtro hacia los proveedores en **443**. Solo para los clientes configurados. |
 | Detección Enterprise → servicios de modelos locales | Sondas loopback **11434, 1234, 1337, 4891** | Puertos de destino autorizados para el inventario local; no son servidores abiertos por Milvago. |
 
 Las escuchas loopback solo permanecen accesibles en el puesto. No justifican ninguna regla entrante desde la LAN. La presencia de un puerto en la tabla no significa que su funcionalidad opcional esté activa.

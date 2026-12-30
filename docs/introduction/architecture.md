@@ -44,7 +44,7 @@ For Kubernetes, plan separate API, maintenance and Enterprise export roles. The 
 | Browser → AI site | HTTPS, usually TCP **443** | Direct traffic to the provider, controlled by the extension on covered sites. |
 | Enterprise agent → native collector | Local IPC, without TCP | The agent requests observations and then acknowledges their persistence. The collector does not push directly to the server. |
 | Native tools → Enterprise native collector | OTLP/HTTP protobuf on **127.0.0.1**, port assigned at first start then retained | `/v1/logs`, authentication, and attribution to the calling process; this port is not fixed at 4318. |
-| Covered native clients → Enterprise filter | TLS proxy on **127.0.0.1:47831–47834** | Respectively Codex, Claude Code, Claude Desktop, Claude Desktop Agent; filter outbound connections to providers on **443**. Only for configured clients. |
+| Covered native clients → Enterprise filter | TLS proxy on **127.0.0.1:47831–47834** | Respectively Codex, Claude Code, Claude Desktop, Claude Desktop (Code); filter outbound connections to providers on **443**. Only for configured clients. |
 | Enterprise detection → local model services | Loopback probes **11434, 1234, 1337, 4891** | Target ports allowed for local inventory; these are not servers opened by Milvago. |
 
 Loopback listeners remain accessible only on the endpoint. They do not justify any inbound rule from the LAN. The presence of a port in the table does not mean that its optional feature is active.
