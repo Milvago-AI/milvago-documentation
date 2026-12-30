@@ -30,6 +30,8 @@ for locale in ['', 'fr/', 'es/', 'pt-BR/']:
 (root/'index.html').write_text('fixture-root')
 (root/'404.html').write_text('fixture-not-found')
 (root/'empty').mkdir()
+(root/'assets').mkdir()
+(root/'assets/main.0123abcd.js').write_text('fixture-asset')
 (root/'outside-link').symlink_to('/etc/passwd')
 '''
 try:

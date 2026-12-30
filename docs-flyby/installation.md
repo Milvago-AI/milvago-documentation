@@ -11,7 +11,6 @@ description: Requirements, image download and verification, container start
 - A Linux host, amd64 or arm64, with Docker or a compatible engine.
 - 2 vCPU, 4 GB of RAM and 20 GB of disk.
 - A local disk for the data volume. Do not use NFS, SMB or another network file system.
-- A GitHub account to which Milvago has given access to the image, and a [classic personal access token](https://docs.github.com/en/packages/working-with-a-github-packages-registry/working-with-the-container-registry#authenticating-with-a-personal-access-token-classic) limited to `read:packages`.
 - HTTPS access from the host to `ghcr.io` and `pkg-containers.githubusercontent.com`, to download the image.
 - [cosign](https://docs.sigstore.dev/cosign/system_config/installation/), to verify the image.
 
@@ -41,17 +40,9 @@ Set log rotation and a log size limit in your container engine.
 
 ## Download the image {/* #download-the-image */}
 
-The image is private. Ask Milvago for access: it is granted to a GitHub account. The current release is `1.0.0`, for amd64 and arm64.
+The image is public: you need no account and no token. The current release is `1.0.0`, for amd64 and arm64.
 
 By downloading the image, you accept the [license](license.md). It allows free use in your organization and for your customers.
-
-Sign in to the registry. Enter the token when Docker asks for the password:
-
-```bash
-docker login ghcr.io -u <github-user>
-```
-
-Then download the image:
 
 ```bash
 docker pull ghcr.io/milvago-ai/milvago-flyby:1.0.0

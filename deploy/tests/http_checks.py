@@ -72,6 +72,18 @@ for path in ['/', '/does-not-exist', '/s/dashboard']:
 
 status, headers, body = request('/does-not-exist')
 check('custom 404', status == 404 and b'fixture-not-found' in body)
+check('missing page revalidated', headers.get('Cache-Control') == 'no-cache')
+for path in ['/', '/docs/', '/fr/docs/']:
+    status, headers, body = request(path)
+    check('page revalidated ' + path, status == 200 and headers.get('Cache-Control') == 'no-cache')
+status, headers, body = request('/', headers={'If-None-Match': request('/')[1]['ETag']})
+check('unchanged page answers 304', status == 304 and headers.get('Cache-Control') == 'no-cache')
+status, headers, body = request('/assets/main.0123abcd.js')
+check('hashed asset cached', status == 200
+      and headers.get('Cache-Control') == 'public, max-age=31536000, immutable'
+      and headers.get('X-Content-Type-Options') == 'nosniff')
+status, headers, body = request('/assets/missing.js')
+check('missing asset not cached', status == 404 and headers.get('Cache-Control') == 'no-cache')
 status, headers, body = request('/docs')
 check('relative directory redirect', status == 301 and headers['Location'] == '/docs/')
 status, headers, body = request('/docs/', method='HEAD')
